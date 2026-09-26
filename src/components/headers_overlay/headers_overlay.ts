@@ -1,4 +1,4 @@
-import { Component, useRef, useState } from "@odoo/owl";
+import { proxy } from "@odoo/owl";
 import {
   ComponentsImportance,
   HEADER_HEIGHT,
@@ -9,6 +9,7 @@ import {
   SCROLLBAR_WIDTH,
   SELECTION_BORDER_COLOR,
 } from "../../constants";
+import { Component, useRef } from "../../owl3_compatibility_layer";
 import { Store, useStore } from "../../store_engine";
 import {
   CommandResult,
@@ -62,7 +63,7 @@ abstract class AbstractResizer extends Component<ResizerProps, SpreadsheetChildE
   MIN_ELEMENT_SIZE: number = 0;
   lastSelectedElementIndex: HeaderIndex | null = null;
 
-  state: ResizerState = useState({
+  state: ResizerState = proxy({
     resizerIsActive: false,
     isResizing: false,
     isMoving: false,

@@ -1,4 +1,4 @@
-import { Component } from "@odoo/owl";
+import { Component } from "../../../../owl3_compatibility_layer";
 import { GeoChartDefinition } from "../../../../types/chart/geo_chart";
 import { DispatchResult, SpreadsheetChildEnv, UID } from "../../../../types/index";
 import { Section } from "../../components/section/section";

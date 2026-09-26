@@ -1,4 +1,4 @@
-import { Component, xml } from "@odoo/owl";
+import { xml } from "@odoo/owl";
 import { Action, ActionSpec, createActions } from "../../src/actions/action";
 import { MenuPopover } from "../../src/components/menu_popover/menu_popover";
 import {
@@ -11,6 +11,7 @@ import {
 } from "../../src/constants";
 import { toXC } from "../../src/helpers";
 import { Model } from "../../src/model";
+import { Component } from "../../src/owl3_compatibility_layer";
 import { cellMenuRegistry } from "../../src/registries/menus/cell_menu_registry";
 import { setCellContent } from "../test_helpers/commands_helpers";
 import {
@@ -43,7 +44,7 @@ let fixture: HTMLElement;
 let model: Model;
 let parent: Component;
 
-jest.useFakeTimers();
+jest.useFakeTimers({ doNotFake: ["queueMicrotask"] } as any);
 
 async function mouseOverMenuElement(target: DOMTarget) {
   const element = getTarget(target);
@@ -170,10 +171,10 @@ class ContextMenuParent extends Component {
     <div class="o-spreadsheet">
       <MenuPopover
         onClose="() => this.onClose()"
-        anchorRect="anchorRect"
-        menuItems="menus"
-        width="props.config.menuWidth"
-        popoverPositioning="props.config.popoverPositioning"
+        anchorRect="this.anchorRect"
+        menuItems="this.menus"
+        width="this.props.config.menuWidth"
+        popoverPositioning="this.props.config.popoverPositioning"
       />
     </div>
   `;
@@ -183,8 +184,8 @@ class ContextMenuParent extends Component {
   anchorRect: Rect;
   onClose!: () => void;
 
-  constructor(props, env, node) {
-    super(props, env, node);
+  constructor(props) {
+    super(props);
     this.onClose = this.props.config.onClose || (() => {});
     this.anchorRect = this.props.config.anchorRect || {
       x: this.props.x,

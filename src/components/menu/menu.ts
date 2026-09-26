@@ -1,4 +1,4 @@
-import { Component, onWillUnmount } from "@odoo/owl";
+import { onWillUnmount } from "@odoo/owl";
 import { Action, MenuItemOrSeparator } from "../../actions/action";
 import {
   BUTTON_ACTIVE_BG,
@@ -10,6 +10,7 @@ import {
   MENU_ITEM_PADDING_VERTICAL,
   MOBILE_MENU_ITEM_HEIGHT,
 } from "../../constants";
+import { Component } from "../../owl3_compatibility_layer";
 import { Pixel, SpreadsheetChildEnv } from "../../types";
 import { css, cssPropertiesToCss } from "../helpers/css";
 

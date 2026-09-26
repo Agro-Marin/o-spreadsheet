@@ -1,6 +1,7 @@
-import { Component, useState, xml } from "@odoo/owl";
+import { proxy, xml } from "@odoo/owl";
 import { AUTOFILL_EDGE_LENGTH } from "../../constants";
 import { clip } from "../../helpers";
+import { Component } from "../../owl3_compatibility_layer";
 import { HeaderIndex, SpreadsheetChildEnv } from "../../types";
 import { css, cssPropertiesToCss } from "../helpers/css";
 import { useDragAndDropBeyondTheViewport } from "../helpers/drag_and_drop_grid_hook";
@@ -59,7 +60,7 @@ export class Autofill extends Component<Props, SpreadsheetChildEnv> {
     position: Object,
     isVisible: Boolean,
   };
-  state: State = useState({
+  state: State = proxy({
     position: { left: 0, top: 0 },
     handler: false,
   });
@@ -142,6 +143,6 @@ class TooltipComponent extends Component<Props> {
     content: String,
   };
   static template = xml/* xml */ `
-    <div t-esc="props.content"/>
+    <div t-out="this.props.content"/>
   `;
 }

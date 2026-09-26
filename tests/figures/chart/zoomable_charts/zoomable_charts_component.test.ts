@@ -427,7 +427,7 @@ describe("zoom", () => {
     await openChartDesignSidePanel(model, env, fixture, chartId);
     let container = fixture.querySelector(".o-master-chart-container");
     let style = container?.getAttribute("style");
-    expect(style).toEqual("");
+    expect(style).toBeNull();
 
     updateChart(model, chartId, { dataSets: [{ dataRange: "B2:B2" }], labelRange: "C2:C2" });
     await nextTick();

@@ -1,6 +1,6 @@
-import { Component, useEffect, useRef } from "@odoo/owl";
 import { ChartSidePanel, chartSidePanelComponentRegistry } from "..";
 import { GRAY_100, GRAY_300, TEXT_BODY, TEXT_HEADING } from "../../../../constants";
+import { Component, useLayoutEffect, useRef } from "../../../../owl3_compatibility_layer";
 import { Store, useLocalStore } from "../../../../store_engine";
 import {
   ChartDefinition,
@@ -73,7 +73,7 @@ export class ChartPanel extends Component<Props, SpreadsheetChildEnv> {
     this.store = useLocalStore(MainChartPanelStore);
     this.panelContentRef = useRef("panelContent");
 
-    useEffect(
+    useLayoutEffect(
       () => {
         const el = this.panelContentRef.el as HTMLElement;
         const activePanel = this.store.panel;

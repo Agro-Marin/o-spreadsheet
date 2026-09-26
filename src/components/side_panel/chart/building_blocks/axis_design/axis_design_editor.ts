@@ -1,6 +1,7 @@
-import { Component, useState } from "@odoo/owl";
+import { proxy } from "@odoo/owl";
 import { CHART_AXIS_TITLE_FONT_SIZE } from "../../../../../constants";
 import { deepCopy } from "../../../../../helpers";
+import { Component } from "../../../../../owl3_compatibility_layer";
 import {
   ChartWithAxisDefinition,
   DispatchResult,
@@ -29,7 +30,7 @@ export class AxisDesignEditor extends Component<Props, SpreadsheetChildEnv> {
   static components = { Section, ChartTitle, BadgeSelection };
   static props = { chartId: String, definition: Object, updateChart: Function, axesList: Array };
 
-  state = useState({ currentAxis: "x" });
+  state = proxy({ currentAxis: "x" });
 
   defaultFontSize = CHART_AXIS_TITLE_FONT_SIZE;
 

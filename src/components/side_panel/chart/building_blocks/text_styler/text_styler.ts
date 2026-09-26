@@ -1,6 +1,7 @@
-import { Component, useExternalListener, useState } from "@odoo/owl";
+import { proxy } from "@odoo/owl";
 import { ActionSpec } from "../../../../../actions/action";
 import { DEFAULT_STYLE, GRAY_300 } from "../../../../../constants";
+import { Component, useExternalListener } from "../../../../../owl3_compatibility_layer";
 import { _t } from "../../../../../translation";
 import { Align, ChartStyle, Color, SpreadsheetChildEnv, VerticalAlign } from "../../../../../types";
 import { ActionButton } from "../../../../action_button/action_button";
@@ -76,7 +77,7 @@ export class TextStyler extends Component<Props, SpreadsheetChildEnv> {
     useExternalListener(window, "click", this.onExternalClick);
   }
 
-  state = useState({
+  state = proxy({
     activeTool: "",
   });
 

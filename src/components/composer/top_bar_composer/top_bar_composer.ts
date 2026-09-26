@@ -1,4 +1,3 @@
-import { Component } from "@odoo/owl";
 import {
   ComponentsImportance,
   DEFAULT_FONT,
@@ -6,6 +5,7 @@ import {
   SELECTION_BORDER_COLOR,
   SEPARATOR_COLOR,
 } from "../../../constants";
+import { Component } from "../../../owl3_compatibility_layer";
 import { Store, useStore } from "../../../store_engine";
 import { CSSProperties, ComposerFocusType, SpreadsheetChildEnv } from "../../../types/index";
 import { css, cssPropertiesToCss } from "../../helpers/css";

@@ -90,6 +90,7 @@ exports[`Spreadsheet pivot side panel It should correctly be displayed 1`] = `
                 class="o-section-title"
               >
                 
+                
                 <div
                   class="d-flex flex-row justify-content-between align-items-center"
                 >
@@ -123,6 +124,7 @@ exports[`Spreadsheet pivot side panel It should correctly be displayed 1`] = `
                 Range
                 
                 
+                
               </div>
               
               <div
@@ -139,7 +141,6 @@ exports[`Spreadsheet pivot side panel It should correctly be displayed 1`] = `
                       class="o-input mb-2"
                       placeholder="e.g. A1:A2"
                       spellcheck="false"
-                      style=""
                       type="text"
                     />
                     
@@ -331,6 +332,7 @@ exports[`Spreadsheet pivot side panel It should display only the selection input
                 class="o-section-title"
               >
                 
+                
                 <div
                   class="d-flex flex-row justify-content-between align-items-center"
                 >
@@ -364,6 +366,7 @@ exports[`Spreadsheet pivot side panel It should display only the selection input
                 Range
                 
                 
+                
               </div>
               
               <div
@@ -380,7 +383,6 @@ exports[`Spreadsheet pivot side panel It should display only the selection input
                       class="o-input mb-2 o-focused o-invalid border-danger position-relative"
                       placeholder="e.g. A1:A2"
                       spellcheck="false"
-                      style=""
                       type="text"
                     />
                     <span

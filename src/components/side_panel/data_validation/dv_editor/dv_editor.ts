@@ -1,7 +1,8 @@
-import { Component, ComponentConstructor, useState } from "@odoo/owl";
+import { proxy } from "@odoo/owl";
 import { Action } from "../../../../actions/action";
 import { zoneToXc } from "../../../../helpers";
 import { canonicalizeContent } from "../../../../helpers/locale";
+import { Component, ComponentConstructor } from "../../../../owl3_compatibility_layer";
 import {
   criterionComponentRegistry,
   getCriterionMenuItems,
@@ -44,7 +45,7 @@ export class DataValidationEditor extends Component<Props, SpreadsheetChildEnv> 
     onCloseSidePanel: { type: Function, optional: true },
   };
 
-  state = useState<State>({ rule: this.defaultDataValidationRule, errors: [] });
+  state = proxy<State>({ rule: this.defaultDataValidationRule, errors: [] });
   private editingSheetId!: UID;
 
   setup() {

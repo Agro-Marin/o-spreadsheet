@@ -901,7 +901,7 @@ describe("Hide/show rows", () => {
 
 describe("Edge-Scrolling on mouseMove in selection", () => {
   beforeEach(async () => {
-    jest.useFakeTimers();
+    jest.useFakeTimers({ doNotFake: ["queueMicrotask"] } as any);
 
     ({ model, fixture } = await mountSpreadsheet());
   });

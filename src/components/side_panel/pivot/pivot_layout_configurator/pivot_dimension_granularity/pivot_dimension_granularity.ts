@@ -1,5 +1,5 @@
-import { Component } from "@odoo/owl";
 import { ALL_PERIODS } from "../../../../../helpers/pivot/pivot_helpers";
+import { Component } from "../../../../../owl3_compatibility_layer";
 import { SpreadsheetChildEnv } from "../../../../../types";
 import { PivotDimension } from "../../../../../types/pivot";
 

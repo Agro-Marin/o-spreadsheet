@@ -18,7 +18,7 @@ describe("link display component", () => {
   let notifyUser: jest.Mock;
 
   beforeEach(async () => {
-    jest.useFakeTimers();
+    jest.useFakeTimers({ doNotFake: ["queueMicrotask"] } as any);
     notifyUser = jest.fn();
     ({ parent, model, fixture } = await mountSpreadsheet(undefined, { notifyUser }));
   });

@@ -1,4 +1,4 @@
-import { Component } from "@odoo/owl";
+import { Component } from "../../../../owl3_compatibility_layer";
 import { RadarChartDefinition } from "../../../../types/chart/radar_chart";
 import {
   DispatchResult,

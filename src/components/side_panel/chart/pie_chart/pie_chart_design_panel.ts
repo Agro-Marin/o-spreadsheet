@@ -1,4 +1,4 @@
-import { Component } from "@odoo/owl";
+import { Component } from "../../../../owl3_compatibility_layer";
 import { DispatchResult, SpreadsheetChildEnv, UID } from "../../../../types";
 import { GenericDefinition, PieChartDefinition } from "../../../../types/chart";
 import { DEFAULT_DOUGHNUT_CHART_HOLE_SIZE } from "../../../../xlsx/constants";

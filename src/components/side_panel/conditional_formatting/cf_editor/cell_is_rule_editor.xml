@@ -3,11 +3,11 @@
     <div
       class="o-cf-preview-display"
       t-attf-style="font-weight:{{currentStyle.bold ?'bold':'normal'}};
-                       text-decoration:{{getTextDecoration(currentStyle)}};
+                       text-decoration:{{this.getTextDecoration(currentStyle)}};
                        font-style:{{currentStyle.italic?'italic':'normal'}};
                        color:{{currentStyle.textColor || '#000'}};
                        background-color:{{currentStyle.fillColor}};">
-      <t t-if="previewText" t-esc="previewText"/>
+      <t t-if="previewText" t-out="previewText"/>
       <t t-else="">Preview text</t>
     </div>
   </t>
@@ -19,23 +19,21 @@
       <div class="o-section-subtitle">Format cells if...</div>
       <SelectMenu
         class="'o-cell-is-operator o-input mb-2'"
-        menuItems="cfCriterionMenuItems"
-        selectedValue="selectedCriterionName"
+        menuItems="this.cfCriterionMenuItems"
+        selectedValue="this.selectedCriterionName"
       />
 
       <t
-        t-if="criterionComponent"
-        t-component="criterionComponent"
-        t-key="state.rules.cellIs.operator"
-        criterion="genericCriterion"
-        onCriterionChanged.bind="onRuleValuesChanged"
+        t-if="this.criterionComponent"
+        t-component="this.criterionComponent"
+        t-key="this.state.rules.cellIs.operator"
+        criterion="this.genericCriterion"
+        onCriterionChanged.bind="this.onRuleValuesChanged"
       />
 
       <div class="o-section-subtitle pt-3">Formatting style</div>
 
-      <t t-call="o-spreadsheet-CellIsRuleEditorPreview">
-        <t t-set="currentStyle" t-value="rule.style"/>
-      </t>
+      <t t-call="o-spreadsheet-CellIsRuleEditorPreview" currentStyle="rule.style"/>
       <div class="o-sidePanel-tools d-flex">
         <div
           class="o-hoverable-button o-menu-item-button"
@@ -68,7 +66,7 @@
         <ColorPickerWidget
           currentColor="rule.style.textColor || '#000000'"
           toggleColorPicker="(ev) => this.toggleMenu('cellIsRule-textColor', ev)"
-          showColorPicker="state.openedMenu === 'cellIsRule-textColor'"
+          showColorPicker="this.state.openedMenu === 'cellIsRule-textColor'"
           onColorPicked="(color) => this.setColor('textColor', color)"
           title="text_color"
           icon="'o-spreadsheet-Icon.TEXT_COLOR'"
@@ -78,7 +76,7 @@
         <ColorPickerWidget
           currentColor="rule.style.fillColor"
           toggleColorPicker="(ev) => this.toggleMenu('cellIsRule-fillColor', ev)"
-          showColorPicker="state.openedMenu === 'cellIsRule-fillColor'"
+          showColorPicker="this.state.openedMenu === 'cellIsRule-fillColor'"
           onColorPicked="(color) => this.setColor('fillColor', color)"
           title="fill_color"
           icon="'o-spreadsheet-Icon.FILL_COLOR'"

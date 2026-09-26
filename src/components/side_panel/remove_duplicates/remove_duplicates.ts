@@ -1,5 +1,6 @@
-import { Component, onWillUpdateProps, useState } from "@odoo/owl";
+import { onWillUpdateProps, proxy } from "@odoo/owl";
 import { numberToLetters, zoneToDimension } from "../../../helpers";
+import { Component } from "../../../owl3_compatibility_layer";
 import { _t } from "../../../translation";
 import { HeaderIndex, SpreadsheetChildEnv } from "../../../types/index";
 import { css } from "../../helpers";
@@ -27,7 +28,7 @@ export class RemoveDuplicatesPanel extends Component<Props, SpreadsheetChildEnv>
   static components = { ValidationMessages, Section, Checkbox };
   static props = { onCloseSidePanel: Function };
 
-  state: RemoveDuplicatesState = useState({
+  state: RemoveDuplicatesState = proxy({
     hasHeader: false,
     columns: {},
   });

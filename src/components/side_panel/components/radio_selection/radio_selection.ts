@@ -1,5 +1,5 @@
-import { Component } from "@odoo/owl";
 import { ACTION_COLOR, GRAY_300 } from "../../../../constants";
+import { Component } from "../../../../owl3_compatibility_layer";
 import { SpreadsheetChildEnv } from "../../../../types";
 import { css } from "../../../helpers/css";
 

@@ -8,9 +8,9 @@
         <select
           class="o-input me-2"
           name="valueType"
-          t-on-change="onMidpointChange"
+          t-on-change="this.onMidpointChange"
           t-att-class="{ 'o-select-with-input': threshold and threshold.type !== 'value' }"
-          t-on-click="closeMenus">
+          t-on-click="this.closeMenus">
           <option value="none" t-att-selected="threshold === undefined">None</option>
           <option value="number" t-att-selected="type === 'number'">Fixed Number</option>
           <option value="percentage" t-att-selected="type === 'percentage'">Percentage</option>
@@ -23,7 +23,7 @@
           class="o-input me-2"
           name="valueType"
           t-on-change="(ev) => this.updateThresholdType(thresholdType, ev.target.value)"
-          t-on-click="closeMenus"
+          t-on-click="this.closeMenus"
           t-att-class="{ 'o-select-with-input': threshold?.type !== 'value' }">
           <option value="value" t-att-selected="threshold.type === 'value'">Cell values</option>
           <option value="number" t-att-selected="threshold.type === 'number'">Number</option>
@@ -43,13 +43,13 @@
           class="o-input"
           t-att-value="threshold.value"
           t-on-change="(ev) => this.updateThresholdValue(thresholdType, ev.target.value)"
-          t-att-class="{ 'o-invalid': isValueInvalid(thresholdType), 'invisible': threshold === undefined }"
+          t-att-class="{ 'o-invalid': this.isValueInvalid(thresholdType), 'invisible': threshold === undefined }"
         />
-        <StandaloneComposer t-else="" t-props="getColorScaleComposerProps(thresholdType)"/>
+        <StandaloneComposer t-else="" t-props="this.getColorScaleComposerProps(thresholdType)"/>
       </div>
       <div t-attf-class="flex-shrink-0 ms-1 {{ threshold === undefined ? 'invisible' : ''}}">
         <RoundColorPicker
-          currentColor="getThresholdColor(threshold)"
+          currentColor="this.getThresholdColor(threshold)"
           onColorPicked="(color) => this.setColorScaleColor(thresholdType, color)"
           title="fill_color"
           disableNoColor="true"
@@ -61,24 +61,27 @@
   <t t-name="o-spreadsheet-ColorScaleRuleEditor">
     <div class="o-cf-color-scale-editor">
       <div class="o-section-subtitle">Preview</div>
-      <div class="o-cf-preview-display mb-4" t-attf-style="{{getPreviewGradient()}}">
+      <div class="o-cf-preview-display mb-4" t-attf-style="{{this.getPreviewGradient()}}">
         Preview text
       </div>
       <div class="o-section-subtitle">Minpoint</div>
-      <t t-call="o-spreadsheet-ColorScaleRuleEditorThreshold">
-        <t t-set="threshold" t-value="rule.minimum"/>
-        <t t-set="thresholdType" t-value="'minimum'"/>
-      </t>
+      <t
+        t-call="o-spreadsheet-ColorScaleRuleEditorThreshold"
+        threshold="rule.minimum"
+        thresholdType="'minimum'"
+      />
       <div class="o-section-subtitle">MidPoint</div>
-      <t t-call="o-spreadsheet-ColorScaleRuleEditorThreshold">
-        <t t-set="threshold" t-value="rule.midpoint"/>
-        <t t-set="thresholdType" t-value="'midpoint'"/>
-      </t>
+      <t
+        t-call="o-spreadsheet-ColorScaleRuleEditorThreshold"
+        threshold="rule.midpoint"
+        thresholdType="'midpoint'"
+      />
       <div class="o-section-subtitle">MaxPoint</div>
-      <t t-call="o-spreadsheet-ColorScaleRuleEditorThreshold">
-        <t t-set="threshold" t-value="rule.maximum"/>
-        <t t-set="thresholdType" t-value="'maximum'"/>
-      </t>
+      <t
+        t-call="o-spreadsheet-ColorScaleRuleEditorThreshold"
+        threshold="rule.maximum"
+        thresholdType="'maximum'"
+      />
     </div>
   </t>
 </templates>

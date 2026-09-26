@@ -1,4 +1,4 @@
-import { Component, useSubEnv, xml } from "@odoo/owl";
+import { xml } from "@odoo/owl";
 import { Model, Spreadsheet, setDefaultSheetViewSize } from "../../src";
 import { OPEN_CF_SIDEPANEL_ACTION } from "../../src/actions/menu_items_actions";
 import { CellComposerStore } from "../../src/components/composer/composer/cell_composer_store";
@@ -11,6 +11,7 @@ import {
 } from "../../src/constants";
 import { functionRegistry } from "../../src/functions";
 import { toZone } from "../../src/helpers";
+import { Component, useSubEnv } from "../../src/owl3_compatibility_layer";
 import { HighlightStore } from "../../src/stores/highlight_store";
 import { SpreadsheetChildEnv } from "../../src/types";
 import { unPatchSessionMove } from "../setup/session_debounce_mock";
@@ -53,7 +54,7 @@ let model: Model;
 let env: SpreadsheetChildEnv;
 
 beforeEach(() => {
-  jest.useFakeTimers();
+  jest.useFakeTimers({ doNotFake: ["queueMicrotask"] } as any);
 });
 
 afterEach(() => {
@@ -201,7 +202,7 @@ describe("Simple Spreadsheet Component", () => {
   });
 
   test("Z-indexes of the various spreadsheet components", async () => {
-    jest.useFakeTimers();
+    jest.useFakeTimers({ doNotFake: ["queueMicrotask"] } as any);
     ({ model, fixture } = await mountSpreadsheet());
     const getZIndex = (selector: string) => Number(getElComputedStyle(selector, "zIndex")) || 0;
     mockChart();
@@ -503,7 +504,7 @@ test("cell icon takes over a focused selection input", async () => {
 });
 
 test("cell popovers to be closed on clicking outside grid", async () => {
-  jest.useFakeTimers();
+  jest.useFakeTimers({ doNotFake: ["queueMicrotask"] } as any);
   ({ model, fixture } = await mountSpreadsheet());
 
   setCellContent(model, "A1", "=SUM(");

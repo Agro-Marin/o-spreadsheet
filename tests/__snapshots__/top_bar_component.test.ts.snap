@@ -11,7 +11,6 @@ exports[`TopBar component can set cell format 1`] = `
       <div
         class="o-topbar-top d-flex justify-content-between"
       >
-        <!-- Menus -->
         <div
           class="o-topbar-topleft d-flex"
         >
@@ -60,14 +59,12 @@ exports[`TopBar component can set cell format 1`] = `
         </div>
       </div>
       
-      <!-- Toolbar and Cell Content -->
       <div
         class="d-flex o-topbar-responsive"
       >
         <div
           class="o-topbar-toolbar d-flex flex-grow-1"
         >
-          <!-- Toolbar -->
           
           <div
             class="o-toolbar-tools d-flex ms-4 flex-grow-1"
@@ -80,9 +77,7 @@ exports[`TopBar component can set cell format 1`] = `
                 class="o-menu-item-button o-disabled o-hoverable-button o-toolbar-button"
                 title="Undo (Ctrl+Z)"
               >
-                <span
-                  style=""
-                >
+                <span>
                   <svg
                     class="o-icon"
                     xmlns="http://www.w3.org/2000/svg"
@@ -100,9 +95,7 @@ exports[`TopBar component can set cell format 1`] = `
                 class="o-menu-item-button o-disabled o-hoverable-button o-toolbar-button"
                 title="Redo (Ctrl+Y)"
               >
-                <span
-                  style=""
-                >
+                <span>
                   <svg
                     class="o-icon"
                     xmlns="http://www.w3.org/2000/svg"
@@ -137,9 +130,7 @@ exports[`TopBar component can set cell format 1`] = `
                 class="o-menu-item-button o-hoverable-button o-toolbar-button"
                 title="Clear formatting (Ctrl+<)"
               >
-                <span
-                  style=""
-                >
+                <span>
                   <svg
                     class="o-icon"
                     xmlns="http://www.w3.org/2000/svg"
@@ -168,9 +159,7 @@ exports[`TopBar component can set cell format 1`] = `
                 class="o-menu-item-button o-hoverable-button o-toolbar-button"
                 title="Format as percent"
               >
-                <span
-                  style=""
-                >
+                <span>
                   <span
                     class="o-text-icon"
                   >
@@ -184,9 +173,7 @@ exports[`TopBar component can set cell format 1`] = `
                 class="o-menu-item-button o-hoverable-button o-toolbar-button"
                 title="Decrease decimal places"
               >
-                <span
-                  style=""
-                >
+                <span>
                   <span
                     class="o-text-icon"
                   >
@@ -200,9 +187,7 @@ exports[`TopBar component can set cell format 1`] = `
                 class="o-menu-item-button o-hoverable-button o-toolbar-button"
                 title="Increase decimal places"
               >
-                <span
-                  style=""
-                >
+                <span>
                   <span
                     class="o-text-icon"
                   >
@@ -217,9 +202,7 @@ exports[`TopBar component can set cell format 1`] = `
                   class="o-menu-item-button o-hoverable-button o-toolbar-button"
                   title="More formats"
                 >
-                  <span
-                    style=""
-                  >
+                  <span>
                     <svg
                       class="o-icon"
                       fill="currentColor"
@@ -295,9 +278,7 @@ exports[`TopBar component can set cell format 1`] = `
                 class="o-menu-item-button o-hoverable-button o-toolbar-button"
                 title="Bold (Ctrl+B)"
               >
-                <span
-                  style=""
-                >
+                <span>
                   <svg
                     class="o-icon"
                     xmlns="http://www.w3.org/2000/svg"
@@ -315,9 +296,7 @@ exports[`TopBar component can set cell format 1`] = `
                 class="o-menu-item-button o-hoverable-button o-toolbar-button"
                 title="Italic (Ctrl+I)"
               >
-                <span
-                  style=""
-                >
+                <span>
                   <svg
                     class="o-icon"
                     xmlns="http://www.w3.org/2000/svg"
@@ -335,9 +314,7 @@ exports[`TopBar component can set cell format 1`] = `
                 class="o-menu-item-button o-hoverable-button o-toolbar-button"
                 title="Strikethrough"
               >
-                <span
-                  style=""
-                >
+                <span>
                   <svg
                     class="o-icon"
                     xmlns="http://www.w3.org/2000/svg"
@@ -362,7 +339,7 @@ exports[`TopBar component can set cell format 1`] = `
                     title="Text Color"
                   >
                     <span
-                      style="border-color: #000000"
+                      style="border-color: #000000;"
                     >
                       <svg
                         class="o-icon"
@@ -400,7 +377,7 @@ exports[`TopBar component can set cell format 1`] = `
                     title="Fill Color"
                   >
                     <span
-                      style="border-color: #ffffff"
+                      style="border-color: #ffffff;"
                     >
                       <svg
                         class="o-icon"
@@ -441,9 +418,7 @@ exports[`TopBar component can set cell format 1`] = `
                 class="o-menu-item-button o-disabled o-hoverable-button o-toolbar-button"
                 title="Merge cells"
               >
-                <span
-                  style=""
-                >
+                <span>
                   <svg
                     class="o-icon"
                     xmlns="http://www.w3.org/2000/svg"
@@ -475,9 +450,7 @@ exports[`TopBar component can set cell format 1`] = `
                   class="o-menu-item-button o-hoverable-button o-toolbar-button"
                   title="Horizontal align"
                 >
-                  <span
-                    style=""
-                  >
+                  <span>
                     <svg
                       class="o-icon align-left"
                       xmlns="http://www.w3.org/2000/svg"
@@ -508,9 +481,7 @@ exports[`TopBar component can set cell format 1`] = `
                   class="o-menu-item-button o-hoverable-button o-toolbar-button"
                   title="Vertical align"
                 >
-                  <span
-                    style=""
-                  >
+                  <span>
                     <svg
                       class="o-icon align-bottom"
                       xmlns="http://www.w3.org/2000/svg"
@@ -541,9 +512,7 @@ exports[`TopBar component can set cell format 1`] = `
                   class="o-menu-item-button o-hoverable-button o-toolbar-button"
                   title="Wrapping"
                 >
-                  <span
-                    style=""
-                  >
+                  <span>
                     <svg
                       class="o-icon wrapping-overflow"
                       xmlns="http://www.w3.org/2000/svg"
@@ -585,9 +554,7 @@ exports[`TopBar component can set cell format 1`] = `
                   class="o-menu-item-button o-hoverable-button"
                   title="Insert table"
                 >
-                  <span
-                    style=""
-                  >
+                  <span>
                     <svg
                       height="18"
                       width="18"
@@ -616,9 +583,7 @@ exports[`TopBar component can set cell format 1`] = `
                 class="o-menu-item-button o-hoverable-button o-toolbar-button"
                 title="Add filters"
               >
-                <span
-                  style=""
-                >
+                <span>
                   <div
                     class="o-icon filter-icon-active"
                   >
@@ -674,7 +639,7 @@ exports[`TopBar component can set cell format 1`] = `
         >
           <div
             class="o-topbar-composer position-relative bg-white user-select-text d-flex"
-            style="border-color:#E0E2E4; border-right:none; "
+            style="border-color: #e0e2e4;"
           >
             <div
               class="o-composer-container w-100 h-100"
@@ -688,7 +653,7 @@ exports[`TopBar component can set cell format 1`] = `
                   contenteditable="plaintext-only"
                   inputmode="text"
                   spellcheck="false"
-                  style="padding:5px 0px 5px 8px; max-height:300px; line-height:24px; height:34px; "
+                  style="padding: 5px 0px 5px 8px; max-height: 300px; line-height: 24px; height: 34px;"
                   tabindex="1"
                 />
               </div>
@@ -731,13 +696,12 @@ exports[`TopBar component can set cell format 1`] = `
         >
           <div
             class="o-menu"
-            style="width:250px; "
+            style="width: 250px;"
           >
             
             <div
               class="o-menu-item d-flex justify-content-between align-items-center"
               data-name="format_number_automatic"
-              style=""
               title="Automatic"
             >
               <div
@@ -745,7 +709,6 @@ exports[`TopBar component can set cell format 1`] = `
               >
                 <div
                   class="o-menu-item-icon d-flex align-items-center flex-shrink-0"
-                  style=""
                 >
                   <svg
                     class="o-icon"
@@ -773,7 +736,6 @@ exports[`TopBar component can set cell format 1`] = `
             <div
               class="o-menu-item d-flex justify-content-between align-items-center"
               data-name="format_number_plain_text"
-              style=""
               title="Plain text"
             >
               <div
@@ -781,7 +743,6 @@ exports[`TopBar component can set cell format 1`] = `
               >
                 <div
                   class="o-menu-item-icon d-flex align-items-center flex-shrink-0"
-                  style=""
                 />
                 
                 <div
@@ -802,7 +763,6 @@ exports[`TopBar component can set cell format 1`] = `
             <div
               class="o-menu-item d-flex justify-content-between align-items-center"
               data-name="format_number_number"
-              style=""
               title="Number"
             >
               <div
@@ -810,7 +770,6 @@ exports[`TopBar component can set cell format 1`] = `
               >
                 <div
                   class="o-menu-item-icon d-flex align-items-center flex-shrink-0"
-                  style=""
                 />
                 
                 <div
@@ -832,7 +791,6 @@ exports[`TopBar component can set cell format 1`] = `
             <div
               class="o-menu-item d-flex justify-content-between align-items-center"
               data-name="format_number_percent"
-              style=""
               title="Percent"
             >
               <div
@@ -840,7 +798,6 @@ exports[`TopBar component can set cell format 1`] = `
               >
                 <div
                   class="o-menu-item-icon d-flex align-items-center flex-shrink-0"
-                  style=""
                 />
                 
                 <div
@@ -866,7 +823,6 @@ exports[`TopBar component can set cell format 1`] = `
             <div
               class="o-menu-item d-flex justify-content-between align-items-center"
               data-name="format_number_currency"
-              style=""
               title="Currency"
             >
               <div
@@ -874,7 +830,6 @@ exports[`TopBar component can set cell format 1`] = `
               >
                 <div
                   class="o-menu-item-icon d-flex align-items-center flex-shrink-0"
-                  style=""
                 />
                 
                 <div
@@ -896,7 +851,6 @@ exports[`TopBar component can set cell format 1`] = `
             <div
               class="o-menu-item d-flex justify-content-between align-items-center"
               data-name="format_number_accounting"
-              style=""
               title="Accounting"
             >
               <div
@@ -904,7 +858,6 @@ exports[`TopBar component can set cell format 1`] = `
               >
                 <div
                   class="o-menu-item-icon d-flex align-items-center flex-shrink-0"
-                  style=""
                 />
                 
                 <div
@@ -926,7 +879,6 @@ exports[`TopBar component can set cell format 1`] = `
             <div
               class="o-menu-item d-flex justify-content-between align-items-center"
               data-name="format_number_currency_rounded"
-              style=""
               title="Currency rounded"
             >
               <div
@@ -934,7 +886,6 @@ exports[`TopBar component can set cell format 1`] = `
               >
                 <div
                   class="o-menu-item-icon d-flex align-items-center flex-shrink-0"
-                  style=""
                 />
                 
                 <div
@@ -956,7 +907,6 @@ exports[`TopBar component can set cell format 1`] = `
             <div
               class="o-menu-item d-flex justify-content-between align-items-center"
               data-name="format_custom_currency"
-              style=""
               title="Custom currency"
             >
               <div
@@ -964,7 +914,6 @@ exports[`TopBar component can set cell format 1`] = `
               >
                 <div
                   class="o-menu-item-icon d-flex align-items-center flex-shrink-0"
-                  style=""
                 />
                 
                 <div
@@ -985,7 +934,6 @@ exports[`TopBar component can set cell format 1`] = `
             <div
               class="o-menu-item d-flex justify-content-between align-items-center"
               data-name="format_number_date"
-              style=""
               title="Date"
             >
               <div
@@ -993,7 +941,6 @@ exports[`TopBar component can set cell format 1`] = `
               >
                 <div
                   class="o-menu-item-icon d-flex align-items-center flex-shrink-0"
-                  style=""
                 />
                 
                 <div
@@ -1015,7 +962,6 @@ exports[`TopBar component can set cell format 1`] = `
             <div
               class="o-menu-item d-flex justify-content-between align-items-center"
               data-name="format_number_time"
-              style=""
               title="Time"
             >
               <div
@@ -1023,7 +969,6 @@ exports[`TopBar component can set cell format 1`] = `
               >
                 <div
                   class="o-menu-item-icon d-flex align-items-center flex-shrink-0"
-                  style=""
                 />
                 
                 <div
@@ -1045,7 +990,6 @@ exports[`TopBar component can set cell format 1`] = `
             <div
               class="o-menu-item d-flex justify-content-between align-items-center"
               data-name="format_number_date_time"
-              style=""
               title="Date time"
             >
               <div
@@ -1053,7 +997,6 @@ exports[`TopBar component can set cell format 1`] = `
               >
                 <div
                   class="o-menu-item-icon d-flex align-items-center flex-shrink-0"
-                  style=""
                 />
                 
                 <div
@@ -1075,7 +1018,6 @@ exports[`TopBar component can set cell format 1`] = `
             <div
               class="o-menu-item d-flex justify-content-between align-items-center"
               data-name="format_number_duration"
-              style=""
               title="Duration"
             >
               <div
@@ -1083,7 +1025,6 @@ exports[`TopBar component can set cell format 1`] = `
               >
                 <div
                   class="o-menu-item-icon d-flex align-items-center flex-shrink-0"
-                  style=""
                 />
                 
                 <div
@@ -1109,7 +1050,6 @@ exports[`TopBar component can set cell format 1`] = `
             <div
               class="o-menu-item d-flex justify-content-between align-items-center"
               data-name="more_formats"
-              style=""
               title="More date formats"
             >
               <div
@@ -1117,7 +1057,6 @@ exports[`TopBar component can set cell format 1`] = `
               >
                 <div
                   class="o-menu-item-icon d-flex align-items-center flex-shrink-0"
-                  style=""
                 />
                 
                 <div
@@ -1147,7 +1086,6 @@ exports[`TopBar component simple rendering 1`] = `
   <div
     class="o-topbar-top d-flex justify-content-between"
   >
-    <!-- Menus -->
     <div
       class="o-topbar-topleft d-flex"
     >
@@ -1196,14 +1134,12 @@ exports[`TopBar component simple rendering 1`] = `
     </div>
   </div>
   
-  <!-- Toolbar and Cell Content -->
   <div
     class="d-flex o-topbar-responsive"
   >
     <div
       class="o-topbar-toolbar d-flex flex-grow-1"
     >
-      <!-- Toolbar -->
       
       <div
         class="o-toolbar-tools d-flex ms-4 flex-grow-1"
@@ -1216,9 +1152,7 @@ exports[`TopBar component simple rendering 1`] = `
             class="o-menu-item-button o-disabled o-hoverable-button o-toolbar-button"
             title="Undo (Ctrl+Z)"
           >
-            <span
-              style=""
-            >
+            <span>
               <svg
                 class="o-icon"
                 xmlns="http://www.w3.org/2000/svg"
@@ -1236,9 +1170,7 @@ exports[`TopBar component simple rendering 1`] = `
             class="o-menu-item-button o-disabled o-hoverable-button o-toolbar-button"
             title="Redo (Ctrl+Y)"
           >
-            <span
-              style=""
-            >
+            <span>
               <svg
                 class="o-icon"
                 xmlns="http://www.w3.org/2000/svg"
@@ -1273,9 +1205,7 @@ exports[`TopBar component simple rendering 1`] = `
             class="o-menu-item-button o-hoverable-button o-toolbar-button"
             title="Clear formatting (Ctrl+<)"
           >
-            <span
-              style=""
-            >
+            <span>
               <svg
                 class="o-icon"
                 xmlns="http://www.w3.org/2000/svg"
@@ -1304,9 +1234,7 @@ exports[`TopBar component simple rendering 1`] = `
             class="o-menu-item-button o-hoverable-button o-toolbar-button"
             title="Format as percent"
           >
-            <span
-              style=""
-            >
+            <span>
               <span
                 class="o-text-icon"
               >
@@ -1320,9 +1248,7 @@ exports[`TopBar component simple rendering 1`] = `
             class="o-menu-item-button o-hoverable-button o-toolbar-button"
             title="Decrease decimal places"
           >
-            <span
-              style=""
-            >
+            <span>
               <span
                 class="o-text-icon"
               >
@@ -1336,9 +1262,7 @@ exports[`TopBar component simple rendering 1`] = `
             class="o-menu-item-button o-hoverable-button o-toolbar-button"
             title="Increase decimal places"
           >
-            <span
-              style=""
-            >
+            <span>
               <span
                 class="o-text-icon"
               >
@@ -1353,9 +1277,7 @@ exports[`TopBar component simple rendering 1`] = `
               class="o-menu-item-button o-hoverable-button o-toolbar-button"
               title="More formats"
             >
-              <span
-                style=""
-              >
+              <span>
                 <svg
                   class="o-icon"
                   fill="currentColor"
@@ -1430,9 +1352,7 @@ exports[`TopBar component simple rendering 1`] = `
             class="o-menu-item-button o-hoverable-button o-toolbar-button"
             title="Bold (Ctrl+B)"
           >
-            <span
-              style=""
-            >
+            <span>
               <svg
                 class="o-icon"
                 xmlns="http://www.w3.org/2000/svg"
@@ -1450,9 +1370,7 @@ exports[`TopBar component simple rendering 1`] = `
             class="o-menu-item-button o-hoverable-button o-toolbar-button"
             title="Italic (Ctrl+I)"
           >
-            <span
-              style=""
-            >
+            <span>
               <svg
                 class="o-icon"
                 xmlns="http://www.w3.org/2000/svg"
@@ -1470,9 +1388,7 @@ exports[`TopBar component simple rendering 1`] = `
             class="o-menu-item-button o-hoverable-button o-toolbar-button"
             title="Strikethrough"
           >
-            <span
-              style=""
-            >
+            <span>
               <svg
                 class="o-icon"
                 xmlns="http://www.w3.org/2000/svg"
@@ -1497,7 +1413,7 @@ exports[`TopBar component simple rendering 1`] = `
                 title="Text Color"
               >
                 <span
-                  style="border-color: #000000"
+                  style="border-color: #000000;"
                 >
                   <svg
                     class="o-icon"
@@ -1535,7 +1451,7 @@ exports[`TopBar component simple rendering 1`] = `
                 title="Fill Color"
               >
                 <span
-                  style="border-color: #ffffff"
+                  style="border-color: #ffffff;"
                 >
                   <svg
                     class="o-icon"
@@ -1576,9 +1492,7 @@ exports[`TopBar component simple rendering 1`] = `
             class="o-menu-item-button o-disabled o-hoverable-button o-toolbar-button"
             title="Merge cells"
           >
-            <span
-              style=""
-            >
+            <span>
               <svg
                 class="o-icon"
                 xmlns="http://www.w3.org/2000/svg"
@@ -1610,9 +1524,7 @@ exports[`TopBar component simple rendering 1`] = `
               class="o-menu-item-button o-hoverable-button o-toolbar-button"
               title="Horizontal align"
             >
-              <span
-                style=""
-              >
+              <span>
                 <svg
                   class="o-icon align-left"
                   xmlns="http://www.w3.org/2000/svg"
@@ -1643,9 +1555,7 @@ exports[`TopBar component simple rendering 1`] = `
               class="o-menu-item-button o-hoverable-button o-toolbar-button"
               title="Vertical align"
             >
-              <span
-                style=""
-              >
+              <span>
                 <svg
                   class="o-icon align-bottom"
                   xmlns="http://www.w3.org/2000/svg"
@@ -1676,9 +1586,7 @@ exports[`TopBar component simple rendering 1`] = `
               class="o-menu-item-button o-hoverable-button o-toolbar-button"
               title="Wrapping"
             >
-              <span
-                style=""
-              >
+              <span>
                 <svg
                   class="o-icon wrapping-overflow"
                   xmlns="http://www.w3.org/2000/svg"
@@ -1720,9 +1628,7 @@ exports[`TopBar component simple rendering 1`] = `
               class="o-menu-item-button o-hoverable-button"
               title="Insert table"
             >
-              <span
-                style=""
-              >
+              <span>
                 <svg
                   height="18"
                   width="18"
@@ -1751,9 +1657,7 @@ exports[`TopBar component simple rendering 1`] = `
             class="o-menu-item-button o-hoverable-button o-toolbar-button"
             title="Add filters"
           >
-            <span
-              style=""
-            >
+            <span>
               <div
                 class="o-icon filter-icon-active"
               >
@@ -1809,7 +1713,7 @@ exports[`TopBar component simple rendering 1`] = `
     >
       <div
         class="o-topbar-composer position-relative bg-white user-select-text d-flex"
-        style="border-color:#E0E2E4; border-right:none; "
+        style="border-color: #e0e2e4;"
       >
         <div
           class="o-composer-container w-100 h-100"
@@ -1823,7 +1727,7 @@ exports[`TopBar component simple rendering 1`] = `
               contenteditable="plaintext-only"
               inputmode="text"
               spellcheck="false"
-              style="padding:5px 0px 5px 8px; max-height:300px; line-height:24px; height:34px; "
+              style="padding: 5px 0px 5px 8px; max-height: 300px; line-height: 24px; height: 34px;"
               tabindex="1"
             />
           </div>

@@ -1,4 +1,5 @@
-import { Component, onMounted } from "@odoo/owl";
+import { onMounted } from "@odoo/owl";
+import { Component } from "../../../owl3_compatibility_layer";
 import { useStore } from "../../../store_engine";
 import { GenericCriterion, SpreadsheetChildEnv } from "../../../types";
 import { ComposerFocusStore } from "../../composer/composer_focus_store";

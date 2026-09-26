@@ -178,7 +178,7 @@ describe("Sunburst chart side panel", () => {
     await openChartDesignSidePanel(model, env, fixture, chartId);
 
     expect(".o-pie-hole-size-input").toHaveValue("25");
-    jest.useFakeTimers();
+    jest.useFakeTimers({ doNotFake: ["queueMicrotask"] } as any);
     await setInputValueAndTrigger(".o-pie-hole-size-input", "50");
     expect(getSunburstDefinition(chartId).pieHolePercentage).toEqual(undefined); // debounced
     jest.advanceTimersByTime(1000);

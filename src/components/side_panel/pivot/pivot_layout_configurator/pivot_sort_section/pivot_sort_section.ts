@@ -1,4 +1,3 @@
-import { Component } from "@odoo/owl";
 import { SpreadsheetChildEnv } from "../../../../..";
 import { GRAY_100, GRAY_300, PRIMARY_BUTTON_BG } from "../../../../../constants";
 import { formatValue } from "../../../../../helpers";
@@ -7,6 +6,7 @@ import {
   isSortedColumnValid,
 } from "../../../../../helpers/pivot/pivot_helpers";
 import { PivotRuntimeDefinition } from "../../../../../helpers/pivot/pivot_runtime_definition";
+import { Component } from "../../../../../owl3_compatibility_layer";
 import { _t } from "../../../../../translation";
 import { PivotDomain, UID } from "../../../../../types";
 import { css } from "../../../../helpers";

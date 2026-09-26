@@ -1,4 +1,5 @@
-import { Component, useState } from "@odoo/owl";
+import { proxy } from "@odoo/owl";
+import { Component } from "../../../../owl3_compatibility_layer";
 import { css } from "../../../helpers";
 import { Collapse } from "../collapse/collapse";
 
@@ -41,7 +42,7 @@ export class SidePanelCollapsible extends Component {
   };
   static components = { Collapse };
 
-  private state: { isCollapsed: boolean } = useState({
+  private state: { isCollapsed: boolean } = proxy({
     isCollapsed: this.props.isInitiallyCollapsed,
   });
 

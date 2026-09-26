@@ -1,10 +1,10 @@
 <templates>
   <t t-name="o-spreadsheet-GeoChartDesignPanel">
-    <GeneralDesignEditor t-props="props">
+    <GeneralDesignEditor t-props="this.props">
       <t t-set-slot="general-extension">
         <Section class="'pt-0'" title.translate="Legend position">
           <select
-            t-att-value="props.definition.legendPosition ?? 'bottom-left'"
+            t-att-value="this.props.definition.legendPosition ?? 'bottom-left'"
             class="o-input o-chart-legend-position"
             t-on-change="this.updateLegendPosition">
             <option value="none">None</option>
@@ -15,7 +15,7 @@
           </select>
         </Section>
         <Section class="'pt-0'" title.translate="Number formatting">
-          <ChartHumanizeNumbers t-props="props"/>
+          <ChartHumanizeNumbers t-props="this.props"/>
         </Section>
       </t>
     </GeneralDesignEditor>
@@ -26,19 +26,19 @@
           <select class="o-input" t-on-change="this.updateColorScaleType">
             <option value="custom">Custom</option>
             <hr/>
-            <t t-foreach="colorScalesChoices" t-as="colorScale" t-key="colorScale">
+            <t t-foreach="this.colorScalesChoices" t-as="colorScale" t-key="colorScale">
               <option
                 t-att-value="colorScale"
-                t-esc="colorScale_value"
-                t-att-selected="colorScale === selectedColorScale"
+                t-out="colorScale_value"
+                t-att-selected="colorScale === this.selectedColorScale"
               />
             </t>
           </select>
 
-          <t t-if="customColorScale">
+          <t t-if="this.customColorScale">
             <div class="o-min-color d-flex align-items-center mb-2 mt-4">
               <RoundColorPicker
-                currentColor="getCustomColorScaleColor('minColor')"
+                currentColor="this.getCustomColorScaleColor('minColor')"
                 onColorPicked="(color) => this.setCustomColorScaleColor('minColor', color)"
                 disableNoColor="true"
               />
@@ -46,14 +46,14 @@
             </div>
             <div class="o-mid-color d-flex align-items-center mb-2">
               <RoundColorPicker
-                currentColor="getCustomColorScaleColor('midColor')"
+                currentColor="this.getCustomColorScaleColor('midColor')"
                 onColorPicked="(color) => this.setCustomColorScaleColor('midColor', color)"
               />
               <span class="ps-2">Color of middle values</span>
             </div>
             <div class="o-max-color d-flex align-items-center">
               <RoundColorPicker
-                currentColor="getCustomColorScaleColor('maxColor')"
+                currentColor="this.getCustomColorScaleColor('maxColor')"
                 onColorPicked="(color) => this.setCustomColorScaleColor('maxColor', color)"
                 disableNoColor="true"
               />
@@ -64,8 +64,8 @@
 
         <Section class="'pt-0 o-missing-value'" title.translate="Countries without value">
           <RoundColorPicker
-            currentColor="selectedMissingValueColor"
-            onColorPicked.bind="updateMissingValueColor"
+            currentColor="this.selectedMissingValueColor"
+            onColorPicked.bind="this.updateMissingValueColor"
           />
         </Section>
       </t>

@@ -1,18 +1,18 @@
 <templates>
   <t t-name="o-spreadsheet-SelectMenu">
     <select
-      t-att-class="props.class"
-      t-ref="select"
+      t-att-class="this.props.class"
+      t-custom-ref="select"
       t-on-pointerdown.stop.prevent=""
-      t-on-click="onClick">
-      <option selected="true" t-esc="props.selectedValue"/>
+      t-on-click="this.onClick">
+      <option selected="true" t-out="this.props.selectedValue"/>
     </select>
     <MenuPopover
-      t-if="state.isMenuOpen"
-      menuItems="props.menuItems"
-      anchorRect="menuAnchorRect"
-      onClose.bind="onMenuClosed"
-      menuId="menuId"
+      t-if="this.state.isMenuOpen"
+      menuItems="this.props.menuItems"
+      anchorRect="this.menuAnchorRect"
+      onClose.bind="this.onMenuClosed"
+      menuId="this.menuId"
       popoverPositioning="'bottom-left'"
     />
   </t>

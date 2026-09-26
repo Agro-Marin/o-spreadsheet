@@ -1,4 +1,4 @@
-import { Component, useState } from "@odoo/owl";
+import { proxy } from "@odoo/owl";
 import {
   createValidRange,
   isDefined,
@@ -12,6 +12,7 @@ import {
 } from "../../../../../helpers";
 import { createDataSets } from "../../../../../helpers/figures/charts";
 import { getChartColorsGenerator } from "../../../../../helpers/figures/charts/runtime";
+import { Component } from "../../../../../owl3_compatibility_layer";
 import { chartRegistry } from "../../../../../registries/chart_types";
 import { _t } from "../../../../../translation";
 import {
@@ -59,7 +60,7 @@ export class GenericChartConfigPanel extends Component<Props, SpreadsheetChildEn
     canUpdateChart: Function,
   };
 
-  protected state: ChartPanelState = useState({
+  protected state: ChartPanelState = proxy({
     datasetDispatchResult: undefined,
     labelsDispatchResult: undefined,
   });

@@ -1,4 +1,4 @@
-import { onWillStart, onWillUpdateProps, useState } from "@odoo/owl";
+import { onWillStart, onWillUpdateProps, proxy } from "@odoo/owl";
 import { Color, IsValueInListCriterion } from "../../../../types";
 import { css } from "../../../helpers";
 import { RoundColorPicker } from "../../components/round_color_picker/round_color_picker";
@@ -21,7 +21,7 @@ export class ListCriterionForm extends CriterionForm<IsValueInListCriterion> {
   static template = "o-spreadsheet-ListCriterionForm";
   static components = { CriterionInput, RoundColorPicker };
 
-  state = useState<State>({
+  state = proxy<State>({
     numberOfValues: Math.max(this.props.criterion.values.length, 2),
   });
 

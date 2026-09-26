@@ -1,4 +1,4 @@
-import { Component } from "@odoo/owl";
+import { Component } from "../../../owl3_compatibility_layer";
 import { CSSProperties, FigureUI, Rect, SpreadsheetChildEnv, UID } from "../../../types";
 
 interface Props {

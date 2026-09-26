@@ -15,7 +15,7 @@ describe("Collaborative session", () => {
   let client: Client;
 
   beforeEach(() => {
-    jest.useFakeTimers();
+    jest.useFakeTimers({ doNotFake: ["queueMicrotask"] } as any);
 
     transport = new MockTransportService();
     client = {

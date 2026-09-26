@@ -1,4 +1,4 @@
-import { Component, useSubEnv, xml } from "@odoo/owl";
+import { xml } from "@odoo/owl";
 import { Model } from "../../src";
 import { Highlight } from "../../src/components/highlight/highlight/highlight";
 import {
@@ -7,6 +7,7 @@ import {
   getDefaultSheetViewSize,
 } from "../../src/constants";
 import { toHex, toZone } from "../../src/helpers";
+import { Component, useSubEnv } from "../../src/owl3_compatibility_layer";
 import { Color, Range } from "../../src/types";
 import { merge } from "../test_helpers/commands_helpers";
 import { edgeScrollDelay, triggerMouseEvent } from "../test_helpers/dom_helper";
@@ -127,7 +128,7 @@ interface Props {
 class Parent extends Component<Props> {
   static components = { Highlight };
   static template = xml/*xml*/ `
-    <Highlight range="props.range" color="props.color"/>
+    <Highlight range="this.props.range" color="this.props.color"/>
   `;
   static props = { ...Highlight.props, model: Object };
 
@@ -762,7 +763,7 @@ describe("Border component", () => {
 
 describe("Edge-Scrolling on mouseMove of hightlights", () => {
   beforeEach(async () => {
-    jest.useFakeTimers();
+    jest.useFakeTimers({ doNotFake: ["queueMicrotask"] } as any);
     ({ model, fixture } = await mountSpreadsheet());
     // ensure that highlights exist
     await startGridComposition();

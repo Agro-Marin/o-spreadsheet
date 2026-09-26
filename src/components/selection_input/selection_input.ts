@@ -1,6 +1,7 @@
-import { Component, onWillUpdateProps, useEffect, useRef, useState } from "@odoo/owl";
+import { onWillStart, onWillUpdateProps, proxy } from "@odoo/owl";
 import { ALERT_DANGER_BG } from "../../constants";
 import { deepEquals, range } from "../../helpers";
+import { Component, useLayoutEffect, useRef } from "../../owl3_compatibility_layer";
 import { Store, useLocalStore } from "../../store_engine";
 import { Color, SpreadsheetChildEnv } from "../../types";
 import { css, cssPropertiesToCss } from "../helpers/css";
@@ -91,7 +92,7 @@ export class SelectionInput extends Component<Props, SpreadsheetChildEnv> {
     disabledRanges: { type: Array, optional: true, default: [] },
     disabledRangeTitle: { type: String, optional: true },
   };
-  private state: State = useState({
+  private state: State = proxy({
     isMissing: false,
     mode: "select-range",
   });
@@ -125,11 +126,20 @@ export class SelectionInput extends Component<Props, SpreadsheetChildEnv> {
   }
 
   setup() {
-    useEffect(
-      () => this.focusedInput.el?.focus(),
+    // Empty hooks kept from upstream's OWL 3 port: they make this component's first
+    // render and its prop updates wait a tick, which breaks the synchronous
+    // onWillUpdateProps -> store mutation -> deep render loop.
+    onWillStart(() => {});
+    onWillUpdateProps(async () => {});
+    useLayoutEffect(
+      () => {
+        if (this.store.hasFocus) {
+          this.focusedInput.el?.focus();
+        }
+      },
       () => [this.focusedInput.el]
     );
-    useEffect(() => {
+    useLayoutEffect(() => {
       // Check the offsetParent to know if the input or an ancestor is `display: none` (eg. when changing side panel tab)
       if (this.store.hasFocus && this.selectionRef.el?.offsetParent === null) {
         this.reset();

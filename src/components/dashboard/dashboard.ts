@@ -1,4 +1,5 @@
-import { Component, toRaw, useChildSubEnv, useRef } from "@odoo/owl";
+import { toRaw } from "@odoo/owl";
+import { Component, useChildSubEnv, useRef } from "../../owl3_compatibility_layer";
 import { Store, useStore } from "../../store_engine";
 import {
   DOMCoordinates,

@@ -1,5 +1,5 @@
-import { Component, useEffect, useRef } from "@odoo/owl";
 import { ComponentsImportance } from "../../../constants";
+import { Component, useLayoutEffect, useRef } from "../../../owl3_compatibility_layer";
 import { Rect, SpreadsheetChildEnv } from "../../../types";
 import { css } from "../../helpers";
 import { getBoundingRectAsPOJO } from "../../helpers/dom_helpers";
@@ -52,7 +52,7 @@ export class SpeechBubble extends Component<Props, SpreadsheetChildEnv> {
   private bubbleRef = useRef("bubble");
 
   setup(): void {
-    useEffect(() => {
+    useLayoutEffect(() => {
       const el = this.bubbleRef.el;
       if (!el) {
         return;

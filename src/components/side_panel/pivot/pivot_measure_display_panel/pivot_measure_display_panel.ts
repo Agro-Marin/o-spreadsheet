@@ -1,6 +1,6 @@
-import { Component } from "@odoo/owl";
 import { PivotCoreMeasure, SpreadsheetChildEnv, UID } from "../../../..";
 import { GRAY_300 } from "../../../../constants";
+import { Component } from "../../../../owl3_compatibility_layer";
 import { Store, useLocalStore } from "../../../../store_engine";
 import { css } from "../../../helpers";
 import { measureDisplayTerms } from "../../../translations_terms";

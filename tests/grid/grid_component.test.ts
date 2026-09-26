@@ -124,7 +124,7 @@ let parent: Spreadsheet;
 let composerStore: Store<CellComposerStore>;
 let composerFocusStore: Store<ComposerFocusStore>;
 
-jest.useFakeTimers();
+jest.useFakeTimers({ doNotFake: ["queueMicrotask"] } as any);
 mockChart();
 
 describe("Grid component", () => {
@@ -1389,7 +1389,7 @@ describe("Multi User selection", () => {
   });
 
   test("Jump to client switch to correct sheet", async () => {
-    jest.useFakeTimers();
+    jest.useFakeTimers({ doNotFake: ["queueMicrotask"] } as any);
     const clientFocusStore = env.getStore(ClientFocusStore);
     createSheet(model, { sheetId: "AliceSheet", name: "Alice Sheet", position: 1 });
     createSheet(model, { sheetId: "BobSheet", name: "Bob Sheet", position: 2 });
@@ -1426,7 +1426,7 @@ describe("Multi User selection", () => {
   });
 
   test("Render collaborative user with commands", async () => {
-    jest.useFakeTimers();
+    jest.useFakeTimers({ doNotFake: ["queueMicrotask"] } as any);
     const sheetId = model.getters.getActiveSheetId();
     const clientFocusStore = env.getStore(ClientFocusStore);
     transportService.sendMessage({
@@ -1734,7 +1734,7 @@ describe("Events on Grid update viewport correctly", () => {
 
 describe("Edge-Scrolling on mouseMove in selection", () => {
   beforeEach(async () => {
-    jest.useFakeTimers();
+    jest.useFakeTimers({ doNotFake: ["queueMicrotask"] } as any);
     ({ parent, model, fixture } = await mountSpreadsheet());
   });
 

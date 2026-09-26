@@ -1,5 +1,5 @@
-import { ComponentConstructor } from "@odoo/owl";
 import { PropsOf, SpreadsheetChildEnv } from "..";
+import { ComponentConstructor } from "../owl3_compatibility_layer";
 
 type ToolBarItem<C extends ComponentConstructor = ComponentConstructor> = {
   component: C;

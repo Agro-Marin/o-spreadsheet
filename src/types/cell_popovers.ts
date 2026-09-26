@@ -1,4 +1,4 @@
-import { ComponentConstructor } from "@odoo/owl";
+import { ComponentConstructor } from "../owl3_compatibility_layer";
 import { Getters } from "./index";
 import { CellPosition, PropsOf } from "./misc";
 import { Rect } from "./rendering";

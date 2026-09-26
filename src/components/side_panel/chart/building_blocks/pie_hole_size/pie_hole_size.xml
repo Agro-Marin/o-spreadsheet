@@ -3,12 +3,12 @@
     <Section class="'pt-0'" title.translate="Center radius">
       <div class="d-flex flex-row">
         <input
-          t-att-value="props.value"
+          t-att-value="this.props.value"
           type="number"
           class="o-input o-pie-hole-size-input"
           min="0"
           max="95"
-          t-on-change="(ev) => debouncedOnChange(ev.target.value)"
+          t-on-change="(ev) => this.debouncedOnChange(ev.target.value)"
         />
         %
       </div>

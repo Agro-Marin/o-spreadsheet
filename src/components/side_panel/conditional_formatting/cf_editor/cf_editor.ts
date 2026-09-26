@@ -1,4 +1,4 @@
-import { Component, ComponentConstructor, useExternalListener, useState } from "@odoo/owl";
+import { proxy } from "@odoo/owl";
 import { Action } from "../../../../actions/action";
 import {
   ACTION_COLOR,
@@ -11,6 +11,11 @@ import {
 import { colorNumberToHex, colorToNumber, isColorValid, rangeReference } from "../../../../helpers";
 import { canonicalizeCFRule } from "../../../../helpers/locale";
 import { cycleFixedReference } from "../../../../helpers/reference_type";
+import {
+  Component,
+  ComponentConstructor,
+  useExternalListener,
+} from "../../../../owl3_compatibility_layer";
 import {
   criterionComponentRegistry,
   getCriterionMenuItems,
@@ -203,7 +208,7 @@ export class ConditionalFormattingEditor extends Component<Props, SpreadsheetChi
   private state!: State;
 
   setup() {
-    this.state = useState<State>({
+    this.state = proxy<State>({
       errors: [],
       currentCFType: this.props.editedCf.rule.type,
       ranges: this.props.editedCf.ranges,

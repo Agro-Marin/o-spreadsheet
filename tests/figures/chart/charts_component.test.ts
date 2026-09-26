@@ -1,4 +1,3 @@
-import { App } from "@odoo/owl";
 import { CommandResult, Model, Spreadsheet } from "../../../src";
 import { ChartPanel } from "../../../src/components/side_panel/chart/main_chart_panel/main_chart_panel";
 import { SidePanelStore } from "../../../src/components/side_panel/side_panel/side_panel_store";
@@ -11,6 +10,7 @@ import {
 import { toHex, toZone } from "../../../src/helpers";
 import { ScorecardChart } from "../../../src/helpers/figures/charts";
 import { getChartColorsGenerator } from "../../../src/helpers/figures/charts/runtime";
+import { App } from "../../../src/owl3_compatibility_layer";
 import { HighlightStore } from "../../../src/stores/highlight_store";
 import {
   CHART_TYPES,
@@ -168,7 +168,7 @@ describe("charts", () => {
         },
       ],
     };
-    jest.useFakeTimers();
+    jest.useFakeTimers({ doNotFake: ["queueMicrotask"] } as any);
     model = new Model(data, { external: { geoJsonService: mockGeoJsonService } });
     jest.advanceTimersByTime(DEBOUNCE_TIME + 10); // wait for the debounce of session.move
     jest.useRealTimers();

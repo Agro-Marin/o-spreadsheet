@@ -1,4 +1,5 @@
-import { Component, useState } from "@odoo/owl";
+import { proxy } from "@odoo/owl";
+import { Component } from "../../../../owl3_compatibility_layer";
 import { GaugeChartDefinition } from "../../../../types/chart/gauge_chart";
 import {
   CommandResult,
@@ -32,7 +33,7 @@ export class GaugeChartConfigPanel extends Component<Props, SpreadsheetChildEnv>
     canUpdateChart: Function,
   };
 
-  private state: PanelState = useState({
+  private state: PanelState = proxy({
     dataRangeDispatchResult: undefined,
   });
 

@@ -1,5 +1,6 @@
-import { Component, useRef, useState } from "@odoo/owl";
+import { proxy } from "@odoo/owl";
 import { BUTTON_ACTIVE_BG, BUTTON_HOVER_BG, GRAY_300 } from "../../constants";
+import { Component, useRef } from "../../owl3_compatibility_layer";
 import {
   BorderPosition,
   BorderStyle,
@@ -148,7 +149,7 @@ export class BorderEditor extends Component<BorderEditorProps, SpreadsheetChildE
 
   lineStyleButtonRef = useRef("lineStyleButton");
   borderStyles = borderStyles;
-  state: State = useState({
+  state: State = proxy({
     activeTool: undefined,
   });
 

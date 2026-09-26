@@ -111,6 +111,19 @@ import {
   makeFieldProposal,
 } from "./helpers/pivot/pivot_composer_helpers";
 import { supportedPivotPositionalFormulaRegistry } from "./helpers/pivot/pivot_positional_formula_registry";
+import {
+  App,
+  Component,
+  EnvPlugin,
+  customDirectives,
+  globalValues,
+  setRootEnv,
+  useChildEnv,
+  useChildSubEnv,
+  useEnv,
+  useExternalListener,
+  useSubEnv,
+} from "./owl3_compatibility_layer";
 
 import { CellComposerStore } from "./components/composer/composer/cell_composer_store";
 import { ClickableCellSortIcon } from "./components/dashboard/clickable_cell_sort_icon/clickable_cell_sort_icon";
@@ -217,6 +230,19 @@ import { DEFAULT_LOCALE } from "./types/locale";
  */
 
 export const __info__ = {};
+export const compatibility = {
+  Component,
+  useExternalListener,
+  EnvPlugin,
+  App,
+  customDirectives,
+  globalValues,
+  setRootEnv,
+  useEnv,
+  useSubEnv,
+  useChildEnv,
+  useChildSubEnv,
+};
 export { LocalTransportService } from "./collaborative/local_transport_service";
 export { Revision } from "./collaborative/revisions";
 export { ClientDisconnectedError } from "./collaborative/session";

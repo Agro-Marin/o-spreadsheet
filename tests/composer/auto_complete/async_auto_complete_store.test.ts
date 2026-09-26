@@ -6,7 +6,7 @@ import { makeStore } from "../../test_helpers/stores";
 
 describe("Async auto complete", () => {
   test("only the latest async auto-complete is taken into account", async () => {
-    jest.useFakeTimers();
+    jest.useFakeTimers({ doNotFake: ["queueMicrotask"] } as any);
     let delay = 100;
     autoCompleteProviders.add("async_test", {
       sequence: 0,

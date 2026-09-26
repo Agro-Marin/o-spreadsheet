@@ -1,7 +1,7 @@
-import { Component } from "@odoo/owl";
 import { PivotDimension as PivotDimensionType, PivotMeasure } from "../../../../..";
 import { GRAY_300 } from "../../../../../constants";
 import { collapseHierarchicalDisplayName } from "../../../../../helpers/pivot/pivot_helpers";
+import { Component } from "../../../../../owl3_compatibility_layer";
 import { SpreadsheetChildEnv } from "../../../../../types";
 import { css } from "../../../../helpers";
 import { TextInput } from "../../../../text_input/text_input";

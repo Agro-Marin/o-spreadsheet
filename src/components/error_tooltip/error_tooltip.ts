@@ -1,5 +1,5 @@
-import { Component } from "@odoo/owl";
 import { deepEquals, positionToZone } from "../../helpers";
+import { Component } from "../../owl3_compatibility_layer";
 import { CellPosition, CellValueType, SpreadsheetChildEnv } from "../../types";
 import { CellPopoverComponent, PopoverBuilders } from "../../types/cell_popovers";
 import { css } from "../helpers/css";

@@ -1,5 +1,5 @@
-import { Component } from "@odoo/owl";
 import { DEFAULT_FONT_SIZE } from "../../constants";
+import { Component } from "../../owl3_compatibility_layer";
 import { Color, HeaderIndex, SpreadsheetChildEnv } from "../../types";
 import { css, cssPropertiesToCss } from "../helpers/css";
 

@@ -14,6 +14,7 @@ exports[`Chart title Can render a chart title component 1`] = `
         Chart title
         
         
+        
       </div>
       
       <input
@@ -28,9 +29,7 @@ exports[`Chart title Can render a chart title component 1`] = `
           class="o-menu-item-button o-hoverable-button"
           title="Bold"
         >
-          <span
-            style=""
-          >
+          <span>
             <svg
               class="o-icon"
               xmlns="http://www.w3.org/2000/svg"
@@ -49,9 +48,7 @@ exports[`Chart title Can render a chart title component 1`] = `
           class="o-menu-item-button o-hoverable-button"
           title="Italic"
         >
-          <span
-            style=""
-          >
+          <span>
             <svg
               class="o-icon"
               xmlns="http://www.w3.org/2000/svg"
@@ -77,9 +74,7 @@ exports[`Chart title Can render a chart title component 1`] = `
             class="o-menu-item-button o-hoverable-button"
             title="Horizontal alignment"
           >
-            <span
-              style=""
-            >
+            <span>
               <svg
                 class="o-icon align-left"
                 xmlns="http://www.w3.org/2000/svg"
@@ -146,7 +141,7 @@ exports[`Chart title Can render a chart title component 1`] = `
             title="Text color"
           >
             <span
-              style="border-bottom-style: hidden"
+              style="border-bottom-style: hidden;"
             >
               <svg
                 class="o-icon"

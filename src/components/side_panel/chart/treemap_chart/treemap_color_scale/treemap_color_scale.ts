@@ -1,5 +1,5 @@
-import { Component } from "@odoo/owl";
 import { DispatchResult, UID } from "../../../../..";
+import { Component } from "../../../../../owl3_compatibility_layer";
 import { SpreadsheetChildEnv } from "../../../../../types";
 import {
   TreeMapChartDefaults,

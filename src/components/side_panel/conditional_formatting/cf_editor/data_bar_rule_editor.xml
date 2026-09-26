@@ -3,18 +3,18 @@
     <div class="o-cf-data-bar-editor">
       <div class="o-section-subtitle">Color</div>
       <RoundColorPicker
-        currentColor="colorNumberToHex(rule.color)"
-        onColorPicked.bind="updateDataBarColor"
+        currentColor="this.colorNumberToHex(rule.color)"
+        onColorPicked.bind="this.updateDataBarColor"
         disableNoColor="true"
       />
       <div class="o-section-subtitle">Range of values</div>
       <SelectionInput
-        ranges="getRangeValues()"
+        ranges="this.getRangeValues()"
         class="'o-range'"
         isInvalid="false"
         hasSingleRange="true"
-        onSelectionChanged.bind="onDataBarRangeUpdate"
-        onSelectionConfirmed.bind="onDataBarRangeChange"
+        onSelectionChanged.bind="this.onDataBarRangeUpdate"
+        onSelectionConfirmed.bind="this.onDataBarRangeChange"
         required="false"
       />
     </div>

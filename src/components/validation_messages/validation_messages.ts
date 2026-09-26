@@ -1,4 +1,3 @@
-import { Component } from "@odoo/owl";
 import {
   ALERT_DANGER_BG,
   ALERT_DANGER_BORDER,
@@ -10,6 +9,7 @@ import {
   ALERT_WARNING_BORDER,
   ALERT_WARNING_TEXT_COLOR,
 } from "../../constants";
+import { Component } from "../../owl3_compatibility_layer";
 import { SpreadsheetChildEnv } from "../../types/index";
 import { css } from "../helpers";
 

@@ -18,7 +18,7 @@ describe("Collaborative selection", () => {
   let network: MockTransportService;
 
   beforeEach(() => {
-    jest.useFakeTimers();
+    jest.useFakeTimers({ doNotFake: ["queueMicrotask"] } as any);
 
     ({ alice, bob, charlie, network } = setupCollaborativeEnv());
   });

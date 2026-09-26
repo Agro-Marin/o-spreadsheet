@@ -1,15 +1,15 @@
 <templates>
   <t t-name="o-spreadsheet-CustomCurrencyPanel">
     <div class="o-custom-currency">
-      <Section t-if="availableCurrencies.length > 1" title.translate="Currency">
+      <Section t-if="this.availableCurrencies.length > 1" title.translate="Currency">
         <select
           class="o-input o-available-currencies"
           t-on-change="(ev) => this.updateSelectCurrency(ev)">
-          <t t-foreach="availableCurrencies" t-as="currency" t-key="currency_index">
+          <t t-foreach="this.availableCurrencies" t-as="currency" t-key="currency_index">
             <option
               t-att-value="currency_index"
-              t-esc="currencyDisplayName(currency)"
-              t-att-selected="currency_index === state.selectedCurrencyIndex"
+              t-out="this.currencyDisplayName(currency)"
+              t-att-selected="currency_index === this.state.selectedCurrencyIndex"
             />
           </t>
         </select>
@@ -20,7 +20,7 @@
           <input
             type="text"
             class="o-input"
-            t-model="state.currencyCode"
+            t-custom-model="this.state.currencyCode"
             placeholder="code"
             t-on-input="(ev) => this.updateCode(ev)"
           />
@@ -31,7 +31,7 @@
             type="text"
             class="o-input"
             placeholder="symbol"
-            t-model="state.currencySymbol"
+            t-custom-model="this.state.currencySymbol"
             t-on-input="(ev) => this.updateSymbol(ev)"
           />
         </div>
@@ -40,12 +40,12 @@
         <select
           class="o-input o-format-proposals mb-1"
           t-on-change="(ev) => this.updateSelectFormat(ev)"
-          t-att-disabled="!formatProposals.length">
-          <t t-foreach="formatProposals" t-as="proposal" t-key="proposal_index">
+          t-att-disabled="!this.formatProposals.length">
+          <t t-foreach="this.formatProposals" t-as="proposal" t-key="proposal_index">
             <option
               t-att-value="proposal_index"
-              t-esc="proposal.example"
-              t-att-selected="proposal_index === state.selectedFormatIndex"
+              t-out="proposal.example"
+              t-att-selected="proposal_index === this.state.selectedFormatIndex"
             />
           </t>
         </select>
@@ -53,15 +53,15 @@
         <Checkbox
           name="'accountingFormat'"
           label="accounting_format_label"
-          value="state.isAccountingFormat"
-          onChange.bind="toggleAccountingFormat"
+          value="this.state.isAccountingFormat"
+          onChange.bind="this.toggleAccountingFormat"
         />
-        <div class="o-format-examples mt-4" t-if="selectedFormat">
+        <div class="o-format-examples mt-4" t-if="this.selectedFormat">
           <table class="w-100">
-            <t t-foreach="getFormatExamples()" t-as="example" t-key="example_index">
+            <t t-foreach="this.getFormatExamples()" t-as="example" t-key="example_index">
               <tr>
-                <td class="w-25 pe-3 o-fw-bold" t-esc="example.label"/>
-                <td class="w-75 text-truncate" t-esc="example.value"/>
+                <td class="w-25 pe-3 o-fw-bold" t-out="example.label"/>
+                <td class="w-75 text-truncate" t-out="example.value"/>
               </tr>
             </t>
           </table>
@@ -72,7 +72,7 @@
           <button
             class="o-button primary"
             t-on-click="() => this.apply()"
-            t-att-disabled="!formatProposals.length || isSameFormat">
+            t-att-disabled="!this.formatProposals.length || this.isSameFormat">
             Apply
           </button>
         </div>

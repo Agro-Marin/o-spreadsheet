@@ -1,5 +1,6 @@
-import { Component, onWillUpdateProps, useRef } from "@odoo/owl";
+import { onWillUpdateProps } from "@odoo/owl";
 import { deepEquals } from "../../../../helpers";
+import { Component, useRef } from "../../../../owl3_compatibility_layer";
 import { ConditionalFormat, SpreadsheetChildEnv, UID } from "../../../../types";
 import { getBoundingRectAsPOJO } from "../../../helpers/dom_helpers";
 import { useDragAndDropListItems } from "../../../helpers/drag_and_drop_dom_items_hook";

@@ -1,5 +1,6 @@
-import { Component, onMounted, useEffect, useRef, xml } from "@odoo/owl";
+import { onMounted, xml } from "@odoo/owl";
 import { BACKGROUND_GRAY_COLOR, ComponentsImportance, SCROLLBAR_WIDTH } from "../../constants";
+import { Component, useLayoutEffect, useRef } from "../../owl3_compatibility_layer";
 import { CSSProperties, Pixel, Ref } from "../../types";
 import { cssPropertiesToCss } from "../helpers";
 import { css } from "../helpers/css";
@@ -44,11 +45,11 @@ export class ScrollBar extends Component<Props> {
   };
   static template = xml/*xml*/ `
     <div
-        t-attf-class="o-scrollbar {{props.direction}}"
-        t-on-scroll="onScroll"
-        t-ref="scrollbar"
-        t-att-style="positionCss">
-      <div t-att-style="sizeCss"/>
+        t-attf-class="o-scrollbar {{this.props.direction}}"
+        t-on-scroll="this.onScroll"
+        t-custom-ref="scrollbar"
+        t-att-style="this.positionCss">
+      <div t-att-style="this.sizeCss"/>
     </div>
   `;
   static defaultProps = {
@@ -65,7 +66,7 @@ export class ScrollBar extends Component<Props> {
       this.scrollbar.el = this.scrollbarRef.el!;
     });
     // TODO improve useEffect dependencies typing in owl
-    useEffect(
+    useLayoutEffect(
       () => {
         if (this.scrollbar.scroll !== this.props.offset) {
           this.scrollbar.scroll = this.props.offset;

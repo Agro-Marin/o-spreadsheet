@@ -1,4 +1,5 @@
-import { App, Component, blockDom } from "@odoo/owl";
+import { blockDom } from "@odoo/owl";
+import { App } from "../../../../owl3_compatibility_layer";
 import { _t } from "../../../../translation";
 
 /**
@@ -15,7 +16,7 @@ const templates = /* xml */ `
       <table class="overflow-hidden m-0">
         <thead t-if="title">
           <tr>
-            <th class="o-tooltip-title align-baseline border-0 text-truncate" t-esc="title" t-attf-style="max-width: {{ labelsMaxWidth }}"/>
+            <th class="o-tooltip-title align-baseline border-0 text-truncate" t-out="title" t-attf-style="max-width: {{ labelsMaxWidth }}"/>
           </tr>
         </thead>
         <tbody>
@@ -28,16 +29,16 @@ const templates = /* xml */ `
               <small
                 t-if="tooltipItem.label"
                 class="o-tooltip-label d-inline-block text-truncate align-middle smaller ms-2"
-                t-esc="tooltipItem.label"
+                t-out="tooltipItem.label"
                 t-attf-style="max-width: {{ labelsMaxWidth }}"
               />
             </td>
             <td class="o-tooltip-value ps-2 fw-bolder text-end">
               <small class="smaller d-inline-block text-truncate align-middle" t-attf-style="max-width: {{ valuesMaxWidth }}">
-                <t t-esc="tooltipItem.value"/>
+                <t t-out="tooltipItem.value"/>
                 <t t-if="tooltipItem.percentage">
                   (
-                  <t t-esc="tooltipItem.percentage"/>
+                  <t t-out="tooltipItem.percentage"/>
                   %)
                 </t>
               </small>
@@ -58,7 +59,7 @@ export function renderToString(templateName: string, context: any = {}) {
 
 function render(templateName: string, context: any = {}) {
   if (!app) {
-    app = new App(Component, { templates, translateFn: _t });
+    app = new App({ templates, translateFn: _t });
   }
   const templateFn = app.getTemplate(templateName);
   const bdom = templateFn(context, {});

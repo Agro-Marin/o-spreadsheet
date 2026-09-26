@@ -1,10 +1,10 @@
+import { ComponentConstructor } from "../owl3_compatibility_layer";
 import { CellValue, EvaluatedCell } from "./cells";
 
 import { CommandResult } from "./commands";
 // -----------------------------------------------------------------------------
 // MISC
 // -----------------------------------------------------------------------------
-import { ComponentConstructor } from "@odoo/owl";
 import { Token } from "../formulas";
 import { Format } from "./format";
 import { Range } from "./range";

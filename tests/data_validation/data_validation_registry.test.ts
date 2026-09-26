@@ -28,7 +28,7 @@ describe("Data validation registry", () => {
   });
 
   beforeEach(() => {
-    jest.useFakeTimers();
+    jest.useFakeTimers({ doNotFake: ["queueMicrotask"] } as any);
     jest.setSystemTime(new Date("01/01/2021 12:00:00"));
   });
 

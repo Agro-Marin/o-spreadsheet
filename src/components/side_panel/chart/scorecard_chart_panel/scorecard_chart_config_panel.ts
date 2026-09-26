@@ -1,4 +1,5 @@
-import { Component, useState } from "@odoo/owl";
+import { proxy } from "@odoo/owl";
+import { Component } from "../../../../owl3_compatibility_layer";
 import { ScorecardChartDefinition } from "../../../../types/chart/scorecard_chart";
 import { CommandResult, DispatchResult, SpreadsheetChildEnv, UID } from "../../../../types/index";
 import { SelectionInput } from "../../../selection_input/selection_input";
@@ -28,7 +29,7 @@ export class ScorecardChartConfigPanel extends Component<Props, SpreadsheetChild
     canUpdateChart: Function,
   };
 
-  private state: PanelState = useState({
+  private state: PanelState = proxy({
     keyValueDispatchResult: undefined,
     baselineDispatchResult: undefined,
   });

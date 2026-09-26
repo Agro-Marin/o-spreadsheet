@@ -8,7 +8,7 @@ import { click, setInputValueAndTrigger } from "../test_helpers/dom_helper";
 import { getCell } from "../test_helpers/getters_helpers";
 import { mountComponent, nextTick, spyModelDispatch } from "../test_helpers/helpers";
 
-jest.useFakeTimers();
+jest.useFakeTimers({ doNotFake: ["queueMicrotask"] } as any);
 
 const selectors = {
   availableCurrencies: ".o-custom-currency .o-available-currencies",

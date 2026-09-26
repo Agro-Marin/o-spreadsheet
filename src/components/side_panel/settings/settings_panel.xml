@@ -4,30 +4,30 @@
       <Section title.translate="Locale">
         <select class="o-input" t-on-change="(ev) => this.onLocaleChange(ev.target.value)">
           <option
-            t-foreach="supportedLocales"
+            t-foreach="this.supportedLocales"
             t-as="locale"
             t-key="locale.code"
             t-att-value="locale.code"
-            t-esc="locale.name"
-            t-att-selected="currentLocale.code === locale.code"
+            t-out="locale.name"
+            t-att-selected="this.currentLocale.code === locale.code"
           />
         </select>
         <div class="o-locale-preview mt-4 p-3 rounded">
           <div>
             <span class="o-fw-bold me-1">Number:</span>
-            <span t-esc="numberFormatPreview"/>
+            <span t-out="this.numberFormatPreview"/>
           </div>
           <div>
             <span class="o-fw-bold me-1">Date:</span>
-            <span t-esc="dateFormatPreview"/>
+            <span t-out="this.dateFormatPreview"/>
           </div>
           <div>
             <span class="o-fw-bold me-1">Date time:</span>
-            <span t-esc="dateTimeFormatPreview"/>
+            <span t-out="this.dateTimeFormatPreview"/>
           </div>
           <div>
             <span class="o-fw-bold me-1">First day of week:</span>
-            <span t-esc="firstDayOfWeek"/>
+            <span t-out="this.firstDayOfWeek"/>
           </div>
         </div>
       </Section>

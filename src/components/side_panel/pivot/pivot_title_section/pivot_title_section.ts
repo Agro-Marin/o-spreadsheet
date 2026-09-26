@@ -1,5 +1,5 @@
-import { Component } from "@odoo/owl";
 import { ActionSpec } from "../../../../actions/action";
+import { Component } from "../../../../owl3_compatibility_layer";
 import { _t } from "../../../../translation";
 import { CommandResult, SpreadsheetChildEnv, UID } from "../../../../types";
 import { TextInput } from "../../../text_input/text_input";

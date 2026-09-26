@@ -1,6 +1,7 @@
-import { Component, useExternalListener, useRef, useState } from "@odoo/owl";
+import { proxy } from "@odoo/owl";
 import { FONT_SIZES } from "../../constants";
 import { clip } from "../../helpers/index";
+import { Component, useExternalListener, useRef } from "../../owl3_compatibility_layer";
 import { Store, useStore } from "../../store_engine";
 import { DOMFocusableElementStore } from "../../stores/DOM_focus_store";
 import { SpreadsheetChildEnv } from "../../types/index";
@@ -58,7 +59,7 @@ export class FontSizeEditor extends Component<Props, SpreadsheetChildEnv> {
   static components = { Popover };
   fontSizes = FONT_SIZES;
 
-  dropdown: State = useState({ isOpen: false });
+  dropdown: State = proxy({ isOpen: false });
 
   private inputRef = useRef("inputFontSize");
   private rootEditorRef = useRef("FontSizeEditor");

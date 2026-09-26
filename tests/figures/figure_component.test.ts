@@ -1,4 +1,4 @@
-import { Component, xml } from "@odoo/owl";
+import { xml } from "@odoo/owl";
 import { Model, Spreadsheet } from "../../src";
 import {
   DEFAULT_CELL_HEIGHT,
@@ -8,6 +8,7 @@ import {
   MENU_WIDTH,
   SELECTION_BORDER_COLOR,
 } from "../../src/constants";
+import { Component } from "../../src/owl3_compatibility_layer";
 import { Figure, Pixel, Position, SpreadsheetChildEnv, UID } from "../../src/types";
 
 import { FigureComponent } from "../../src/components/figures/figure/figure";
@@ -120,7 +121,7 @@ async function dragAnchor(anchor: string, dragX: number, dragY: number, mouseUp 
 //Test Component required as we don't especially want/need to load an entire chart
 const TEMPLATE = xml/* xml */ `
   <div class="o-fig-text">
-    <t t-esc='"coucou"'/>
+    <t t-out='"coucou"'/>
   </div>
 `;
 

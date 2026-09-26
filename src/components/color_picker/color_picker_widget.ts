@@ -1,4 +1,4 @@
-import { Component, useRef } from "@odoo/owl";
+import { Component, useRef } from "../../owl3_compatibility_layer";
 import { Pixel, Rect, SpreadsheetChildEnv } from "../../types";
 import { css } from "../helpers";
 import { ColorPicker } from "./color_picker";

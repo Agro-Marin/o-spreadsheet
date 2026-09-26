@@ -1,8 +1,9 @@
-import { App, Component, useSubEnv, xml } from "@odoo/owl";
+import { xml } from "@odoo/owl";
 import { Model } from "../../src";
 import { OPEN_CF_SIDEPANEL_ACTION } from "../../src/actions/menu_items_actions";
 import { SelectionInput } from "../../src/components/selection_input/selection_input";
 import { ColorGenerator, toCartesian, toZone } from "../../src/helpers";
+import { App, Component, useSubEnv } from "../../src/owl3_compatibility_layer";
 import { useStoreProvider } from "../../src/store_engine";
 import { ModelStore } from "../../src/stores";
 import { HighlightStore } from "../../src/stores/highlight_store";
@@ -32,6 +33,12 @@ import {
   nextTick,
 } from "../test_helpers/helpers";
 
+function styleOf(css: string) {
+  const probe = document.createElement("div");
+  probe.style.cssText = css;
+  return probe.getAttribute("style");
+}
+
 let model: Model;
 let fixture: HTMLElement;
 
@@ -59,11 +66,11 @@ interface SelectionInputTestConfig {
 class Parent extends Component<any> {
   static template = xml/* xml */ `
     <SelectionInput
-      ranges="initialRanges || []"
-      hasSingleRange="hasSingleRange"
+      ranges="this.initialRanges || []"
+      hasSingleRange="this.hasSingleRange"
       onSelectionChanged="(ranges) => this.onChanged(ranges)"
-      onSelectionConfirmed="onConfirmed"
-      colors="colors || []"
+      onSelectionConfirmed="this.onConfirmed"
+      colors="this.colors || []"
     />
   `;
   static components = { SelectionInput };
@@ -145,7 +152,7 @@ async function createSelectionInput(
 describe("Selection Input", () => {
   test("empty input is not colored", async () => {
     await createSelectionInput();
-    expect(fixture.querySelectorAll("input")[0].getAttribute("style")).toBe("");
+    expect(fixture.querySelectorAll("input")[0].getAttribute("style")).toBeNull();
   });
 
   test("remove button is not displayed with a single input", async () => {
@@ -241,15 +248,19 @@ describe("Selection Input", () => {
     expect(fixture.querySelector("input")!.value).toBe("B4");
     const colorGenerator = new ColorGenerator(2);
     const color = colorGenerator.next();
-    expect(fixture.querySelector("input")!.getAttribute("style")).toBe(`color:${color}; `);
+    expect(fixture.querySelector("input")!.getAttribute("style")).toBe(styleOf(`color:${color}; `));
     simulateClick(".o-add-selection");
     selectCell(model, "B5");
     await nextTick();
     const color2 = colorGenerator.next();
     expect(fixture.querySelectorAll("input")[0].value).toBe("B4");
-    expect(fixture.querySelectorAll("input")[0].getAttribute("style")).toBe(`color:${color}; `);
+    expect(fixture.querySelectorAll("input")[0].getAttribute("style")).toBe(
+      styleOf(`color:${color}; `)
+    );
     expect(fixture.querySelectorAll("input")[1].value).toBe("B5");
-    expect(fixture.querySelectorAll("input")[1].getAttribute("style")).toBe(`color:${color2}; `);
+    expect(fixture.querySelectorAll("input")[1].getAttribute("style")).toBe(
+      styleOf(`color:${color2}; `)
+    );
   });
 
   test("colors passed as props are taken into account and completed by a color", async () => {
@@ -257,7 +268,7 @@ describe("Selection Input", () => {
     selectCell(model, "B4");
     await nextTick();
     expect(fixture.querySelector("input")!.value).toBe("B4");
-    expect(fixture.querySelector("input")!.getAttribute("style")).toBe("color:#FF0000; ");
+    expect(fixture.querySelector("input")!.getAttribute("style")).toBe(styleOf("color:#FF0000; "));
     simulateClick(".o-add-selection");
     selectCell(model, "B5");
     await nextTick();
@@ -265,10 +276,12 @@ describe("Selection Input", () => {
     colorGenerator.next(); //the first generated color is skipped in favor of the props color
     const secondColor = colorGenerator.next();
     expect(fixture.querySelectorAll("input")[0].value).toBe("B4");
-    expect(fixture.querySelectorAll("input")[0].getAttribute("style")).toBe("color:#FF0000; ");
+    expect(fixture.querySelectorAll("input")[0].getAttribute("style")).toBe(
+      styleOf("color:#FF0000; ")
+    );
     expect(fixture.querySelectorAll("input")[1].value).toBe("B5");
     expect(fixture.querySelectorAll("input")[1].getAttribute("style")).toBe(
-      `color:${secondColor}; `
+      styleOf(`color:${secondColor}; `)
     );
   });
 
@@ -284,16 +297,24 @@ describe("Selection Input", () => {
     });
     const highlightStore = env.getStore(HighlightStore);
     await simulateClick(fixture.querySelectorAll("input")[0]);
-    expect(fixture.querySelectorAll("input")[0].getAttribute("style")).toBe("color:#FF0000; ");
-    expect(fixture.querySelectorAll("input")[1].getAttribute("style")).toBe("color:#00FF00; ");
+    expect(fixture.querySelectorAll("input")[0].getAttribute("style")).toBe(
+      styleOf("color:#FF0000; ")
+    );
+    expect(fixture.querySelectorAll("input")[1].getAttribute("style")).toBe(
+      styleOf("color:#00FF00; ")
+    );
     expect(highlightStore.highlights.map(flattenHighlightRange)).toMatchObject([
       { color: "#FF0000", zone: toZone("A1") },
       { color: "#00FF00", zone: toZone("B1") },
     ]);
     parent.colors = ["#0000FF", "#FF00FF"];
     await simulateClick(fixture.querySelectorAll("input")[1]);
-    expect(fixture.querySelectorAll("input")[0].getAttribute("style")).toBe("color:#0000FF; ");
-    expect(fixture.querySelectorAll("input")[1].getAttribute("style")).toBe("color:#FF00FF; ");
+    expect(fixture.querySelectorAll("input")[0].getAttribute("style")).toBe(
+      styleOf("color:#0000FF; ")
+    );
+    expect(fixture.querySelectorAll("input")[1].getAttribute("style")).toBe(
+      styleOf("color:#FF00FF; ")
+    );
     expect(highlightStore.highlights.map(flattenHighlightRange)).toMatchObject([
       { color: "#0000FF", zone: toZone("A1") },
       { color: "#FF00FF", zone: toZone("B1") },
@@ -531,15 +552,15 @@ describe("Selection Input", () => {
     await createSelectionInput();
     await writeInput(0, "A1");
     expect(fixture.querySelectorAll("input")[0].value).toBe("A1");
-    expect(fixture.querySelectorAll("input")[0].getAttribute("style")).not.toBe("");
+    expect(fixture.querySelectorAll("input")[0].getAttribute("style")).not.toBeNull();
     expect(fixture.querySelectorAll("input")[0].classList).not.toContain("o-invalid");
     await writeInput(0, "aaaaa");
     expect(fixture.querySelectorAll("input")[0].value).toBe("aaaaa");
-    expect(fixture.querySelectorAll("input")[0].getAttribute("style")).toBe("");
+    expect(fixture.querySelectorAll("input")[0].getAttribute("style")).toBeNull();
     expect(fixture.querySelectorAll("input")[0].classList).toContain("o-invalid");
     await writeInput(0, "B1");
     expect(fixture.querySelectorAll("input")[0].value).toBe("B1");
-    expect(fixture.querySelectorAll("input")[0].getAttribute("style")).not.toBe("");
+    expect(fixture.querySelectorAll("input")[0].getAttribute("style")).not.toBeNull();
     expect(fixture.querySelectorAll("input")[0].classList).not.toContain("o-invalid");
   });
   test("don't show red border initially", async () => {

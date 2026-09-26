@@ -1,5 +1,5 @@
-import { Component } from "@odoo/owl";
 import { formatLargeNumber, formatValue } from "../../../../../helpers";
+import { Component } from "../../../../../owl3_compatibility_layer";
 import { _t } from "../../../../../translation";
 import {
   ChartWithDataSetDefinition,

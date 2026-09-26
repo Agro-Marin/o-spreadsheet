@@ -1,5 +1,6 @@
-import { Component, useExternalListener, useRef, useState } from "@odoo/owl";
+import { proxy } from "@odoo/owl";
 import { ACTION_COLOR, BADGE_SELECTED_COLOR } from "../../../../constants";
+import { Component, useExternalListener, useRef } from "../../../../owl3_compatibility_layer";
 import {
   ChartSubtypeProperties,
   chartCategories,
@@ -68,7 +69,7 @@ export class ChartTypePicker extends Component<Props, SpreadsheetChildEnv> {
   popoverRef = useRef("popoverRef");
   selectRef = useRef("selectRef");
 
-  state = useState<ChartTypePickerState>({ popoverProps: undefined, popoverStyle: "" });
+  state = proxy<ChartTypePickerState>({ popoverProps: undefined, popoverStyle: "" });
 
   setup(): void {
     useExternalListener(window, "pointerdown", this.onExternalClick, { capture: true });

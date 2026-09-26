@@ -1,8 +1,9 @@
-import { App, Component, xml } from "@odoo/owl";
+import { xml } from "@odoo/owl";
 import { Model } from "../../src";
 import { useDragAndDropBeyondTheViewport } from "../../src/components/helpers/drag_and_drop_grid_hook";
 import { DEFAULT_CELL_HEIGHT, DEFAULT_CELL_WIDTH } from "../../src/constants";
 import { numberToLetters } from "../../src/helpers";
+import { App, Component } from "../../src/owl3_compatibility_layer";
 import { SpreadsheetChildEnv, UID } from "../../src/types";
 import {
   addColumns,
@@ -32,7 +33,7 @@ let app: App;
 
 //Test Component required
 const TEMPLATE = xml/* xml */ `
-  <div class="o-fake-grid" t-on-pointerdown="onMouseDown">
+  <div class="o-fake-grid" t-on-pointerdown="this.onMouseDown">
     coucou
   </div>
 `;
@@ -66,11 +67,11 @@ class FakeGridComponent extends Component<Props, SpreadsheetChildEnv> {
   }
 }
 beforeAll(() => {
-  jest.useFakeTimers();
+  jest.useFakeTimers({ doNotFake: ["queueMicrotask"] } as any);
 });
 
 afterAll(() => {
-  jest.useFakeTimers();
+  jest.useFakeTimers({ doNotFake: ["queueMicrotask"] } as any);
 });
 
 beforeEach(async () => {

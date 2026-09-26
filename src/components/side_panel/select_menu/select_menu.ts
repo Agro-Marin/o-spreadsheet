@@ -1,6 +1,7 @@
-import { Component, useRef, useState } from "@odoo/owl";
+import { proxy } from "@odoo/owl";
 import { Action } from "../../../actions/action";
 import { UuidGenerator } from "../../../helpers";
+import { Component, useRef } from "../../../owl3_compatibility_layer";
 import { MenuMouseEvent, Rect, SpreadsheetChildEnv } from "../../../types";
 import { getRefBoundingRect } from "../../helpers/dom_helpers";
 import { MenuPopover } from "../../menu_popover/menu_popover";
@@ -29,7 +30,7 @@ export class SelectMenu extends Component<SelectMenuProps, SpreadsheetChildEnv> 
 
   selectRef = useRef("select");
 
-  state = useState<State>({
+  state = proxy<State>({
     isMenuOpen: false,
   });
 

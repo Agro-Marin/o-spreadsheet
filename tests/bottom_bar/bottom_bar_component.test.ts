@@ -1,8 +1,8 @@
-import { Component } from "@odoo/owl";
 import { BottomBar } from "../../src/components/bottom_bar/bottom_bar";
 import { toHex } from "../../src/helpers";
 import { interactiveRenameSheet } from "../../src/helpers/ui/sheet_interactive";
 import { Model } from "../../src/model";
+import { Component } from "../../src/owl3_compatibility_layer";
 import { DOMFocusableElementStore } from "../../src/stores/DOM_focus_store";
 import { Pixel, SpreadsheetChildEnv, UID } from "../../src/types";
 import {
@@ -779,7 +779,7 @@ describe("BottomBar component", () => {
         "o-sheet-list": () => ({ x: 0, width: 500 }),
       });
 
-      jest.useFakeTimers();
+      jest.useFakeTimers({ doNotFake: ["queueMicrotask"] } as any);
       model = new Model({ sheets: sheetIds.map((sheetId) => ({ id: sheetId })) });
       await mountBottomBar(model);
     });

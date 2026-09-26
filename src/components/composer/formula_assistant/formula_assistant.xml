@@ -1,19 +1,19 @@
 <templates>
   <t t-name="o-spreadsheet-FunctionDescriptionProvider">
     <div class="o-formula-assistant-container user-select-none shadow">
-      <t t-set="context" t-value="getContext()"/>
+      <t t-set="context" t-value="this.getContext()"/>
       <div class="o-formula-assistant" t-if="context.functionDescription.name">
         <div class="o-formula-assistant-head d-flex flex-row justify-content-between">
           <div>
-            <span t-esc="context.functionDescription.name"/>
+            <span t-out="context.functionDescription.name"/>
             (
             <t t-foreach="context.functionDescription.args" t-as="arg" t-key="arg.name">
-              <span t-if="arg_index > '0'" t-esc="formulaArgSeparator"/>
+              <span t-if="arg_index > '0'" t-out="this.formulaArgSeparator"/>
               <span
                 t-att-class="{ 'o-formula-assistant-focus': context.argsToFocus.includes(arg_index) }">
                 <span>
                   <span t-if="arg.optional || arg.repeating || arg.default">[</span>
-                  <span t-esc="arg.name"/>
+                  <span t-out="arg.name"/>
                   <span t-if="arg.repeating">, ...</span>
                   <span t-if="arg.optional || arg.repeating || arg.default">]</span>
                 </span>
@@ -23,7 +23,7 @@
           </div>
           <div
             class="collapsor px-2 d-flex align-items-center rounded"
-            t-att-class="state.isCollapsed ? 'collapsed' : ''"
+            t-att-class="this.state.isCollapsed ? 'collapsed' : ''"
             t-on-click="() => this.toggle()">
             <span class="collapsor-arrow d-inline-block">
               <t t-call="o-spreadsheet-Icon.ANGLE_DOWN"/>
@@ -31,10 +31,10 @@
           </div>
         </div>
 
-        <Collapse isCollapsed="state.isCollapsed">
+        <Collapse isCollapsed="this.state.isCollapsed">
           <div class="o-formula-assistant-core pb-3 m-3">
             <div class="o-formula-assistant-gray">ABOUT</div>
-            <div t-esc="context.functionDescription.description"/>
+            <div t-out="context.functionDescription.description"/>
           </div>
 
           <t t-foreach="context.functionDescription.args" t-as="arg" t-key="arg.name">
@@ -45,16 +45,16 @@
                   'o-formula-assistant-focus': context.argsToFocus.includes(arg_index),
                 }">
               <div>
-                <span t-esc="arg.name"/>
+                <span t-out="arg.name"/>
                 <span
                   t-if="arg.optional || arg.repeating || arg.default ">&#xA0;- [optional]&#xA0;</span>
                 <span t-if="arg.default">
                   <span>default:&#xA0;</span>
-                  <t t-esc="arg.defaultValue"/>
+                  <t t-out="arg.defaultValue"/>
                 </span>
                 <span t-if="arg.repeating">repeatable</span>
               </div>
-              <div class="o-formula-assistant-arg-description" t-esc="arg.description"/>
+              <div class="o-formula-assistant-arg-description" t-out="arg.description"/>
             </div>
           </t>
         </Collapse>

@@ -1,10 +1,16 @@
-import { Component, onPatched, useEffect, useExternalListener, useRef, useState } from "@odoo/owl";
+import { onPatched, proxy } from "@odoo/owl";
 import {
   ACTION_COLOR,
   DESKTOP_BOTTOMBAR_HEIGHT,
   MOBILE_BOTTOMBAR_HEIGHT,
 } from "../../../constants";
 import { interactiveRenameSheet } from "../../../helpers/ui/sheet_interactive";
+import {
+  Component,
+  useExternalListener,
+  useLayoutEffect,
+  useRef,
+} from "../../../owl3_compatibility_layer";
 import { MenuItemRegistry } from "../../../registries/menu_items_registry";
 import { getSheetMenuRegistry } from "../../../registries/menus";
 import { Store, useStore } from "../../../store_engine";
@@ -95,7 +101,7 @@ export class BottomBarSheet extends Component<Props, SpreadsheetChildEnv> {
     style: "",
   };
 
-  private state = useState<State>({ isEditing: false, pickerOpened: false });
+  private state = proxy<State>({ isEditing: false, pickerOpened: false });
 
   private sheetDivRef = useRef("sheetDiv");
   private sheetNameRef = useRef("sheetNameSpan");
@@ -105,6 +111,12 @@ export class BottomBarSheet extends Component<Props, SpreadsheetChildEnv> {
   private DOMFocusableElementStore!: Store<DOMFocusableElementStore>;
 
   setup() {
+    // isEditing is read inside Ripple's slot, which subscribes Ripple's render
+    // instead of ours; reading it here re-renders us so onPatched fires
+    useLayoutEffect(
+      () => {},
+      () => [this.state.isEditing]
+    );
     onPatched(() => {
       if (this.sheetNameRef.el && this.state.isEditing && this.editionState === "initializing") {
         this.editionState = "editing";
@@ -114,7 +126,7 @@ export class BottomBarSheet extends Component<Props, SpreadsheetChildEnv> {
     this.DOMFocusableElementStore = useStore(DOMFocusableElementStore);
     useExternalListener(window, "click", () => (this.state.pickerOpened = false));
 
-    useEffect(
+    useLayoutEffect(
       (sheetId) => {
         if (this.props.sheetId === sheetId) {
           this.scrollToSheet();

@@ -1,4 +1,3 @@
-import { Component } from "@odoo/owl";
 import { Action } from "../../actions/action";
 import {
   ComponentsImportance,
@@ -8,6 +7,7 @@ import {
   HEADER_WIDTH,
 } from "../../constants";
 import { interactiveToggleGroup } from "../../helpers/ui/toggle_group_interactive";
+import { Component } from "../../owl3_compatibility_layer";
 import { getHeaderGroupContextMenu } from "../../registries/menus/header_group_registry";
 import { DOMCoordinates, Dimension, HeaderGroup, Rect } from "../../types";
 import { SpreadsheetChildEnv } from "../../types/env";

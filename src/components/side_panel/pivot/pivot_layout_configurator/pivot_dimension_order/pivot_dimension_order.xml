@@ -5,13 +5,17 @@
         <div class="pivot-dim-operator-label">Order by</div>
         <select
           class="o-input flex-grow-1"
-          t-on-change="(ev) => props.onUpdated(props.dimension, ev.target.value)">
-          <option value="asc" t-att-selected="props.dimension.order === 'asc'">Ascending</option>
-          <option value="desc" t-att-selected="props.dimension.order === 'desc'">Descending</option>
+          t-on-change="(ev) => this.props.onUpdated(this.props.dimension, ev.target.value)">
+          <option value="asc" t-att-selected="this.props.dimension.order === 'asc'">
+            Ascending
+          </option>
+          <option value="desc" t-att-selected="this.props.dimension.order === 'desc'">
+            Descending
+          </option>
           <option
-            t-if="props.dimension.type !== 'date'"
+            t-if="this.props.dimension.type !== 'date'"
             value=""
-            t-att-selected="props.dimension.order === undefined">
+            t-att-selected="this.props.dimension.order === undefined">
             Unsorted
           </option>
         </select>

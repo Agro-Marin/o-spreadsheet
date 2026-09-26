@@ -62,7 +62,7 @@ import {
 import { addPivot, updatePivot } from "../test_helpers/pivot_helpers";
 import { setupCollaborativeEnv } from "./collaborative_helpers";
 
-jest.useFakeTimers();
+jest.useFakeTimers({ doNotFake: ["queueMicrotask"] } as any);
 
 describe("Multi users synchronisation", () => {
   let network: MockTransportService;

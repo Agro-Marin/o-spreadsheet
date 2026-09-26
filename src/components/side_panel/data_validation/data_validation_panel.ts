@@ -1,5 +1,6 @@
-import { Component, useState } from "@odoo/owl";
+import { proxy } from "@odoo/owl";
 import { localizeDataValidationRule } from "../../../helpers/locale";
+import { Component } from "../../../owl3_compatibility_layer";
 import { DataValidationRule, SpreadsheetChildEnv, UID } from "../../../types";
 import { DataValidationEditor } from "./dv_editor/dv_editor";
 import { DataValidationPreview } from "./dv_preview/dv_preview";
@@ -20,7 +21,7 @@ export class DataValidationPanel extends Component<Props, SpreadsheetChildEnv> {
   };
   static components = { DataValidationPreview, DataValidationEditor };
 
-  state = useState<State>({ mode: "list", activeRule: undefined });
+  state = proxy<State>({ mode: "list", activeRule: undefined });
 
   onPreviewClick(id: UID) {
     const sheetId = this.env.model.getters.getActiveSheetId();

@@ -84,7 +84,7 @@ describe("find and replace sidePanel component", () => {
   let model: Model;
 
   beforeEach(async () => {
-    jest.useFakeTimers();
+    jest.useFakeTimers({ doNotFake: ["queueMicrotask"] } as any);
     ({ parent, model, fixture } = await mountSpreadsheet());
     parent.env.openSidePanel("FindAndReplace");
     await nextTick();

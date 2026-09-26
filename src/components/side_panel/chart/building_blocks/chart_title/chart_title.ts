@@ -1,4 +1,4 @@
-import { Component } from "@odoo/owl";
+import { Component } from "../../../../../owl3_compatibility_layer";
 import { SpreadsheetChildEnv, TitleDesign } from "../../../../../types";
 import { css } from "../../../../helpers";
 import { Section } from "../../../components/section/section";

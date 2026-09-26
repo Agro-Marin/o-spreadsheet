@@ -1,4 +1,5 @@
-import { onWillUnmount, status, useComponent, useEnv, useSubEnv } from "@odoo/owl";
+import { onWillUnmount, status } from "@odoo/owl";
+import { useComponent, useEnv, useSubEnv } from "../owl3_compatibility_layer";
 import { DependencyContainer } from "./dependency_container";
 import { LocalStoreConstructor, Store, StoreConstructor, StoreParams } from "./store";
 

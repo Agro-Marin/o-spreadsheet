@@ -1,6 +1,6 @@
-import { Component } from "@odoo/owl";
 import { replaceItemAtIndex } from "../../../../helpers";
 import { getFunnelLabelColors } from "../../../../helpers/figures/charts/runtime";
+import { Component } from "../../../../owl3_compatibility_layer";
 import { _t } from "../../../../translation";
 import { FunnelChartDefinition, FunnelChartRuntime } from "../../../../types/chart";
 import { DispatchResult, SpreadsheetChildEnv, UID } from "../../../../types/index";

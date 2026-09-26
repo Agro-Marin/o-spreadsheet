@@ -10,13 +10,13 @@
           t-key="iconSet"
           t-on-click="(ev) => this.setIconSet(iconSet, ev)">
           <div>
-            <t t-call="o-spreadsheet-Icon.{{icons[iconSets[iconSet].good].template}}"/>
+            <t t-call="o-spreadsheet-Icon.{{this.icons[this.iconSets[iconSet].good].template}}"/>
           </div>
           <div>
-            <t t-call="o-spreadsheet-Icon.{{icons[iconSets[iconSet].neutral].template}}"/>
+            <t t-call="o-spreadsheet-Icon.{{this.icons[this.iconSets[iconSet].neutral].template}}"/>
           </div>
           <div>
-            <t t-call="o-spreadsheet-Icon.{{icons[iconSets[iconSet].bad].template}}"/>
+            <t t-call="o-spreadsheet-Icon.{{this.icons[this.iconSets[iconSet].bad].template}}"/>
           </div>
         </div>
       </div>
@@ -28,11 +28,11 @@
       <td>
         <div t-on-click.stop="(ev) => this.toggleMenu('iconSet-'+icon+'Icon', ev)">
           <div class="o-cf-icon-button o-cf-clickable-icon me-3">
-            <t t-call="o-spreadsheet-Icon.{{icons[iconValue].template}}"/>
+            <t t-call="o-spreadsheet-Icon.{{this.icons[iconValue].template}}"/>
           </div>
         </div>
         <IconPicker
-          t-if="state.openedMenu === 'iconSet-'+icon+'Icon'"
+          t-if="this.state.openedMenu === 'iconSet-'+icon+'Icon'"
           onIconPicked="(i) => this.setIcon(icon, i)"
         />
       </td>
@@ -56,11 +56,14 @@
             type="text"
             t-if="inflectionPointValue.type !== 'formula'"
             class="o-input"
-            t-att-class="{ 'o-invalid': isInflectionPointInvalid(inflectionPoint) }"
+            t-att-class="{ 'o-invalid': this.isInflectionPointInvalid(inflectionPoint) }"
             t-att-value="rule[inflectionPoint].value"
             t-on-change="(ev) => this.setInflectionValue(inflectionPoint, ev.target.value)"
           />
-          <StandaloneComposer t-else="" t-props="getColorIconSetComposerProps(inflectionPoint)"/>
+          <StandaloneComposer
+            t-else=""
+            t-props="this.getColorIconSetComposerProps(inflectionPoint)"
+          />
         </div>
       </td>
       <td>
@@ -95,27 +98,31 @@
           <th/>
           <th class="o-cf-iconset-type"/>
         </tr>
-        <t t-call="o-spreadsheet-IconSetInflexionPointRow">
-          <t t-set="iconValue" t-value="rule.icons.upper"/>
-          <t t-set="icon" t-value="'upper'"/>
-          <t t-set="inflectionPointValue" t-value="rule.upperInflectionPoint"/>
-          <t t-set="inflectionPoint" t-value="'upperInflectionPoint'"/>
-        </t>
-        <t t-call="o-spreadsheet-IconSetInflexionPointRow">
-          <t t-set="iconValue" t-value="rule.icons.middle"/>
-          <t t-set="icon" t-value="'middle'"/>
-          <t t-set="inflectionPointValue" t-value="rule.lowerInflectionPoint"/>
-          <t t-set="inflectionPoint" t-value="'lowerInflectionPoint'"/>
-        </t>
+        <t
+          t-call="o-spreadsheet-IconSetInflexionPointRow"
+          rule="rule"
+          iconValue="rule.icons.upper"
+          icon="'upper'"
+          inflectionPointValue="rule.upperInflectionPoint"
+          inflectionPoint="'upperInflectionPoint'"
+        />
+        <t
+          t-call="o-spreadsheet-IconSetInflexionPointRow"
+          rule="rule"
+          iconValue="rule.icons.middle"
+          icon="'middle'"
+          inflectionPointValue="rule.lowerInflectionPoint"
+          inflectionPoint="'lowerInflectionPoint'"
+        />
         <tr>
           <td>
             <div t-on-click.stop="(ev) => this.toggleMenu('iconSet-lowerIcon', ev)">
               <div class="o-cf-icon-button o-cf-clickable-icon me-3">
-                <t t-call="o-spreadsheet-Icon.{{icons[rule.icons.lower].template}}"/>
+                <t t-call="o-spreadsheet-Icon.{{this.icons[rule.icons.lower].template}}"/>
               </div>
             </div>
             <IconPicker
-              t-if="state.openedMenu === 'iconSet-lowerIcon'"
+              t-if="this.state.openedMenu === 'iconSet-lowerIcon'"
               onIconPicked="(icon) => this.setIcon('lower', icon)"
             />
           </td>
@@ -130,11 +137,11 @@
   <t t-name="o-spreadsheet-IconSetEditor">
     <div class="o-cf-iconset-rule">
       <t t-call="o-spreadsheet-IconSets"/>
-      <t t-call="o-spreadsheet-IconSetInflexionPoints"/>
+      <t t-call="o-spreadsheet-IconSetInflexionPoints" rule="rule"/>
       <div class="d-flex flex-row">
         <div
           class="o-button-link py-1 ps-0 o-cf-iconset-reverse d-flex align-items-center"
-          t-on-click="reverseIcons">
+          t-on-click="this.reverseIcons">
           <t t-call="o-spreadsheet-Icon.REFRESH"/>
           <div class="ms-1">Reverse icons</div>
         </div>

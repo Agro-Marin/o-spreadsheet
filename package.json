@@ -62,8 +62,8 @@
     "@prettier/plugin-xml": "^2.2.0",
     "@rollup/plugin-node-resolve": "^15.2.0",
     "@rollup/plugin-terser": "^0.4.3",
-    "@swc/jest": "0.2.36",
     "@swc/core": "1.6.7",
+    "@swc/jest": "0.2.36",
     "@types/jest": "^27.0.1",
     "@types/node": "^20.17.24",
     "@types/rbush": "^3.0.3",
@@ -121,7 +121,7 @@
     "xmlSelfClosingSpace": false
   },
   "dependencies": {
-    "@odoo/owl": "2.8.1",
+    "@odoo/owl": "^3.0.0-alpha.49",
     "bootstrap": "^5.3.3",
     "font-awesome": "^4.7.0",
     "rbush": "^3.0.1"

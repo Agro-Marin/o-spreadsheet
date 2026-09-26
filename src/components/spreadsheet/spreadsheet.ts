@@ -1,14 +1,4 @@
-import {
-  Component,
-  onMounted,
-  onPatched,
-  onWillUnmount,
-  onWillUpdateProps,
-  useEffect,
-  useExternalListener,
-  useRef,
-  useSubEnv,
-} from "@odoo/owl";
+import { onMounted, onPatched, onWillUnmount, onWillUpdateProps } from "@odoo/owl";
 import {
   ACTION_COLOR,
   ACTION_COLOR_HOVER,
@@ -41,6 +31,13 @@ import {
 import { batched } from "../../helpers";
 import { ImageProvider } from "../../helpers/figures/images/image_provider";
 import { Model } from "../../model";
+import {
+  Component,
+  useExternalListener,
+  useLayoutEffect,
+  useRef,
+  useSubEnv,
+} from "../../owl3_compatibility_layer";
 import { Store, useStore, useStoreProvider } from "../../store_engine";
 import { ModelStore } from "../../stores";
 import { NotificationStore, NotificationStoreMethods } from "../../stores/notification_store";
@@ -416,7 +413,7 @@ export class Spreadsheet extends Component<SpreadsheetProps, SpreadsheetChildEnv
 
     this.notificationStore.updateNotificationCallbacks({ ...this.props });
 
-    useEffect(() => {
+    useLayoutEffect(() => {
       /**
        * Only refocus the grid if the active element is not a child of the spreadsheet
        * (i.e. activeElement is outside of the spreadsheetRef component)

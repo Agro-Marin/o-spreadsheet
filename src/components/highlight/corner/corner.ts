@@ -1,5 +1,5 @@
-import { Component } from "@odoo/owl";
 import { AUTOFILL_EDGE_LENGTH } from "../../../constants";
+import { Component } from "../../../owl3_compatibility_layer";
 import { Color, ResizeDirection, SpreadsheetChildEnv, Zone } from "../../../types";
 import { css, cssPropertiesToCss } from "../../helpers/css";
 

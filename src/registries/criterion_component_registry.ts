@@ -1,10 +1,10 @@
-import { ComponentConstructor } from "@odoo/owl";
 import { Action, ActionSpec, createActions } from "../actions/action";
 import { DateCriterionForm } from "../components/side_panel/criterion_form/date_criterion/date_criterion";
 import { DoubleInputCriterionForm } from "../components/side_panel/criterion_form/double_input_criterion/double_input_criterion";
 import { SingleInputCriterionForm } from "../components/side_panel/criterion_form/single_input_criterion/single_input_criterion";
 import { ListCriterionForm } from "../components/side_panel/criterion_form/value_in_list_criterion/value_in_list_criterion";
 import { ValueInRangeCriterionForm } from "../components/side_panel/criterion_form/value_in_range_criterion/value_in_range_criterion";
+import { ComponentConstructor } from "../owl3_compatibility_layer";
 import { GenericCriterionType } from "../types";
 import { criterionEvaluatorRegistry } from "./criterion_registry";
 import { Registry } from "./registry";

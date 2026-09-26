@@ -1,4 +1,3 @@
-import { Component } from "@odoo/owl";
 import { createActions } from "../../../actions/action";
 import {
   formatNumberDate,
@@ -17,6 +16,7 @@ import {
   formatNumberShortWeekDay,
   formatNumberTime,
 } from "../../../actions/format_actions";
+import { Component } from "../../../owl3_compatibility_layer";
 import { SpreadsheetChildEnv } from "../../../types";
 import { css } from "../../helpers";
 

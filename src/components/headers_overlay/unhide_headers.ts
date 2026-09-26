@@ -1,6 +1,6 @@
-import { Component } from "@odoo/owl";
 import { HEADER_HEIGHT, HEADER_WIDTH } from "../../constants";
 import { positionToZone } from "../../helpers";
+import { Component } from "../../owl3_compatibility_layer";
 import { ConsecutiveIndexes, HeaderIndex, SpreadsheetChildEnv } from "../../types";
 import { cssPropertiesToCss } from "../helpers";
 

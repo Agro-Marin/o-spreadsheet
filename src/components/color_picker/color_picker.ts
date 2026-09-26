@@ -1,4 +1,4 @@
-import { Component, useState } from "@odoo/owl";
+import { proxy } from "@odoo/owl";
 import {
   COLOR_PICKER_DEFAULTS,
   ICON_EDGE_LENGTH,
@@ -16,6 +16,7 @@ import {
   toHex,
 } from "../../helpers";
 import { chartFontColor } from "../../helpers/figures/charts";
+import { Component } from "../../owl3_compatibility_layer";
 import { Color, HSLA, Pixel, PixelPosition, Rect } from "../../types";
 import { SpreadsheetChildEnv } from "../../types/env";
 import { css, cssPropertiesToCss } from "../helpers/css";
@@ -231,7 +232,7 @@ export class ColorPicker extends Component<ColorPickerProps, SpreadsheetChildEnv
 
   COLORS = COLOR_PICKER_DEFAULTS;
 
-  private state: State = useState({
+  private state: State = proxy({
     showGradient: false,
     currentHslaColor: isColorValid(this.props.currentColor)
       ? { ...hexToHSLA(this.props.currentColor), a: 1 }

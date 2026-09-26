@@ -1,4 +1,4 @@
-import { Component } from "@odoo/owl";
+import { Component } from "../../../../../owl3_compatibility_layer";
 import { SpreadsheetChildEnv } from "../../../../../types";
 import { ValidationMessages } from "../../../../validation_messages/validation_messages";
 import { Section } from "../../../components/section/section";

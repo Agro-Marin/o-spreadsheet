@@ -1,5 +1,6 @@
-import { Component, onWillUpdateProps, useState } from "@odoo/owl";
+import { onWillUpdateProps, proxy } from "@odoo/owl";
 import { localizeCFRule } from "../../../helpers/locale";
+import { Component } from "../../../owl3_compatibility_layer";
 import { ConditionalFormat, SpreadsheetChildEnv, UID, Zone } from "../../../types";
 import { Section } from "../components/section/section";
 import { ConditionalFormattingEditor } from "./cf_editor/cf_editor";
@@ -31,7 +32,7 @@ export class ConditionalFormattingPanel extends Component<Props, SpreadsheetChil
 
   private activeSheetId!: UID;
   private originalEditedCf: ConditionalFormat | undefined = undefined;
-  private state = useState<State>({
+  private state = proxy<State>({
     mode: "list",
   });
 

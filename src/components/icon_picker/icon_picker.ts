@@ -1,5 +1,5 @@
-import { Component } from "@odoo/owl";
 import { ACTION_COLOR, BADGE_SELECTED_COLOR, ComponentsImportance } from "../../constants";
+import { Component } from "../../owl3_compatibility_layer";
 import { SpreadsheetChildEnv } from "../../types/env";
 import { css } from "../helpers/css";
 import { ICONS, ICON_SETS } from "../icons/icons";

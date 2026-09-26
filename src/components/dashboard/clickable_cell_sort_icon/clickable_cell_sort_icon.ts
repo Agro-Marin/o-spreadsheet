@@ -1,6 +1,6 @@
-import { Component } from "@odoo/owl";
 import { TEXT_BODY_MUTED } from "../../../constants";
 import { blendColors } from "../../../helpers";
+import { Component } from "../../../owl3_compatibility_layer";
 import { Store, useStore } from "../../../store_engine";
 import { CellPosition, Color, SortDirection, SpreadsheetChildEnv, Style } from "../../../types";
 import { cssPropertiesToCss } from "../../helpers";

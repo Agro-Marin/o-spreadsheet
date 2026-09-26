@@ -1,5 +1,6 @@
-import { Component, useState } from "@odoo/owl";
+import { proxy } from "@odoo/owl";
 import { GRAY_300 } from "../../../constants";
+import { Component } from "../../../owl3_compatibility_layer";
 import { SpreadsheetChildEnv } from "../../../types";
 import { Table } from "../../../types/table";
 import { css } from "../../helpers";
@@ -49,7 +50,7 @@ export class TableStylePicker extends Component<TableStylePickerProps, Spreadshe
   static components = { TableStylesPopover, TableStylePreview };
   static props = { table: Object };
 
-  state = useState<TableStylePickerState>({ popoverProps: undefined });
+  state = proxy<TableStylePickerState>({ popoverProps: undefined });
 
   getDisplayedTableStyles() {
     const allStyles = this.env.model.getters.getTableStyles();

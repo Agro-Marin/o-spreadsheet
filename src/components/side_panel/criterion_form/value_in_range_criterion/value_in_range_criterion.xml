@@ -1,16 +1,16 @@
 <templates>
   <t t-name="o-spreadsheet-ValueInRangeCriterionForm">
     <SelectionInput
-      ranges="[props.criterion.values[0] || '']"
+      ranges="[this.props.criterion.values[0] || '']"
       onSelectionChanged="(ranges) => this.onRangeChanged(ranges[0])"
       required="true"
       hasSingleRange="true"
     />
-    <t t-foreach="values" t-as="value" t-key="value_index">
+    <t t-foreach="this.values" t-as="value" t-key="value_index">
       <div class="o-dv-list-values p-1 d-flex align-items-center">
         <div class="me-2">
           <RoundColorPicker
-            currentColor="props.criterion.colors?.[value.value] || '#E7E9ED'"
+            currentColor="this.props.criterion.colors?.[value.value] || '#E7E9ED'"
             onColorPicked="(c) => this.onColorChanged(c, value.value)"
           />
         </div>
@@ -19,10 +19,14 @@
     </t>
 
     <div class="o-section-subtitle mt-4">Display style</div>
-    <select class="o-dv-display-style o-input" t-on-change="onChangedDisplayStyle">
-      <option t-att-selected="props.criterion.displayStyle === 'chip'" value="chip">Chip</option>
-      <option t-att-selected="props.criterion.displayStyle === 'arrow'" value="arrow">Arrow</option>
-      <option t-att-selected="props.criterion.displayStyle === 'plainText'" value="plainText">
+    <select class="o-dv-display-style o-input" t-on-change="this.onChangedDisplayStyle">
+      <option t-att-selected="this.props.criterion.displayStyle === 'chip'" value="chip">
+        Chip
+      </option>
+      <option t-att-selected="this.props.criterion.displayStyle === 'arrow'" value="arrow">
+        Arrow
+      </option>
+      <option t-att-selected="this.props.criterion.displayStyle === 'plainText'" value="plainText">
         Plain text
       </option>
     </select>

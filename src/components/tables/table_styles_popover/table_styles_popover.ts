@@ -1,6 +1,7 @@
-import { Component, useExternalListener, useRef, useState } from "@odoo/owl";
+import { proxy } from "@odoo/owl";
 import { GRAY_300, PRIMARY_BUTTON_BG, TEXT_BODY, TEXT_HEADING } from "../../../constants";
 import { TABLE_STYLE_CATEGORIES } from "../../../helpers/table_presets";
+import { Component, useExternalListener, useRef } from "../../../owl3_compatibility_layer";
 import { SpreadsheetChildEnv } from "../../../types";
 import { TableConfig } from "../../../types/table";
 import { css } from "../../helpers";
@@ -83,7 +84,7 @@ export class TableStylesPopover extends Component<TableStylesPopoverProps, Sprea
   categories = TABLE_STYLE_CATEGORIES;
 
   private tableStyleListRef = useRef("tableStyleList");
-  state = useState<State>({ selectedCategory: this.initialSelectedCategory });
+  state = proxy<State>({ selectedCategory: this.initialSelectedCategory });
 
   setup(): void {
     useExternalListener(window, "click", this.onExternalClick, { capture: true });

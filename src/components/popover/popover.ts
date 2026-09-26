@@ -1,6 +1,7 @@
-import { Component, onMounted, onWillUnmount, useEffect, useRef } from "@odoo/owl";
+import { onMounted, onWillUnmount, status } from "@odoo/owl";
 import { ComponentsImportance } from "../../constants";
 import { rectIntersection } from "../../helpers/rectangle";
+import { Component, useLayoutEffect, useRef } from "../../owl3_compatibility_layer";
 import { DOMCoordinates, DOMDimension, Pixel, Rect, SpreadsheetChildEnv } from "../../types";
 import { PopoverPropsPosition } from "../../types/cell_popovers";
 import { css, cssPropertiesToCss } from "../helpers/css";
@@ -83,7 +84,11 @@ export class Popover extends Component<PopoverProps, SpreadsheetChildEnv> {
   setup() {
     this.containerRect = usePopoverContainer();
 
-    const resizeObserver = new ResizeObserver(this.computePopoverPosition.bind(this));
+    const resizeObserver = new ResizeObserver(() => {
+      if (status(this) === "mounted") {
+        this.computePopoverPosition();
+      }
+    });
     onMounted(() => {
       resizeObserver.observe(this.popoverContentRef.el!);
     });
@@ -93,7 +98,7 @@ export class Popover extends Component<PopoverProps, SpreadsheetChildEnv> {
 
     // useEffect occurs after the DOM is created and the element width/height are computed, but before
     // the element in rendered, so we can still set its position
-    useEffect(this.computePopoverPosition.bind(this));
+    useLayoutEffect(this.computePopoverPosition.bind(this));
   }
 
   get popoverStyle(): string {

@@ -1,7 +1,8 @@
-import { Component, onWillStart } from "@odoo/owl";
+import { onWillStart } from "@odoo/owl";
 import { GRAY_100, GRAY_300 } from "../../../constants";
 import { DAYS, deepEquals, formatValue } from "../../../helpers";
 import { getDateTimeFormat, isValidLocale } from "../../../helpers/locale";
+import { Component } from "../../../owl3_compatibility_layer";
 import { Locale, LocaleCode, SpreadsheetChildEnv } from "../../../types";
 import { css } from "../../helpers";
 import { ValidationMessages } from "../../validation_messages/validation_messages";

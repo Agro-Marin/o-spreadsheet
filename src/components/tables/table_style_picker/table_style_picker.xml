@@ -2,12 +2,12 @@
   <t t-name="o-spreadsheet-TableStylePicker">
     <div class="o-table-style-picker d-flex flew-row justify-content-between ps-1">
       <div class="d-flex flex-row overflow-hidden ps-2">
-        <t t-foreach="getDisplayedTableStyles()" t-as="styleId" t-key="styleId">
+        <t t-foreach="this.getDisplayedTableStyles()" t-as="styleId" t-key="styleId">
           <TableStylePreview
             class="'o-table-style-picker-preview'"
-            selected="styleId === props.table.config.styleId"
-            tableConfig="props.table.config"
-            tableStyle="env.model.getters.getTableStyle(styleId)"
+            selected="styleId === this.props.table.config.styleId"
+            tableConfig="this.props.table.config"
+            tableStyle="this.env.model.getters.getTableStyle(styleId)"
             styleId="styleId"
             onClick="() => this.onStylePicked(styleId)"
           />
@@ -15,16 +15,16 @@
       </div>
       <div
         class="o-table-style-picker-arrow d-flex align-items-center px-1"
-        t-on-click.stop="onArrowButtonClick">
+        t-on-click.stop="this.onArrowButtonClick">
         <t t-call="o-spreadsheet-Icon.CARET_DOWN"/>
       </div>
     </div>
     <TableStylesPopover
-      tableConfig="props.table.config"
-      selectedStyleId="props.table.config.styleId"
-      onStylePicked.bind="onStylePicked"
-      popoverProps="state.popoverProps"
-      closePopover.bind="closePopover"
+      tableConfig="this.props.table.config"
+      selectedStyleId="this.props.table.config.styleId"
+      onStylePicked.bind="this.onStylePicked"
+      popoverProps="this.state.popoverProps"
+      closePopover.bind="this.closePopover"
     />
   </t>
 </templates>

@@ -1,7 +1,8 @@
-import { Component, useState, xml } from "@odoo/owl";
+import { proxy, xml } from "@odoo/owl";
 import { BorderPosition, BorderStyle, Color, Model, SpreadsheetChildEnv } from "../../src";
 import { BorderEditorWidget } from "../../src/components/border_editor/border_editor_widget";
 import { toHex, toZone } from "../../src/helpers";
+import { Component } from "../../src/owl3_compatibility_layer";
 import { click, simulateClick } from "../test_helpers/dom_helper";
 import { mountComponent } from "../test_helpers/helpers";
 import { extendMockGetBoundingClientRect } from "../test_helpers/mock_helpers";
@@ -36,7 +37,7 @@ class BorderWidgetContainer extends Component<Props, SpreadsheetChildEnv> {
   static template = xml/* xml */ `
     <div class="o-spreadsheet">
       <div class="container">
-        <BorderEditorWidget t-props="borderWidgetProps"/>
+        <BorderEditorWidget t-props="this.borderWidgetProps"/>
       </div>
     </div>
   `;
@@ -45,7 +46,7 @@ class BorderWidgetContainer extends Component<Props, SpreadsheetChildEnv> {
   state!: { showBorderEditor: boolean };
 
   setup() {
-    this.state = useState({
+    this.state = proxy({
       showBorderEditor: false,
     });
   }

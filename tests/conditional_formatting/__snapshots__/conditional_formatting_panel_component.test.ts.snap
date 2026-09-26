@@ -12,7 +12,6 @@ exports[`UI of conditional formats Conditional format list simple snapshot 1`] =
     >
       <div
         class="o-cf-preview-container d-flex position-relative"
-        style=""
       >
         <div
           class="o-cf-preview w-100 d-flex align-items-center"
@@ -52,7 +51,7 @@ exports[`UI of conditional formats Conditional format list simple snapshot 1`] =
           
           <div
             class="o-cf-preview-icon d-flex justify-content-around align-items-center me-3 flex-shrink-0"
-            style="background:#FF0000; "
+            style="background: rgb(255, 0, 0);"
           >
              123 
           </div>
@@ -95,7 +94,6 @@ exports[`UI of conditional formats Conditional format list simple snapshot 1`] =
       </div>
       <div
         class="o-cf-preview-container d-flex position-relative"
-        style=""
       >
         <div
           class="o-cf-preview w-100 d-flex align-items-center"
@@ -135,7 +133,6 @@ exports[`UI of conditional formats Conditional format list simple snapshot 1`] =
           
           <div
             class="o-cf-preview-icon d-flex justify-content-around align-items-center me-3 flex-shrink-0"
-            style="background-image: linear-gradient(to right, #FF00FF, #123456)"
           >
              123 
           </div>

@@ -1,6 +1,7 @@
-import { Component, useState } from "@odoo/owl";
+import { proxy } from "@odoo/owl";
 import { ComponentsImportance } from "../../../constants";
 import { clip, isEqual } from "../../../helpers";
+import { Component } from "../../../owl3_compatibility_layer";
 import {
   Color,
   HeaderIndex,
@@ -43,7 +44,7 @@ export class Highlight extends Component<HighlightProps, SpreadsheetChildEnv> {
     Border,
   };
 
-  highlightState: HighlightState = useState({
+  highlightState: HighlightState = proxy({
     shiftingMode: "none",
   });
   dragNDropGrid = useDragAndDropBeyondTheViewport(this.env);

@@ -1,5 +1,6 @@
-import { Component, useExternalListener, useRef, useState } from "@odoo/owl";
+import { proxy } from "@odoo/owl";
 import { GRAY_300 } from "../../../../constants";
+import { Component, useExternalListener, useRef } from "../../../../owl3_compatibility_layer";
 import { Rect, SpreadsheetChildEnv } from "../../../../types";
 import { ColorPicker } from "../../../color_picker/color_picker";
 import { css, cssPropertiesToCss } from "../../../helpers";
@@ -49,7 +50,7 @@ export class RoundColorPicker extends Component<Props, SpreadsheetChildEnv> {
   private state!: State;
 
   setup() {
-    this.state = useState({ pickerOpened: false });
+    this.state = proxy({ pickerOpened: false });
     useExternalListener(window as any, "click", this.closePicker);
   }
 

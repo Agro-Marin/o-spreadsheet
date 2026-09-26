@@ -1,5 +1,5 @@
-import { Component } from "@odoo/owl";
 import { SELECTION_BORDER_COLOR } from "../../constants";
+import { Component } from "../../owl3_compatibility_layer";
 import { SpreadsheetChildEnv } from "../../types";
 import { Highlight, HighlightProps } from "../highlight/highlight/highlight";
 

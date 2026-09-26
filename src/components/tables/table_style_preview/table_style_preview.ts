@@ -1,7 +1,8 @@
-import { Component, onMounted, onWillUpdateProps, useRef, useState } from "@odoo/owl";
+import { onMounted, onWillUpdateProps, proxy } from "@odoo/owl";
 import { ACTION_COLOR, BADGE_SELECTED_COLOR } from "../../../constants";
 import { deepEquals } from "../../../helpers";
 import { getComputedTableStyle } from "../../../helpers/table_helpers";
+import { Component, useRef } from "../../../owl3_compatibility_layer";
 import { createTableStyleContextMenuActions } from "../../../registries/menus/table_style_menu_registry";
 import { SpreadsheetChildEnv } from "../../../types";
 import { TableConfig, TableStyle } from "../../../types/table";
@@ -60,7 +61,7 @@ export class TableStylePreview extends Component<Props, SpreadsheetChildEnv> {
   };
 
   private canvasRef = useRef<HTMLCanvasElement>("canvas");
-  menu: MenuState = useState({ isOpen: false, anchorRect: null, menuItems: [] });
+  menu: MenuState = proxy({ isOpen: false, anchorRect: null, menuItems: [] });
 
   setup() {
     onWillUpdateProps((nextProps) => {

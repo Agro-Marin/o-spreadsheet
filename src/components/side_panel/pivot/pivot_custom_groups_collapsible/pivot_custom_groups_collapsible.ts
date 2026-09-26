@@ -1,6 +1,6 @@
-import { Component } from "@odoo/owl";
 import { deepCopy } from "../../../../helpers";
 import { getUniquePivotGroupName } from "../../../../helpers/pivot/pivot_helpers";
+import { Component } from "../../../../owl3_compatibility_layer";
 import { _t } from "../../../../translation";
 import {
   PivotCoreDefinition,

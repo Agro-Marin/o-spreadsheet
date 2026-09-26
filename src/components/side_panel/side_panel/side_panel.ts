@@ -1,5 +1,5 @@
-import { Component } from "@odoo/owl";
 import { BUTTON_ACTIVE_BG, BUTTON_HOVER_BG, GRAY_300, TEXT_BODY } from "../../../constants";
+import { Component } from "../../../owl3_compatibility_layer";
 import { SidePanelContent } from "../../../registries/side_panel_registry";
 import { _t } from "../../../translation";
 import { SpreadsheetChildEnv } from "../../../types";

@@ -1,5 +1,5 @@
-import { Component } from "@odoo/owl";
 import { ComponentsImportance } from "../../constants";
+import { Component } from "../../owl3_compatibility_layer";
 import { Store } from "../../store_engine/store";
 import { useStore } from "../../store_engine/store_hooks";
 import { Rect, SpreadsheetChildEnv } from "../../types";

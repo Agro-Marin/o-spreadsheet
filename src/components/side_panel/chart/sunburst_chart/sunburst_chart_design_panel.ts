@@ -1,5 +1,5 @@
-import { Component } from "@odoo/owl";
 import { deepCopy } from "../../../../helpers";
+import { Component } from "../../../../owl3_compatibility_layer";
 import {
   SunburstChartDefaults,
   SunburstChartDefinition,

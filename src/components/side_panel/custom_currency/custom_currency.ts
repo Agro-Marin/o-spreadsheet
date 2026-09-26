@@ -1,10 +1,11 @@
-import { Component, onWillStart, useState } from "@odoo/owl";
+import { onWillStart, proxy } from "@odoo/owl";
 import {
   createAccountingFormat,
   createCurrencyFormat,
   formatValue,
   isDefined,
 } from "../../../helpers";
+import { Component } from "../../../owl3_compatibility_layer";
 import { currenciesRegistry } from "../../../registries/currencies_registry";
 import { _t } from "../../../translation";
 import { Currency, Format, SpreadsheetChildEnv } from "../../../types";
@@ -61,7 +62,7 @@ export class CustomCurrencyPanel extends Component<Props, SpreadsheetChildEnv> {
 
   setup() {
     this.availableCurrencies = [];
-    this.state = useState({
+    this.state = proxy({
       selectedCurrencyIndex: 0,
       currencyCode: "",
       currencySymbol: "",

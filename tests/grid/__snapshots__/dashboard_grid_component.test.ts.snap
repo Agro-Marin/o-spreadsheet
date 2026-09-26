@@ -7,11 +7,11 @@ exports[`Grid component in dashboard mode simple dashboard rendering snapshot 1`
 >
   <div
     class="mx-auto h-100 position-relative"
-    style="max-width:2496px; "
+    style="max-width: 2496px;"
   >
     <div
       class="position-absolute"
-      style="height:100%; width:100%; cursor:default; "
+      style="height: 100%; width: 100%; cursor: default;"
     >
       <div
         class="position-absolute"
@@ -23,7 +23,7 @@ exports[`Grid component in dashboard mode simple dashboard rendering snapshot 1`
     </div>
     <div
       class="o-grid-overlay overflow-hidden"
-      style="height:100%; width:100%; cursor:default; "
+      style="height: 100%; width: 100%; cursor: default;"
     >
       
       
@@ -32,28 +32,28 @@ exports[`Grid component in dashboard mode simple dashboard rendering snapshot 1`
     </div>
     
     <canvas
-      height="985"
-      style="width:985px;height:985px;"
-      width="985"
+      height="1011"
+      style="width:1033px;height:1011px;"
+      width="1033"
     />
     
     
   </div>
   <div
     class="o-scrollbar vertical"
-    style="top:0px; right:0px; width:15px; bottom:0; "
+    style="top: 0px; right: 0px; width: 15px; bottom: 0px;"
   >
     <div
-      style="width:1px; height:2300px; "
+      style="width: 1px; height: 2300px;"
     />
   </div>
   
   <div
     class="o-scrollbar horizontal"
-    style="left:0px; bottom:0px; height:15px; right:0; "
+    style="left: 0px; bottom: 0px; height: 15px; right: 0px;"
   >
     <div
-      style="width:2496px; height:1px; "
+      style="width: 2496px; height: 1px;"
     />
   </div>
   

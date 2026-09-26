@@ -1,8 +1,8 @@
-import { Component } from "@odoo/owl";
 import { Model } from "../../src";
 import { ComposerFocusStore } from "../../src/components/composer/composer_focus_store";
 import { ConditionalFormattingPanel } from "../../src/components/side_panel/conditional_formatting/conditional_formatting";
 import { toHex, toZone } from "../../src/helpers";
+import { Component } from "../../src/owl3_compatibility_layer";
 import { ConditionalFormatPlugin } from "../../src/plugins/core/conditional_format";
 import {
   CellIsRule,
@@ -336,7 +336,7 @@ describe("UI of conditional formats", () => {
 
       const previews = document.querySelectorAll(selectors.listPreview);
       const line = previews[2].querySelector(selectors.previewImage);
-      expect(line!.getAttribute("style")).toMatch("font-weight:bold;");
+      expect(line!.getAttribute("style")).toMatch("font-weight: bold;");
     });
 
     test("can edit an existing ColorScaleRule", async () => {

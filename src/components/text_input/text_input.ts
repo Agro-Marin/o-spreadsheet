@@ -1,7 +1,7 @@
-import { Component, useExternalListener, useRef } from "@odoo/owl";
 import { SpreadsheetChildEnv } from "../..";
 import { ACTION_COLOR, GRAY_300, TEXT_BODY } from "../../constants";
 import { isDefined } from "../../helpers";
+import { Component, useExternalListener, useRef } from "../../owl3_compatibility_layer";
 import { Ref } from "../../types";
 import { css } from "../helpers";
 import { useAutofocus } from "../helpers/autofocus_hook";

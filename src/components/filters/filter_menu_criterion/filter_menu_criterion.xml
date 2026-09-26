@@ -2,16 +2,16 @@
   <t t-name="o-spreadsheet-FilterMenuCriterion">
     <SelectMenu
       class="'o-filter-criterion-type o-input m-1 mb-2'"
-      menuItems="criterionMenuItems"
-      selectedValue="selectedCriterionName"
+      menuItems="this.criterionMenuItems"
+      selectedValue="this.selectedCriterionName"
     />
 
     <t
-      t-if="criterionComponent"
-      t-component="criterionComponent"
-      t-key="selectedCriterionName"
-      criterion="state.criterion"
-      onCriterionChanged.bind="onCriterionChanged"
+      t-if="this.criterionComponent"
+      t-component="this.criterionComponent"
+      t-key="this.selectedCriterionName"
+      criterion="this.state.criterion"
+      onCriterionChanged.bind="this.onCriterionChanged"
       disableFormulas="true"
     />
   </t>

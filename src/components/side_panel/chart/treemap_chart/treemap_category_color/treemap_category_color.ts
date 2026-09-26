@@ -1,7 +1,7 @@
-import { Component } from "@odoo/owl";
 import { ChartConfiguration } from "chart.js";
 import { DispatchResult, UID } from "../../../../..";
 import { deepCopy } from "../../../../../helpers";
+import { Component } from "../../../../../owl3_compatibility_layer";
 import { SpreadsheetChildEnv } from "../../../../../types";
 import {
   TreeMapCategoryColorOptions,

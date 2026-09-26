@@ -1,7 +1,7 @@
+import { App } from "../../src/owl3_compatibility_layer";
 /**
  * This file will be run before each test file
  */
-import { App } from "@odoo/owl";
 import * as Chart from "chart.js";
 import { HEADER_HEIGHT, HEADER_WIDTH, setDefaultSheetViewSize } from "../../src/constants";
 import "../../src/types/chart/chartjs_tree_map_type";

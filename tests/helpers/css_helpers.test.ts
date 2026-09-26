@@ -1,8 +1,9 @@
+import { xml } from "@odoo/owl";
+import { Component, App as OwlApp } from "../../src/owl3_compatibility_layer";
 /**
  * Imported from owl 1 and adapted to spreadsheet needs.
  */
 
-import { Component, mount, xml } from "@odoo/owl";
 import { css, processSheet } from "../../src/components/helpers/css";
 import { makeTestFixture } from "../test_helpers/helpers";
 
@@ -38,7 +39,7 @@ describe("styles and component", () => {
   color: red;
 }</style>`);
 
-    await mount(App, fixture);
+    await new OwlApp({ test: true }).createRoot(App).mount(fixture);
     const style = getComputedStyle(fixture.querySelector(".app")!);
     expect(style.color).toBe("red");
     expect(fixture.innerHTML).toBe('<div class="app">text</div>');
@@ -67,7 +68,7 @@ describe("styles and component", () => {
   font-weight: bold;
 }</style>`);
 
-    await mount(SubApp, fixture);
+    await new OwlApp({ test: true }).createRoot(SubApp).mount(fixture);
     const style = getComputedStyle(fixture.querySelector(".app")!);
     expect(style.color).toBe("red");
     expect(style.fontWeight).toBe("bold");
