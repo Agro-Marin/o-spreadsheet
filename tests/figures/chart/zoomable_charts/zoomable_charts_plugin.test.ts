@@ -37,7 +37,7 @@ describe("Zoomable chart configuration tests", () => {
 
     const runtime = model.getters.getChartRuntime("chartId") as LineChartRuntime;
 
-    expect(runtime.chartJsConfig.options?.scales?.y?.display).toBe(undefined); // chartJS default is display=true
+    expect(runtime.chartJsConfig.options?.scales?.y?.display).toBe(undefined);
     expect(runtime.chartJsConfig.options?.scales?.y1?.display).toBe(undefined);
 
     expect(runtime.masterChartConfig?.options?.scales?.y?.display).toBe(false);

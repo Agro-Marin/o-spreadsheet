@@ -378,7 +378,6 @@ describe("datasource tests", function () {
       );
 
       const config = getChartConfiguration(model, "43");
-      // In line/bars charts we want to keep invalid data that have a label to have a discontinuous line/empty space between bars
       expect(config.data?.datasets![0].data).toEqual([null, 12]);
     }
   );
@@ -637,7 +636,6 @@ describe("datasource tests", function () {
       "1"
     );
     deleteColumns(model, ["A"]);
-    // dataset in col B becomes labels in col A
     const data = getChartConfiguration(model, "1").data;
     expect(data.labels).toEqual(["0", "1", "2"]);
     expect(data.datasets![0].data).toEqual([10, 11, 12]);
@@ -1117,7 +1115,6 @@ describe("datasource tests", function () {
     expect(duplicatedFigure).toMatchObject({ ...figure, id: expect.any(String) });
     expect(duplicatedFigure.id).not.toBe(figure?.id);
 
-    // duplicated chart is not deleted if original sheet is deleted
     deleteSheet(model, firstSheetId);
     expect(model.getters.getSheetIds()).toHaveLength(1);
     expect(model.getters.getFigures(secondSheetId)).toEqual([duplicatedFigure]);
@@ -1854,15 +1851,10 @@ describe("Chart design configuration", () => {
           rowNumber: 10,
           // prettier-ignore
           cells: {
-            // data point 1: first empty
             A2: "", B2: "", C2: "",
-            // data point 2: only label
             A3: "P1", B3: "", C3: "",
-            // data point 3: only first value
             A4: "", B4: "10", C4: "",
-            // data point 4: empty in the middle of data points
             A5: "", B5: "", C5: "",
-            // data point 5: only second value
             A6: "", B6: "", C6: "20",
           },
         },
@@ -1886,7 +1878,6 @@ describe("Chart design configuration", () => {
 
   test("value without matching index in the label set", () => {
     const model = new Model();
-    // corresponding label would be A8, but it's not part of the label range
     setCellContent(model, "B8", "30");
     createChart(
       model,
@@ -1900,7 +1891,6 @@ describe("Chart design configuration", () => {
 
   test("label without matching index in the data set", () => {
     const model = new Model();
-    // corresponding value would be B8, but it's not part of the data range
     setCellContent(model, "A8", "P1");
     createChart(
       model,
@@ -2049,7 +2039,7 @@ describe("Chart design configuration", () => {
           getChartConfiguration(model, "42").options.scales.y?.ticks.callback!(60000000)
         ).toEqual("$60,000,000.00");
 
-        setCellFormat(model, "A2", "[$$]*A#,##"); // We should ignore repeated characters in format
+        setCellFormat(model, "A2", "[$$]*A#,##");
         expect(
           getChartConfiguration(model, "42").options.scales.y?.ticks.callback!(60000000)
         ).toEqual("$60,000,000");
@@ -2663,7 +2653,7 @@ describe("Linear/Time charts", () => {
   const chartId = "1";
 
   beforeEach(() => {
-    mockChart(); // mock chart.js with luxon time adapter installed
+    mockChart();
   });
 
   test("linear axis for line chart with numbers labels/dataset", () => {
@@ -2696,7 +2686,7 @@ describe("Linear/Time charts", () => {
     expect(scale.type).toEqual("time");
     expect(scale.ticks?.callback).toBeUndefined();
     expect(scale.time).toEqual({
-      displayFormats: { day: "M/d/yyyy" }, // luxon format
+      displayFormats: { day: "M/d/yyyy" },
       parser: "M/d/yyyy",
       tooltipFormat: "M/d/yyyy",
       unit: "day",
@@ -3167,7 +3157,7 @@ describe("Cumulative Data line chart", () => {
     );
 
     const chartData = getChartConfiguration(model, "1").data!.datasets![0].data;
-    const initialData = [11, 12, 13, null, 30]; // null if for the non-number value with a label
+    const initialData = [11, 12, 13, null, 30];
     const expectedCumulativeData = [11, 23, 36, null, 66];
 
     expect(chartData).toEqual(initialData);
@@ -3214,7 +3204,7 @@ describe("Pie chart invalid values", () => {
       },
       "1"
     );
-    const expectedData = [32, 42]; // -23 is filtered out from dataset
+    const expectedData = [32, 42];
     const expectedLabels = ["P3", "P4"];
 
     const data = getChartConfiguration(model, "1").data;
@@ -3235,7 +3225,7 @@ describe("Pie chart invalid values", () => {
       },
       "1"
     );
-    const expectedData = [null, null, null, 42]; // negative & non-number values are replaced by null
+    const expectedData = [null, null, null, 42];
     const expectedLabels = ["P2", "P3", "P4", ""];
 
     const data = getChartConfiguration(model, "1").data;
@@ -3266,8 +3256,6 @@ describe("Pie chart invalid values", () => {
     );
 
     const data = getChartConfiguration(model, "1").data;
-    // In pie charts we want to remove non-number values even if they have a label, because they won't show on the pie
-    // but will pollute the legend
     expect(data.datasets[0].data).toEqual([45]);
   });
 });
@@ -3624,7 +3612,7 @@ describe("Chart labels truncation", () => {
   );
 
   test("Moving average trend line dataset uses the right axis when combined with other datasets", () => {
-    mockChart(); // mock chart.js with luxon time adapter installed
+    mockChart();
     // prettier-ignore
     setGrid(model, {
       A1: "A", B1: "=DATE(2025,1,1)", C1: "1", D1: "4",
@@ -3634,7 +3622,6 @@ describe("Chart labels truncation", () => {
       A5: "E", B5: "=DATE(2025,1,5)", C5: "36", D5: "51",
     });
     setFormat(model, "B1:B5", "m/d/yyyy hh:mm:ss a");
-    // Line chart with date labels
     createChart(
       model,
       {
@@ -3660,7 +3647,6 @@ describe("Chart labels truncation", () => {
     expect(scales.xMovingAverage!["offset"]).toEqual(false);
     expect(scales.xMovingAverage!["type"]).toEqual("category");
 
-    // Line chart with numerical labels
     updateChart(model, "1", {
       labelRange: "C1:C5",
     });
@@ -3671,7 +3657,6 @@ describe("Chart labels truncation", () => {
     expect(scales.xMovingAverage!["offset"]).toEqual(false);
     expect(scales.xMovingAverage!["type"]).toEqual("category");
 
-    // Line chart with categorical labels
     updateChart(model, "1", {
       labelRange: "A1:A5",
     });
@@ -3682,7 +3667,6 @@ describe("Chart labels truncation", () => {
     expect(scales.xMovingAverage!["offset"]).toEqual(false);
     expect(scales.xMovingAverage!["type"]).toEqual("category");
 
-    // Bar chart with date labels
     updateChart(model, "1", {
       type: "bar",
       labelRange: "B1:B5",
@@ -3694,7 +3678,6 @@ describe("Chart labels truncation", () => {
     expect(scales.xMovingAverage!["display"]).toEqual(false);
     expect(scales.xMovingAverage!["offset"]).toEqual(true);
 
-    // Bar chart with numerical labels
     updateChart(model, "1", {
       labelRange: "C1:C5",
     });
@@ -3704,7 +3687,6 @@ describe("Chart labels truncation", () => {
     expect(scales.xMovingAverage!["display"]).toEqual(false);
     expect(scales.xMovingAverage!["offset"]).toEqual(true);
 
-    // Bar chart with categorical labels
     updateChart(model, "1", {
       labelRange: "A1:A5",
     });
@@ -3795,7 +3777,6 @@ test("logarithmic trending line", () => {
     return Math.round(value * 10000) / 10000;
   }
   const runtime = model.getters.getChartRuntime("1") as LineChartRuntime;
-  // We round up to 4 decimals to avoid floating point errors
   expect(
     // @ts-ignore
     runtime.chartJsConfig.data.datasets[1].data.map((item) => roundToFourDecimals(item.x))
@@ -3833,7 +3814,6 @@ test("logarithmic trending line with negative values", () => {
     return Math.round(value * 10000) / 10000;
   }
   const runtime = model.getters.getChartRuntime("1") as LineChartRuntime;
-  // We round up to 4 decimals to avoid floating point errors
   expect(
     // @ts-ignore
     runtime.chartJsConfig.data.datasets[1].data.map((item) => roundToFourDecimals(item.x))
@@ -3871,7 +3851,6 @@ test("logarithmic trending line with values between 0 and 1", () => {
     return Math.round(value * 10000) / 10000;
   }
   const runtime = model.getters.getChartRuntime("1") as LineChartRuntime;
-  // We round up to 4 decimals to avoid floating point errors
   expect(
     // @ts-ignore
     runtime.chartJsConfig.data.datasets[1].data.map((item) => roundToFourDecimals(item.x))

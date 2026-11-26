@@ -42,7 +42,6 @@ describe("remove duplicates", () => {
     };
     const model = createModelFromGrid(grid);
     setSelection(model, ["A2:B4"]);
-    // provide column B to analyze
     model.dispatch("REMOVE_DUPLICATES", { columns: [1], hasHeader: false });
     expect(getRangeValuesAsMatrix(model, "A2:B4")).toEqual([
       [1, "la"],
@@ -60,7 +59,6 @@ describe("remove duplicates", () => {
     };
     const model = createModelFromGrid(grid);
     setSelection(model, ["A2:B4"]);
-    // provide column A to analyze
     model.dispatch("REMOVE_DUPLICATES", { columns: [0], hasHeader: false });
     expect(getRangeValuesAsMatrix(model, "B2:B4")).toEqual([["B2"], [null], [null]]);
   });
@@ -218,7 +216,6 @@ describe("allow dispatch", () => {
     const model = createModelFromGrid(grid);
     setSelection(model, ["A1:B2"]);
     expect(
-      // provide column B and D to analyze
       model.dispatch("REMOVE_DUPLICATES", { columns: [1, 3], hasHeader: false })
     ).toBeCancelledBecause(CommandResult.ColumnsNotIncludedInZone);
   });

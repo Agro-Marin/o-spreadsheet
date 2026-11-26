@@ -107,33 +107,28 @@ describe("remove duplicates", () => {
     const checkBoxA = checkBoxes[1];
     const checkBoxB = checkBoxes[2];
 
-    // at the beginning --> expect all checkbox to be selected
     expect((checkBoxAll as HTMLInputElement).checked).toBe(true);
     expect((checkBoxA as HTMLInputElement).checked).toBe(true);
     expect((checkBoxB as HTMLInputElement).checked).toBe(true);
 
-    // unselect "select all" --> all checkbox should be unselected
     await click(checkBoxAll);
     await nextTick();
     expect((checkBoxAll as HTMLInputElement).checked).toBe(false);
     expect((checkBoxA as HTMLInputElement).checked).toBe(false);
     expect((checkBoxB as HTMLInputElement).checked).toBe(false);
 
-    // select A --> only A should be selected
     await click(checkBoxA);
     await nextTick();
     expect((checkBoxAll as HTMLInputElement).checked).toBe(false);
     expect((checkBoxA as HTMLInputElement).checked).toBe(true);
     expect((checkBoxB as HTMLInputElement).checked).toBe(false);
 
-    // select B --> "select all" become selected because all checkbox are selected
     await click(checkBoxB);
     await nextTick();
     expect((checkBoxAll as HTMLInputElement).checked).toBe(true);
     expect((checkBoxA as HTMLInputElement).checked).toBe(true);
     expect((checkBoxB as HTMLInputElement).checked).toBe(true);
 
-    // unselect A --> "select all" become unselected, still B selected
     await click(checkBoxA);
     await nextTick();
     expect((checkBoxAll as HTMLInputElement).checked).toBe(false);
@@ -151,14 +146,12 @@ describe("remove duplicates", () => {
     const checkBoxA = checkBoxes[1];
     const checkBoxB = checkBoxes[2];
 
-    // unselect B
     await click(checkBoxB);
     await nextTick();
     expect((checkBoxAll as HTMLInputElement).checked).toBe(false);
     expect((checkBoxA as HTMLInputElement).checked).toBe(true);
     expect((checkBoxB as HTMLInputElement).checked).toBe(false);
 
-    // extend selection to C --> keep the state of the checkboxes A and B
     setSelection(model, ["A1:C2"]);
     await nextTick();
     expect((checkBoxAll as HTMLInputElement).checked).toBe(false);
@@ -217,7 +210,7 @@ describe("remove duplicates", () => {
     let errors = fixture.querySelectorAll(selectors.sidePanelError);
     expect(errors.length).toBe(0);
 
-    const checkBoxSelectAll = fixture.querySelectorAll(selectors.checkBoxColumnsInput)[0]; // checkBox[0] correspond to " Select all "
+    const checkBoxSelectAll = fixture.querySelectorAll(selectors.checkBoxColumnsInput)[0];
     await click(checkBoxSelectAll);
 
     errors = fixture.querySelectorAll(selectors.sidePanelError);

@@ -129,8 +129,8 @@ describe("Funnel chart", () => {
       aggregated: true,
     });
     expect(getFunnelRuntime(chartId).chartJsConfig.data.datasets[0].data).toEqual([
-      [-70, 70], // 10 + 60
-      [-30, 30], // -20 + 50
+      [-70, 70],
+      [-30, 30],
     ]);
   });
 

@@ -23,9 +23,6 @@ export const colors = [
   "#001f3f",
 ];
 
-/*
- * transform a color number (R * 256^2 + G * 256 + B) into classic hex (+alpha) value
- * */
 export function colorNumberToHex(color: number, alpha: number = 1): Color {
   const alphaHex =
     alpha !== 1
@@ -43,26 +40,6 @@ export function colorToNumber(color: Color | number): number {
   return Number.parseInt(toHex(color).slice(1, 7), 16);
 }
 
-/**
- * Converts any CSS color value to a standardized hex6 value.
- * Accepts: hex3, hex6, hex8, rgb[1] and rgba[1].
- *
- * [1] under the form rgb(r, g, b, a?) or rgba(r, g, b, a?)
- * with r,g,b ∈ [0, 255] and a ∈ [0, 1]
- *
- * toHex("#ABC")
- * >> "#AABBCC"
- *
- * toHex("#AAAFFF")
- * >> "#AAAFFF"
- *
- * toHex("rgb(30, 80, 16)")
- * >> "#1E5010"
- *
- *  * toHex("rgb(30, 80, 16, 0.5)")
- * >> "#1E501080"
- *
- */
 export function toHex(color: Color): Color {
   let hexColor = color;
   if (color.startsWith("rgb")) {
@@ -109,11 +86,6 @@ export function rgba(r: number, g: number, b: number, a: number = 1): RGBA {
   return { a, b, g, r };
 }
 
-/**
- * The relative brightness of a point in the colorspace, normalized to 0 for
- * darkest black and 1 for lightest white.
- * https://www.w3.org/TR/WCAG20/#relativeluminancedef
- */
 export function relativeLuminance(color: Color): number {
   let { r, g, b } = colorToRGBA(color);
   r /= 255;
@@ -126,17 +98,6 @@ export function relativeLuminance(color: Color): number {
   return 0.2126 * R + 0.7152 * G + 0.0722 * B;
 }
 
-/**
- * Convert a CSS rgb color string to a standardized hex6 color value.
- *
- * rgbaStringToHex("rgb(30, 80, 16)")
- * >> "#1E5010"
- *
- * rgbaStringToHex("rgba(30, 80, 16, 0.5)")
- * >> "#1E501080"
- *
- * DOES NOT SUPPORT NON INTEGER RGB VALUES
- */
 function rgbaStringToHex(color: Color): Color {
   const stringVals = color.replace(RBA_REGEX, "").split(",");
   let alphaHex: number = 255;
@@ -156,11 +117,6 @@ function rgbaStringToHex(color: Color): Color {
   return "#" + concat(vals.map((value) => value.toString(16).padStart(2, "0"))).toUpperCase();
 }
 
-/**
- * RGBA to HEX representation (#RRGGBBAA).
- *
- * https://css-tricks.com/converting-color-spaces-in-javascript/
- */
 export function rgbaToHex(rgba: RGBA): Color {
   let r = rgba.r.toString(16);
   let g = rgba.g.toString(16);
@@ -186,9 +142,6 @@ export function rgbaToHex(rgba: RGBA): Color {
   return ("#" + r + g + b + a).toUpperCase();
 }
 
-/**
- * Color string to RGBA representation
- */
 export function colorToRGBA(color: Color): RGBA {
   color = toHex(color);
   let r: number;
@@ -214,14 +167,8 @@ export function colorToRGBA(color: Color): RGBA {
   return { a, r, g, b };
 }
 
-/**
- * HSLA to RGBA.
- *
- * https://css-tricks.com/converting-color-spaces-in-javascript/
- */
 export function hslaToRGBA(hsla: HSLA): RGBA {
   hsla = { ...hsla };
-  // Must be fractions of 1
   hsla.s /= 100;
   hsla.l /= 100;
 
@@ -264,18 +211,11 @@ export function hslaToRGBA(hsla: HSLA): RGBA {
   return { a: hsla.a, r, g, b };
 }
 
-/**
- * HSLA to RGBA.
- *
- * https://css-tricks.com/converting-color-spaces-in-javascript/
- */
 export function rgbaToHSLA(rgba: RGBA): HSLA {
-  // Make r, g, and b fractions of 1
   const r = rgba.r / 255;
   const g = rgba.g / 255;
   const b = rgba.b / 255;
 
-  // Find greatest and smallest channel values
   const cMin = Math.min(r, g, b);
   const cMax = Math.max(r, g, b);
   const delta = cMax - cMin;
@@ -283,37 +223,29 @@ export function rgbaToHSLA(rgba: RGBA): HSLA {
   let s = 0;
   let l = 0;
 
-  // Calculate hue
-  // No difference
   if (delta === 0) {
     h = 0;
   }
-  // Red is max
   else if (cMax === r) {
     h = ((g - b) / delta) % 6;
   }
-  // Green is max
   else if (cMax === g) {
     h = (b - r) / delta + 2;
   }
-  // Blue is max
   else {
     h = (r - g) / delta + 4;
   }
 
   h = Math.round(h * 60);
 
-  // Make negative hues positive behind 360°
   if (h < 0) {
     h += 360;
   }
 
   l = (cMax + cMin) / 2;
 
-  // Calculate saturation
   s = delta === 0 ? 0 : delta / (1 - Math.abs(2 * l - 1));
 
-  // Multiply l and s by 100
   s = +(s * 100).toFixed(1);
   l = +(l * 100).toFixed(1);
 
@@ -328,9 +260,6 @@ export function hexToHSLA(hex: Color): HSLA {
   return rgbaToHSLA(colorToRGBA(hex));
 }
 
-/**
- * Blend color2 on top of color1, with alpha blending.
- */
 export function blendColors(color1: Color, color2: Color): Color {
   const rgba2 = colorToRGBA(color2);
   const rgba1 = colorToRGBA(color1);
@@ -348,16 +277,6 @@ function colorOrNumberToRGBA(color: Color | number): RGBA {
   return colorToRGBA(color);
 }
 
-/**
- * Will compare two color strings
- * A tolerance can be provided to account for small differences that could
- * be introduced by non-bijective transformations between color spaces.
- *
- * E.g. HSV <-> RGB is not a bijection
- *
- * Note that the tolerance is applied on the euclidean distance between
- * the two **normalized** color values.
- */
 export function isSameColor(color1: Color, color2: Color, tolerance: number = 0): boolean {
   if (!(isColorValid(color1) && isColorValid(color2))) {
     return false;
@@ -366,7 +285,6 @@ export function isSameColor(color1: Color, color2: Color, tolerance: number = 0)
   const rgb1 = colorToRGBA(color1);
   const rgb2 = colorToRGBA(color2);
 
-  // alpha cannot differ as it is not impacted by transformations
   if (rgb1.a !== rgb2.a) {
     return false;
   }
@@ -395,7 +313,6 @@ export function darkenColor(color: Color, percentage: number): Color {
   if (percentage === 1) {
     return "#000";
   }
-  // increase saturation to compensate and make it more vivid
   hsla.s = Math.min(100, percentage * hsla.s + hsla.s);
   hsla.l = hsla.l - percentage * hsla.l;
   return hslaToHex(hsla);
@@ -408,163 +325,162 @@ export function chipTextColor(chipBackgroundColor: Color): Color {
 }
 
 const COLORS_SM = [
-  "#4EA7F2", // Blue
-  "#EA6175", // Red
-  "#43C5B1", // Teal
-  "#F4A261", // Orange
-  "#8481DD", // Purple
-  "#FFD86D", // Yellow
+  "#4EA7F2",
+  "#EA6175",
+  "#43C5B1",
+  "#F4A261",
+  "#8481DD",
+  "#FFD86D",
 ];
 const COLORS_MD = [
-  "#4EA7F2", // Blue #1
-  "#3188E6", // Blue #2
-  "#43C5B1", // Teal #1
-  "#00A78D", // Teal #2
-  "#EA6175", // Red #1
-  "#CE4257", // Red #2
-  "#F4A261", // Orange #1
-  "#F48935", // Orange #2
-  "#8481DD", // Purple #1
-  "#5752D1", // Purple #2
-  "#FFD86D", // Yellow #1
-  "#FFBC2C", // Yellow #2
+  "#4EA7F2",
+  "#3188E6",
+  "#43C5B1",
+  "#00A78D",
+  "#EA6175",
+  "#CE4257",
+  "#F4A261",
+  "#F48935",
+  "#8481DD",
+  "#5752D1",
+  "#FFD86D",
+  "#FFBC2C",
 ];
 const COLORS_LG = [
-  "#4EA7F2", // Blue #1
-  "#3188E6", // Blue #2
-  "#056BD9", // Blue #3
-  "#A76DBC", // Violet #1
-  "#7F4295", // Violet #2
-  "#6D2387", // Violet #3
-  "#EA6175", // Red #1
-  "#CE4257", // Red #2
-  "#982738", // Red #3
-  "#43C5B1", // Teal #1
-  "#00A78D", // Teal #2
-  "#0E8270", // Teal #3
-  "#F4A261", // Orange #1
-  "#F48935", // Orange #2
-  "#BE5D10", // Orange #3
-  "#8481DD", // Purple #1
-  "#5752D1", // Purple #2
-  "#3A3580", // Purple #3
-  "#A4A8B6", // Gray #1
-  "#7E8290", // Gray #2
-  "#545B70", // Gray #3
-  "#FFD86D", // Yellow #1
-  "#FFBC2C", // Yellow #2
-  "#C08A16", // Yellow #3
+  "#4EA7F2",
+  "#3188E6",
+  "#056BD9",
+  "#A76DBC",
+  "#7F4295",
+  "#6D2387",
+  "#EA6175",
+  "#CE4257",
+  "#982738",
+  "#43C5B1",
+  "#00A78D",
+  "#0E8270",
+  "#F4A261",
+  "#F48935",
+  "#BE5D10",
+  "#8481DD",
+  "#5752D1",
+  "#3A3580",
+  "#A4A8B6",
+  "#7E8290",
+  "#545B70",
+  "#FFD86D",
+  "#FFBC2C",
+  "#C08A16",
 ];
 const COLORS_XL = [
-  "#4EA7F2", // Blue #1
-  "#3188E6", // Blue #2
-  "#056BD9", // Blue #3
-  "#155193", // Blue #4
-  "#A76DBC", // Violet #1
-  "#7F4295", // Violet #2
-  "#6D2387", // Violet #3
-  "#4F1565", // Violet #4
-  "#EA6175", // Red #1
-  "#CE4257", // Red #2
-  "#982738", // Red #3
-  "#791B29", // Red #4
-  "#43C5B1", // Teal #1
-  "#00A78D", // Teal #2
-  "#0E8270", // Teal #3
-  "#105F53", // Teal #4
-  "#F4A261", // Orange #1
-  "#F48935", // Orange #2
-  "#BE5D10", // Orange #3
-  "#7D380D", // Orange #4
-  "#8481DD", // Purple #1
-  "#5752D1", // Purple #2
-  "#3A3580", // Purple #3
-  "#26235F", // Purple #4
-  "#A4A8B6", // Grey #1
-  "#7E8290", // Grey #2
-  "#545B70", // Grey #3
-  "#3F4250", // Grey #4
-  "#FFD86D", // Yellow #1
-  "#FFBC2C", // Yellow #2
-  "#C08A16", // Yellow #3
-  "#936A12", // Yellow #4
+  "#4EA7F2",
+  "#3188E6",
+  "#056BD9",
+  "#155193",
+  "#A76DBC",
+  "#7F4295",
+  "#6D2387",
+  "#4F1565",
+  "#EA6175",
+  "#CE4257",
+  "#982738",
+  "#791B29",
+  "#43C5B1",
+  "#00A78D",
+  "#0E8270",
+  "#105F53",
+  "#F4A261",
+  "#F48935",
+  "#BE5D10",
+  "#7D380D",
+  "#8481DD",
+  "#5752D1",
+  "#3A3580",
+  "#26235F",
+  "#A4A8B6",
+  "#7E8290",
+  "#545B70",
+  "#3F4250",
+  "#FFD86D",
+  "#FFBC2C",
+  "#C08A16",
+  "#936A12",
 ];
 
-// Same as above but with alternating colors
 
 const ALTERNATING_COLORS_MD = [
-  "#4EA7F2", // Blue    #1
-  "#43C5B1", // Teal    #1
-  "#EA6175", // Red     #1
-  "#F4A261", // Orange  #1
-  "#8481DD", // Purple  #1
-  "#FFD86D", // Yellow  #1
-  "#3188E6", // Blue    #2
-  "#00A78D", // Teal    #2
-  "#CE4257", // Red     #2
-  "#F48935", // Orange  #2
-  "#5752D1", // Purple  #2
-  "#FFBC2C", // Yellow  #2
+  "#4EA7F2",
+  "#43C5B1",
+  "#EA6175",
+  "#F4A261",
+  "#8481DD",
+  "#FFD86D",
+  "#3188E6",
+  "#00A78D",
+  "#CE4257",
+  "#F48935",
+  "#5752D1",
+  "#FFBC2C",
 ];
 const ALTERNATING_COLORS_LG = [
-  "#4EA7F2", // Blue    #1
-  "#A76DBC", // Violet  #1
-  "#EA6175", // Red     #1
-  "#43C5B1", // Teal    #1
-  "#F4A261", // Orange  #1
-  "#8481DD", // Purple  #1
-  "#A4A8B6", // Gray    #1
-  "#FFD86D", // Yellow  #1
-  "#3188E6", // Blue    #2
-  "#7F4295", // Violet  #2
-  "#CE4257", // Red     #2
-  "#00A78D", // Teal    #2
-  "#F48935", // Orange  #2
-  "#5752D1", // Purple  #2
-  "#7E8290", // Gray    #2
-  "#FFBC2C", // Yellow  #2
-  "#056BD9", // Blue    #3
-  "#6D2387", // Violet  #3
-  "#982738", // Red     #3
-  "#0E8270", // Teal    #3
-  "#BE5D10", // Orange  #3
-  "#3A3580", // Purple  #3
-  "#545B70", // Gray    #3
-  "#C08A16", // Yellow  #3
+  "#4EA7F2",
+  "#A76DBC",
+  "#EA6175",
+  "#43C5B1",
+  "#F4A261",
+  "#8481DD",
+  "#A4A8B6",
+  "#FFD86D",
+  "#3188E6",
+  "#7F4295",
+  "#CE4257",
+  "#00A78D",
+  "#F48935",
+  "#5752D1",
+  "#7E8290",
+  "#FFBC2C",
+  "#056BD9",
+  "#6D2387",
+  "#982738",
+  "#0E8270",
+  "#BE5D10",
+  "#3A3580",
+  "#545B70",
+  "#C08A16",
 ];
 const ALTERNATING_COLORS_XL = [
-  "#4EA7F2", // Blue    #1
-  "#A76DBC", // Violet  #1
-  "#EA6175", // Red     #1
-  "#43C5B1", // Teal    #1
-  "#F4A261", // Orange  #1
-  "#8481DD", // Purple  #1
-  "#A4A8B6", // Grey    #1
-  "#FFD86D", // Yellow  #1
-  "#3188E6", // Blue    #2
-  "#7F4295", // Violet  #2
-  "#CE4257", // Red     #2
-  "#00A78D", // Teal    #2
-  "#F48935", // Orange  #2
-  "#5752D1", // Purple  #2
-  "#7E8290", // Grey    #2
-  "#FFBC2C", // Yellow  #2
-  "#056BD9", // Blue    #3
-  "#6D2387", // Violet  #3
-  "#982738", // Red     #3
-  "#0E8270", // Teal    #3
-  "#BE5D10", // Orange  #3
-  "#3A3580", // Purple  #3
-  "#545B70", // Grey    #3
-  "#C08A16", // Yellow  #3
-  "#155193", // Blue    #4
-  "#4F1565", // Violet  #4
-  "#791B29", // Red     #4
-  "#105F53", // Teal    #4
-  "#7D380D", // Orange  #4
-  "#26235F", // Purple  #4
-  "#3F4250", // Grey    #4
-  "#936A12", // Yellow  #4
+  "#4EA7F2",
+  "#A76DBC",
+  "#EA6175",
+  "#43C5B1",
+  "#F4A261",
+  "#8481DD",
+  "#A4A8B6",
+  "#FFD86D",
+  "#3188E6",
+  "#7F4295",
+  "#CE4257",
+  "#00A78D",
+  "#F48935",
+  "#5752D1",
+  "#7E8290",
+  "#FFBC2C",
+  "#056BD9",
+  "#6D2387",
+  "#982738",
+  "#0E8270",
+  "#BE5D10",
+  "#3A3580",
+  "#545B70",
+  "#C08A16",
+  "#155193",
+  "#4F1565",
+  "#791B29",
+  "#105F53",
+  "#7D380D",
+  "#26235F",
+  "#3F4250",
+  "#936A12",
 ];
 
 export function getNthColor(index: number, palette: Color[]): Color {
@@ -645,10 +561,6 @@ type ColorScaleThreshold = {
   maxColorAlpha: number;
 };
 
-/**
- * Returns a function that maps a value to a color using a color scale defined by the given
- * color/threshold values pairs.
- */
 export function getColorScale(
   colorScalePoints: { value: number; color: number | Color }[]
 ): (value: number) => Color {

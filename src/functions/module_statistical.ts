@@ -109,7 +109,6 @@ function filterAndFlatData(dataY: Arg, dataX: Arg): { flatDataY: number[]; flatD
   return { flatDataX, flatDataY };
 }
 
-// Note: dataY and dataX may not have the same dimension
 function covariance(dataY: Arg, dataX: Arg, isSample: boolean): number {
   const { flatDataX, flatDataY } = filterAndFlatData(dataY, dataX);
   const count = flatDataY.length;
@@ -195,7 +194,6 @@ function centile(
   assert(count !== 0, noValidInputErrorMessage);
 
   if (!isInclusive) {
-    // 2nd argument must be between 1/(n+1) and n/(n+1) with n the number of data
     assert(
       1 / (count + 1) <= _percent && _percent <= count / (count + 1),
       _t("Function [[FUNCTION_NAME]] parameter 2 value is out of range.")
@@ -205,9 +203,6 @@ function centile(
   return percentile(sortedArray, _percent, isInclusive);
 }
 
-// -----------------------------------------------------------------------------
-// AVEDEV
-// -----------------------------------------------------------------------------
 export const AVEDEV = {
   description: _t("Average magnitude of deviations from mean."),
   args: [
@@ -239,9 +234,6 @@ export const AVEDEV = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// AVERAGE
-// -----------------------------------------------------------------------------
 export const AVERAGE = {
   description: _t("Numerical average value in a dataset, ignoring text."),
   args: [
@@ -263,9 +255,6 @@ export const AVERAGE = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// AVERAGE.WEIGHTED
-// -----------------------------------------------------------------------------
 const rangeError = _t("[[FUNCTION_NAME]] has mismatched range sizes.");
 const negativeWeightError = _t(
   "[[FUNCTION_NAME]] expects the weight to be positive or equal to 0."
@@ -334,9 +323,6 @@ export const AVERAGE_WEIGHTED = {
   },
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// AVERAGEA
-// -----------------------------------------------------------------------------
 export const AVERAGEA = {
   description: _t("Numerical average value in a dataset."),
   args: [
@@ -373,9 +359,6 @@ export const AVERAGEA = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// AVERAGEIF
-// -----------------------------------------------------------------------------
 export const AVERAGEIF = {
   description: _t("Average of values depending on criteria."),
   args: [
@@ -418,9 +401,6 @@ export const AVERAGEIF = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// AVERAGEIFS
-// -----------------------------------------------------------------------------
 export const AVERAGEIFS = {
   description: _t("Average of values depending on multiple criteria."),
   args: [
@@ -458,9 +438,6 @@ export const AVERAGEIFS = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// COUNT
-// -----------------------------------------------------------------------------
 export const COUNT = {
   description: _t("The number of numeric values in dataset."),
   args: [
@@ -479,9 +456,6 @@ export const COUNT = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// COUNTA
-// -----------------------------------------------------------------------------
 export const COUNTA = {
   description: _t("The number of values in a dataset."),
   args: [
@@ -497,12 +471,7 @@ export const COUNTA = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// COVAR
-// -----------------------------------------------------------------------------
 
-// Note: Unlike the VAR function which corresponds to the variance over a sample (VAR.S),
-// the COVAR function corresponds to the covariance over an entire population (COVAR.P)
 export const COVAR = {
   description: _t("The covariance of a dataset."),
   args: [
@@ -518,9 +487,6 @@ export const COVAR = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// COVARIANCE.P
-// -----------------------------------------------------------------------------
 export const COVARIANCE_P = {
   description: _t("The covariance of a dataset."),
   args: [
@@ -536,9 +502,6 @@ export const COVARIANCE_P = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// COVARIANCE.S
-// -----------------------------------------------------------------------------
 export const COVARIANCE_S = {
   description: _t("The sample covariance of a dataset."),
   args: [
@@ -554,9 +517,6 @@ export const COVARIANCE_S = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// FORECAST
-// -----------------------------------------------------------------------------
 export const FORECAST: AddFunctionDescription = {
   description: _t(
     "Calculates the expected y-value for a specified x based on a linear regression of a dataset."
@@ -592,9 +552,6 @@ export const FORECAST: AddFunctionDescription = {
   isExported: true,
 };
 
-// -----------------------------------------------------------------------------
-// GROWTH
-// -----------------------------------------------------------------------------
 export const GROWTH: AddFunctionDescription = {
   description: _t("Fits points to exponential growth trend."),
   args: [
@@ -640,9 +597,6 @@ export const GROWTH: AddFunctionDescription = {
   },
 };
 
-// -----------------------------------------------------------------------------
-// INTERCEPT
-// -----------------------------------------------------------------------------
 export const INTERCEPT: AddFunctionDescription = {
   description: _t("Compute the intercept of the linear regression."),
   args: [
@@ -666,9 +620,6 @@ export const INTERCEPT: AddFunctionDescription = {
   isExported: true,
 };
 
-// -----------------------------------------------------------------------------
-// LARGE
-// -----------------------------------------------------------------------------
 export const LARGE = {
   description: _t("Nth largest element from a data set."),
   args: [
@@ -712,9 +663,6 @@ export const LARGE = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// LINEST
-// -----------------------------------------------------------------------------
 export const LINEST: AddFunctionDescription = {
   description: _t(
     "Given partial data about a linear trend, calculates various parameters about the ideal linear trend using the least-squares method."
@@ -760,9 +708,6 @@ export const LINEST: AddFunctionDescription = {
   isExported: true,
 };
 
-// -----------------------------------------------------------------------------
-// LOGEST
-// -----------------------------------------------------------------------------
 export const LOGEST: AddFunctionDescription = {
   description: _t(
     "Given partial data about an exponential growth curve, calculates various parameters about the best fit ideal exponential growth curve."
@@ -812,9 +757,6 @@ export const LOGEST: AddFunctionDescription = {
   isExported: true,
 };
 
-// -----------------------------------------------------------------------------
-// MATTHEWS
-// -----------------------------------------------------------------------------
 export const MATTHEWS: AddFunctionDescription = {
   description: _t("Compute the Matthews correlation coefficient of a dataset."),
   args: [
@@ -859,9 +801,6 @@ export const MATTHEWS: AddFunctionDescription = {
   isExported: false,
 };
 
-// -----------------------------------------------------------------------------
-// MAX
-// -----------------------------------------------------------------------------
 export const MAX = {
   description: _t("Maximum value in a numeric dataset."),
   args: [
@@ -880,9 +819,6 @@ export const MAX = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// MAXA
-// -----------------------------------------------------------------------------
 export const MAXA = {
   description: _t("Maximum numeric value in a dataset."),
   args: [
@@ -909,9 +845,6 @@ export const MAXA = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// MAXIFS
-// -----------------------------------------------------------------------------
 export const MAXIFS = {
   description: _t("Returns the maximum value in a range of cells, filtered by a set of criteria."),
   args: [
@@ -948,9 +881,6 @@ export const MAXIFS = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// MEDIAN
-// -----------------------------------------------------------------------------
 export const MEDIAN = {
   description: _t("Median value in a numeric dataset."),
   args: [
@@ -980,9 +910,6 @@ export const MEDIAN = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// MIN
-// -----------------------------------------------------------------------------
 export const MIN = {
   description: _t("Minimum value in a numeric dataset."),
   args: [
@@ -1001,9 +928,6 @@ export const MIN = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// MINA
-// -----------------------------------------------------------------------------
 export const MINA = {
   description: _t("Minimum numeric value in a dataset."),
   args: [
@@ -1030,9 +954,6 @@ export const MINA = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// MINIFS
-// -----------------------------------------------------------------------------
 export const MINIFS = {
   description: _t("Returns the minimum value in a range of cells, filtered by a set of criteria."),
   args: [
@@ -1069,9 +990,6 @@ export const MINIFS = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// PEARSON
-// -----------------------------------------------------------------------------
 function pearson(dataY: Matrix<FunctionResultObject>, dataX: Matrix<FunctionResultObject>) {
   const { flatDataX, flatDataY } = filterAndFlatData(dataY, dataX);
   if (flatDataX.length === 0 || flatDataY.length === 0) {
@@ -1121,13 +1039,8 @@ export const PEARSON: AddFunctionDescription = {
   isExported: true,
 };
 
-// CORREL
-// In GSheet, CORREL is just an alias to PEARSON
 export const CORREL: AddFunctionDescription = PEARSON;
 
-// -----------------------------------------------------------------------------
-// PERCENTILE
-// -----------------------------------------------------------------------------
 export const PERCENTILE = {
   description: _t("Value at a given percentile of a dataset."),
   args: [
@@ -1143,9 +1056,6 @@ export const PERCENTILE = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// PERCENTILE.EXC
-// -----------------------------------------------------------------------------
 export const PERCENTILE_EXC = {
   description: _t("Value at a given percentile of a dataset exclusive of 0 and 1."),
   args: [
@@ -1166,9 +1076,6 @@ export const PERCENTILE_EXC = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// PERCENTILE.INC
-// -----------------------------------------------------------------------------
 export const PERCENTILE_INC = {
   description: _t("Value at a given percentile of a dataset."),
   args: [
@@ -1187,9 +1094,6 @@ export const PERCENTILE_INC = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// POLYFIT
-// -----------------------------------------------------------------------------
 export const POLYFIT_COEFFS: AddFunctionDescription = {
   description: _t("Compute the coefficients of polynomial regression of the dataset."),
   args: [
@@ -1232,9 +1136,6 @@ export const POLYFIT_COEFFS: AddFunctionDescription = {
   isExported: false,
 };
 
-// -----------------------------------------------------------------------------
-// POLYFIT.FORECAST
-// -----------------------------------------------------------------------------
 export const POLYFIT_FORECAST: AddFunctionDescription = {
   description: _t("Predict value by computing a polynomial regression of the dataset."),
   args: [
@@ -1278,9 +1179,6 @@ export const POLYFIT_FORECAST: AddFunctionDescription = {
   isExported: false,
 };
 
-// -----------------------------------------------------------------------------
-// QUARTILE
-// -----------------------------------------------------------------------------
 export const QUARTILE = {
   description: _t("Value nearest to a specific quartile of a dataset."),
   args: [
@@ -1293,9 +1191,6 @@ export const QUARTILE = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// QUARTILE.EXC
-// -----------------------------------------------------------------------------
 export const QUARTILE_EXC = {
   description: _t("Value nearest to a specific quartile of a dataset exclusive of 0 and 4."),
   args: [
@@ -1317,9 +1212,6 @@ export const QUARTILE_EXC = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// QUARTILE.INC
-// -----------------------------------------------------------------------------
 export const QUARTILE_INC = {
   description: _t("Value nearest to a specific quartile of a dataset."),
   args: [
@@ -1336,8 +1228,6 @@ export const QUARTILE_INC = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// RANK
-// -----------------------------------------------------------------------------
 export const RANK: AddFunctionDescription = {
   description: _t("Returns the rank of a specified value in a dataset."),
   args: [
@@ -1382,9 +1272,6 @@ export const RANK: AddFunctionDescription = {
   isExported: true,
 };
 
-// -----------------------------------------------------------------------------
-// RSQ
-// -----------------------------------------------------------------------------
 export const RSQ: AddFunctionDescription = {
   description: _t(
     "Compute the square of r, the Pearson product-moment correlation coefficient of a dataset."
@@ -1412,9 +1299,6 @@ export const RSQ: AddFunctionDescription = {
   isExported: true,
 };
 
-// -----------------------------------------------------------------------------
-// SLOPE
-// -----------------------------------------------------------------------------
 export const SLOPE: AddFunctionDescription = {
   description: _t("Compute the slope of the linear regression."),
   args: [
@@ -1438,9 +1322,6 @@ export const SLOPE: AddFunctionDescription = {
   isExported: true,
 };
 
-// -----------------------------------------------------------------------------
-// SMALL
-// -----------------------------------------------------------------------------
 export const SMALL = {
   description: _t("Nth smallest element in a data set."),
   args: [
@@ -1484,9 +1365,6 @@ export const SMALL = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// SPEARMAN
-// -----------------------------------------------------------------------------
 export const SPEARMAN: AddFunctionDescription = {
   description: _t("Compute the Spearman rank correlation coefficient of a dataset."),
   args: [
@@ -1523,9 +1401,6 @@ export const SPEARMAN: AddFunctionDescription = {
   isExported: false,
 };
 
-// -----------------------------------------------------------------------------
-// STDEV
-// -----------------------------------------------------------------------------
 export const STDEV = {
   description: _t("Standard deviation."),
   args: [
@@ -1541,9 +1416,6 @@ export const STDEV = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// STDEV.P
-// -----------------------------------------------------------------------------
 export const STDEV_P = {
   description: _t("Standard deviation of entire population."),
   args: [
@@ -1559,9 +1431,6 @@ export const STDEV_P = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// STDEV.S
-// -----------------------------------------------------------------------------
 export const STDEV_S = {
   description: _t("Standard deviation."),
   args: [
@@ -1577,9 +1446,6 @@ export const STDEV_S = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// STDEVA
-// -----------------------------------------------------------------------------
 export const STDEVA = {
   description: _t("Standard deviation of sample (text as 0)."),
   args: [
@@ -1595,9 +1461,6 @@ export const STDEVA = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// STDEVP
-// -----------------------------------------------------------------------------
 export const STDEVP = {
   description: _t("Standard deviation of entire population."),
   args: [
@@ -1613,9 +1476,6 @@ export const STDEVP = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// STDEVPA
-// -----------------------------------------------------------------------------
 export const STDEVPA = {
   description: _t("Standard deviation of entire population (text as 0)."),
   args: [
@@ -1631,9 +1491,6 @@ export const STDEVPA = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// STEYX
-// -----------------------------------------------------------------------------
 export const STEYX: AddFunctionDescription = {
   description: _t(
     "Calculates the standard error of the predicted y-value for each x in the regression of a dataset."
@@ -1659,9 +1516,6 @@ export const STEYX: AddFunctionDescription = {
   isExported: true,
 };
 
-// -----------------------------------------------------------------------------
-// TREND
-// -----------------------------------------------------------------------------
 export const TREND: AddFunctionDescription = {
   description: _t("Fits points to linear trend derived via least-squares."),
   args: [
@@ -1705,9 +1559,6 @@ export const TREND: AddFunctionDescription = {
   },
 };
 
-// -----------------------------------------------------------------------------
-// VAR
-// -----------------------------------------------------------------------------
 export const VAR = {
   description: _t("Variance."),
   args: [
@@ -1723,9 +1574,6 @@ export const VAR = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// VAR.P
-// -----------------------------------------------------------------------------
 export const VAR_P = {
   description: _t("Variance of entire population."),
   args: [
@@ -1741,9 +1589,6 @@ export const VAR_P = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// VAR.S
-// -----------------------------------------------------------------------------
 export const VAR_S = {
   description: _t("Variance."),
   args: [
@@ -1759,9 +1604,6 @@ export const VAR_S = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// VARA
-// -----------------------------------------------------------------------------
 export const VARA = {
   description: _t("Variance of sample (text as 0)."),
   args: [
@@ -1777,9 +1619,6 @@ export const VARA = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// VARP
-// -----------------------------------------------------------------------------
 export const VARP = {
   description: _t("Variance of entire population."),
   args: [
@@ -1795,9 +1634,6 @@ export const VARP = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// VARPA
-// -----------------------------------------------------------------------------
 export const VARPA = {
   description: _t("Variance of entire population (text as 0)."),
   args: [

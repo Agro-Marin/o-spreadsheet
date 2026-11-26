@@ -87,7 +87,6 @@ export class TableComputedStylePlugin extends UIPlugin {
       const style = this.getters.getTableStyle(table.config.styleId);
       const relativeTableStyle = getComputedTableStyle(config, style, numberOfCols, numberOfRows);
 
-      // Return the style with sheet coordinates instead of tables coordinates
       const mapping = this.getTableMapping(sheetId, table);
       const absoluteTableStyle: ComputedTableStyle = { borders: {}, styles: {} };
       for (let col = 0; col < numberOfCols; col++) {
@@ -105,11 +104,6 @@ export class TableComputedStylePlugin extends UIPlugin {
     });
   }
 
-  /**
-   * Get the actual table config that will be used to compute the table style. It is different from
-   * the config of the table because of hidden rows and columns in the sheet. For example remove the
-   * hidden rows from config.numberOfHeaders.
-   */
   private getTableRuntimeConfig(sheetId: UID, table: Table): TableRuntime {
     const tableZone = table.range.zone;
     const config = { ...table.config };
@@ -154,9 +148,6 @@ export class TableComputedStylePlugin extends UIPlugin {
     };
   }
 
-  /**
-   * Get a mapping: relative col/row position in the table <=> col/row in the sheet
-   */
   private getTableMapping(sheetId: UID, table: Table) {
     const colMapping: Record<number, number> = {};
     const rowMapping: Record<number, number> = {};

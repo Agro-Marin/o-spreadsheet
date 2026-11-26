@@ -109,10 +109,6 @@ function _createEvaluatedCell(
     return emptyCell(format);
   }
   if (isTextFormat(format)) {
-    // TO DO:
-    // with the next line, the value of the cell is transformed depending on the format.
-    // This shouldn't happen, by doing this, the formulas handling numbers are not able
-    // to interpret the value as a number.
     return textCell(toString(value), format, formattedValue);
   }
 
@@ -145,7 +141,7 @@ function textCell(
 
 function numberCell(value: number, format: string | undefined, formattedValue: string): NumberCell {
   return {
-    value: value || 0, // necessary to avoid "-0" and NaN values,
+    value: value || 0,
     format,
     formattedValue,
     type: CellValueType.number,
@@ -209,7 +205,6 @@ function errorCell(value: string, message?: string, errorOriginPosition?: CellPo
 
 function addOrigin(cell: EvaluatedCell, origin: CellPosition | undefined): EvaluatedCell {
   if (cell.value === null) {
-    // ignore empty cells to allow sharing the same object instance
     return cell;
   }
   if ("origin" in cell) {

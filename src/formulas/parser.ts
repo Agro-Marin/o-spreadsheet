@@ -37,9 +37,6 @@ export class TokenList {
   }
 }
 
-// -----------------------------------------------------------------------------
-// PARSER
-// -----------------------------------------------------------------------------
 interface ASTBase {
   debug?: boolean;
   tokenStartIndex: number;
@@ -70,7 +67,7 @@ export interface ASTUnaryOperation extends ASTBase {
   type: "UNARY_OPERATION";
   value: any;
   operand: AST;
-  postfix?: boolean; // needed to rebuild string from ast
+  postfix?: boolean;
 }
 
 export interface ASTOperation extends ASTBase {
@@ -123,13 +120,6 @@ export const OP_PRIORITY = {
   "=": 10,
 };
 
-/**
- * Parse the next operand in an arithmetic expression.
- * e.g.
- *  for 1+2*3, the next operand is 1
- *  for (1+2)*3, the next operand is (1+2)
- *  for SUM(1,2)+3, the next operand is SUM(1,2)
- */
 function parseOperand(tokens: TokenList): AST {
   const current = tokens.shift();
   if (!current) {
@@ -257,7 +247,6 @@ function parseFunctionArgs(tokens: TokenList) {
 function parseOneFunctionArg(tokens: TokenList): AST {
   const nextToken = tokens.current;
   if (nextToken?.type === "ARG_SEPARATOR" || nextToken?.type === "RIGHT_PAREN") {
-    // arg is empty: "sum(1,,2)" "sum(,1)" "sum(1,)"
     return {
       type: "EMPTY",
       value: "",
@@ -281,8 +270,6 @@ function parseExpression(tokens: TokenList, parent_priority: number = 0): AST {
     throw new BadExpressionError();
   }
   let left = parseOperand(tokens);
-  // as long as we have operators with higher priority than the parent one,
-  // continue parsing the expression because it is a child sub-expression
   while (
     tokens.current?.type === "OPERATOR" &&
     OP_PRIORITY[tokens.current.value] > parent_priority
@@ -313,9 +300,6 @@ function parseExpression(tokens: TokenList, parent_priority: number = 0): AST {
   return left;
 }
 
-/**
- * Parse an expression (as a string) into an AST.
- */
 export function parse(str: string): AST {
   return parseTokens(rangeTokenize(str));
 }

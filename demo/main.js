@@ -1,5 +1,3 @@
-// Don't remove unused import
-// organize-imports-ignore
 import { demoData, makeLargeDataset } from "./data.js";
 import { makePivotDataset } from "./pivot.js";
 import { currenciesData } from "./currencies.js";
@@ -202,8 +200,6 @@ class Demo extends Component {
           stores.resetStores();
           this.state.key = this.state.key + 1;
 
-          // note : the onchange won't be called if we cancel the dialog w/o selecting a file, so this won't be called.
-          // It's kinda annoying (or not possible?) to fire an event on close, so the hidden input will just stay there
           input.remove();
         });
         input.click();
@@ -299,12 +295,6 @@ class Demo extends Component {
       this.stateUpdateMessages = [];
     }
     this.createModel(data || demoData);
-    // this.createModel(makePivotDataset(10_000));
-    // this.createModel(makeLargeDataset(26, 10_000, ["numbers"]));
-    // this.createModel(makeLargeDataset(26, 10_000, ["formulas"]));
-    // this.createModel(makeLargeDataset(26, 10_000, ["arrayFormulas"]));
-    // this.createModel(makeLargeDataset(26, 10_000, ["vectorizedFormulas"]));
-    // this.createModel({});
   }
 
   createModel(data) {
@@ -346,7 +336,7 @@ class Demo extends Component {
     const text = document.createTextNode(notification.text);
     div.appendChild(text);
     div.style = NOTIFICATION_STYLE;
-    const element = document.querySelector(".o-spreadsheet") || document.body; // if we crash on launch, the spreadsheet is not mounted yet
+    const element = document.querySelector(".o-spreadsheet") || document.body;
     div.onclick = () => {
       element.removeChild(div);
     };
@@ -373,7 +363,7 @@ class Demo extends Component {
   }
 }
 
-Demo.template = xml/* xml */ `
+Demo.template = xml `
   <div t-if="state.displayHeader" class="d-flex flex flex-column justify-content w-100 h-100">
     <div class="p-3 border-bottom">A header</div>
     <div class="flex-fill">
@@ -387,7 +377,6 @@ Demo.template = xml/* xml */ `
 Demo.components = { Spreadsheet };
 Demo.props = {};
 
-// Setup code
 async function setup() {
   const templates = await (await fetch("../build/o_spreadsheet.xml")).text();
   start = Date.now();

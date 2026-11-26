@@ -263,7 +263,7 @@ describe("datasource tests", function () {
     expect(runtime.maxValue).toMatchObject({ value: 130, label: "130" });
     expect(runtime.inflectionValues).toMatchObject([
       { value: 22, label: "22", operator: "<=" },
-      { value: 65, label: "65", operator: "<=" }, // 50% of 130
+      { value: 65, label: "65", operator: "<=" },
     ]);
   });
 
@@ -347,7 +347,7 @@ describe("datasource tests", function () {
       const result = createGaugeChart(model, { dataRange: "A1", sectionRule }, "1");
       expect(result).toBeSuccessfullyDispatched();
       const runtime = model.getters.getChartRuntime("1") as GaugeChartRuntime;
-      expect(runtime.inflectionValues).toHaveLength(1); // only the upper inflection point is valid and kept
+      expect(runtime.inflectionValues).toHaveLength(1);
     });
 
     test("NaN UpperInflectionPoint", async () => {
@@ -373,7 +373,7 @@ describe("datasource tests", function () {
       const result = createGaugeChart(model, { dataRange: "A1", sectionRule }, "1");
       expect(result).toBeSuccessfullyDispatched();
       const runtime = model.getters.getChartRuntime("1") as GaugeChartRuntime;
-      expect(runtime.inflectionValues).toHaveLength(1); // only the lower inflection point is valid and kept
+      expect(runtime.inflectionValues).toHaveLength(1);
     });
 
     test("accepts sectionRule formulas returning a 1x1 matrix", () => {
@@ -431,7 +431,6 @@ describe("datasource tests", function () {
 
     expect(duplicatedFigure).toMatchObject({ ...figure, id: expect.any(String) });
     expect(duplicatedFigure.id).not.toBe(figure?.id);
-    // duplicated chart is not deleted if original sheet is deleted
     deleteSheet(model, firstSheetId);
     expect(model.getters.getSheetIds()).toHaveLength(1);
     expect(model.getters.getFigures(secondSheetId)).toEqual([duplicatedFigure]);

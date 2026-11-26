@@ -5,18 +5,10 @@ interface StoreUpdateEvent {
   type: "store-updated";
 }
 
-/**
- * A type-safe dependency container
- */
 export class DependencyContainer extends EventBus<StoreUpdateEvent> {
   private dependencies: Map<StoreConstructor, any> = new Map();
   private factory = new StoreFactory(this.get.bind(this));
 
-  /**
-   * Injects a store instance in the dependency container.
-   * Useful for injecting an external store that is not created by the container.
-   * Also useful for mocking a store.
-   */
   inject<T extends StoreConstructor>(Store: T, instance: InstanceType<T>): void {
     if (this.dependencies.has(Store) && this.dependencies.get(Store) !== instance) {
       throw new Error(`Store ${Store.name} already has an instance`);
@@ -24,9 +16,6 @@ export class DependencyContainer extends EventBus<StoreUpdateEvent> {
     this.dependencies.set(Store, instance);
   }
 
-  /**
-   * Get an instance of a store.
-   */
   get<T>(Store: StoreConstructor<T>): T {
     if (!this.dependencies.has(Store)) {
       this.dependencies.set(Store, this.instantiate(Store));
@@ -55,10 +44,6 @@ class StoreFactory {
   private pendingBuilds: Set<StoreConstructor<any>> = new Set();
 
   constructor(private get: Get) {}
-  /**
-   * Build a store instance and get all its dependencies
-   * while detecting and preventing circular dependencies
-   */
   build<T>(Store: StoreConstructor<T>, ...args: StoreParams<StoreConstructor<T>>): T {
     if (this.pendingBuilds.has(Store)) {
       throw new Error(

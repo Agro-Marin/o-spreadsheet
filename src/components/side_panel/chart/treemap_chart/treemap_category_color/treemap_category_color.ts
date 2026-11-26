@@ -50,7 +50,7 @@ export class TreeMapCategoryColors extends Component<Props, SpreadsheetChildEnv>
 
   onGroupColorChanged(index: number, color: string) {
     const coloringOptions = deepCopy(this.coloringOptions);
-    coloringOptions.colors[index] = color || undefined; // color picker returns empty string for no color
+    coloringOptions.colors[index] = color || undefined;
     this.props.onColorChanged(coloringOptions);
   }
 

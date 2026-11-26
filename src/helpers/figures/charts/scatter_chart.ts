@@ -229,8 +229,6 @@ export function createScatterChartRuntime(
   const chartData = getLineChartData(definition, chart.dataSets, chart.labelRange, getters);
 
   const config: ChartConfiguration<"line"> = {
-    // use chartJS line chart and disable the lines instead of chartJS scatter chart. This is because the scatter chart
-    // have less options than the line chart (it only works with linear labels)
     type: "line",
     data: {
       labels: chartData.labels,

@@ -18,48 +18,6 @@ interface CollapsiblePivotTableColumn extends PivotTableColumn {
   collapsedHeader?: boolean;
 }
 
-/**
- * Class used to ease the construction of a pivot table.
- * Let's consider the following example, with:
- * - columns groupBy: [sales_team, create_date]
- * - rows groupBy: [continent, city]
- * - measures: [revenues]
- * _____________________________________________________________________________________|   ----|
- * |                |   Sale Team 1             |  Sale Team 2            |             |       |
- * |                |___________________________|_________________________|_____________|       |
- * |                |   May 2020   | June 2020  |  May 2020  | June 2020  |   Total     |       |<---- `cols`
- * |                |______________|____________|____________|____________|_____________|       |   ----|
- * |                |   Revenues   |  Revenues  |  Revenues  |  Revenues  |   Revenues  |       |       |<--- `measureRow`
- * |________________|______________|____________|____________|____________|_____________|   ----|   ----|
- * |Europe          |     25       |     35     |     40     |     30     |     65      |   ----|
- * |    Brussels    |      0       |     15     |     30     |     30     |     30      |       |
- * |    Paris       |     25       |     20     |     10     |     0      |     35      |       |
- * |North America   |     60       |     75     |            |            |     60      |       |<---- `body`
- * |    Washington  |     60       |     75     |            |            |     60      |       |
- * |Total           |     85       |     110    |     40     |     30     |     125     |       |
- * |________________|______________|____________|____________|____________|_____________|   ----|
- *
- * |                |
- * |----------------|
- *         |
- *         |
- *       `rows`
- *
- * `rows` is an array of cells, each cells contains the indent level, the fields used for the group by and the values for theses fields.
- * For example:
- *   `Europe`: { indent: 1, fields: ["continent"], values: ["id_of_Europe"]}
- *   `Brussels`: { indent: 2, fields: ["continent", "city"], values: ["id_of_Europe", "id_of_Brussels"]}
- *   `Total`: { indent: 0, fields: [], values: []}
- *
- * `columns` is an double array, first by row and then by cell. So, in this example, it looks like:
- *   [[row1], [row2], [measureRow]]
- *   Each cell of a column's row contains the width (span) of the cells, the fields used for the group by and the values for theses fields.
- * For example:
- *   `Sale Team 1`: { width: 2, fields: ["sales_team"], values: ["id_of_SaleTeam1"]}
- *   `May 2020` (the one under Sale Team 2): { width: 1, fields: ["sales_team", "create_date"], values: ["id_of_SaleTeam2", "May 2020"]}
- *   `Revenues` (the one under Total): { width: 1, fields: ["measure"], values: ["revenues"]}
- *
- */
 
 export class SpreadsheetPivotTable {
   readonly columns: CollapsiblePivotTableColumn[][];
@@ -87,8 +45,6 @@ export class SpreadsheetPivotTable {
       columns = this.removeCollapsedColumns(columns, measures, collapsedDomains.COL);
     }
     this.columns = columns.map((cols) => {
-      // offset in the pivot table
-      // starts at 1 because the first column is the row title
       let offset = 1;
       return cols.map((col) => {
         col = { ...col, offset };
@@ -150,9 +106,6 @@ export class SpreadsheetPivotTable {
     return collapsedDomains.some((collapsedDomain) => isParentDomain(domain, collapsedDomain));
   }
 
-  /**
-   * Get the number of columns leafs (i.e. the number of the last row of columns)
-   */
   getNumberOfDataColumns() {
     return this.columns.at(-1)?.length || 0;
   }
@@ -183,7 +136,7 @@ export class SpreadsheetPivotTable {
       const numberOfDataRows = this.rows.length;
       const numberOfDataColumns = this.getNumberOfDataColumns();
       let pivotHeight = this.columns.length + numberOfDataRows;
-      let pivotWidth = 1 /*(row headers)*/ + numberOfDataColumns;
+      let pivotWidth = 1  + numberOfDataColumns;
       if (!displayTotals && numberOfDataRows !== 1) {
         pivotHeight -= 1;
       }
@@ -281,7 +234,7 @@ export class SpreadsheetPivotTable {
 
   private getColDomain(col: number) {
     const domain = this.getColHeaderDomain(col, this.columns.length - 1);
-    return domain ? domain.slice(0, -1) : []; // slice: remove measure and value
+    return domain ? domain.slice(0, -1) : [];
   }
 
   private getColMeasure(col: number) {
@@ -324,7 +277,7 @@ export class SpreadsheetPivotTable {
         field: row.fields[rowDepth],
         children: [],
         type: this.fieldsType[fieldName] || "char",
-        width: 0, // not used
+        width: 0,
       };
       treesAtDepth[depth].push(node);
     }

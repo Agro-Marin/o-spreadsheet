@@ -31,12 +31,6 @@ export function useGridDrawing(refName: string, model: Model, canvasSize: () => 
     if (width === 0 || height === 0) {
       return;
     }
-    // Imagine each pixel as a large square. The whole-number coordinates (0, 1, 2…)
-    // are the edges of the squares. If you draw a one-unit-wide line between whole-number
-    // coordinates, it will overlap opposite sides of the pixel square, and the resulting
-    // line will be drawn two pixels wide. To draw a line that is only one pixel wide,
-    // you need to shift the coordinates by 0.5 perpendicular to the line's direction.
-    // http://diveintohtml5.info/canvas.html#pixel-madness
     ctx.translate(-CANVAS_SHIFT, -CANVAS_SHIFT);
     ctx.scale(dpr, dpr);
 

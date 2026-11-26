@@ -17,9 +17,9 @@ describe("array function highlights", () => {
       thinLine: true,
       dashed: false,
     };
-    selectCell(model, "A2"); // main cell
+    selectCell(model, "A2");
     expect(getHighlightsFromStore(container).map(flattenHighlightRange)).toEqual([highlight]);
-    selectCell(model, "A3"); // array function cell
+    selectCell(model, "A3");
     expect(getHighlightsFromStore(container).map(flattenHighlightRange)).toEqual([highlight]);
   });
 
@@ -28,7 +28,7 @@ describe("array function highlights", () => {
     setCellContent(model, "A2", "=TRANSPOSE(A1:C1)");
     setCellContent(model, "A4", "blocking the spread");
     expect(getHighlightsFromStore(container)).toEqual([]);
-    selectCell(model, "A2"); // main cell
+    selectCell(model, "A2");
     expect(getHighlightsFromStore(container).map(flattenHighlightRange)).toEqual([
       {
         sheetId: model.getters.getActiveSheetId(),
@@ -39,7 +39,7 @@ describe("array function highlights", () => {
         dashed: true,
       },
     ]);
-    selectCell(model, "A3"); // no highlight as the function does not spill
+    selectCell(model, "A3");
     expect(getHighlightsFromStore(container)).toEqual([]);
   });
 
@@ -53,7 +53,7 @@ describe("array function highlights", () => {
   test("Array formula using a spill error is not highlighted as blocked", () => {
     const { model, container } = makeStore(ArrayFormulaHighlight);
     setCellContent(model, "A1", "=MUNIT(2)");
-    setCellContent(model, "A2", "5"); // block the spread of A1
+    setCellContent(model, "A2", "5");
     setCellContent(model, "A4", "=A1:B2");
 
     const highlight = {

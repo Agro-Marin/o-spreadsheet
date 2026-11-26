@@ -9,7 +9,7 @@ const RIPPLE_KEY_FRAMES = [
   { opacity: "0", transform: "scale(1)", offset: 1 },
 ];
 
-css/* scss */ `
+css `
   .o-ripple {
     z-index: 1;
   }
@@ -20,12 +20,9 @@ interface RippleProps {
   opacity: number;
   duration: number;
 
-  /** If true, the ripple will play from the element center instead of the position of the click */
   ignoreClickPosition?: boolean;
 
-  /** Width of the ripple. Defaults to the width of the element the ripple is on (without margins). */
   width?: number;
-  /** Height of the ripple. Defaults to the height of the element the ripple is on (without margins). */
   height?: number;
 
   offsetY?: number;

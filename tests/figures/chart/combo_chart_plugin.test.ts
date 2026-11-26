@@ -41,8 +41,8 @@ describe("combo chart", () => {
   test("both axis and tooltips formats are based on their data set", () => {
     const model = new Model();
 
-    setCellFormat(model, "B1", "0.00%"); // first data set
-    setCellFormat(model, "C1", "0.00[$$]"); // second data set
+    setCellFormat(model, "B1", "0.00%");
+    setCellFormat(model, "C1", "0.00[$$]");
 
     createChart(
       model,

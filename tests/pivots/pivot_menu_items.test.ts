@@ -118,7 +118,6 @@ describe("Pivot fix formula menu item", () => {
       rows: [{ fieldName: "Date", order: "asc", granularity: "month_number" }],
       measures: [{ id: "Amount:sum", fieldName: "Amount", aggregator: "sum" }],
     });
-    // Zone of the pivot is from A8 to E14
     selectCell(model, "B8");
     cellMenuRegistry.get("pivot_fix_formulas").execute!(env);
 
@@ -284,7 +283,6 @@ describe("Pivot fix formula menu item", () => {
         },
       ],
     });
-    // Zone of the pivot is from A8 to E14
     selectCell(model, "A3");
     cellMenuRegistry.get("pivot_fix_formulas").execute?.(env);
     // prettier-ignore
@@ -455,7 +453,7 @@ describe("Pivot reinsertion menu item", () => {
       expect(getCellText(model, "A1")).toEqual(`=PIVOT(1)`);
       expect(model.getters.getPivot(model.getters.getPivotId("1")!).isValid()).toBeTruthy();
       expect(model.getters.getNumberCols("smallSheet")).toEqual(2);
-      expect(model.getters.getNumberRows("smallSheet")).toEqual(4); // title, col group, row header, total
+      expect(model.getters.getNumberRows("smallSheet")).toEqual(4);
     });
 
     test("undo pivot reinsertion", () => {
@@ -531,7 +529,7 @@ describe("Pivot reinsertion menu item", () => {
       expect(getCellText(model, "A3")).toEqual(`=PIVOT.HEADER(1,"Customer","Alice")`);
       expect(model.getters.getPivot(model.getters.getPivotId("1")!).isValid()).toBeTruthy();
       expect(model.getters.getNumberCols("smallSheet")).toEqual(2);
-      expect(model.getters.getNumberRows("smallSheet")).toEqual(4); // title, col group, row header, total
+      expect(model.getters.getNumberRows("smallSheet")).toEqual(4);
     });
 
     test("Cannot reinsert a static pivot with too many pivot cells", () => {
@@ -668,7 +666,7 @@ describe("Pivot sorting menu item", () => {
   });
 
   test("Can sort and un-sort the pivot when clicking on a value cell", () => {
-    selectCell(model, "B23"); // Cell of "Alice" column
+    selectCell(model, "B23");
     sortPivot("asc");
     expect(getPivotSortedColumn()).toEqual({
       measure: "measureId",
@@ -676,7 +674,7 @@ describe("Pivot sorting menu item", () => {
       domain: [{ field: "Salesperson", value: "Alice", type: "char" }],
     });
 
-    selectCell(model, "C25"); // Cell of "Bob" column
+    selectCell(model, "C25");
     sortPivot("desc");
     expect(getPivotSortedColumn()).toEqual({
       measure: "measureId",
@@ -689,7 +687,7 @@ describe("Pivot sorting menu item", () => {
   });
 
   test("Can sort the pivot with a measure header", () => {
-    selectCell(model, "D21"); // "Expected Revenue" measure header from the total column
+    selectCell(model, "D21");
     sortPivot("asc");
     expect(getPivotSortedColumn()).toEqual({
       measure: "measureId",
@@ -706,25 +704,25 @@ describe("Pivot sorting menu item", () => {
   });
 
   test("Sort menu item is only visible on pivot values and measure header", () => {
-    selectCell(model, "A1"); // Random cell
+    selectCell(model, "A1");
     expect(sortAction.isVisible(env)).toBe(false);
 
-    selectCell(model, "A20"); // Pivot header
+    selectCell(model, "A20");
     expect(sortAction.isVisible(env)).toBe(false);
 
-    selectCell(model, "A21"); // Empty pivot cell
+    selectCell(model, "A21");
     expect(sortAction.isVisible(env)).toBe(false);
 
-    selectCell(model, "A22"); // Pivot row header
+    selectCell(model, "A22");
     expect(sortAction.isVisible(env)).toBe(false);
 
-    selectCell(model, "B20"); // Pivot col header
+    selectCell(model, "B20");
     expect(sortAction.isVisible(env)).toBe(false);
 
-    selectCell(model, "B21"); // Pivot measure header
+    selectCell(model, "B21");
     expect(sortAction.isVisible(env)).toBe(true);
 
-    selectCell(model, "B23"); // Pivot value cell
+    selectCell(model, "B23");
     expect(sortAction.isVisible(env)).toBe(true);
   });
 
@@ -759,7 +757,7 @@ describe("Pivot sorting menu item", () => {
       return activeNodes;
     }
 
-    selectCell(model, "B21"); // Pivot measure header
+    selectCell(model, "B21");
     expect(getActiveSortOrder()).toEqual(["pivot_sorting_none"]);
 
     sortPivot("asc");
@@ -768,7 +766,7 @@ describe("Pivot sorting menu item", () => {
     sortPivot("desc");
     expect(getActiveSortOrder()).toEqual(["pivot_sorting_desc"]);
 
-    selectCell(model, "C21"); // Other column
+    selectCell(model, "C21");
     expect(getActiveSortOrder()).toEqual(["pivot_sorting_none"]);
   });
 });
@@ -813,22 +811,22 @@ describe("Pivot (un)grouping menu items", () => {
         rows: [{ fieldName: "Salesperson" }, { fieldName: "Stage" }],
       });
 
-      setSelection(model, ["A1"]); // No pivot header selected
+      setSelection(model, ["A1"]);
       expect(cellMenuRegistry.get("pivot_headers_group").isVisible!(env)).toBe(false);
 
-      setSelection(model, ["A25"]); // Pivot title
+      setSelection(model, ["A25"]);
       expect(cellMenuRegistry.get("pivot_headers_group").isVisible!(env)).toBe(false);
 
-      setSelection(model, ["A27"]); // Single Salesperson header
+      setSelection(model, ["A27"]);
       expect(cellMenuRegistry.get("pivot_headers_group").isVisible!(env)).toBe(false);
 
-      setSelection(model, ["A27", "A32"]); // Salesperson headers
+      setSelection(model, ["A27", "A32"]);
       expect(cellMenuRegistry.get("pivot_headers_group").isVisible!(env)).toBe(true);
 
-      setSelection(model, ["A28:A29"]); // Stage headers
+      setSelection(model, ["A28:A29"]);
       expect(cellMenuRegistry.get("pivot_headers_group").isVisible!(env)).toBe(true);
 
-      setSelection(model, ["A27:A29"]); // Salesperson and Stage headers
+      setSelection(model, ["A27:A29"]);
       expect(cellMenuRegistry.get("pivot_headers_group").isVisible!(env)).toBe(false);
     });
 
@@ -838,10 +836,10 @@ describe("Pivot (un)grouping menu items", () => {
         columns: [{ fieldName: "Expected MRR" }],
       });
 
-      setSelection(model, ["A27:A28"]); // "Created on" headers
+      setSelection(model, ["A27:A28"]);
       expect(cellMenuRegistry.get("pivot_headers_group").isVisible!(env)).toBe(false);
 
-      setSelection(model, ["B25:C25"]); // "Expected MMR" headers
+      setSelection(model, ["B25:C25"]);
       expect(cellMenuRegistry.get("pivot_headers_group").isVisible!(env)).toBe(false);
     });
 
@@ -852,7 +850,7 @@ describe("Pivot (un)grouping menu items", () => {
       const sheetId = model.getters.getActiveSheetId();
       model.dispatch("SPLIT_PIVOT_FORMULA", { sheetId, col: 0, row: 24, pivotId });
 
-      setSelection(model, ["A27", "A32"]); // Salesperson headers
+      setSelection(model, ["A27", "A32"]);
       expect(cellMenuRegistry.get("pivot_headers_group").isVisible!(env)).toBe(false);
     });
 
@@ -861,7 +859,7 @@ describe("Pivot (un)grouping menu items", () => {
         rows: [{ fieldName: "Stage" }],
       });
 
-      setSelection(model, ["A27:A28"]); // Salesperson and Stage headers
+      setSelection(model, ["A27:A28"]);
       doAction(["pivot_headers_group"], env, cellMenuRegistry);
 
       expect(model.getters.getPivotCoreDefinition(pivotId)).toMatchObject({
@@ -878,7 +876,7 @@ describe("Pivot (un)grouping menu items", () => {
     test("If some headers are already grouped, remove their group", () => {
       updatePivotWithGroups([{ name: "CustomGroup", values: ["New", "Won"] }]);
 
-      setSelection(model, ["A28:A29", "A31"]); // "New", "Won" and"Proposition" headers
+      setSelection(model, ["A28:A29", "A31"]);
       doAction(["pivot_headers_group"], env, cellMenuRegistry);
 
       expect(model.getters.getPivotCoreDefinition(pivotId)).toMatchObject({
@@ -891,7 +889,7 @@ describe("Pivot (un)grouping menu items", () => {
         },
       });
 
-      setSelection(model, ["A28:A29"]); // "New" and "Won" headers
+      setSelection(model, ["A28:A29"]);
       doAction(["pivot_headers_group"], env, cellMenuRegistry);
 
       expect(model.getters.getPivotCoreDefinition(pivotId).customFields?.Stage2.groups).toEqual([
@@ -902,7 +900,7 @@ describe("Pivot (un)grouping menu items", () => {
     test("Can merge value into existing group", () => {
       updatePivotWithGroups([{ name: "MyGroup", values: ["New", "Won"] }]);
 
-      setSelection(model, ["A27", "A30"]); // "MyGroup" + "Proposition" headers
+      setSelection(model, ["A27", "A30"]);
       expect(cellMenuRegistry.get("pivot_headers_group").isVisible!(env)).toBe(true);
       doAction(["pivot_headers_group"], env, cellMenuRegistry);
 
@@ -922,7 +920,7 @@ describe("Pivot (un)grouping menu items", () => {
         { name: "Group2", values: ["Proposition", "Qualified"] },
       ]);
 
-      setSelection(model, ["A27", "A30"]); // "MyGroup" + "Group2" headers
+      setSelection(model, ["A27", "A30"]);
       expect(cellMenuRegistry.get("pivot_headers_group").isVisible!(env)).toBe(true);
       doAction(["pivot_headers_group"], env, cellMenuRegistry);
 
@@ -942,7 +940,7 @@ describe("Pivot (un)grouping menu items", () => {
         { name: "Others", values: [], isOtherGroup: true },
       ]);
 
-      setSelection(model, ["A27", "A30"]); // MyGroup + Others headers
+      setSelection(model, ["A27", "A30"]);
       doAction(["pivot_headers_group"], env, cellMenuRegistry);
 
       expect(model.getters.getPivotCoreDefinition(pivotId)).toMatchObject({
@@ -960,22 +958,22 @@ describe("Pivot (un)grouping menu items", () => {
     test("Menu item is only visible when selecting grouped pivot headers", () => {
       updatePivotWithGroups([{ name: "MyGroup", values: ["New", "Won"] }]);
 
-      setSelection(model, ["A1"]); // No pivot header selected
+      setSelection(model, ["A1"]);
       expect(cellMenuRegistry.get("pivot_headers_ungroup").isVisible!(env)).toBe(false);
 
-      setSelection(model, ["A25"]); // Pivot title
+      setSelection(model, ["A25"]);
       expect(cellMenuRegistry.get("pivot_headers_ungroup").isVisible!(env)).toBe(false);
 
-      setSelection(model, ["A27"]); // "MyGroup" header
+      setSelection(model, ["A27"]);
       expect(cellMenuRegistry.get("pivot_headers_ungroup").isVisible!(env)).toBe(true);
 
-      setSelection(model, ["A28"]); // "New" header inside MyGroup
+      setSelection(model, ["A28"]);
       expect(cellMenuRegistry.get("pivot_headers_ungroup").isVisible!(env)).toBe(true);
 
-      setSelection(model, ["A30"]); // Proposition header in dimension Stage2
+      setSelection(model, ["A30"]);
       expect(cellMenuRegistry.get("pivot_headers_ungroup").isVisible!(env)).toBe(false);
 
-      setSelection(model, ["A31"]); // Proposition header in dimension Stage
+      setSelection(model, ["A31"]);
       expect(cellMenuRegistry.get("pivot_headers_ungroup").isVisible!(env)).toBe(false);
     });
 
@@ -991,7 +989,7 @@ describe("Pivot (un)grouping menu items", () => {
         },
       });
 
-      setSelection(model, ["A27"]); // "New" header inside Stage
+      setSelection(model, ["A27"]);
       expect(getEvaluatedCell(model, "A27").value).toEqual("New");
       expect(cellMenuRegistry.get("pivot_headers_ungroup").isVisible!(env)).toBe(false);
     });
@@ -1002,7 +1000,7 @@ describe("Pivot (un)grouping menu items", () => {
         { name: "SecondGroup", values: ["Proposition", "Qualified"] },
       ]);
 
-      setSelection(model, ["A28"]); // "New" header inside MyGroup
+      setSelection(model, ["A28"]);
       doAction(["pivot_headers_ungroup"], env, cellMenuRegistry);
 
       expect(model.getters.getPivotCoreDefinition(pivotId).customFields?.Stage2.groups).toEqual([
@@ -1016,7 +1014,7 @@ describe("Pivot (un)grouping menu items", () => {
         { name: "Others", values: [], isOtherGroup: true },
       ]);
 
-      setSelection(model, ["A28", "A31"]); // "New" header inside MyGroup and Proposition header in Others group
+      setSelection(model, ["A28", "A31"]);
       doAction(["pivot_headers_ungroup"], env, cellMenuRegistry);
 
       expect(model.getters.getPivotCoreDefinition(pivotId).customFields?.Stage2).toBeUndefined();
@@ -1035,7 +1033,7 @@ describe("Pivot (un)grouping menu items", () => {
         },
       });
 
-      setSelection(model, ["A27"]); // "MyGroup" header
+      setSelection(model, ["A27"]);
       doAction(["pivot_headers_ungroup"], env, cellMenuRegistry);
 
       expect(model.getters.getPivotCoreDefinition(pivotId).customFields?.Stage2).toBeUndefined();
@@ -1048,7 +1046,7 @@ describe("Pivot (un)grouping menu items", () => {
         { name: "Others", values: [], isOtherGroup: true },
       ]);
 
-      setSelection(model, ["A27"]); // "MyGroup" header
+      setSelection(model, ["A27"]);
       doAction(["pivot_headers_ungroup"], env, cellMenuRegistry);
 
       expect(model.getters.getPivotCoreDefinition(pivotId).customFields?.Stage2.groups).toEqual([
@@ -1062,7 +1060,7 @@ describe("Pivot (un)grouping menu items", () => {
         { name: "Others", values: [], isOtherGroup: true },
       ]);
 
-      setSelection(model, ["A30"]); // "MyGroup" header
+      setSelection(model, ["A30"]);
       doAction(["pivot_headers_ungroup"], env, cellMenuRegistry);
 
       expect(model.getters.getPivotCoreDefinition(pivotId).customFields?.Stage2.groups).toEqual([
@@ -1075,32 +1073,32 @@ describe("Pivot (un)grouping menu items", () => {
     test("Menu item is only visible when selecting only non-grouped headers", () => {
       updatePivotWithGroups([{ name: "MyGroup", values: ["New", "Won"] }]);
 
-      setSelection(model, ["A1"]); // No pivot header selected
+      setSelection(model, ["A1"]);
       expect(cellMenuRegistry.get("pivot_group_remaining").isVisible!(env)).toBe(false);
 
-      setSelection(model, ["A25"]); // Pivot title
+      setSelection(model, ["A25"]);
       expect(cellMenuRegistry.get("pivot_group_remaining").isVisible!(env)).toBe(false);
 
-      setSelection(model, ["A27"]); // "MyGroup" header
+      setSelection(model, ["A27"]);
       expect(cellMenuRegistry.get("pivot_group_remaining").isVisible!(env)).toBe(false);
 
-      setSelection(model, ["A28"]); // "New" header inside MyGroup
+      setSelection(model, ["A28"]);
       expect(cellMenuRegistry.get("pivot_group_remaining").isVisible!(env)).toBe(false);
 
-      setSelection(model, ["A30"]); // "Proposition" header in dimension Stage2
+      setSelection(model, ["A30"]);
       expect(cellMenuRegistry.get("pivot_group_remaining").isVisible!(env)).toBe(false);
 
-      setSelection(model, ["A30", "A32"]); // "Proposition" and "Qualified" headers in dimension Stage2
+      setSelection(model, ["A30", "A32"]);
       expect(cellMenuRegistry.get("pivot_group_remaining").isVisible!(env)).toBe(true);
 
-      setSelection(model, ["A31", "A33"]); // "Proposition" and "Qualified" headers in dimension Stage
+      setSelection(model, ["A31", "A33"]);
       expect(cellMenuRegistry.get("pivot_group_remaining").isVisible!(env)).toBe(true);
     });
 
     test("Can group remaining groups", () => {
       updatePivotWithGroups([{ name: "MyGroup", values: ["New", "Won"] }]);
 
-      setSelection(model, ["A30", "A32"]); // "Proposition", "Qualified" headers inside Stage field
+      setSelection(model, ["A30", "A32"]);
       doAction(["pivot_group_remaining"], env, cellMenuRegistry);
 
       expect(model.getters.getPivotCoreDefinition(pivotId).customFields?.Stage2.groups).toEqual([
@@ -1109,7 +1107,7 @@ describe("Pivot (un)grouping menu items", () => {
       ]);
 
       undo(model);
-      setSelection(model, ["A31", "A33"]); // "Proposition", "Qualified" headers inside Stage field
+      setSelection(model, ["A31", "A33"]);
       doAction(["pivot_group_remaining"], env, cellMenuRegistry);
       expect(model.getters.getPivotCoreDefinition(pivotId).customFields?.Stage2.groups).toEqual([
         { name: "MyGroup", values: ["New", "Won"] },
@@ -1123,7 +1121,7 @@ describe("Pivot (un)grouping menu items", () => {
         { name: "Others", values: [], isOtherGroup: true },
       ]);
 
-      setSelection(model, ["A28", "A31"]); // "New" header inside MyGroup and Proposition header in Others group
+      setSelection(model, ["A28", "A31"]);
       doAction(["pivot_headers_ungroup"], env, cellMenuRegistry);
 
       expect(model.getters.getPivotCoreDefinition(pivotId).customFields?.Stage2).toBeUndefined();
@@ -1135,7 +1133,7 @@ describe("Pivot (un)grouping menu items", () => {
         { name: "Others", values: [], isOtherGroup: true },
       ]);
 
-      setSelection(model, ["A27"]); // "MyGroup" header
+      setSelection(model, ["A27"]);
       doAction(["pivot_headers_ungroup"], env, cellMenuRegistry);
 
       expect(model.getters.getPivotCoreDefinition(pivotId).customFields?.Stage2.groups).toEqual([
@@ -1149,7 +1147,7 @@ describe("Pivot (un)grouping menu items", () => {
         { name: "Others", values: [], isOtherGroup: true },
       ]);
 
-      setSelection(model, ["A30"]); // "MyGroup" header
+      setSelection(model, ["A30"]);
       doAction(["pivot_headers_ungroup"], env, cellMenuRegistry);
 
       expect(model.getters.getPivotCoreDefinition(pivotId).customFields?.Stage2.groups).toEqual([

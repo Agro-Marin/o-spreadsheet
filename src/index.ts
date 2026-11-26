@@ -210,12 +210,6 @@ import { AddFunctionDescription, isMatrix } from "./types";
 import { errorTypes } from "./types/errors";
 import { DEFAULT_LOCALE } from "./types/locale";
 
-/**
- * We export here all entities that needs to be accessed publicly by Odoo.
- *
- * Note that the __info__ key is actually completed by the build process (see
- * the rollup.config.js file)
- */
 
 export const __info__ = {};
 export { LocalTransportService } from "./collaborative/local_transport_service";

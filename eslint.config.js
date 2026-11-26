@@ -17,20 +17,17 @@ export default tseslint.config(
       parserOptions: {
         // @ts-ignore
         ...tseslint.configs.base.languageOptions?.parserOptions,
-        // `allowDefaultProject` covers files that are not included in any
-        // tsconfig `include` glob and would otherwise be silently skipped:
-        //   - global.d.ts: root-level declaration file, not part of any project
         projectService: fastMode ? false : { allowDefaultProject: ["global.d.ts"] },
       },
     },
     rules: {
-      "no-debugger": "error", // ban debugger
-      "prefer-const": ["error", { destructuring: "all" }], // prefer const to let if no reassignment
-      "no-unsafe-optional-chaining": "error", // ban unsafe optional chaining
-      eqeqeq: "error", // ban non-strict equal
-      "@typescript-eslint/no-non-null-asserted-optional-chain": "error", // ban non-null assertion in optional chain
-      curly: ["error", "all"], // enforce curly braces for all control statements
-      ...(!fastMode && { "@typescript-eslint/consistent-type-exports": "error" }), // enforce consistent type exports
+      "no-debugger": "error",
+      "prefer-const": ["error", { destructuring: "all" }],
+      "no-unsafe-optional-chaining": "error",
+      eqeqeq: "error",
+      "@typescript-eslint/no-non-null-asserted-optional-chain": "error",
+      curly: ["error", "all"],
+      ...(!fastMode && { "@typescript-eslint/consistent-type-exports": "error" }),
     },
   }
 );

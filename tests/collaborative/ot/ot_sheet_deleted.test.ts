@@ -187,7 +187,7 @@ describe("OT with DELETE_SHEET", () => {
       deletedSheetId,
       "=" + deletedSheetName + "!A1",
       "=" + deletedSheetName + "!A1"
-    ).filter(([cmd]) => cmd.type !== "ADD_PIVOT"); // pivot are not removed when a measure references a deleted sheet
+    ).filter(([cmd]) => cmd.type !== "ADD_PIVOT");
 
     test.each(cmdsOnDeletedSheet)("%s on deleted sheet", (cmd, expected) => {
       const result = transform(cmd, deleteSheet);

@@ -5,9 +5,6 @@ import { toNumber } from "./helpers";
 
 const DEFAULT_DELTA_ARG = 0;
 
-// -----------------------------------------------------------------------------
-// DELTA
-// -----------------------------------------------------------------------------
 export const DELTA = {
   description: _t("Compare two numeric values, returning 1 if they're equal."),
   args: [

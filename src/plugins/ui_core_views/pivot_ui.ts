@@ -129,10 +129,6 @@ export class PivotUIPlugin extends CoreViewPlugin {
         break;
       }
       case "UPDATE_LOCALE":
-        /**
-         * Reset the cache of the date/datetime pivot values, as it depends on
-         * the locale. (e.g. the first day of the week)
-         */
         resetMapValueDimensionDate();
         break;
     }
@@ -145,21 +141,11 @@ export class PivotUIPlugin extends CoreViewPlugin {
     }
   }
 
-  // ---------------------------------------------------------------------
-  // Getters
-  // ---------------------------------------------------------------------
 
-  /**
-   * Get the id of the first pivot in the formula at the given position. Returns undefined if there
-   * is no pivot at this position
-   */
   getPivotIdFromPosition(position: CellPosition): UID | undefined {
     return this.getPivotIdsFromPosition(position)[0];
   }
 
-  /**
-   * Get all of the ids of the pivot present in the formula at the given position.
-   */
   getPivotIdsFromPosition(position: CellPosition): UID[] {
     if (!this.pivotPositionCache.has(position)) {
       const cell = this.getters.getCorrespondingFormulaCell(position);
@@ -222,19 +208,6 @@ export class PivotUIPlugin extends CoreViewPlugin {
     return this.getPivotFunctions(sheetId, tokens)[0];
   }
 
-  /**
-   * Returns the domain args of a pivot formula from a position.
-   * For all those formulas:
-   *
-   * =PIVOT.VALUE(1,"expected_revenue","stage_id",2,"city","Brussels")
-   * =PIVOT.HEADER(1,"stage_id",2,"city","Brussels")
-   * =PIVOT.HEADER(1,"stage_id",2,"city","Brussels","measure","expected_revenue")
-   *
-   * the result is the same: ["stage_id", 2, "city", "Brussels"]
-   *
-   * If the cell is the result of PIVOT, the result is the domain of the cell
-   * as if it was the individual pivot formula
-   */
   getPivotCellFromPosition(position: CellPosition): PivotTableCell {
     const cell = this.getters.getCorrespondingFormulaCell(position);
     if (!cell || !cell.isFormula || getNumberOfPivotFunctions(cell.compiledFormula.tokens) === 0) {
@@ -356,13 +329,7 @@ export class PivotUIPlugin extends CoreViewPlugin {
     }
     return "none";
   }
-  // ---------------------------------------------------------------------
-  // Private
-  // ---------------------------------------------------------------------
 
-  /**
-   * Refresh the cache of a pivot
-   */
   private refreshPivot(pivotId: UID) {
     const pivot = this.getters.getPivot(pivotId);
     pivot.init({ reload: true });

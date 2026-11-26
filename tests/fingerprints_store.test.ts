@@ -34,11 +34,9 @@ describe("formula fingerprints", () => {
     ["=SUM(B1:B)", "=SUM(B2:B)"],
     ["=SUM(1:1)", "=SUM(2:2)"],
   ])("vertical formulas references with the same fingerprints %s, %s", (A1, A2) => {
-    // top left corner
     setCellContent(model, "A1", A1);
     setCellContent(model, "A2", A2);
     expect(getFingerprint(fingerprints, "A1")).toEqual(getFingerprint(fingerprints, "A2"));
-    // in the middle
     setCellContent(model, "D10", A1);
     setCellContent(model, "D11", A2);
     expect(getFingerprint(fingerprints, "D10")).toEqual(getFingerprint(fingerprints, "D11"));
@@ -54,11 +52,9 @@ describe("formula fingerprints", () => {
     ["=SUM(B1:B)", "=SUM(B1:B)"],
     ["=SUM(1:1)", "=SUM(1:1)"],
   ])("vertical formulas references with different fingerprints %s, %s", (A1, A2) => {
-    // top left corner
     setCellContent(model, "A1", A1);
     setCellContent(model, "A2", A2);
     expect(getFingerprint(fingerprints, "A1")).not.toEqual(getFingerprint(fingerprints, "A2"));
-    // in the middle
     setCellContent(model, "D10", A1);
     setCellContent(model, "D11", A2);
     expect(getFingerprint(fingerprints, "D10")).not.toEqual(getFingerprint(fingerprints, "D11"));
@@ -79,11 +75,9 @@ describe("formula fingerprints", () => {
     ["=SUM(D$1:D)", "=SUM(E$1:E)"],
     ["=SUM(2:2)", "=SUM(2:2)"],
   ])("horizontal formulas references with the same fingerprints %s, %s", (A1, B1) => {
-    // top left corner
     setCellContent(model, "A1", A1);
     setCellContent(model, "B1", B1);
     expect(getFingerprint(fingerprints, "A1")).toEqual(getFingerprint(fingerprints, "B1"));
-    // in the middle
     setCellContent(model, "D10", A1);
     setCellContent(model, "E10", B1);
     expect(getFingerprint(fingerprints, "D10")).toEqual(getFingerprint(fingerprints, "E10"));
@@ -97,11 +91,9 @@ describe("formula fingerprints", () => {
     ["=SUM(B1:$B3)", "=SUM(C1:$C3)"],
     ["=SUM(D:D)", "=SUM(D:D)"],
   ])("horizontal formulas references with different fingerprints %s, %s", (A1, B1) => {
-    // top left corner
     setCellContent(model, "A1", A1);
     setCellContent(model, "B1", B1);
     expect(getFingerprint(fingerprints, "A1")).not.toEqual(getFingerprint(fingerprints, "B1"));
-    // in the middle
     setCellContent(model, "D10", A1);
     setCellContent(model, "E10", B1);
     expect(getFingerprint(fingerprints, "D10")).not.toEqual(getFingerprint(fingerprints, "E10"));
@@ -120,7 +112,7 @@ describe("formula fingerprints", () => {
     createSheet(model, { sheetId: "Sheet3" });
     setCellContent(model, "A1", "=Sheet2!B1");
     setCellContent(model, "A2", "=Sheet2!B2");
-    setCellContent(model, "A3", "=Sheet3!B3"); // a different sheet
+    setCellContent(model, "A3", "=Sheet3!B3");
     expect(getFingerprint(fingerprints, "A1")).toEqual(getFingerprint(fingerprints, "A2"));
     expect(getFingerprint(fingerprints, "A3")).not.toEqual(getFingerprint(fingerprints, "A2"));
   });

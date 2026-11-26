@@ -12,13 +12,6 @@ export interface RangeInputValue {
   color: Color;
 }
 
-/**
- * Selection input Plugin
- *
- * The SelectionInput component input and output are both arrays of strings, but
- * it requires an intermediary internal state to work.
- * This plugin handles this internal state.
- */
 export class SelectionInputStore extends SpreadsheetStore {
   mutators = [
     "resetWithRanges",
@@ -212,10 +205,6 @@ export class SelectionInputStore extends SpreadsheetStore {
     );
   }
 
-  /**
-   * Return a list of all valid XCs.
-   * e.g. ["A1", "Sheet2!B3", "E12"]
-   */
   get selectionInputs(): (RangeInputValue & {
     isFocused: boolean;
     isValidRange: boolean;
@@ -257,21 +246,14 @@ export class SelectionInputStore extends SpreadsheetStore {
     if (!this.hasMainFocus) {
       return [];
     }
-    // TODO expand zone globally
     return this.ranges.map((input) => this.inputToHighlights(input)).flat();
   }
 
-  // ---------------------------------------------------------------------------
-  // Other
-  // ---------------------------------------------------------------------------
 
   focusById(rangeId: number) {
     this.focus(this.getIndex(rangeId));
   }
 
-  /**
-   * Focus a given range or remove the focus.
-   */
   private focus(index: number | null) {
     this.focusStore.focus(this);
     this.focusedRangeIndex = index;
@@ -324,9 +306,6 @@ export class SelectionInputStore extends SpreadsheetStore {
     };
   }
 
-  /**
-   * Insert new inputs after the given index.
-   */
   private insertNewRange(index: number, values: string[]) {
     const currentMaxId = Math.max(0, ...this.ranges.map((range) => Number(range.id)));
     const colors = new ColorGenerator(this.ranges.length, this.colors);
@@ -344,15 +323,10 @@ export class SelectionInputStore extends SpreadsheetStore {
     );
   }
 
-  /**
-   * Set a new value in a given range input. If more than one value is provided,
-   * new inputs will be added.
-   */
   private setRange(index: number, values: string[]) {
     const [, ...additionalValues] = values;
     this.setContent(index, values[0]);
     this.insertNewRange(index + 1, additionalValues);
-    // focus the last newly added range
     if (additionalValues.length) {
       this.focus(index + additionalValues.length);
     }
@@ -365,12 +339,6 @@ export class SelectionInputStore extends SpreadsheetStore {
     }
   }
 
-  /**
-   * Converts highlights input format to the command format.
-   * The first xc in the input range will keep its color.
-   * Invalid ranges and ranges from other sheets than the active sheets
-   * are ignored.
-   */
   private inputToHighlights({ xc, color }: Pick<RangeInputValue, "xc" | "color">): Highlight[] {
     const XCs = this.cleanInputs([xc])
       .filter((range) => this.getters.isRangeValid(range))
@@ -394,13 +362,6 @@ export class SelectionInputStore extends SpreadsheetStore {
       .filter((xc) => xc !== "");
   }
 
-  /**
-   * Check if a cell or range reference should be highlighted.
-   * It should be highlighted if it references the current active sheet.
-   * Note that if no sheet name is given in the reference ("A1"), it refers to the
-   * active sheet when the selection input was enabled which might be different from
-   * the current active sheet.
-   */
   private shouldBeHighlighted(inputSheetId: UID, reference: string): boolean {
     const { sheetName } = splitReference(reference);
     const sheetId = this.getters.getSheetIdByName(sheetName);
@@ -411,10 +372,6 @@ export class SelectionInputStore extends SpreadsheetStore {
       (sheetId === activeSheetId || (sheetId === undefined && activeSheetId === inputSheetId))
     );
   }
-  /**
-   * Return the index of a range given its id
-   * or `null` if the range is not found.
-   */
   getIndex(rangeId: number | null): number | null {
     const index = this.ranges.findIndex((range) => range.id === rangeId);
     return index >= 0 ? index : null;

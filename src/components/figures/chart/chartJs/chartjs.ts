@@ -23,7 +23,7 @@ interface Props {
   isFullScreen?: boolean;
 }
 
-css/* scss */ `
+css `
   .o-spreadsheet {
     .o-chart-custom-tooltip {
       font-size: 12px;
@@ -102,7 +102,6 @@ export class ChartJsComponent extends Component<Props, SpreadsheetChildEnv> {
       registerChartJSExtensions();
       const runtime = this.chartRuntime;
       this.currentRuntime = runtime;
-      // Note: chartJS modify the runtime in place, so it's important to give it a copy
       this.createChart(deepCopy(runtime));
     });
     onWillUnmount(this.unmount.bind(this));

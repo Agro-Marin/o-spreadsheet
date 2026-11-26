@@ -77,7 +77,7 @@ describe("Custom field are checked for validity", () => {
       rows: [{ fieldName: "GroupedStages" }],
       customFields: { GroupedStages: customField },
     });
-    expect(result).toBeSuccessfullyDispatched(); // We don't know what fields exist in the core plugin
+    expect(result).toBeSuccessfullyDispatched();
 
     const pivot = model.getters.getPivot(pivotId);
     expect(pivot.definition.rows[0].isValid).toBe(false);
@@ -246,8 +246,8 @@ describe("Custom fields tests", () => {
     // prettier-ignore
     expect(getFormattedGrid(model)).toMatchObject({
         A30:"My pivot",       B30: "Total",
-        A32: "First Group",   B32: "2", // Subtotal is count of values in sub-group
-        A33: "FALSE",         B33: "First Group", // Leaf is =GroupedOpportunities
+        A32: "First Group",   B32: "2",
+        A33: "FALSE",         B33: "First Group",
         A34: "TRUE",          B34: "First Group",
         A35: "Second Group",  B35: "1",
         A36: "FALSE",         B36: "Second Group",

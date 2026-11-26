@@ -13,7 +13,7 @@ export class HorizontalScrollBar extends Component<Props, SpreadsheetChildEnv> {
     leftOffset: { type: Number, optional: true },
   };
   static components = { ScrollBar };
-  static template = xml/*xml*/ `
+  static template = xml `
       <ScrollBar
         t-if="isDisplayed"
         width="width"
@@ -55,7 +55,7 @@ export class HorizontalScrollBar extends Component<Props, SpreadsheetChildEnv> {
     const { scrollY } = this.env.model.getters.getActiveSheetScrollInfo();
     this.env.model.dispatch("SET_VIEWPORT_OFFSET", {
       offsetX: offset,
-      offsetY: scrollY, // offsetY is the same
+      offsetY: scrollY,
     });
   }
 }

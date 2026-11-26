@@ -94,7 +94,7 @@ describe("settings sidePanel component", () => {
     });
 
     test("Malformed locales in env.loadLocales() are not displayed", async () => {
-      jest.spyOn(console, "warn").mockImplementation(() => {}); // silence console.warn and don't crash the test
+      jest.spyOn(console, "warn").mockImplementation(() => {});
       const testLocales: Locale[] = [DEFAULT_LOCALE, { code: "malformed" } as any, "yo !" as any];
       const env = { loadLocales: async () => testLocales };
       await mountSettingsSidePanel(undefined, env);

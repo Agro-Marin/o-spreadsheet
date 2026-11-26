@@ -9,12 +9,6 @@ export function getUnitMatrix(n: number): Matrix<number> {
   return matrix;
 }
 
-/**
- * Invert a matrix and compute its determinant using Gaussian Elimination.
- *
- * The Matrix should be a square matrix, and should be indexed [col][row] instead of the
- * standard mathematical indexing [row][col].
- */
 export function invertMatrix(M: Matrix<number>): {
   inverted?: Matrix<number>;
   determinant: number;
@@ -42,15 +36,11 @@ export function invertMatrix(M: Matrix<number>): {
   const I: Matrix<number> = getUnitMatrix(dim);
   const C: Matrix<number> = M.map((row) => row.slice());
 
-  // Perform elementary row operations
   for (let pivot = 0; pivot < dim; pivot++) {
     let diagonalElement = C[pivot][pivot];
 
-    // if we have a 0 on the diagonal we'll need to swap with a lower row
     if (diagonalElement === 0) {
-      //look through every row below the i'th row
       for (let row = pivot + 1; row < dim; row++) {
-        //if the ii'th row has a non-0 in the i'th col, swap it with that row
         if (C[pivot][row] !== 0) {
           swapMatrixRows(C, pivot, row);
           swapMatrixRows(I, pivot, row);
@@ -59,34 +49,24 @@ export function invertMatrix(M: Matrix<number>): {
         }
       }
       diagonalElement = C[pivot][pivot];
-      //if it's still 0, matrix isn't invertible
       if (diagonalElement === 0) {
         return { determinant: 0 };
       }
     }
 
-    // Scale this row down by e (so we have a 1 on the diagonal)
     for (let col = 0; col < dim; col++) {
       C[col][pivot] = C[col][pivot] / diagonalElement;
       I[col][pivot] = I[col][pivot] / diagonalElement;
     }
     determinant *= diagonalElement;
 
-    // Subtract a multiple of the current row from ALL of
-    // the other rows so that there will be 0's in this column in the
-    // rows above and below this one
     for (let row = 0; row < dim; row++) {
       if (row === pivot) {
         continue;
       }
 
-      // We want to change this element to 0
       const e = C[pivot][row];
 
-      // Subtract (the row above(or below) scaled by e) from (the
-      // current row) but start at the i'th column and assume all the
-      // stuff left of diagonal is 0 (which it should be if we made this
-      // algorithm correctly)
 
       for (let col = 0; col < dim; col++) {
         C[col][row] -= e * C[col][pivot];
@@ -95,7 +75,6 @@ export function invertMatrix(M: Matrix<number>): {
     }
   }
 
-  // We've done all operations, C should be the identity matrix I should be the inverse
   return { inverted: I, determinant };
 }
 
@@ -107,12 +86,6 @@ function swapMatrixRows(matrix: number[][], row1: number, row2: number) {
   }
 }
 
-/**
- * Matrix multiplication of 2 matrices.
- * ex: matrix1 : n x l, matrix2 : m x n => result : m x l
- *
- * Note: we use indexing [col][row] instead of the standard mathematical notation [row][col]
- */
 export function multiplyMatrices(matrix1: Matrix<number>, matrix2: Matrix<number>): Matrix<number> {
   if (matrix1.length < 1 || matrix2.length < 1) {
     throw new Error("multiplyMatrices: empty matrices cannot be multiplied.");
@@ -139,9 +112,6 @@ export function multiplyMatrices(matrix1: Matrix<number>, matrix2: Matrix<number
   return result;
 }
 
-/**
- * Return the input if it's a scalar or the first element of the input if it's a matrix.
- */
 export function toScalar<T>(arg: Matrix<T> | T): T {
   if (!isMatrix(arg)) {
     return arg;

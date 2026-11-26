@@ -45,7 +45,6 @@ describe("monkey party", () => {
       seedrandom(seed, { global: true });
       const { network, alice, bob, charlie } = setupCollaborativeEnv();
 
-      // duplicate commands to test the same command interacting with itself
       const commands = deepCopy(Object.values(TEST_COMMANDS).concat(Object.values(TEST_COMMANDS)));
       addUndoRedo(commands);
       randomizeCommandsPayload(commands);
@@ -89,9 +88,6 @@ function shuffle<T>(arr: T[]): T[] {
     .map(({ value }) => value);
 }
 
-/**
- * Returns a random integer between min (inclusive) and max (inclusive).
- */
 function randomIntFromInterval(min: number, max: number) {
   return Math.floor(Math.random() * (max - min + 1) + min);
 }
@@ -156,7 +152,6 @@ function rerunTest(actions: UserAction[][]) {
 }
 
 function minimizeFailingCommands(actions: UserAction[][]) {
-  // try removing concurrent actions chunk by chunk
   let reduced = true;
   while (reduced) {
     reduced = false;
@@ -168,7 +163,6 @@ function minimizeFailingCommands(actions: UserAction[][]) {
         actions = testCase;
         reduced = true;
       } else {
-        // reduce the chunk command-by-command
         let chunkReduced = true;
         while (chunkReduced) {
           chunkReduced = false;
@@ -196,7 +190,6 @@ function areSynced(users: Model[]): boolean {
         return false;
       }
     } catch (e) {
-      // if export crashes, it means the users are not in sync
       return false;
     }
   }

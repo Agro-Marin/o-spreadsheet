@@ -15,7 +15,7 @@ import { Section } from "../../components/section/section";
 import { ChartTypePicker } from "../chart_type_picker/chart_type_picker";
 import { MainChartPanelStore } from "./main_chart_panel_store";
 
-css/* scss */ `
+css `
   .o-chart {
     .o-panel {
       display: flex;

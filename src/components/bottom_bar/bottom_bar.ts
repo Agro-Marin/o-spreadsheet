@@ -11,13 +11,10 @@ import { MenuPopover, MenuState } from "../menu_popover/menu_popover";
 import { BottomBarSheet } from "./bottom_bar_sheet/bottom_bar_sheet";
 import { BottomBarStatistic } from "./bottom_bar_statistic/bottom_bar_statistic";
 
-// -----------------------------------------------------------------------------
-// SpreadSheet
-// -----------------------------------------------------------------------------
 
 const MENU_MAX_HEIGHT = 250;
 
-css/* scss */ `
+css `
   .o-spreadsheet-bottom-bar {
     background-color: ${BACKGROUND_GRAY_COLOR};
     padding-left: ${HEADER_WIDTH}px;
@@ -133,7 +130,6 @@ export class BottomBar extends Component<Props, SpreadsheetChildEnv> {
     onWillUpdateProps(() => {
       this.updateScrollState();
       const visibleSheets = this.getVisibleSheets();
-      // Cancel sheet dragging when there is a change in the sheets
       if (!deepEquals(this.sheetList, visibleSheets)) {
         this.dragAndDrop.cancel();
       }
@@ -312,7 +308,7 @@ export class BottomBar extends Component<Props, SpreadsheetChildEnv> {
       .map((sheetEl) => sheetEl.getBoundingClientRect())
       .map((rect) => ({
         x: rect.x,
-        width: rect.width - 1, // -1 to compensate negative margin
+        width: rect.width - 1,
         y: rect.y,
         height: rect.height,
       }));

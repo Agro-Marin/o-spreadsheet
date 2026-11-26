@@ -18,7 +18,7 @@ import {
 import { Border } from "../border/border";
 import { Corner } from "../corner/corner";
 
-css/*SCSS*/ `
+css `
   .o-highlight {
     z-index: ${ComponentsImportance.Highlight};
   }

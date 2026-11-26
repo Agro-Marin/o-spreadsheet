@@ -46,7 +46,6 @@ export const SUPPORTED_CF_TYPES = [
   "notContainsBlanks",
 ];
 
-/** Map between cell type in XLSX file and human readable cell type  */
 export const CELL_TYPE_CONVERSION_MAP: Record<string, XLSXCellType> = {
   b: "boolean",
   d: "date",
@@ -57,7 +56,6 @@ export const CELL_TYPE_CONVERSION_MAP: Record<string, XLSXCellType> = {
   str: "str",
 };
 
-/** Conversion map Border Style in XLSX <=> Border style in o_spreadsheet*/
 export const BORDER_STYLE_CONVERSION_MAP: Record<XLSXBorderStyle, BorderStyle | undefined> = {
   dashDot: "thin",
   dashDotDot: "thin",
@@ -75,7 +73,6 @@ export const BORDER_STYLE_CONVERSION_MAP: Record<XLSXBorderStyle, BorderStyle | 
   thin: "thin",
 };
 
-/** Conversion map Horizontal Alignment in XLSX <=> Horizontal Alignment in o_spreadsheet*/
 export const H_ALIGNMENT_CONVERSION_MAP: Record<XLSXHorizontalAlignment, Align> = {
   general: undefined,
   left: "left",
@@ -87,7 +84,6 @@ export const H_ALIGNMENT_CONVERSION_MAP: Record<XLSXHorizontalAlignment, Align> 
   distributed: "center",
 };
 
-/** Conversion map Vertical Alignment in XLSX => Vertical Alignment in o_spreadsheet */
 export const V_ALIGNMENT_CONVERSION_MAP: Record<XLSXVerticalAlignment, VerticalAlign> = {
   top: "top",
   center: "middle",
@@ -96,7 +92,6 @@ export const V_ALIGNMENT_CONVERSION_MAP: Record<XLSXVerticalAlignment, VerticalA
   distributed: "middle",
 };
 
-/** Conversion map Vertical Alignment in o-spreadsheet => Vertical Alignment in XLSX */
 export const V_ALIGNMENT_EXPORT_CONVERSION_MAP: Record<
   Exclude<VerticalAlign, undefined>,
   XLSXVerticalAlignment
@@ -106,7 +101,6 @@ export const V_ALIGNMENT_EXPORT_CONVERSION_MAP: Record<
   bottom: "bottom",
 };
 
-/** Conversion map CF types in XLSX <=> Cf types in o_spreadsheet */
 export const CF_OPERATOR_TYPE_CONVERSION_MAP: Record<
   XLSXCfOperatorType,
   ConditionalFormattingOperatorValues | undefined
@@ -125,17 +119,16 @@ export const CF_OPERATOR_TYPE_CONVERSION_MAP: Record<
   lessThanOrEqual: "isLessOrEqualTo",
 };
 
-/** Conversion map CF types in XLSX <=> Cf types in o_spreadsheet */
 export const CF_TYPE_CONVERSION_MAP: Record<
   XLSXCfType,
   ConditionalFormattingOperatorValues | undefined
 > = {
   aboveAverage: undefined,
   expression: "customFormula",
-  cellIs: undefined, // exist but isn't an operator in o_spreadsheet
-  colorScale: undefined, // exist but isn't an operator in o_spreadsheet
+  cellIs: undefined,
+  colorScale: undefined,
   dataBar: undefined,
-  iconSet: undefined, // exist but isn't an operator in o_spreadsheet
+  iconSet: undefined,
   top10: undefined,
   uniqueValues: undefined,
   duplicateValues: undefined,
@@ -150,7 +143,6 @@ export const CF_TYPE_CONVERSION_MAP: Record<
   timePeriod: undefined,
 };
 
-/** Conversion map CF thresholds types in XLSX <=> Cf thresholds types in o_spreadsheet */
 export const CF_THRESHOLD_CONVERSION_MAP: Record<XLSXCfValueObjectType, ThresholdType> = {
   num: "number",
   percent: "percentage",
@@ -160,11 +152,6 @@ export const CF_THRESHOLD_CONVERSION_MAP: Record<XLSXCfValueObjectType, Threshol
   formula: "formula",
 };
 
-/**
- * Conversion map between Excels IconSets and our own IconSets. The string is the key of the iconset in the ICON_SETS constant.
- *
- * NoIcons is undefined instead of an empty string because we don't support it and need to mange it separately.
- */
 export const ICON_SET_CONVERSION_MAP: Record<ExcelIconSet, IconSetType | undefined> = {
   NoIcons: undefined,
   "3Arrows": "arrows",
@@ -189,7 +176,6 @@ export const ICON_SET_CONVERSION_MAP: Record<ExcelIconSet, IconSetType | undefin
   "5Boxes": "dots",
 };
 
-/** Map between legend position in XLSX file and human readable position  */
 export const DRAWING_LEGEND_POSITION_CONVERSION_MAP: Record<string, LegendPosition> = {
   none: "none",
   b: "bottom",
@@ -199,7 +185,6 @@ export const DRAWING_LEGEND_POSITION_CONVERSION_MAP: Record<string, LegendPositi
   tr: "right",
 };
 
-/** Conversion map chart types in XLSX <=> Cf chart types o_spreadsheet (undefined for unsupported chart types)*/
 export const CHART_TYPE_CONVERSION_MAP: Record<XLSXChartType, ExcelChartType | undefined> = {
   areaChart: undefined,
   area3DChart: undefined,
@@ -227,7 +212,6 @@ export const EXCEL_TO_SPREADSHEET_TRENDLINE_TYPE_MAPPING = {
   movingAvg: "trailingMovingAverage",
 } as const;
 
-/** Conversion map for the SUBTOTAL(index, formula) function in xlsx, index <=> actual function*/
 export const SUBTOTAL_FUNCTION_CONVERSION_MAP: Record<number, string> = {
   "1": "AVERAGE",
   "2": "COUNT",
@@ -253,7 +237,6 @@ export const SUBTOTAL_FUNCTION_CONVERSION_MAP: Record<number, string> = {
   "111": "VARP",
 };
 
-/** Mapping between Excel format indexes (see XLSX_FORMAT_MAP) and some supported formats  */
 export const XLSX_FORMATS_CONVERSION_MAP: Record<number, string | undefined> = {
   0: "General",
   1: "0",
@@ -285,11 +268,6 @@ export const XLSX_FORMATS_CONVERSION_MAP: Record<number, string | undefined> = {
   49: "@",
 };
 
-/**
- * Mapping format index to format defined by default
- *
- * OpenXML $18.8.30
- * */
 export const XLSX_FORMAT_MAP = {
   "0": 1,
   "0.00": 2,
@@ -318,10 +296,9 @@ export const XLSX_FORMAT_MAP = {
   "mmss.0": 47,
   "##0.0E+0": 48,
   "@": 49,
-  "hh:mm:ss a": 19, // TODO: discuss: this format is not recognized by excel for example (doesn't follow their guidelines I guess)
+  "hh:mm:ss a": 19,
 };
 
-/** OpenXML $18.8.27 */
 export const XLSX_INDEXED_COLORS = {
   0: "000000",
   1: "FFFFFF",
@@ -387,8 +364,8 @@ export const XLSX_INDEXED_COLORS = {
   61: "993366",
   62: "333399",
   63: "333333",
-  64: "000000", // system foreground
-  65: "FFFFFF", // system background
+  64: "000000",
+  65: "FFFFFF",
 };
 
 type MimeExtensionMap = {

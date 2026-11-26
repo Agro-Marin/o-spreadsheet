@@ -370,9 +370,6 @@ function customTooltipHandler({ chart, tooltip }: ChartContext) {
   });
 }
 
-/**
- * Get the left position for the tooltip, making sure it doesn't go out of the chart area.
- */
 function getTooltipLeftPosition(chart: Chart, tooltip: TooltipModel<any>, tooltipWidth: number) {
   const x = tooltip.caretX;
   if (x + tooltipWidth > chart.chartArea.right) {

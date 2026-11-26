@@ -29,13 +29,6 @@ function getSortedVersions() {
 
 const INITIAL_SHEET_ID = "Sheet1";
 
-/**
- * This function tries to load anything that could look like a valid
- * workbookData object. It applies any migrations, if needed, and return a
- * current, complete workbookData object.
- *
- * It also ensures that there is at least one sheet.
- */
 export function load(data?: any, verboseImport?: boolean): WorkbookData {
   if (!data) {
     return createEmptyWorkbookData();
@@ -52,7 +45,6 @@ export function load(data?: any, verboseImport?: boolean): WorkbookData {
     }
   }
 
-  // apply migrations, if needed
   if ("version" in data) {
     if (isLegacyVersioning(data)) {
       data.version = LEGACY_VERSION_MAPPING[data.version];
@@ -86,7 +78,6 @@ const LEGACY_VERSION_MAPPING = {
   "12.5": "15.4.1",
   12: "15.4",
 
-  // not accurate starting at this point
   11: "0.10",
   10: "0.9",
   9: "0.8",
@@ -100,17 +91,10 @@ const LEGACY_VERSION_MAPPING = {
   1: "0",
 };
 
-/**
- * Versions used to be an incremented integer.
- * This was later changed to match release versions (matching Odoo release names).
- */
 function isLegacyVersioning(data: { version: number | string }): boolean {
   return typeof data.version === "number";
 }
 
-// -----------------------------------------------------------------------------
-// Migrations
-// -----------------------------------------------------------------------------
 
 function compareVersions(v1: string, v2: string): number {
   const version1 = v1.split(".").map(Number);
@@ -150,18 +134,12 @@ function migrate(data: any): WorkbookData {
   return data;
 }
 
-/**
- * This function is used to repair faulty data independently of the migration.
- */
 export function repairData(data: Partial<WorkbookData>): Partial<WorkbookData> {
   data = forceUnicityOfFigure(data);
   data = setDefaults(data);
   return data;
 }
 
-/**
- * Force the unicity of figure ids accross sheets
- */
 function forceUnicityOfFigure(data: Partial<WorkbookData>): Partial<WorkbookData> {
   if (data.uniqueFigureIds) {
     return data;
@@ -189,10 +167,6 @@ function forceUnicityOfFigure(data: Partial<WorkbookData>): Partial<WorkbookData
   return data;
 }
 
-/**
- * sanity check: try to fix missing fields/corrupted state by providing
- * sensible default values
- */
 function setDefaults(partialData: Partial<WorkbookData>): Partial<WorkbookData> {
   const data: WorkbookData = Object.assign(createEmptyWorkbookData(), partialData, {
     version: getCurrentVersion(),
@@ -214,11 +188,6 @@ function setDefaults(partialData: Partial<WorkbookData>): Partial<WorkbookData> 
   return data;
 }
 
-/**
- * The goal of this function is to repair corrupted/wrong initial messages caused by
- * a bug.
- * The bug should obviously be fixed, but it's too late for existing spreadsheet.
- */
 export function repairInitialMessages(
   data: Partial<WorkbookData>,
   initialMessages: StateUpdateMessage[]
@@ -285,12 +254,6 @@ function dropCommands(initialMessages: StateUpdateMessage[], commandType: string
 }
 
 function fixChartDefinitions(data: Partial<WorkbookData>, initialMessages: StateUpdateMessage[]) {
-  /**
-   * Revisions created after version 18.5.1 contain the full chart definition in the command
-   * if the data was alreay updated to 18.5.1, then those older revision cannot (by definition) be reaplied
-   * and should not be replayed.
-   * FIXME: every command should be versionned when upgraded to allow finer tuning.
-   */
   if (!data.version || compareVersions(String(data.version), "18.5.1") >= 0) {
     return initialMessages;
   }
@@ -299,7 +262,6 @@ function fixChartDefinitions(data: Partial<WorkbookData>, initialMessages: State
   for (const sheet of data.sheets || []) {
     sheet.figures?.forEach((figure) => {
       if (figure.tag === "chart") {
-        // chart definition
 
         map[figure.id] = figure.data;
       }
@@ -316,9 +278,6 @@ function fixChartDefinitions(data: Partial<WorkbookData>, initialMessages: State
             break;
           case "UPDATE_CHART":
             if (!map[cmd.chartId]) {
-              /** the chart does not exist on the map, it might have been created after a duplicate sheet.
-               * We don't have access to the definition, so we skip the command.
-               */
               console.log(`Fix chart definition: chart with id ${cmd.chartId} not found.`);
               continue;
             }
@@ -419,9 +378,6 @@ function fixTranslatedDuplicateSheetName(
   return initialMessages;
 }
 
-// -----------------------------------------------------------------------------
-// Helpers
-// -----------------------------------------------------------------------------
 export function createEmptySheet(sheetId: UID, name: string): SheetData {
   return {
     id: sheetId,

@@ -12,7 +12,7 @@ import { CellPopoverStore } from "../../popover/cell_popover_store";
 const LINK_TOOLTIP_HEIGHT = 32;
 const LINK_TOOLTIP_WIDTH = 220;
 
-css/* scss */ `
+css `
   .o-link-tool {
     font-size: 13px;
     background-color: white;

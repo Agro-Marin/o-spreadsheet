@@ -90,7 +90,6 @@ test("OT supports case-insensitive sheetname", () => {
     sheetId: "sh1",
     col: 0,
     row: 0,
-    // purposefully using lowercase "sheet1" to test case insensitivity
     content: "=sheet1!C5",
   };
   const AddColumnCommand: AddColumnsRowsCommand = {

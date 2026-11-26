@@ -169,7 +169,7 @@ describe("Grid component", () => {
       ".o-grid-overlay",
       "pointerdown",
       DEFAULT_CELL_WIDTH / 2,
-      DEFAULT_CELL_HEIGHT * 0.75 // after row 1
+      DEFAULT_CELL_HEIGHT * 0.75
     );
     await nextTick();
     expect(getSelectionAnchorCellXc(model)).toBe("A2");
@@ -177,7 +177,7 @@ describe("Grid component", () => {
       ".o-grid-overlay",
       "pointerdown",
       DEFAULT_CELL_WIDTH / 2,
-      DEFAULT_CELL_HEIGHT * 0.25 // in row 1
+      DEFAULT_CELL_HEIGHT * 0.25
     );
     await nextTick();
     expect(getSelectionAnchorCellXc(model)).toBe("A1");
@@ -201,7 +201,7 @@ describe("Grid component", () => {
     triggerMouseEvent(
       ".o-grid-overlay",
       "pointerdown",
-      DEFAULT_CELL_WIDTH * 0.75, // after col A
+      DEFAULT_CELL_WIDTH * 0.75,
       DEFAULT_CELL_HEIGHT / 2
     );
     await nextTick();
@@ -209,7 +209,7 @@ describe("Grid component", () => {
     triggerMouseEvent(
       ".o-grid-overlay",
       "pointerdown",
-      DEFAULT_CELL_WIDTH * 0.25, // in col A
+      DEFAULT_CELL_WIDTH * 0.25,
       DEFAULT_CELL_HEIGHT / 2
     );
     await nextTick();
@@ -273,14 +273,11 @@ describe("Grid component", () => {
     fixture.addEventListener("touchmove", mockCallback);
 
     triggerTouchEvent(grid, "touchstart", { clientX: 0, clientY: 150, identifier: 1 });
-    // move down; we are at the top: ev is prevented
     triggerTouchEvent(grid, "touchmove", { clientX: 0, clientY: 120, identifier: 2 });
     expect(mockCallback).toHaveBeenCalledTimes(0);
     jest.advanceTimersByTime(10);
-    // move up:; we are not at the top: ev prevented
     triggerTouchEvent(grid, "touchmove", { clientX: 0, clientY: 150, identifier: 3 });
     expect(mockCallback).toHaveBeenCalledTimes(0);
-    // move up again but we are at the stop: ev not prevented
     triggerTouchEvent(grid, "touchmove", { clientX: 0, clientY: 150, identifier: 4 });
     expect(mockCallback).toHaveBeenCalledTimes(1);
   });
@@ -295,29 +292,24 @@ describe("Grid component", () => {
     fixture.addEventListener("touchmove", mockCallback);
 
     triggerTouchEvent(grid, "touchstart", { clientX: 0, clientY: maxOffsetY + 10, identifier: 1 });
-    // move down, to scroll all the way down; ev is prevented
     triggerTouchEvent(grid, "touchmove", { clientX: 0, clientY: 10, identifier: 2 });
     expect(mockCallback).toHaveBeenCalledTimes(0);
     jest.advanceTimersByTime(10);
-    // move down again, we are at the bottom: ev prevented
     triggerTouchEvent(grid, "touchmove", { clientX: 0, clientY: 0, identifier: 3 });
     expect(mockCallback).toHaveBeenCalledTimes(1);
   });
 
   test("Double clicking only opens composer when actually targetting grid overlay", async () => {
-    // creating a child  node
     mockChart();
     createChart(model, { type: "bar" }, "chartId");
     await nextTick();
     await simulateClick(".o-figure", 0, 0);
     await nextTick();
     expect(document.activeElement).toBe(fixture.querySelector(".o-figure"));
-    // double click on child
     await doubleClick(fixture, ".o-figure");
     expect(composerStore.editionMode).toBe("inactive");
     expect(document.activeElement).toBe(fixture.querySelector(".o-figure"));
 
-    // double click on grid overlay
     await doubleClick(fixture, ".o-grid-overlay");
     expect(composerStore.editionMode).toBe("editing");
     expect(document.activeElement).toBe(fixture.querySelector(".o-grid div.o-composer"));
@@ -327,7 +319,6 @@ describe("Grid component", () => {
     setCellContent(model, "A1", "things");
     merge(model, "A1:A2", model.getters.getActiveSheetId(), true);
     await nextTick();
-    // double click A1
     triggerMouseEvent(
       ".o-grid-overlay",
       "dblclick",
@@ -341,7 +332,6 @@ describe("Grid component", () => {
     await nextTick();
     expect(composerFocusStore.focusMode).toBe("inactive");
 
-    // double click A2 - still in a non empty cell (in merge)
     triggerMouseEvent(
       ".o-grid-overlay",
       "dblclick",
@@ -355,7 +345,6 @@ describe("Grid component", () => {
     await nextTick();
     expect(composerFocusStore.focusMode).toBe("inactive");
 
-    // double click B2
     triggerMouseEvent(
       ".o-grid-overlay",
       "dblclick",
@@ -419,8 +408,6 @@ describe("Grid component", () => {
 
   describe("keybindings", () => {
     test("pressing ENTER put current cell in edit mode", async () => {
-      // note: this behaviour is not like excel. Maybe someone will want to
-      // change this
       await keyDown({ key: "Enter" });
       expect(getSelectionAnchorCellXc(model)).toBe("A1");
       expect(composerStore.editionMode).toBe("editing");
@@ -968,7 +955,7 @@ describe("Grid component", () => {
     test("Filter icon is correctly rendered", () => {
       createTableWithFilter(model, "B2:C3");
 
-      const y = DEFAULT_CELL_HEIGHT + 1 + MIN_CELL_TEXT_MARGIN + HEADER_HEIGHT; // +1 to skip grid lines
+      const y = DEFAULT_CELL_HEIGHT + 1 + MIN_CELL_TEXT_MARGIN + HEADER_HEIGHT;
       const leftB =
         DEFAULT_CELL_WIDTH * 2 - GRID_ICON_EDGE_LENGTH - GRID_ICON_MARGIN + HEADER_WIDTH;
       const leftC =
@@ -1252,7 +1239,6 @@ describe("Grid component", () => {
   test("Duplicating sheet in the bottom bar focus the grid afterward", async () => {
     expect(document.activeElement).toBe(fixture.querySelector(".o-grid div.o-composer"));
 
-    // open and close sheet context menu
     await simulateClick(".o-spreadsheet-bottom-bar .o-all-sheets .o-sheet .o-icon");
     await simulateClick(".o-menu-item[title='Duplicate']");
 
@@ -1491,7 +1477,6 @@ describe("Events on Grid update viewport correctly", () => {
 
     expect(model.getters.getActiveMainViewport()).toMatchObject({
       ...viewport,
-      // the viewport snapped to display K1 entirely
       left: 0,
       right: 10,
     });
@@ -1643,7 +1628,7 @@ describe("Events on Grid update viewport correctly", () => {
   });
 
   test("Scroll viewport then alter selection with keyboard from penultimate cell to last cell does not shift viewport", async () => {
-    await simulateClick(".o-grid-overlay"); // gain focus on grid element
+    await simulateClick(".o-grid-overlay");
     const { width } = model.getters.getMainViewportRect();
     const { width: viewportWidth } = model.getters.getSheetViewDimensionWithHeaders();
     triggerWheelEvent(document.activeElement!, { deltaY: width - viewportWidth, shiftKey: true });
@@ -1660,12 +1645,10 @@ describe("Events on Grid update viewport correctly", () => {
       width: 1000 - SCROLLBAR_WIDTH,
       height: 1000 - SCROLLBAR_WIDTH,
     });
-    // mock a resizing of the grid DOM element. can occur if resizing the browser or opening the sidePanel
     extendMockGetBoundingClientRect({
       "o-spreadsheet": () => ({ x: 0, y: 0, width: 800, height: 650 }),
       "o-grid": () => ({ x: 0, y: 0, width: 800, height: 650 }),
     });
-    // force a triggering of all resizeObservers to ensure the grid is resized
     //@ts-ignore
     window.resizers.resize();
     await nextTick();
@@ -1677,7 +1660,7 @@ describe("Events on Grid update viewport correctly", () => {
   });
 
   test("Scroll viewport then alter selection with mouse from penultimate cell to last cell does not shift viewport", async () => {
-    await simulateClick(".o-grid-overlay"); // gain focus on grid element
+    await simulateClick(".o-grid-overlay");
     const { width } = model.getters.getMainViewportRect();
     const { width: viewportWidth } = model.getters.getSheetViewDimensionWithHeaders();
     triggerWheelEvent(document.activeElement!, {
@@ -1713,7 +1696,7 @@ describe("Events on Grid update viewport correctly", () => {
     const offset = Math.round(DEFAULT_CELL_HEIGHT / 2);
     setViewportOffset(model, 0, offset);
     await nextTick();
-    await clickCell(model, "A2"); //++ cassé
+    await clickCell(model, "A2");
     expect(model.getters.getSelectedZone()).toEqual(toZone("A2"));
 
     expect(model.getters.getVisibleRect(toZone("A1"))).toMatchObject({
@@ -1803,7 +1786,6 @@ describe("Edge-Scrolling on mouseMove in selection", () => {
   });
 
   test("Scroll bars have background color", () => {
-    // Without background color, elements could be displayed above the scrollbars placeholders
     const getColor = (selector: string) => toHex(getElComputedStyle(selector, "background"));
 
     expect(getColor(".o-scrollbar.corner")).toBeSameColorAs(BACKGROUND_GRAY_COLOR);
@@ -1975,9 +1957,6 @@ describe("Copy paste keyboard shortcut", () => {
     if (clipboard.status === "ok") {
       clipboardData.content = clipboard.content;
     }
-    // Fake OS clipboard should have the same content
-    // to make paste come from spreadsheet clipboard
-    // which support paste as values
     parent.env.clipboard.write(clipboardData.content);
     selectCell(model, "A2");
     document.activeElement!.dispatchEvent(
@@ -2143,7 +2122,6 @@ describe("Copy paste keyboard shortcut", () => {
       model.dispatch("SELECT_FIGURE", { figureId: "imageId" });
       document.body.dispatchEvent(getClipboardEvent(operation, clipboardData));
       await nextTick();
-      // copying to the clipboard might take more than one tick
       let clipboard = await parent.env.clipboard.read!();
       while (clipboard.status === "ok" && Object.keys(clipboard.content).length === 0) {
         await nextTick();

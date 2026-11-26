@@ -180,7 +180,7 @@ describe("Sunburst chart side panel", () => {
     expect(".o-pie-hole-size-input").toHaveValue("25");
     jest.useFakeTimers();
     await setInputValueAndTrigger(".o-pie-hole-size-input", "50");
-    expect(getSunburstDefinition(chartId).pieHolePercentage).toEqual(undefined); // debounced
+    expect(getSunburstDefinition(chartId).pieHolePercentage).toEqual(undefined);
     jest.advanceTimersByTime(1000);
     expect(getSunburstDefinition(chartId).pieHolePercentage).toEqual(50);
     jest.useRealTimers();

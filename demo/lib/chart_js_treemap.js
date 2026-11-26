@@ -52,8 +52,6 @@
       return data;
     }
     const max = data.reduce(function (maxVal, element) {
-      // minus 2 because _leaf and value properties are added
-      // on top to groups ones
       const ikeys = Object.keys(element).length - 2;
       return maxVal > ikeys ? maxVal : ikeys;
     });
@@ -68,21 +66,17 @@
     return data;
   }
 
-  // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flat
   function flatten(input) {
     const stack = [...input];
     const res = [];
     while (stack.length) {
-      // pop value from stack
       const next = stack.pop();
       if (Array.isArray(next)) {
-        // push back array items, won't modify the original input
         stack.push(...next);
       } else {
         res.push(next);
       }
     }
-    // reverse to restore input order
     return res.reverse();
   }
 
@@ -1091,7 +1085,6 @@
       super.configure();
       const { xScale, yScale } = this.getMeta();
       if (!xScale || !yScale) {
-        // configure is called once before `linkScales`, and at that call we don't have any scales linked yet
         return;
       }
 
@@ -1120,7 +1113,6 @@
       const tree = (dataset.tree = dataset.tree || dataset.data || []);
 
       if (mode === "reset") {
-        // reset is called before 2nd configure and is only called if animations are enabled. So wen need an extra configure call here.
         this.configure();
       }
 

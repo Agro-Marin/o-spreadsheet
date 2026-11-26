@@ -35,8 +35,6 @@ ${BANNER_MESSAGE.map((line) => ` * ${line}`).join("\n")}
 `;
 }
 
-// Use __dirname to make the path relative to the current source
-// file instead of process.cwd()
 const packageJson = JSON.parse(readFileSync(path.join("__dirname", "../package.json")));
 const version = packageJson.version;
 
@@ -46,7 +44,6 @@ function tryGetHash() {
   try {
     return execSync("git rev-parse --short HEAD").toString().trim();
   } catch (_) {
-    // allow to build outside of a git repo (e.g. in CI)
     console.log(RED, "Unable to get git commit hash");
   }
   return "";

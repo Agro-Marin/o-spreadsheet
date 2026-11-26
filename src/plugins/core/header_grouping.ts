@@ -157,7 +157,7 @@ export class HeaderGroupingPlugin extends CorePlugin<State> {
 
         const groupsToToggle = new Set<HeaderGroup>();
         for (let header = start; header <= end; header++) {
-          const matchedGroups = groups.filter((g) => g.start - 1 <= header && header <= g.end); // -1 to include the group header
+          const matchedGroups = groups.filter((g) => g.start - 1 <= header && header <= g.end);
           for (const group of matchedGroups) {
             if ((action === "fold" && group.isFolded) || (action === "unfold" && !group.isFolded)) {
               continue;
@@ -202,23 +202,11 @@ export class HeaderGroupingPlugin extends CorePlugin<State> {
     });
   }
 
-  /**
-   * Get all the groups of a sheet in a dimension, and return an array of layers of those groups.
-   *
-   * The layering rules are:
-   * 1) A group containing another group should be on a layer above the group it contains
-   * 2) The widest/highest groups should be on the left/top layer compared to the groups it contains
-   * 3) The group should be on the left/top-most layer possible, barring intersections with other groups (see rules 1 and 2)
-   */
   getGroupsLayers(sheetId: UID, dimension: Dimension): HeaderGroup[][] {
     const groups = this.getHeaderGroups(sheetId, dimension);
     return this.bricksFallingAlgorithm(groups, 0, 0);
   }
 
-  /**
-   * Get all the groups of a sheet in a dimension, and return an array of layers of those groups,
-   * excluding the groups that are totally hidden.
-   */
   getVisibleGroupLayers(sheetId: UID, dimension: Dimension): HeaderGroup[][] {
     const layers: HeaderGroup[][] = this.getGroupsLayers(sheetId, dimension);
 
@@ -249,7 +237,6 @@ export class HeaderGroupingPlugin extends CorePlugin<State> {
 
   isColFolded(sheetId: UID, col: HeaderIndex) {
     const groups = this.getters.getHeaderGroups(sheetId, "COL");
-    // might become a performance issue if there are a lot of groups (this is called by isColHidden).
     return groups.some((group) => group.start <= col && col <= group.end && group.isFolded);
   }
 
@@ -292,7 +279,6 @@ export class HeaderGroupingPlugin extends CorePlugin<State> {
       isGroupFolded[this.getGroupId(group)] = group.isFolded;
     }
 
-    /** Number of bricks in each header pile */
     const brickPileSize: Record<number, number> = {};
     for (const group of groups) {
       for (let i = group.start; i <= group.end; i++) {
@@ -336,11 +322,6 @@ export class HeaderGroupingPlugin extends CorePlugin<State> {
     this.history.update("groups", sheetId, dimension, this.removeDuplicateGroups(newGroups));
   }
 
-  /**
-   * Ungroup the given headers. The headers will be taken out of the group they are in. This might split a group into two
-   * if the headers were in the middle of a group. If multiple groups contains a header, it will only be taken out of the
-   * lowest group in the layering of the groups.
-   */
   private unGroupHeaders(sheetId: UID, dimension: Dimension, start: HeaderIndex, end: HeaderIndex) {
     const groups = this.getHeaderGroups(sheetId, dimension);
     const newGroups = this.bricksFallingAlgorithm(groups, start, end, -1).flat();
@@ -415,9 +396,6 @@ export class HeaderGroupingPlugin extends CorePlugin<State> {
     );
   }
 
-  /**
-   * Fold the given group, and all the groups starting at the same index that are contained inside the given group.
-   */
   private foldHeaderGroup(sheetId: UID, dim: Dimension, groupToFold: HeaderGroup) {
     const index = this.getGroupIndex(sheetId, dim, groupToFold.start, groupToFold.end);
     if (index === undefined) {
@@ -434,9 +412,6 @@ export class HeaderGroupingPlugin extends CorePlugin<State> {
     }
   }
 
-  /**
-   * Unfold the given group, and all the groups starting at the same index that contain the given group.
-   */
   private unfoldHeaderGroup(sheetId: UID, dim: Dimension, groupToUnfold: HeaderGroup) {
     const index = this.getGroupIndex(sheetId, dim, groupToUnfold.start, groupToUnfold.end);
     if (index === undefined) {
@@ -487,18 +462,6 @@ export class HeaderGroupingPlugin extends CorePlugin<State> {
   }
 
   exportForExcel(data: ExcelWorkbookData) {
-    /**
-     * Example of header groups in the XLSX file:
-     *
-     * 0. |        <row index="1" outlineLevel="1">
-     * 1. | |      <row index="2" outlineLevel="2">
-     * 2. | |      <row index="3" outlineLevel="2">
-     * 3. | |_     <row index="4" outlineLevel="2">
-     * 4. |_       <row index="5" outlineLevel="1" collapsed="0">
-     * 5.          <row index="6" collapsed="0">
-     *
-     * The collapsed flag can be on the header before or after the group (or can be missing). Default is after.
-     */
     for (const sheet of data.sheets) {
       for (const dim of ["ROW", "COL"] as const) {
         const layers = this.getGroupsLayers(sheet.id, dim);

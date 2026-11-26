@@ -1,4 +1,3 @@
-// Helper file for the reference types in Xcs (the $ symbol, eg. A$1)
 import { Token } from "../formulas";
 import { EnrichedToken, composerTokenize } from "../formulas/composer_tokenizer";
 import { Locale } from "../types";
@@ -7,13 +6,6 @@ import { getFullReference, splitReference } from "./references";
 
 type FixedReferenceType = "col" | "row" | "colrow" | "none";
 
-/**
- * Change the reference types inside the given token, if the token represent a range or a cell
- *
- * Eg. :
- *   A1 => $A$1 => A$1 => $A1 => A1
- *   A1:$B$1 => $A$1:B$1 => A$1:$B1 => $A1:B1 => A1:$B$1
- */
 export function loopThroughReferenceType(token: Readonly<Token>): Token {
   if (token.type !== "REFERENCE") {
     return token;
@@ -26,12 +18,6 @@ export function loopThroughReferenceType(token: Readonly<Token>): Token {
   return { ...token, value: getFullReference(sheetName, updatedLeft + updatedRight) };
 }
 
-/**
- * Get a new token with a changed type of reference from the given cell token symbol.
- * Undefined behavior if given a token other than a cell or if the Xc contains a sheet reference
- *
- * A1 => $A$1 => A$1 => $A1 => A1
- */
 function getTokenNextReferenceType(xc: string): string {
   switch (getReferenceType(xc)) {
     case "none":
@@ -50,9 +36,6 @@ function getTokenNextReferenceType(xc: string): string {
   return xc;
 }
 
-/**
- * Returns the given XC with the given reference type.
- */
 export function setXcToFixedReferenceType(xc: string, referenceType: FixedReferenceType): string {
   let sheetName;
   ({ sheetName, xc } = splitReference(xc));
@@ -95,10 +78,6 @@ function _setXcToFixedReferenceType(xc: string, referenceType: FixedReferenceTyp
   }
 }
 
-/**
- * Return the type of reference used in the given XC of a cell.
- * Undefined behavior if the XC have a sheet reference
- */
 function getReferenceType(xcCell: string): FixedReferenceType {
   if (isColAndRowFixed(xcCell)) {
     return "colrow";
@@ -122,9 +101,6 @@ function isColAndRowFixed(xc: string) {
   return xc.startsWith("$") && xc.length > 1 && xc.slice(1).includes("$");
 }
 
-/**
- * Return the cycled reference if any (A1 -> $A$1 -> A$1 -> $A1 -> A1)
- */
 export function cycleFixedReference(
   selection: { start: number; end: number },
   content: string,

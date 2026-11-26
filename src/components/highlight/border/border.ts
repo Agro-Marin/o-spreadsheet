@@ -2,7 +2,7 @@ import { Component } from "@odoo/owl";
 import { SpreadsheetChildEnv, Zone } from "../../../types";
 import { css, cssPropertiesToCss } from "../../helpers/css";
 
-css/* scss */ `
+css `
   .o-border {
     position: absolute;
     &:hover {

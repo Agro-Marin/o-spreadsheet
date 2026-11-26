@@ -14,27 +14,24 @@ import { CoreViewPlugin, CoreViewPluginConfig } from "../core_view_plugin";
 
 const chartColorRegex = /"(#[0-9a-fA-F]{6})"/g;
 
-/**
- * https://tomekdev.com/posts/sorting-colors-in-js
- */
 function sortWithClusters(colorsToSort: Color[]): Color[] {
   const clusters: { leadColor: RGBA; colors: RGBA[] }[] = [
-    { leadColor: rgba(255, 0, 0), colors: [] }, // red
-    { leadColor: rgba(255, 128, 0), colors: [] }, // orange
-    { leadColor: rgba(128, 128, 0), colors: [] }, // yellow
-    { leadColor: rgba(128, 255, 0), colors: [] }, // chartreuse
-    { leadColor: rgba(0, 255, 0), colors: [] }, // green
-    { leadColor: rgba(0, 255, 128), colors: [] }, // spring green
-    { leadColor: rgba(0, 255, 255), colors: [] }, // cyan
-    { leadColor: rgba(0, 127, 255), colors: [] }, // azure
-    { leadColor: rgba(0, 0, 255), colors: [] }, // blue
-    { leadColor: rgba(127, 0, 255), colors: [] }, // violet
-    { leadColor: rgba(128, 0, 128), colors: [] }, // magenta
-    { leadColor: rgba(255, 0, 128), colors: [] }, // rose
+    { leadColor: rgba(255, 0, 0), colors: [] },
+    { leadColor: rgba(255, 128, 0), colors: [] },
+    { leadColor: rgba(128, 128, 0), colors: [] },
+    { leadColor: rgba(128, 255, 0), colors: [] },
+    { leadColor: rgba(0, 255, 0), colors: [] },
+    { leadColor: rgba(0, 255, 128), colors: [] },
+    { leadColor: rgba(0, 255, 255), colors: [] },
+    { leadColor: rgba(0, 127, 255), colors: [] },
+    { leadColor: rgba(0, 0, 255), colors: [] },
+    { leadColor: rgba(127, 0, 255), colors: [] },
+    { leadColor: rgba(128, 0, 128), colors: [] },
+    { leadColor: rgba(255, 0, 128), colors: [] },
   ];
 
   for (const color of colorsToSort.map(colorToRGBA)) {
-    let currentDistance = 500; //max distance is 441;
+    let currentDistance = 500;
     let currentIndex = 0;
     clusters.forEach((cluster, clusterIndex) => {
       const distance = colorDistance(color, cluster.leadColor);
@@ -60,16 +57,10 @@ function colorDistance(color1: RGBA, color2: RGBA): number {
 }
 
 interface CustomColorState {
-  // Use an object whose keys are the colors to avoid duplicates, and because history doesn't support sets
   readonly customColors: Immutable<Record<Color, true>>;
   readonly shouldUpdateColors: boolean;
 }
 
-/**
- * CustomColors plugin
- * This plugins aims to compute and keep to custom colors used in the
- * current spreadsheet
- */
 export class CustomColorsPlugin extends CoreViewPlugin<CustomColorState> {
   private readonly customColors: Immutable<Record<Color, true>> = {};
   private readonly shouldUpdateColors = true;
@@ -187,7 +178,7 @@ export class CustomColorsPlugin extends CoreViewPlugin<CustomColorState> {
     }
     const stringifiedChart = JSON.stringify(chart.getDefinition());
     const colors = stringifiedChart.matchAll(chartColorRegex);
-    return [...colors].map((color) => color[1]); // color[1] is the first capturing group of the regex
+    return [...colors].map((color) => color[1]);
   }
 
   private getCarouselColors(sheetId: UID, figureId: UID): Color[] {

@@ -71,11 +71,8 @@ import { SmallBottomBar } from "../small_bottom_bar/small_bottom_bar";
 import { TopBar } from "../top_bar/top_bar";
 import { instantiateClipboard } from "./../../helpers/clipboard/navigator_clipboard_wrapper";
 
-// -----------------------------------------------------------------------------
-// SpreadSheet
-// -----------------------------------------------------------------------------
 
-css/* scss */ `
+css `
   .o-spreadsheet {
     position: relative;
     display: grid;
@@ -211,11 +208,8 @@ css/* scss */ `
   }
 `;
 
-// -----------------------------------------------------------------------------
-// GRID STYLE
-// -----------------------------------------------------------------------------
 
-css/* scss */ `
+css `
   .o-grid {
     position: relative;
     overflow: hidden;
@@ -413,12 +407,6 @@ export class Spreadsheet extends Component<SpreadsheetProps, SpreadsheetChildEnv
     this.notificationStore.updateNotificationCallbacks({ ...this.props });
 
     useEffect(() => {
-      /**
-       * Only refocus the grid if the active element is not a child of the spreadsheet
-       * (i.e. activeElement is outside of the spreadsheetRef component)
-       * and spreadsheet is a child of that element. Anything else means that the focus
-       * is on an element that needs to keep it.
-       */
       if (
         !this.spreadsheetRef.el!.contains(document.activeElement) &&
         document.activeElement?.contains(this.spreadsheetRef.el!)
@@ -428,9 +416,6 @@ export class Spreadsheet extends Component<SpreadsheetProps, SpreadsheetChildEnv
     });
 
     useExternalListener(window, "resize", () => this.render(true));
-    // For some reason, the wheel event is not properly registered inside templates
-    // in Chromium-based browsers based on chromium 125
-    // This hack ensures the event declared in the template is properly registered/working
     useExternalListener(document.body, "wheel", () => {});
 
     this.bindModelEvents();
@@ -488,7 +473,6 @@ export class Spreadsheet extends Component<SpreadsheetProps, SpreadsheetChildEnv
     );
 
     if (!isFinite(xRatio) || !isFinite(yRatio)) {
-      // before mounting, the ratios can be NaN or Infinity if the viewport size is 0
       return;
     }
 
@@ -524,7 +508,7 @@ export class Spreadsheet extends Component<SpreadsheetProps, SpreadsheetChildEnv
     const gridColSize = GROUP_LAYER_WIDTH * this.rowLayers.length;
     const gridRowSize = GROUP_LAYER_WIDTH * this.colLayers.length;
     return cssPropertiesToCss({
-      "grid-template-columns": `${gridColSize ? gridColSize + 2 : 0}px auto`, // +2: margins
+      "grid-template-columns": `${gridColSize ? gridColSize + 2 : 0}px auto`,
       "grid-template-rows": `${gridRowSize ? gridRowSize + 2 : 0}px auto`,
     });
   }

@@ -11,7 +11,7 @@ interface ParentProps {
 class Parent extends Component<ParentProps, SpreadsheetChildEnv> {
   static components = { ActionButton };
   static props = { getAction: Function };
-  static template = xml/*xml*/ `
+  static template = xml `
       <ActionButton action="props.getAction()"/>
     `;
 }

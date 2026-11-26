@@ -103,7 +103,7 @@ describe("Pivot sorting", () => {
       sortedColumn: {
         measure: "measureId",
         order: "desc",
-        domain: [{ field: "Created on:month_number", value: /*April*/ 4, type: "datetime" }],
+        domain: [{ field: "Created on:month_number", value:  4, type: "datetime" }],
       },
     });
     // prettier-ignore
@@ -255,7 +255,6 @@ describe("Pivot sorting", () => {
   });
 
   test("(previous) in measure display take sorting into account", () => {
-    // Note: this is explicitly disable in Excel.
     const model = createModelWithTestPivotDataset({
       sortedColumn: {
         measure: "measureId",

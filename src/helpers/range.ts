@@ -39,19 +39,14 @@ import {
 interface RangeArgs {
   zone: Readonly<UnboundedZone>;
   parts: readonly RangePart[];
-  /** true if the user provided the range with the sheet name */
   prefixSheet: boolean;
-  /** the name of any sheet that is invalid */
   invalidSheetName?: string;
-  /** the sheet on which the range is defined */
   sheetId: UID;
 }
 
 interface RangeXcArgs {
   xc: string;
-  /** the name of any sheet that is invalid */
   invalidSheetName?: string;
-  /** the sheet on which the range is defined */
   sheetId: UID;
 }
 
@@ -74,10 +69,6 @@ export function createRange(args: RangeArgs, getSheetSize: (sheetId: UID) => Zon
   };
 }
 
-/**
- * Create a range from a string XC: A1, Sheet1!A1
- * The XC is expected to be valid.
- */
 export function createRangeFromXc(
   args: RangeXcArgs,
   getSheetSize: (sheetId: UID) => ZoneDimension
@@ -149,7 +140,6 @@ export function getRangeString(
 
   let rangeString = getRangePartString(range, 0, options);
   if (range.parts && range.parts.length === 2) {
-    // range if converts A2:A2 into A2 except if any part of the original range had fixed row or column (with $)
     if (
       range.zone.top !== range.zone.bottom ||
       range.zone.left !== range.zone.right ||
@@ -166,10 +156,6 @@ export function getRangeString(
   return `${prefixSheet ? sheetName + "!" : ""}${rangeString}`;
 }
 
-/**
- * Duplicate a range. If the range is on the sheetIdFrom, the range will target
- * sheetIdTo.
- */
 export function duplicateRangeInDuplicatedSheet(
   sheetIdFrom: UID,
   sheetIdTo: UID,
@@ -179,9 +165,6 @@ export function duplicateRangeInDuplicatedSheet(
   return { ...range, sheetId };
 }
 
-/**
- * Create a range from a xc. If the xc is empty, this function returns undefined.
- */
 export function createValidRange(
   getters: CoreGetters,
   sheetId: UID,
@@ -194,9 +177,6 @@ export function createValidRange(
   return !(range.invalidSheetName || range.invalidXc) ? range : undefined;
 }
 
-/**
- * Get all the cell positions in the given ranges. If a cell is in multiple ranges, it will be returned multiple times.
- */
 export function getCellPositionsInRanges(ranges: Range[]): CellPosition[] {
   const cellPositions: CellPosition[] = [];
   for (const range of ranges) {
@@ -235,11 +215,6 @@ export function positionToBoundedRange(position: CellPosition): BoundedRange {
   return { sheetId: position.sheetId, zone };
 }
 
-/**
- * Check that a zone is valid regarding the order of top-bottom and left-right.
- * Left should be smaller than right, top should be smaller than bottom.
- * If it's not the case, simply invert them, and invert the linked parts
- */
 export function orderRange(range: Range): Range {
   if (isZoneOrdered(range.zone)) {
     return range;
@@ -392,8 +367,6 @@ function getApplyRangeChangeAddColRow(cmd: AddColumnsRowsCommand): ApplyRangeCha
 
     const isUnboundedAtEnd = range.unboundedZone[end] === undefined;
 
-    // Full column/row ranges (e.g. A:A) are anchored at the sheet origin,
-    // so any insertion only expands them (RESIZE), never moves them.
     if (isUnboundedAtEnd && !range.unboundedZone.hasHeader) {
       return {
         changeType: "RESIZE",

@@ -43,11 +43,6 @@ export class HeaderVisibilityUIPlugin extends UIPlugin {
     };
   }
 
-  /**
-   * Find the first visible header in the range [`from` => `to`].
-   *
-   * Both `from` and `to` are inclusive.
-   */
   findVisibleHeader(
     sheetId: UID,
     dimension: Dimension,

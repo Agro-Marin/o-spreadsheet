@@ -24,7 +24,7 @@ interface Props {
   onCloseSidePanel: () => void;
 }
 
-css/* scss */ `
+css `
   .o-more-formats-panel {
     .format-preview {
       height: 49px;

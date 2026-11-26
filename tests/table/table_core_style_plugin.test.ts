@@ -71,7 +71,7 @@ describe("Table core style plugin", () => {
     expect(getStyle(model, "A1")).toMatchObject({ fillColor: "#00FF00" });
 
     model.dispatch("REMOVE_TABLE_STYLE", { tableStyleId: "MyStyle" });
-    expect(getStyle(model, "A1")).toMatchObject({ fillColor: "#346B90" }); // default table style
+    expect(getStyle(model, "A1")).toMatchObject({ fillColor: "#346B90" });
   });
 
   test("Table config is updated if its style is removed", () => {

@@ -35,13 +35,11 @@ import {
 import { RangeAdapterFunctions } from "../../types/misc";
 import { CorePlugin } from "../core_plugin";
 
-// type SheetMergeCellMap = Record<string, number | undefined>;
 type SheetMergeCellMap = Record<number, Record<number, number | undefined> | undefined>;
 
 interface MergeState {
   readonly merges: Record<UID, Record<number, Range | undefined> | undefined>;
-  // readonly mergeCellMap: Record<UID, SheetMergeCellMap | undefined>; // SheetId [ XC ] --> merge ID
-  readonly mergeCellMap: Record<UID, SheetMergeCellMap | undefined>; // SheetId [ col ][ row ] --> merge ID
+  readonly mergeCellMap: Record<UID, SheetMergeCellMap | undefined>;
 }
 
 export class MergePlugin extends CorePlugin<MergeState> implements MergeState {
@@ -67,9 +65,6 @@ export class MergePlugin extends CorePlugin<MergeState> implements MergeState {
   readonly merges: Record<UID, Record<number, Range | undefined> | undefined> = {};
   readonly mergeCellMap: Record<UID, SheetMergeCellMap | undefined> = {};
 
-  // ---------------------------------------------------------------------------
-  // Command Handling
-  // ---------------------------------------------------------------------------
   allowDispatch(cmd: CoreCommand) {
     const force = "force" in cmd ? !!cmd.force : false;
 
@@ -129,9 +124,6 @@ export class MergePlugin extends CorePlugin<MergeState> implements MergeState {
     this.applyRangeChangeOnSheet(sheetId, rangeAdapters);
   }
 
-  // ---------------------------------------------------------------------------
-  // Getters
-  // ---------------------------------------------------------------------------
 
   getMerges(sheetId: UID): Merge[] {
     return Object.keys(this.merges[sheetId] || {})
@@ -166,9 +158,6 @@ export class MergePlugin extends CorePlugin<MergeState> implements MergeState {
       .filter(isDefined);
   }
 
-  /**
-   * Same as `getRangeString` but add all necessary merge to the range to make it a valid selection
-   */
   getSelectionRangeString(range: Range, forSheetId: UID): string {
     const expandedZone = this.getters.expandZone(range.sheetId, range.zone);
     const expandedRange = createRange(
@@ -190,10 +179,6 @@ export class MergePlugin extends CorePlugin<MergeState> implements MergeState {
     return rangeString;
   }
 
-  /**
-   * Return true if the zone intersects an existing merge:
-   * if they have at least a common cell
-   */
   doesIntersectMerge(sheetId: UID, zone: Zone): boolean {
     for (const merge of this.getMerges(sheetId)) {
       if (overlap(zone, merge)) {
@@ -203,9 +188,6 @@ export class MergePlugin extends CorePlugin<MergeState> implements MergeState {
     return false;
   }
 
-  /**
-   * Returns true if two columns have at least one merge in common
-   */
   doesColumnsHaveCommonMerges(sheetId: string, colA: HeaderIndex, colB: HeaderIndex) {
     const sheet = this.getters.getSheet(sheetId);
     for (let row = 0; row < this.getters.getNumberRows(sheetId); row++) {
@@ -216,9 +198,6 @@ export class MergePlugin extends CorePlugin<MergeState> implements MergeState {
     return false;
   }
 
-  /**
-   * Returns true if two rows have at least one merge in common
-   */
   doesRowsHaveCommonMerges(sheetId: string, rowA: HeaderIndex, rowB: HeaderIndex) {
     const sheet = this.getters.getSheet(sheetId);
     for (let col = 0; col <= this.getters.getNumberCols(sheetId); col++) {
@@ -229,9 +208,6 @@ export class MergePlugin extends CorePlugin<MergeState> implements MergeState {
     return false;
   }
 
-  /**
-   * Add all necessary merge to the current selection to make it valid
-   */
   expandZone(sheetId: UID, zone: Zone): Zone {
     const { left, right, top, bottom } = zone;
     let result: Zone = { left, right, top, bottom };
@@ -293,9 +269,6 @@ export class MergePlugin extends CorePlugin<MergeState> implements MergeState {
     return false;
   }
 
-  /**
-   * Check if the zone represents a single cell or a single merge.
-   */
   isSingleCellOrMerge(sheetId: UID, zone: Zone): boolean {
     const merge = this.getMerge({ sheetId, col: zone.left, row: zone.top });
     if (merge) {
@@ -309,15 +282,7 @@ export class MergePlugin extends CorePlugin<MergeState> implements MergeState {
     return deepEquals(this.getMainCellPosition(position), position);
   }
 
-  // ---------------------------------------------------------------------------
-  // Merges
-  // ---------------------------------------------------------------------------
 
-  /**
-   * Return true if the current selection requires losing state if it is merged.
-   * This happens when there is some textual content in other cells than the
-   * top left.
-   */
   private isMergeDestructive(sheetId: UID, zone: Zone): boolean {
     let { left, right, top, bottom } = zone;
     right = clip(right, 0, this.getters.getNumberCols(sheetId) - 1);
@@ -372,10 +337,6 @@ export class MergePlugin extends CorePlugin<MergeState> implements MergeState {
     return CommandResult.Success;
   }
 
-  /**
-   * The content of a merged cell should always be empty.
-   * Except for the top-left cell.
-   */
   private checkMergedContentUpdate(cmd: UpdateCellCommand): CommandResult {
     const { col, row, content } = cmd;
     if (content === undefined) {
@@ -400,12 +361,6 @@ export class MergePlugin extends CorePlugin<MergeState> implements MergeState {
     return CommandResult.Success;
   }
 
-  /**
-   * Merge the current selection. Note that:
-   * - it assumes that we have a valid selection (no intersection with other
-   *   merges)
-   * - it does nothing if the merge is trivial: A1:A1
-   */
   private addMerge(sheetId: UID, zone: Zone) {
     let { left, right, top, bottom } = zone;
     right = clip(right, 0, this.getters.getNumberCols(sheetId) - 1);
@@ -474,9 +429,6 @@ export class MergePlugin extends CorePlugin<MergeState> implements MergeState {
     }
   }
 
-  /**
-   * Apply a range change on merges of a particular sheet.
-   */
   private applyRangeChangeOnSheet(sheetId: UID, { applyChange }: RangeAdapterFunctions) {
     const merges = Object.entries(this.merges[sheetId] || {});
     for (const [mergeId, range] of merges) {
@@ -508,9 +460,6 @@ export class MergePlugin extends CorePlugin<MergeState> implements MergeState {
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // Import/Export
-  // ---------------------------------------------------------------------------
 
   import(data: WorkbookData) {
     const sheets = data.sheets || [];

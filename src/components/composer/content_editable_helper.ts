@@ -8,7 +8,6 @@ import { NEWLINE } from "./../../constants";
 import { HtmlContent } from "./composer/composer";
 
 export class ContentEditableHelper {
-  // todo make el private and expose dedicated methods
   el: HTMLElement;
   constructor(el: HTMLElement) {
     this.el = el;
@@ -18,9 +17,6 @@ export class ContentEditableHelper {
     this.el = el;
   }
 
-  /**
-   * select the text at position start to end, no matter the children
-   */
   selectRange(start: number, end: number) {
     const selection = window.getSelection()!;
     const { start: currentStart, end: currentEnd } = this.getCurrentSelection();
@@ -63,8 +59,6 @@ export class ContentEditableHelper {
       const startNode = this.findChildAtCharacterIndex(start);
       const endNode = this.findChildAtCharacterIndex(end);
 
-      // setEnd (setStart) will result in a collapsed range if the end point is before the start point
-      // https://developer.mozilla.org/en-US/docs/Web/API/Range/setEnd
       if (start <= end) {
         range.setStart(startNode.node, startNode.offset);
         range.setEnd(endNode.node, endNode.offset);
@@ -75,9 +69,6 @@ export class ContentEditableHelper {
     }
   }
 
-  /**
-   * finds the dom element that contains the character at `offset`
-   */
   private findChildAtCharacterIndex(offset: number): { node: Node; offset: number } {
     const it = iterateChildren(this.el);
     let current, previous;
@@ -96,7 +87,6 @@ export class ContentEditableHelper {
         }
         previous = current.value;
       }
-      // One new paragraph = one new line character, except for the first paragraph
       if (!current.done && current.value.nodeName === "P") {
         if (isFirstParagraph) {
           isFirstParagraph = false;
@@ -112,18 +102,6 @@ export class ContentEditableHelper {
     return { node: previous, offset: usedCharacters };
   }
 
-  /**
-   * Sets (or Replaces all) the text inside the root element in the form of distinctive paragraphs and
-   * span for each element provided in `contents`.
-   *
-   * The function will apply the diff between the current content and the new content to avoid the systematic
-   * destruction of DOM elements which interferes with IME[1]
-   *
-   * Each line of text will be encapsulated in a paragraph element.
-   * Each span will have its own fontcolor and specific class if provided in the HtmlContent object.
-   *
-   * [1] https://developer.mozilla.org/en-US/docs/Glossary/Input_method_editor
-   */
   setText(contents: HtmlContent[][]) {
     if (contents.length === 0) {
       this.removeAll();
@@ -152,15 +130,10 @@ export class ContentEditableHelper {
       for (let j = 0; j < lineLength; j++) {
         const content = line[j];
         const child = existingChildren[j];
-        // child nodes can be multiple types of nodes: Span, Text, Div, etc...
-        // We can only modify a node in place if it has the same type as the content
-        // that we would insert, which are spans.
-        // Otherwise, it means that the node has been input by the user, through the keyboard or a copy/paste
         const childIsSpan = child && "tagName" in child && child.tagName === "SPAN";
         if (childIsSpan && compareContentToSpanElement(content, child as HTMLSpanElement)) {
           continue;
         }
-        // this is an empty line in the content
         if (!content.value && !content.classes?.length) {
           if (child) {
             p.removeChild(child);
@@ -191,12 +164,10 @@ export class ContentEditableHelper {
         }
       }
 
-      // Empty line
       if (!p.hasChildNodes()) {
         p.appendChild(document.createElement("span"));
       }
 
-      // replace p if necessary
       if (newChild) {
         if (childElement) {
           this.el.replaceChild(p, childElement);
@@ -221,9 +192,6 @@ export class ContentEditableHelper {
     element?.scrollIntoView?.({ block: "nearest" });
   }
 
-  /**
-   * remove the current selection of the user
-   * */
   removeSelection() {
     const selection = window.getSelection()!;
     selection.removeAllRanges();
@@ -237,9 +205,6 @@ export class ContentEditableHelper {
     }
   }
 
-  /**
-   * finds the indexes of the current selection.
-   * */
   getCurrentSelection() {
     return getCurrentSelection(this.el);
   }
@@ -252,7 +217,7 @@ export class ContentEditableHelper {
     for (let current = it.next(); !current.done; current = it.next()) {
       if (
         current.value.nodeName === "P" ||
-        (current.value.nodeName === "DIV" && current.value !== this.el) // On paste, the HTML may contain <div> instead of <p>
+        (current.value.nodeName === "DIV" && current.value !== this.el)
       ) {
         if (isFirstParagraph) {
           isFirstParagraph = false;

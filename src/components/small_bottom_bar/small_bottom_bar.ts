@@ -53,7 +53,6 @@ export class SmallBottomBar extends Component<Props, SpreadsheetChildEnv> {
 
     useEffect(() => {
       if (
-        // we hide the grid composer on mobile so we need to autofocus this composer
         this.env.isMobile() &&
         !this.menuState.isOpen &&
         this.composerStore.editionMode !== "inactive" &&
@@ -106,7 +105,7 @@ export class SmallBottomBar extends Component<Props, SpreadsheetChildEnv> {
         height: this.focus === "inactive" ? "26px" : "fit-content",
         "max-height": `130px`,
       }),
-      showAssistant: false, // Hide assistant in small composer as it gets cropped ATM
+      showAssistant: false,
       placeholder: this.composerStore.placeholder,
     };
   }

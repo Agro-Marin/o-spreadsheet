@@ -43,13 +43,6 @@ const PERCENT_FORMAT = "0.00%";
 type CacheForMeasureAndField<T> = { [measureId: string]: { [field: string]: T } };
 type DomainGroups<T> = { [colDomain: string]: { [rowDomain: string]: T } };
 
-/**
- * Dynamically creates a presentation layer wrapper around a given pivot class.
- *
- * It allows to implement additional behaviors and features that can be applied
- * to all pivots, regardless of the specific pivot implementation.
- * Examples of such features include calculated measures or "Show value as" options.
- */
 export default function (PivotClass: PivotUIConstructor) {
   class PivotPresentationLayer extends PivotClass {
     private getters: Getters;
@@ -179,7 +172,6 @@ export default function (PivotClass: PivotUIConstructor) {
         }
         return values;
       } else if (rowDomain.length === this.definition.rows.length && colDomain.length === 0) {
-        // aggregate a row in the last column
         const tree = table.getColTree();
         const subTree = this.getSubTreeMatchingDomain(tree, colDomain);
         const domains = this.treeToLeafDomains(subTree, colDomain);
@@ -567,8 +559,6 @@ export default function (PivotClass: PivotUIConstructor) {
       let pivotCells = this.getPivotValueCells(measure.id);
 
       if (mainDimension === "column") {
-        // Transpose the pivot cells so we can do the same operations on the columns as on the rows
-        // This means that we need to transpose back the ranking at the end
         pivotCells = transposeMatrix(pivotCells);
       }
 
@@ -586,7 +576,6 @@ export default function (PivotClass: PivotUIConstructor) {
           }))
           .filter((cell) => isFieldInDomain(fieldNameWithGranularity, cell.rowDomain));
 
-        // Group the cells by ranking domain, and sort them to get the ranking
         const groupedCell = Object.groupBy(cells, (cell) =>
           getRankingDomainKey(cell.rowDomain, fieldNameWithGranularity)
         );
@@ -611,7 +600,7 @@ export default function (PivotClass: PivotUIConstructor) {
 
           const rank = group.findIndex((c) => c.value === cell.value);
           if (rank !== -1) {
-            ranking[colDomainKey][rowDomainKey] = rank + 1; // Ranks start at 1
+            ranking[colDomainKey][rowDomainKey] = rank + 1;
           }
         }
       }
@@ -631,8 +620,6 @@ export default function (PivotClass: PivotUIConstructor) {
       let pivotCells = this.getPivotValueCells(measure.id);
 
       if (mainDimension === "column") {
-        // Transpose the pivot cells so we can do the same operations on the columns as on the rows
-        // This means that we need to transpose back the totals at the end
         pivotCells = transposeMatrix(pivotCells);
       }
 
@@ -747,7 +734,6 @@ export default function (PivotClass: PivotUIConstructor) {
       if (!result.value) {
         return 0;
       }
-      // Should not happen, measures aggregates are always numbers or undefined
       throw new Error(`Value ${result.value} is not a number`);
     }
 

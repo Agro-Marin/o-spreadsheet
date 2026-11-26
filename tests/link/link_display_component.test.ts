@@ -55,8 +55,6 @@ describe("link display component", () => {
     expect(fixture.querySelector("a")?.innerHTML).toBe("Sheet1");
     expect(fixture.querySelector("a")?.getAttribute("title")).toBe("Sheet1");
     expect(fixture.querySelector(".o-link-tool img")).toBeNull();
-    // with "href", the browser opens a new tab on CTRL+Click
-    // it won't work since the "url" is custom and only makes sense within the spreadsheet
     expect(fixture.querySelector("a")?.getAttribute("href")).toBeNull();
   });
 
@@ -120,8 +118,6 @@ describe("link display component", () => {
     setCellContent(model, "A1", "[label](url.com)");
     await hoverCell(model, "A1", 400);
     expect(fixture.querySelector(".o-link-tool")).toBeTruthy();
-    // hover an other cell then move your cursor from the grid.
-    // i.e hover the link component itself
     await hoverCell(model, "A2", 100);
     fixture.querySelector(".o-grid-overlay")?.dispatchEvent(new Event("mouseleave"));
     jest.advanceTimersByTime(10000);

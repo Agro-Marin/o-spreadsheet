@@ -257,7 +257,6 @@ export class GaugeChart extends AbstractChart {
   }
 
   getDefinitionForExcel() {
-    // This kind of graph is not exportable in Excel
     return undefined;
   }
 

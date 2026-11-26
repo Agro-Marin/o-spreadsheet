@@ -10,9 +10,6 @@ import { arg } from "./arguments";
 import { isEvaluationError, toLocaleString, toNumber, toString } from "./helpers";
 import { POWER } from "./module_math";
 
-// -----------------------------------------------------------------------------
-// ADD
-// -----------------------------------------------------------------------------
 export const ADD = {
   description: _t("Sum of two numbers."),
   args: [
@@ -30,9 +27,6 @@ export const ADD = {
   },
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// CONCAT
-// -----------------------------------------------------------------------------
 export const CONCAT = {
   description: _t("Concatenation of two values."),
   args: [
@@ -48,9 +42,6 @@ export const CONCAT = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// DIVIDE
-// -----------------------------------------------------------------------------
 export const DIVIDE = {
   description: _t("One number divided by another."),
   args: [
@@ -69,9 +60,6 @@ export const DIVIDE = {
   },
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// EQ
-// -----------------------------------------------------------------------------
 function isEmpty(data: Maybe<FunctionResultObject>): boolean {
   return data === undefined || data.value === null;
 }
@@ -110,9 +98,6 @@ export const EQ = {
   },
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// GT
-// -----------------------------------------------------------------------------
 function applyRelationalOperator(
   value1: Maybe<FunctionResultObject>,
   value2: Maybe<FunctionResultObject>,
@@ -159,9 +144,6 @@ export const GT = {
   },
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// GTE
-// -----------------------------------------------------------------------------
 export const GTE = {
   description: _t("Greater than or equal to."),
   args: [
@@ -181,9 +163,6 @@ export const GTE = {
   },
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// LT
-// -----------------------------------------------------------------------------
 export const LT = {
   description: _t("Less than."),
   args: [
@@ -199,9 +178,6 @@ export const LT = {
   },
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// LTE
-// -----------------------------------------------------------------------------
 export const LTE = {
   description: _t("Less than or equal to."),
   args: [
@@ -220,9 +196,6 @@ export const LTE = {
   },
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// MINUS
-// -----------------------------------------------------------------------------
 export const MINUS = {
   description: _t("Difference of two numbers."),
   args: [
@@ -240,9 +213,6 @@ export const MINUS = {
   },
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// MULTIPLY
-// -----------------------------------------------------------------------------
 export const MULTIPLY = {
   description: _t("Product of two numbers"),
   args: [
@@ -260,9 +230,6 @@ export const MULTIPLY = {
   },
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// NE
-// -----------------------------------------------------------------------------
 export const NE = {
   description: _t("Not equal."),
   args: [
@@ -278,9 +245,6 @@ export const NE = {
   },
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// POW
-// -----------------------------------------------------------------------------
 export const POW = {
   description: _t("A number raised to a power."),
   args: [
@@ -292,9 +256,6 @@ export const POW = {
   },
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// UMINUS
-// -----------------------------------------------------------------------------
 export const UMINUS = {
   description: _t("A number with the sign reversed."),
   args: [
@@ -311,9 +272,6 @@ export const UMINUS = {
   },
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// UNARY_PERCENT
-// -----------------------------------------------------------------------------
 export const UNARY_PERCENT = {
   description: _t("Value interpreted as a percentage."),
   args: [arg("percentage (number)", _t("The value to interpret as a percentage."))],
@@ -322,9 +280,6 @@ export const UNARY_PERCENT = {
   },
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// UPLUS
-// -----------------------------------------------------------------------------
 export const UPLUS = {
   description: _t("A specified number, unchanged."),
   args: [arg("value (any)", _t("The number to return."))],

@@ -43,7 +43,7 @@ interface Props {
   pivotId: UID;
 }
 
-css/* scss */ `
+css `
   .add-calculated-measure {
     cursor: pointer;
   }
@@ -97,7 +97,7 @@ export class PivotLayoutConfigurator extends Component<Props, SpreadsheetChildEn
       ...rows.map((row) => row.nameWithGranularity),
     ];
     const allDimensions = columns.concat(rows);
-    const offset = 1; // column title
+    const offset = 1;
     const draggableItems = draggableIds.map((id, index) => ({
       id,
       size: rects[index + offset].height,
@@ -159,7 +159,7 @@ export class PivotLayoutConfigurator extends Component<Props, SpreadsheetChildEn
     const definition = this.props.definition;
     const { measures, columns, rows } = definition;
     const draggableIds = measures.map((m) => m.id);
-    const offset = 3 + columns.length + rows.length; // column title, row title, measure title
+    const offset = 3 + columns.length + rows.length;
     const draggableItems = draggableIds.map((id, index) => ({
       id,
       size: rects[index + offset].height,

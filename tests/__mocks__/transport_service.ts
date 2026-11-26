@@ -18,8 +18,6 @@ export class MockTransportService implements TransportService<CollaborationMessa
   }
 
   async sendMessage(message: CollaborationMessage) {
-    // simulates network serialization, which removes undefined values of an object,
-    // contrary to deepCopy
     const msg: CollaborationMessage = JSON.parse(JSON.stringify(message));
     switch (msg.type) {
       case "REMOTE_REVISION":
@@ -64,8 +62,6 @@ export class MockTransportService implements TransportService<CollaborationMessa
 
   notifyListeners(message: CollaborationMessage) {
     for (const { callback } of this.listeners) {
-      // simulates network serialization, which removes undefined values of an object,
-      // contrary to deepCopy
       callback(JSON.parse(JSON.stringify(message)));
     }
   }

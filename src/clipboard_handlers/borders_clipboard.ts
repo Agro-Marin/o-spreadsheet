@@ -65,9 +65,6 @@ export class BorderClipboardHandler extends AbstractCellClipboardHandler<
     }
   }
 
-  /**
-   * Paste the border at the given position to the target position
-   */
   private pasteBorder(originBorders: Border | null, target: CellPosition) {
     const targetBorders = this.getters.getCellBorder(target);
     const border = {

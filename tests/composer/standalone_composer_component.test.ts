@@ -23,7 +23,7 @@ let composerFocusStore: Store<ComposerFocusStore>;
 let model: Model;
 
 class SidePanelWithComposer extends Component<any, any> {
-  static template = xml/*xml*/ `
+  static template = xml `
       <div>
         <StandaloneComposer
           onConfirm="props.onConfirm"
@@ -163,8 +163,6 @@ describe("Spreadsheet integrations tests", () => {
     await editStandaloneComposer(composerSelector, "edited", { confirm: false });
     expect(composerEl.textContent).toBe("edited");
     await keyDown({ key: "Enter" });
-    // in a real world scenario, the props most likely changed
-    // to the new confirmed content
     expect(composerEl.textContent).toBe("content from props");
   });
 

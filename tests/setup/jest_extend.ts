@@ -11,28 +11,12 @@ type DOMTarget = string | Element | Document | Window | null;
 declare global {
   namespace jest {
     interface Matchers<R> {
-      /**
-       * Check that the given models are synchronized, i.e. they have the same
-       * exportData
-       */
       toHaveSynchronizedExportedData(): R;
-      /*
-       * Check that the evaluation of the given models are synchronized
-       */
       toHaveSynchronizedEvaluation(): R;
-      /**
-       * Check that the same callback on each users give the same expected value
-       */
       toHaveSynchronizedValue<T>(callback: (model: Model) => T, expected: T): R;
-      /**
-       * Check that the export data of the model is the same as the expected.
-       * Note that it ignore the revisionId, as it's intended that it should be
-       * different
-       */
       toExport<T>(expected: T): R;
       toBeCancelledBecause(...expected: CancelledReason[]): R;
       toBeSuccessfullyDispatched(): R;
-      /** Check if a number is between 2 values (inclusive) */
       toBeBetween(lower: number, upper: number): R;
       toBeSameColorAs(expected: string, tolerance?: number): R;
       toHaveValue(value: string | boolean): R;
@@ -57,7 +41,7 @@ function getPrettyEvaluatedCells(model: Model, sheetId: string, zone: Zone) {
 }
 
 const toMatchImageSnapshot = configureToMatchImageSnapshot({
-  dumpDiffToConsole: false, // Print the base64 dif in the console. Can be useful for remote tests.
+  dumpDiffToConsole: false,
 });
 
 expect.extend({

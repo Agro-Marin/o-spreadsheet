@@ -141,7 +141,6 @@ describe("vectorization", () => {
   });
 
   test("vectorization of array formula will only return the first value of the array", () => {
-    // can change in the future with VECTORIZATION V2 ??
     const model = createModelFromGrid(grid);
     setCellContent(model, "D1", "=FUNCTION.THAT.SPREADS(A1)");
     expect(getRangeValuesAsMatrix(model, "D1:E2")).toEqual([
@@ -178,7 +177,6 @@ describe("vectorization", () => {
   });
 
   test("binary operators should always accept vectors", () => {
-    // mean binary operators args should always be simple args
     for (const op in OPERATOR_MAP) {
       const functionDefinition = functionRegistry.content[OPERATOR_MAP[op]];
       expect(
@@ -190,7 +188,6 @@ describe("vectorization", () => {
   });
 
   test("unary operators should always accept vectors", () => {
-    // mean unary operators args should always be simple arg
     for (const op in UNARY_OPERATOR_MAP) {
       const functionDefinition = functionRegistry.content[UNARY_OPERATOR_MAP[op]];
       expect(functionDefinition.args[0].type.every((t) => !t.startsWith("RANGE") && t !== "META"));

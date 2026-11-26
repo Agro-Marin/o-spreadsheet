@@ -5,9 +5,6 @@ export type SheetSizes = Record<UID, { rows: number; cols: number }>;
 
 export class PositionSet {
   private sheets: Record<UID, BinaryGrid> = {};
-  /**
-   * List of positions in the order they were inserted.
-   */
   private insertions: CellPosition[] = [];
   private maxSize: number = 0;
 
@@ -82,11 +79,6 @@ export class PositionSet {
     }
   }
 
-  /**
-   * Iterate over the positions in the order of insertion.
-   * Note that the same position may be yielded multiple times if the value was added
-   * to the set then removed and then added again.
-   */
   *[Symbol.iterator](): Generator<CellPosition> {
     for (const position of this.insertions) {
       if (this.sheets[position.sheetId].getValue(position) === 1) {

@@ -15,7 +15,7 @@ interface Props {
   class?: string;
 }
 
-css/* scss */ `
+css `
   .o-color-picker-widget {
     display: flex;
     position: relative;

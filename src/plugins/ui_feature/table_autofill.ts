@@ -40,8 +40,6 @@ export class TableAutofillPlugin extends UIPlugin {
       }
     }
 
-    // TODO: seems odd that autofill a table column have side effects on the selection. Autofill commands should be
-    // refactored to take the selection as a parameter
     const oldSelection = {
       zone: this.getters.getSelectedZone(),
       cell: this.getters.getActivePosition(),

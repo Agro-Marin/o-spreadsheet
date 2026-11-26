@@ -134,11 +134,11 @@ describe("Basic Sorting", () => {
             A2: "23",
             A3: "8",
             A4: "42",
-            C1: "=A3*10", // 80
-            C2: "=SUM(A2, A3)", // 31
-            C3: "=EQ(A1, 4)", // TRUE
+            C1: "=A3*10",
+            C2: "=SUM(A2, A3)",
+            C3: "=EQ(A1, 4)",
             C4: '=CONCAT("ki", "kou")',
-            C5: "=BADBUNNY", // #BAD_EXPR
+            C5: "=BADBUNNY",
             C6: "=B1/B2",
           },
         },
@@ -176,8 +176,8 @@ describe("Basic Sorting", () => {
             A4: "=DATE(2012, 12, 21)",
             A5: "Machette",
             A7: "Kills",
-            A8: "=BADBUNNY", // #BAD_EXPR
-            A9: "=SUM(4, A1)", // 27
+            A8: "=BADBUNNY",
+            A9: "=SUM(4, A1)",
             A10: "2020/09/01",
             A11: "=B1/B2",
           },
@@ -434,10 +434,6 @@ describe("Sort multi adjacent columns", () => {
     ],
   };
 
-  /**
-   * Interactive tests for same are moved to helpers/ui.test.ts
-   * Manually calling the getContiguousZone function.
-   */
   test("Sort on second column w/ contiguous", () => {
     model = new Model(modelData);
     const zone = toZone("B2:B3");
@@ -538,11 +534,11 @@ describe("Sort adjacent columns with headers", () => {
           colNumber: 5,
           rowNumber: 4,
           cells: {
-            A1: "=B2", // => HEADER
+            A1: "=B2",
             A2: "Tango",
             A3: "Delta",
             A4: "Alpha",
-            B1: "Col1", //=> HEADER
+            B1: "Col1",
             B2: "49",
             B3: "2500",
             B4: "192",
@@ -639,11 +635,9 @@ describe("Sort adjacent columns with headers", () => {
     });
   });
   test("No header when comparing top row cells to empty cells", () => {
-    // disqualify cols 1 and 2 by giving them the same type of cell as the one below
     setCellContent(model, "A1", "Zulu", sheetId);
     setCellContent(model, "B1", "44", sheetId);
 
-    // arrange empty cell in second row of 3rd col
     setCellContent(model, "C2", "", sheetId);
 
     sort(model, {
@@ -655,7 +649,7 @@ describe("Sort adjacent columns with headers", () => {
       A1: { content: "Alpha" },
       A2: { content: "Delta" },
       A3: { content: "Tango" },
-      A4: { content: "Zulu" }, // refered to B5 which is empty
+      A4: { content: "Zulu" },
       B1: { content: "192" },
       B2: { content: "2500" },
       B3: { content: "49" },
@@ -744,7 +738,6 @@ describe("Sort Merges", () => {
   });
 
   test("Sort merges with headers", () => {
-    // Add header i.e. text in a column of dates
     setCellContent(model, "D2", "Header", sheetId);
 
     const zone = toZone("B2");

@@ -1,11 +1,5 @@
 import { ChartType, Plugin } from "chart.js";
 
-/*
- * This plugin draws a shaded area on the master chart to indicate the current zoom window, ie the
- * area of the detail chart that is currently being viewed or analyzed.
- * It uses the `getLowerBound` and `getUpperBound` functions from the zoomable chart to determine the
- * bounds of the shaded area and then draws it on the master chart.
- */
 interface CurrentAreaPluginOptions {
   getLowerBound: () => number | undefined;
   getUpperBound: () => number | undefined;

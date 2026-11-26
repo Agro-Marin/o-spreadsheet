@@ -372,7 +372,6 @@ describe("BottomBar component", () => {
         const sheetName = fixture.querySelector<HTMLElement>(".o-sheet-name")!;
         const triggerRender = jest.fn();
         env["__spreadsheet_stores__"].on("store-updated", null, triggerRender);
-        // will give focus back to the component main node
         triggerMouseEvent(sheetName, "dblclick");
         await nextTick();
         sheetName.textContent = "New name";
@@ -722,7 +721,6 @@ describe("BottomBar component", () => {
 
   test("The list of statistics is updated with the selection", async () => {
     const { model } = await mountBottomBar();
-    // Change value of cell
     setCellContent(model, "A1", "24");
     setCellContent(model, "A2", "23");
     await nextTick();
@@ -742,7 +740,6 @@ describe("BottomBar component", () => {
 
   test("Hide the statistics component when the statistics are empty", async () => {
     const { model } = await mountBottomBar();
-    // Change value of cell
     setCellContent(model, "A1", "24");
     await nextTick();
     triggerMouseEvent(".o-selection-statistic", "click");
@@ -788,7 +785,7 @@ describe("BottomBar component", () => {
       extendMockGetBoundingClientRect({
         "o-sheet": (el: HTMLElement) => ({
           x: model.getters.getSheetIds().indexOf(el.dataset.id!) * 100,
-          width: 101, // width of 101 and x is offset by only 100 because there's negative borders on sheets
+          width: 101,
         }),
         "o-sheet-list": () => ({ x: 0, width: 500 }),
       });
@@ -810,7 +807,6 @@ describe("BottomBar component", () => {
       const sheetEl = fixture.querySelector(`.o-sheet[data-id="${sheetId}"]`)!;
       const startingX =
         args.mouseInitialX !== undefined ? args.mouseInitialX : sheetEl.getBoundingClientRect().x;
-      // const startingX = 0;
       await clickAndDrag(
         `.o-sheet[data-id="${sheetId}"]`,
         { x: args.mouseMoveX, y: 0 },
@@ -856,7 +852,7 @@ describe("BottomBar component", () => {
       await dragSheet("Sheet1", { mouseMoveX: 0, mouseUp: false, mouseInitialX: 0 });
       const sheetList = fixture.querySelector(".o-sheet-list")!;
       sheetList.scrollLeft = 120;
-      sheetList.dispatchEvent(new Event("scroll")); // JSDOm don't trigger scroll event when the scrollLeft is changed...
+      sheetList.dispatchEvent(new Event("scroll"));
 
       triggerMouseEvent(document, "pointerup");
       const sheetIds = model.getters.getVisibleSheetIds();
@@ -876,7 +872,7 @@ describe("BottomBar component", () => {
       await dragSheet("Sheet1", { mouseMoveX: 600, mouseUp: false, mouseInitialX: 0 });
       jest.advanceTimersByTime(5000);
       const sheetList = fixture.querySelector(".o-sheet-list")!;
-      sheetList.dispatchEvent(new Event("scroll")); // JSDOm don't trigger scroll event when the scrollLeft is changed...
+      sheetList.dispatchEvent(new Event("scroll"));
 
       triggerMouseEvent(document, "pointerup");
       const sheetIds = model.getters.getVisibleSheetIds();
@@ -896,7 +892,7 @@ describe("BottomBar component", () => {
       await dragSheet("Sheet10", { mouseMoveX: -500, mouseUp: false, mouseInitialX: 400 });
       jest.advanceTimersByTime(5000);
       const sheetList = fixture.querySelector(".o-sheet-list")!;
-      sheetList.dispatchEvent(new Event("scroll")); // JSDOm don't trigger scroll event when the scrollLeft is changed...
+      sheetList.dispatchEvent(new Event("scroll"));
 
       triggerMouseEvent(document, "pointerup");
       expect(model.getters.getVisibleSheetIds()[0]).toEqual("Sheet10");
@@ -924,9 +920,9 @@ describe("BottomBar component", () => {
       triggerMouseEvent('.o-sheet[data-id="Sheet1"]', "pointermove", 100, 0);
       await nextTick();
       expect(getElComputedStyle(".o-sheet[data-id=Sheet1]", "left")).toBe("100px");
-      expect(getElComputedStyle(".o-sheet[data-id=Sheet2]", "left")).toBe("-99px"); // -99 because we do a -1 to take the negative margin into account
+      expect(getElComputedStyle(".o-sheet[data-id=Sheet2]", "left")).toBe("-99px");
 
-      triggerMouseEvent('.o-sheet[data-id="Sheet1"]', "pointermove", 150, 0); // 150 is the position of the mouse not the move offset
+      triggerMouseEvent('.o-sheet[data-id="Sheet1"]', "pointermove", 150, 0);
       await nextTick();
       expect(getElComputedStyle(".o-sheet[data-id=Sheet1]", "left")).toBe("150px");
       expect(getElComputedStyle(".o-sheet[data-id=Sheet2]", "left")).toBe("-99px");
@@ -1055,7 +1051,6 @@ describe("BottomBar component", () => {
     test("Color picker has the correct color selected when opening it", async () => {
       const { model } = await mountBottomBar();
 
-      // Tab color
       colorSheet(model, model.getters.getActiveSheetId(), "#FFFF00");
       triggerMouseEvent(".o-sheet", "contextmenu");
       await nextTick();

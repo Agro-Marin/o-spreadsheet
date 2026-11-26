@@ -39,9 +39,6 @@ enum TIME_UNIT {
   DAYS_BETWEEN_NO_MORE_THAN_ONE_YEAR = "YD",
 }
 
-// -----------------------------------------------------------------------------
-// DATE
-// -----------------------------------------------------------------------------
 export const DATE = {
   description: _t("Converts year/month/day into a date."),
   args: [
@@ -58,14 +55,12 @@ export const DATE = {
     const _month = Math.trunc(toNumber(month, this.locale));
     const _day = Math.trunc(toNumber(day, this.locale));
 
-    // For years less than 0 or greater than 10000, return #ERROR.
     if (_year < 0 || _year > 9999) {
       return new EvaluationError(
         _t("The year (%s) must be between 0 and 9999 inclusive.", _year.toString())
       );
     }
 
-    // Between 0 and 1899, we add that value to 1900 to calculate the year
     if (_year < 1900) {
       _year += 1900;
     }
@@ -87,9 +82,6 @@ export const DATE = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// DATEDIF
-// -----------------------------------------------------------------------------
 export const DATEDIF = {
   description: _t("Calculates the number of days, months, or years between two dates."),
   args: [
@@ -167,8 +159,6 @@ export const DATEDIF = {
         );
       }
       case TIME_UNIT.DAYS_WITHOUT_WHOLE_MONTHS:
-        // Using "MD" may get incorrect result in Excel
-        // See: https://support.microsoft.com/en-us/office/datedif-function-25dba1a4-2812-480b-84dd-8b32a451b35c
         let days = jsEndDate.getDate() - jsStartDate.getDate();
         if (days < 0) {
           const monthBeforeEndMonth = new DateTime(
@@ -201,9 +191,6 @@ export const DATEDIF = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// DATEVALUE
-// -----------------------------------------------------------------------------
 export const DATEVALUE = {
   description: _t("Converts a date string to a date value."),
   args: [arg("date_string (string)", _t("The string representing the date."))],
@@ -222,9 +209,6 @@ export const DATEVALUE = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// DAY
-// -----------------------------------------------------------------------------
 export const DAY = {
   description: _t("Day of the month that a specific date falls on."),
   args: [arg("date (string)", _t("The date from which to extract the day."))],
@@ -234,9 +218,6 @@ export const DAY = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// DAYS
-// -----------------------------------------------------------------------------
 
 export const DAYS = {
   description: _t("Number of days between two dates."),
@@ -256,9 +237,6 @@ export const DAYS = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// DAYS360
-// -----------------------------------------------------------------------------
 const DEFAULT_DAY_COUNT_METHOD = false;
 export const DAYS360 = {
   description: _t("Number of days between two dates on a 360-day year (months of 30 days)."),
@@ -289,9 +267,6 @@ export const DAYS360 = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// EDATE
-// -----------------------------------------------------------------------------
 export const EDATE = {
   description: _t("Date a number of months before/after another date."),
   args: [
@@ -317,9 +292,6 @@ export const EDATE = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// EOMONTH
-// -----------------------------------------------------------------------------
 export const EOMONTH = {
   description: _t("Last day of a month before or after a date."),
   args: [
@@ -347,9 +319,6 @@ export const EOMONTH = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// HOUR
-// -----------------------------------------------------------------------------
 export const HOUR = {
   description: _t("Hour component of a specific time."),
   args: [arg("time (date)", _t("The time from which to calculate the hour component."))],
@@ -359,9 +328,6 @@ export const HOUR = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// ISOWEEKNUM
-// -----------------------------------------------------------------------------
 export const ISOWEEKNUM = {
   description: _t("ISO week number of the year."),
   args: [
@@ -376,15 +342,8 @@ export const ISOWEEKNUM = {
     const _date = toJsDate(date, this.locale);
     const y = _date.getFullYear();
 
-    // 1 - As the 1st week of a year can start the previous year or after the 1st
-    // january we first look if the date is in the weeks of the current year, previous
-    // year or year after.
 
-    // A - We look for the current year, the first days of the first week
-    // and the last days of the last week
 
-    // The first week of the year is the week that contains the first
-    // Thursday of the year.
 
     let firstThursday = 1;
     while (new DateTime(y, 0, firstThursday).getDay() !== 4) {
@@ -392,8 +351,6 @@ export const ISOWEEKNUM = {
     }
     const firstDayOfFirstWeek = new DateTime(y, 0, firstThursday - 3);
 
-    // The last week of the year is the week that contains the last Thursday of
-    // the year.
 
     let lastThursday = 31;
     while (new DateTime(y, 11, lastThursday).getDay() !== 4) {
@@ -401,8 +358,6 @@ export const ISOWEEKNUM = {
     }
     const lastDayOfLastWeek = new DateTime(y, 11, lastThursday + 3);
 
-    // B - If our date > lastDayOfLastWeek then it's in the weeks of the year after
-    // If our date < firstDayOfFirstWeek then it's in the weeks of the year before
 
     let offsetYear: number;
     if (firstDayOfFirstWeek.getTime() <= _date.getTime()) {
@@ -415,9 +370,6 @@ export const ISOWEEKNUM = {
       offsetYear = -1;
     }
 
-    // 2 - now that the year is known, we are looking at the difference between
-    // the first day of this year and the date. The difference in days divided by
-    // 7 gives us the week number
 
     let firstDay: DateTime;
     switch (offsetYear) {
@@ -425,14 +377,9 @@ export const ISOWEEKNUM = {
         firstDay = firstDayOfFirstWeek;
         break;
       case 1:
-        // firstDay is the 1st day of the 1st week of the year after
-        // firstDay = lastDayOfLastWeek + 1 Day
         firstDay = new DateTime(y, 11, lastThursday + 3 + 1);
         break;
       case -1:
-        // firstDay is the 1st day of the 1st week of the previous year.
-        // The first week of the previous year is the week that contains the
-        // first Thursday of the previous year.
         let firstThursdayPreviousYear = 1;
         while (new DateTime(y - 1, 0, firstThursdayPreviousYear).getDay() !== 4) {
           firstThursdayPreviousYear += 1;
@@ -447,9 +394,6 @@ export const ISOWEEKNUM = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// MINUTE
-// -----------------------------------------------------------------------------
 export const MINUTE = {
   description: _t("Minute component of a specific time."),
   args: [arg("time (date)", _t("The time from which to calculate the minute component."))],
@@ -459,9 +403,6 @@ export const MINUTE = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// MONTH
-// -----------------------------------------------------------------------------
 export const MONTH = {
   description: _t("Month of the year a specific date falls in"),
   args: [arg("date (date)", _t("The date from which to extract the month."))],
@@ -471,9 +412,6 @@ export const MONTH = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// NETWORKDAYS
-// -----------------------------------------------------------------------------
 export const NETWORKDAYS = {
   description: _t("Net working days between two provided days."),
   args: [
@@ -500,34 +438,9 @@ export const NETWORKDAYS = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// NETWORKDAYS.INTL
-// -----------------------------------------------------------------------------
 
-/**
- * Transform weekend Spreadsheet information into Date Day JavaScript information.
- * Take string (String method) or number (Number method), return array of numbers.
- *
- * String method: weekends can be specified using seven 0’s and 1’s, where the
- * first number in the set represents Monday and the last number is for Sunday.
- * A zero means that the day is a work day, a 1 means that the day is a weekend.
- * For example, “0000011” would mean Saturday and Sunday are weekends.
- *
- * Number method: instead of using the string method above, a single number can
- * be used. 1 = Saturday/Sunday are weekends, 2 = Sunday/Monday, and this pattern
- * repeats until 7 = Friday/Saturday. 11 = Sunday is the only weekend, 12 = Monday
- * is the only weekend, and this pattern repeats until 17 = Saturday is the only
- * weekend.
- *
- * Example:
- * - 11 return [0] (correspond to Sunday)
- * - 12 return [1] (correspond to Monday)
- * - 3 return [1,2] (correspond to Monday and Tuesday)
- * - "0101010" return [2,4,6] (correspond to Tuesday, Thursday and Saturday)
- */
 function weekendToDayNumber(data: Maybe<FunctionResultObject>): number[] {
   const weekend = data?.value;
-  // case "string"
   if (typeof weekend === "string") {
     assert(
       weekend.length === 7 && [...weekend].every((c) => c === "0" || c === "1"),
@@ -544,7 +457,6 @@ function weekendToDayNumber(data: Maybe<FunctionResultObject>): number[] {
     return result;
   }
 
-  //case "number"
   if (typeof weekend === "number") {
     assert(
       (1 <= weekend && weekend <= 7) || (11 <= weekend && weekend <= 17),
@@ -554,20 +466,10 @@ function weekendToDayNumber(data: Maybe<FunctionResultObject>): number[] {
       )
     );
 
-    // case 1 <= weekend <= 7
     if (weekend <= 7) {
-      // 1 = Saturday/Sunday are weekends
-      // 2 = Sunday/Monday
-      // ...
-      // 7 = Friday/Saturday.
       return [weekend - 2 === -1 ? 6 : weekend - 2, weekend - 1];
     }
 
-    // case 11 <= weekend <= 17
-    // 11 = Sunday is the only weekend
-    // 12 = Monday is the only weekend
-    // ...
-    // 17 = Saturday is the only weekend.
     return [weekend - 11];
   }
 
@@ -650,9 +552,6 @@ export const NETWORKDAYS_INTL = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// NOW
-// -----------------------------------------------------------------------------
 
 export const NOW = {
   description: _t("Current date and time as a date value."),
@@ -669,9 +568,6 @@ export const NOW = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// SECOND
-// -----------------------------------------------------------------------------
 export const SECOND = {
   description: _t("Minute component of a specific time."),
   args: [arg("time (date)", _t("The time from which to calculate the second component."))],
@@ -681,9 +577,6 @@ export const SECOND = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// TIME
-// -----------------------------------------------------------------------------
 export const TIME = {
   description: _t("Converts hour/minute/second into a time."),
   args: [
@@ -720,9 +613,6 @@ export const TIME = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// TIMEVALUE
-// -----------------------------------------------------------------------------
 export const TIMEVALUE = {
   description: _t("Converts a time string into its serial number representation."),
   args: [arg("time_string (string)", _t("The string that holds the time representation."))],
@@ -742,9 +632,6 @@ export const TIMEVALUE = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// TODAY
-// -----------------------------------------------------------------------------
 export const TODAY = {
   description: _t("Current date as a date value."),
   args: [],
@@ -759,9 +646,6 @@ export const TODAY = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// WEEKDAY
-// -----------------------------------------------------------------------------
 export const WEEKDAY = {
   description: _t("Day of the week of the date provided (as number)."),
   args: [
@@ -796,7 +680,7 @@ export const WEEKDAY = {
   ) {
     const _date = toJsDate(date, this.locale);
     const _type = Math.round(toNumber(type, this.locale));
-    const m = _date.getDay(); // "getDay()+1" return 1 for Sunday, 2 for Monday, ..., 7 for Saturday
+    const m = _date.getDay();
 
     if (!(1 <= _type && _type <= 3) && !(11 <= _type && _type <= 17)) {
       return new EvaluationError(
@@ -813,15 +697,12 @@ export const WEEKDAY = {
     }
 
     const delta = _type - 10;
-    const result = (m + 1 - delta + 7) % 7; // +7 to avoid applying modulo on negative numbers
+    const result = (m + 1 - delta + 7) % 7;
     return result === 0 ? 7 : result;
   },
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// WEEKNUM
-// -----------------------------------------------------------------------------
 export const WEEKNUM = {
   description: _t("Week number of the year."),
   args: [
@@ -866,7 +747,6 @@ export const WEEKNUM = {
     if (_type === 1 || _type === 2) {
       startDayOfWeek = _type - 1;
     } else {
-      // case 11 <= _type <= 17
       startDayOfWeek = _type - 10 === 7 ? 0 : _type - 10;
     }
 
@@ -890,9 +770,6 @@ export const WEEKNUM = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// WORKDAY
-// -----------------------------------------------------------------------------
 export const WORKDAY = {
   description: _t("Date after a number of workdays."),
   args: [
@@ -916,9 +793,6 @@ export const WORKDAY = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// WORKDAY.INTL
-// -----------------------------------------------------------------------------
 export const WORKDAY_INTL = {
   description: _t("Date after a number of workdays (specifying weekends)."),
   args: [
@@ -983,9 +857,6 @@ export const WORKDAY_INTL = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// YEAR
-// -----------------------------------------------------------------------------
 export const YEAR = {
   description: _t("Year specified by a given date."),
   args: [arg("date (date)", _t("The date from which to extract the year."))],
@@ -995,9 +866,6 @@ export const YEAR = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// YEARFRAC
-// -----------------------------------------------------------------------------
 const DEFAULT_DAY_COUNT_CONVENTION = 0;
 export const YEARFRAC = {
   description: _t("Exact number of years between two dates."),
@@ -1045,9 +913,6 @@ export const YEARFRAC = {
   },
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// MONTH.START
-// -----------------------------------------------------------------------------
 export const MONTH_START = {
   description: _t("First day of the month preceding a date."),
   args: [arg("date (date)", _t("The date from which to calculate the result."))],
@@ -1063,9 +928,6 @@ export const MONTH_START = {
   },
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// MONTH.END
-// -----------------------------------------------------------------------------
 export const MONTH_END = {
   description: _t("Last day of the month following a date."),
   args: [arg("date (date)", _t("The date from which to calculate the result."))],
@@ -1074,9 +936,6 @@ export const MONTH_END = {
   },
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// QUARTER
-// -----------------------------------------------------------------------------
 export const QUARTER = {
   description: _t("Quarter of the year a specific date falls in"),
   args: [arg("date (date)", _t("The date from which to extract the quarter."))],
@@ -1085,9 +944,6 @@ export const QUARTER = {
   },
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// QUARTER.START
-// -----------------------------------------------------------------------------
 export const QUARTER_START = {
   description: _t("First day of the quarter of the year a specific date falls in."),
   args: [arg("date (date)", _t("The date from which to calculate the start of quarter."))],
@@ -1102,9 +958,6 @@ export const QUARTER_START = {
   },
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// QUARTER.END
-// -----------------------------------------------------------------------------
 export const QUARTER_END = {
   description: _t("Last day of the quarter of the year a specific date falls in."),
   args: [arg("date (date)", _t("The date from which to calculate the end of quarter."))],
@@ -1119,9 +972,6 @@ export const QUARTER_END = {
   },
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// YEAR.START
-// -----------------------------------------------------------------------------
 export const YEAR_START = {
   description: _t("First day of the year a specific date falls in."),
   args: [arg("date (date)", _t("The date from which to calculate the start of the year."))],
@@ -1135,9 +985,6 @@ export const YEAR_START = {
   },
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// YEAR.END
-// -----------------------------------------------------------------------------
 export const YEAR_END = {
   description: _t("Last day of the year a specific date falls in."),
   args: [arg("date (date)", _t("The date from which to calculate the end of the year."))],

@@ -27,9 +27,6 @@ import {
 import { RangeAdapterFunctions } from "../../types/misc";
 import { CorePlugin } from "../core_plugin";
 
-// -----------------------------------------------------------------------------
-// Constants
-// -----------------------------------------------------------------------------
 
 function stringToNumber(value: string | undefined): number {
   return value === "" ? NaN : Number(value);
@@ -185,9 +182,6 @@ export class ConditionalFormatPlugin
     this.adaptCFFormulas(rangeAdapters);
   }
 
-  // ---------------------------------------------------------------------------
-  // Command Handling
-  // ---------------------------------------------------------------------------
 
   allowDispatch(cmd: Command) {
     switch (cmd.type) {
@@ -273,13 +267,7 @@ export class ConditionalFormatPlugin
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // Getters
-  // ---------------------------------------------------------------------------
 
-  /**
-   * Returns all the conditional format rules defined for the current sheet to display the user
-   */
   getConditionalFormats(sheetId: UID): ConditionalFormat[] {
     return this.cfRules[sheetId]?.map((cf) => this.mapToConditionalFormat(sheetId, cf)) || [];
   }
@@ -325,9 +313,6 @@ export class ConditionalFormatPlugin
     );
   }
 
-  /**
-   * Add or remove cells to a given conditional formatting rule and return the adapted CF's XCs.
-   */
   getAdaptedCfRanges(
     sheetId: UID,
     cf: ConditionalFormat,
@@ -344,16 +329,12 @@ export class ConditionalFormatPlugin
       currentRanges = rules[replaceIndex].ranges.map(toUnboundedZone);
     }
 
-    // Remove the zones first in case the same position is in toAdd and toRemove
     const withRemovedZones = recomputeZones(currentRanges, toRemove);
     return recomputeZones([...toAdd, ...withRemovedZones], []).map((zone) =>
       this.getters.getRangeDataFromZone(sheetId, zone)
     );
   }
 
-  // ---------------------------------------------------------------------------
-  // Private
-  // ---------------------------------------------------------------------------
 
   private mapToConditionalFormat(
     sheetId: UID,
@@ -410,9 +391,6 @@ export class ConditionalFormatPlugin
     };
   }
 
-  /**
-   * Add or replace a conditional format rule
-   */
   private addConditionalFormatting(cf: ConditionalFormat, sheet: string) {
     const currentCF = this.cfRules[sheet].slice();
     const replaceIndex = currentCF.findIndex((c) => c.id === cf.id);
@@ -464,7 +442,6 @@ export class ConditionalFormatPlugin
               this.checkMinBiggerThanMax,
               this.checkMinBiggerThanMid,
               this.checkMidBiggerThanMax
-              // Those three validations can be factorized further
             )
           )
         );
@@ -661,7 +638,7 @@ export class ConditionalFormatPlugin
   private changeCFPriority(cfId: UID, delta: number, sheetId: UID) {
     const currentIndex = this.cfRules[sheetId].findIndex((s) => s.id === cfId);
     const cf = this.cfRules[sheetId][currentIndex];
-    const targetIndex = currentIndex - delta; // priority goes up when index goes down
+    const targetIndex = currentIndex - delta;
 
     const cfRules = [...this.cfRules[sheetId]];
     cfRules.splice(currentIndex, 1);

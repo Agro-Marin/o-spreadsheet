@@ -5,7 +5,6 @@ import process from "process";
 const commentPattern = /\/\/.*|\/\*[\s\S]*?\*\//g;
 const firstLevelSelectorPattern = /^(?!(\s|\$|\})).+/gm;
 
-// Get scss files in diff
 const files = execSync("git diff --name-only --cached")
   .toString()
   .split("\n")
@@ -17,9 +16,7 @@ for (const file of files) {
   if (!existsSync(file)) continue;
   let content = readFileSync(file, "utf8");
 
-  // Remove content of comments
   content = content.replace(commentPattern, "");
-  // look for first level selectors
   const firstLevelSelectors = content.match(firstLevelSelectorPattern) || [];
   if (!firstLevelSelectors.every((line) => line.startsWith(".o-spreadsheet "))) {
     faultyFiles.push(file);

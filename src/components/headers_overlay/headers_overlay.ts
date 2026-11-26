@@ -28,9 +28,6 @@ import { MergeErrorMessage, TableHeaderMoveErrorMessage } from "../translations_
 import { ComposerFocusStore } from "./../composer/composer_focus_store";
 import { UnhideColumnHeaders, UnhideRowHeaders } from "./unhide_headers";
 
-// -----------------------------------------------------------------------------
-// Resizer component
-// -----------------------------------------------------------------------------
 
 interface ResizerState {
   resizerIsActive: boolean;
@@ -216,7 +213,6 @@ abstract class AbstractResizer extends Component<ResizerProps, SpreadsheetChildE
       return;
     }
     if (ev.button > 0) {
-      // not main button, probably a context menu
       return;
     }
     const index = this._getElementIndex(this._getEvOffset(ev));
@@ -228,7 +224,6 @@ abstract class AbstractResizer extends Component<ResizerProps, SpreadsheetChildE
       return;
     }
     if (ev.button > 0) {
-      // not main button, probably a context menu
       return;
     }
     const index = this._getElementIndex(this._getEvOffset(ev));
@@ -243,8 +238,6 @@ abstract class AbstractResizer extends Component<ResizerProps, SpreadsheetChildE
       if (!this.env.model.getters.isGridSelectionActive()) {
         this._selectElement(index, false);
       } else {
-        // FIXME: Consider reintroducing this feature for all type of selection if we find
-        // a way to have the grid selection follow the other selections evolution
         this.startMovement(ev);
       }
       return;
@@ -268,7 +261,6 @@ abstract class AbstractResizer extends Component<ResizerProps, SpreadsheetChildE
     const mouseMoveMovement = (col: HeaderIndex, row: HeaderIndex) => {
       const elementIndex = this._getType() === "COL" ? col : row;
       if (elementIndex >= 0) {
-        // define draggerLinePosition
         const dimensions = this._getDimensionsInViewport(elementIndex);
         if (elementIndex <= this._getSelectedZoneStart()) {
           this.state.draggerLinePosition = dimensions.start;
@@ -342,7 +334,7 @@ abstract class AbstractResizer extends Component<ResizerProps, SpreadsheetChildE
   }
 }
 
-css/* scss */ `
+css `
   .o-col-resizer {
     position: absolute;
     top: 0;
@@ -569,7 +561,7 @@ export class ColResizer extends AbstractResizer {
   }
 }
 
-css/* scss */ `
+css `
   .o-row-resizer {
     position: absolute;
     top: ${HEADER_HEIGHT}px;
@@ -791,7 +783,7 @@ export class RowResizer extends AbstractResizer {
   }
 }
 
-css/* scss */ `
+css `
   .o-overlay {
     .all {
       position: absolute;

@@ -46,7 +46,7 @@ describe("chart menu for dashboard", () => {
 
     await click(fixture, ".o-figure .fa-expand");
     expect(".o-fullscreen-figure").toHaveCount(1);
-    expect(".o-figure .fa-compress").toHaveCount(2); // One in the original chart, one in the full screen overlay
+    expect(".o-figure .fa-compress").toHaveCount(2);
   });
 
   test("Cannot make scorecard chart fullscreen ", async () => {
@@ -63,25 +63,21 @@ describe("chart menu for dashboard", () => {
     model.updateMode("dashboard");
     await nextTick();
 
-    // Click fullscreen menu item
     await click(fixture, ".o-figure [data-id='fullScreenChart']");
     expect(".o-fullscreen-figure").toHaveCount(1);
     await click(fixture, ".o-fullscreen-figure [data-id='fullScreenChart']");
     expect(".o-fullscreen-figure").toHaveCount(0);
 
-    // Click outside of the chart in the full screen overlay
     await click(fixture, ".o-figure [data-id='fullScreenChart']");
     expect(".o-fullscreen-figure").toHaveCount(1);
     await click(fixture, ".o-fullscreen-figure-overlay > div:first-child");
     expect(".o-fullscreen-figure").toHaveCount(0);
 
-    // Click the exit button in the full screen overlay
     await click(fixture, ".o-figure [data-id='fullScreenChart']");
     expect(".o-fullscreen-figure").toHaveCount(1);
     await click(fixture, ".o-fullscreen-figure-overlay button.o-exit");
     expect(".o-fullscreen-figure").toHaveCount(0);
 
-    // Press escape key
     await click(fixture, ".o-figure [data-id='fullScreenChart']");
     expect(".o-fullscreen-figure").toHaveCount(1);
     await keyDown({ key: "Escape" });

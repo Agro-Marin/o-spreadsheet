@@ -82,13 +82,6 @@ export class ZoomableChartStore extends SpreadsheetStore {
     return "noStateChange";
   }
 
-  /* Update the trend line axis configuration based on the current axis limits.
-   * This function calculates the new limits for the trend line axes based on the current x-axis
-   * limits and the original limits of the trend line axes.
-   * It assumes that the origininal trend line axes are linear transformations of the original x-axis
-   * limits and applies the same transformation to the current x-axis limits to get the new limits
-   * for the current trend line axes.
-   */
   updateTrendLineConfiguration(chartId: UID) {
     if (!this.originalAxisLimits[chartId]?.x || !this.currentAxesLimits[chartId]?.x) {
       return "noStateChange";

@@ -60,9 +60,6 @@ export class ChartPlugin extends CorePlugin<ChartState> implements ChartState {
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // Command Handling
-  // ---------------------------------------------------------------------------
 
   allowDispatch(cmd: Command) {
     switch (cmd.type) {
@@ -95,7 +92,6 @@ export class ChartPlugin extends CorePlugin<ChartState> implements ChartState {
     switch (cmd.type) {
       case "CREATE_CHART":
         const { col, row, offset, size, sheetId, figureId } = cmd;
-        // If figure position is not defined, it means that the figure already exist (see allowDispatch)
         if (
           !this.getters.getFigure(sheetId, figureId) &&
           offset !== undefined &&
@@ -160,9 +156,6 @@ export class ChartPlugin extends CorePlugin<ChartState> implements ChartState {
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // Getters
-  // ---------------------------------------------------------------------------
 
   getContextCreationChart(chartId: UID): ChartCreationContext | undefined {
     return this.charts[chartId]?.chart.getContextCreation();
@@ -205,17 +198,11 @@ export class ChartPlugin extends CorePlugin<ChartState> implements ChartState {
     return definition;
   }
 
-  // ---------------------------------------------------------------------------
-  // Import/Export
-  // ---------------------------------------------------------------------------
 
   import(data: WorkbookData) {
     for (const sheet of data.sheets) {
       if (sheet.figures) {
         for (const figure of sheet.figures) {
-          // TODO:
-          // figure data should be external IMO => chart should be in sheet.chart
-          // instead of in figure.data
           if (figure.tag === "chart") {
             const chartId = figure.data.chartId;
             const chart = this.createChart(figure.id, figure.data, sheet.id);
@@ -235,7 +222,6 @@ export class ChartPlugin extends CorePlugin<ChartState> implements ChartState {
   export(data: WorkbookData) {
     if (data.sheets) {
       for (const sheet of data.sheets) {
-        // TODO This code is false, if two plugins want to insert figures on the sheet, it will crash !
         const sheetFigures = this.getters.getFigures(sheet.id);
         const figures: FigureData<any>[] = [];
         for (const sheetFigure of sheetFigures) {
@@ -268,13 +254,7 @@ export class ChartPlugin extends CorePlugin<ChartState> implements ChartState {
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // Private
-  // ---------------------------------------------------------------------------
 
-  /**
-   * Add a figure with tag chart with the given id at the given position
-   */
   private addFigure(
     figureId: UID,
     sheetId: UID,
@@ -297,10 +277,6 @@ export class ChartPlugin extends CorePlugin<ChartState> implements ChartState {
     });
   }
 
-  /**
-   * Add a chart in the local state. If a chart already exists, this chart is
-   * replaced
-   */
   private addChart(figureId: UID, chartId: UID, definition: ChartDefinition) {
     const sheetId = this.getters.getFigureSheetId(figureId);
     if (sheetId) {
@@ -332,7 +308,6 @@ export class ChartPlugin extends CorePlugin<ChartState> implements ChartState {
       : CommandResult.Success;
   }
 
-  /** If the command is meant to create a new figure, the position & offset argument need to be defined in the command */
   private checkFigureArguments(cmd: CreateChartCommand): CommandResult {
     if (this.getters.getFigure(cmd.sheetId, cmd.figureId)) {
       return CommandResult.Success;

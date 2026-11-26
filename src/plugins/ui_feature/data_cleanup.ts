@@ -20,9 +20,6 @@ import {
 import { UIPlugin } from "../ui_plugin";
 
 export class DataCleanupPlugin extends UIPlugin {
-  // ---------------------------------------------------------------------------
-  // Command Handling
-  // ---------------------------------------------------------------------------
 
   allowDispatch(cmd: Command) {
     switch (cmd.type) {
@@ -52,9 +49,6 @@ export class DataCleanupPlugin extends UIPlugin {
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // Private
-  // ---------------------------------------------------------------------------
 
   private removeDuplicates(columnsToAnalyze: HeaderIndex[], hasHeader: boolean) {
     const sheetId = this.getters.getActiveSheetId();
@@ -140,7 +134,6 @@ export class DataCleanupPlugin extends UIPlugin {
         uniqueRows[row] = cellsValuesInRow;
       }
     }
-    // transform key object in number
     return Object.keys(uniqueRows).map((key) => parseInt(key));
   }
 

@@ -100,9 +100,6 @@ export class RangeSet {
     return true;
   }
 
-  /**
-   * iterator of all the ranges in the RangeSet
-   */
   [Symbol.iterator](): IterableIterator<BoundedRange> {
     const result: BoundedRange[] = [];
     for (const sheetId in this.setsBySheetId) {

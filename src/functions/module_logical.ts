@@ -13,9 +13,6 @@ import {
   valueNotAvailable,
 } from "./helpers";
 
-// -----------------------------------------------------------------------------
-// AND
-// -----------------------------------------------------------------------------
 export const AND = {
   description: _t("Logical `and` operator."),
   args: [
@@ -40,9 +37,6 @@ export const AND = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// FALSE
-// -----------------------------------------------------------------------------
 export const FALSE: AddFunctionDescription = {
   description: _t("Logical value `false`."),
   args: [],
@@ -52,9 +46,6 @@ export const FALSE: AddFunctionDescription = {
   isExported: true,
 };
 
-// -----------------------------------------------------------------------------
-// IF
-// -----------------------------------------------------------------------------
 export const IF = {
   description: _t("Returns value depending on logical expression."),
   args: [
@@ -83,9 +74,6 @@ export const IF = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// IFERROR
-// -----------------------------------------------------------------------------
 export const IFERROR = {
   description: _t("Value if it is not an error, otherwise 2nd argument."),
   args: [
@@ -105,9 +93,6 @@ export const IFERROR = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// IFNA
-// -----------------------------------------------------------------------------
 export const IFNA = {
   description: _t("Value if it is not an #N/A error, otherwise 2nd argument."),
   args: [
@@ -127,9 +112,6 @@ export const IFNA = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// IFS
-// -----------------------------------------------------------------------------
 export const IFS = {
   description: _t("Returns a value depending on multiple logical expressions."),
   args: [
@@ -170,9 +152,6 @@ export const IFS = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// NOT
-// -----------------------------------------------------------------------------
 export const NOT = {
   description: _t("Returns opposite of provided logical value."),
   args: [
@@ -189,9 +168,6 @@ export const NOT = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// OR
-// -----------------------------------------------------------------------------
 export const OR = {
   description: _t("Logical `or` operator."),
   args: [
@@ -216,9 +192,6 @@ export const OR = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// SWITCH
-// -----------------------------------------------------------------------------
 
 export const SWITCH = {
   description: _t("Returns a value by comparing cases to an expression."),
@@ -263,9 +236,6 @@ export const SWITCH = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// TRUE
-// -----------------------------------------------------------------------------
 export const TRUE: AddFunctionDescription = {
   description: _t("Logical value `true`."),
   args: [],
@@ -275,9 +245,6 @@ export const TRUE: AddFunctionDescription = {
   isExported: true,
 };
 
-// -----------------------------------------------------------------------------
-// XOR
-// -----------------------------------------------------------------------------
 export const XOR = {
   description: _t("Logical `xor` operator."),
   args: [
@@ -298,7 +265,7 @@ export const XOR = {
     conditionalVisitBoolean(logicalExpressions, (arg) => {
       foundBoolean = true;
       acc = acc ? !arg : arg;
-      return true; // no stop condition
+      return true;
     });
     if (!foundBoolean) {
       return new EvaluationError(noValidInputErrorMessage);

@@ -173,7 +173,6 @@ export class PivotCorePlugin extends CorePlugin<CoreState> implements CoreState 
         const { formula: compiledFormula, dependencies: indirectDependencies } =
           this.compiledMeasureFormulas[pivotId][measureId];
 
-        // adapt direct dependencies
         this.history.update(
           "compiledMeasureFormulas",
           pivotId,
@@ -183,7 +182,6 @@ export class PivotCorePlugin extends CorePlugin<CoreState> implements CoreState 
           compiledFormula.dependencies.map((range) => applyChange(range).range)
         );
 
-        // adapt all dependencies (including indirect)
         this.history.update(
           "compiledMeasureFormulas",
           pivotId,
@@ -200,9 +198,6 @@ export class PivotCorePlugin extends CorePlugin<CoreState> implements CoreState 
     }
   }
 
-  // -------------------------------------------------------------------------
-  // Getters
-  // -------------------------------------------------------------------------
 
   getPivotDisplayName(pivotId: UID) {
     const formulaId = this.getPivotFormulaId(pivotId);
@@ -213,18 +208,10 @@ export class PivotCorePlugin extends CorePlugin<CoreState> implements CoreState 
     return this.getPivotCore(pivotId).definition.name;
   }
 
-  /**
-   * Returns the pivot core definition of the pivot with the given id.
-   * Be careful, this is the core definition, this should be used only in a
-   * context where the pivot is not loaded yet.
-   */
   getPivotCoreDefinition(pivotId: UID): PivotCoreDefinition {
     return this.getPivotCore(pivotId).definition;
   }
 
-  /**
-   * Get the pivot ID (UID) from the formula ID (the one used in the formula)
-   */
   getPivotId(formulaId: string) {
     return this.formulaIds[formulaId];
   }
@@ -255,9 +242,6 @@ export class PivotCorePlugin extends CorePlugin<CoreState> implements CoreState 
     return this.compiledMeasureFormulas[pivotId][measure.id].dependencies;
   }
 
-  // -------------------------------------------------------------------------
-  // Private
-  // -------------------------------------------------------------------------
 
   private addPivot(
     pivotId: UID,
@@ -349,7 +333,7 @@ export class PivotCorePlugin extends CorePlugin<CoreState> implements CoreState 
   }
 
   private resizeSheet(sheetId: UID, { col, row }: Position, table: SpreadsheetPivotTable) {
-    const colLimit = table.getNumberOfDataColumns() + 1; // +1 for the Top-Left
+    const colLimit = table.getNumberOfDataColumns() + 1;
     const numberCols = this.getters.getNumberCols(sheetId);
     const deltaCol = numberCols - col;
     if (deltaCol < colLimit) {
@@ -448,13 +432,7 @@ export class PivotCorePlugin extends CorePlugin<CoreState> implements CoreState 
     return CommandResult.Success;
   }
 
-  // ---------------------------------------------------------------------
-  // Import/Export
-  // ---------------------------------------------------------------------
 
-  /**
-   * Import the pivots
-   */
   import(data: WorkbookData) {
     if (data.pivots) {
       for (const [id, pivot] of Object.entries(data.pivots)) {
@@ -463,9 +441,6 @@ export class PivotCorePlugin extends CorePlugin<CoreState> implements CoreState 
     }
     this.history.update("nextFormulaId", data.pivotNextId || getMaxObjectId(this.pivots) + 1);
   }
-  /**
-   * Export the pivots
-   */
   export(data: WorkbookData) {
     data.pivots = {};
     for (const pivotId in this.pivots) {

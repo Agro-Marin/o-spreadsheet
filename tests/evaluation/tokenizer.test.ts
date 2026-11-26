@@ -270,7 +270,6 @@ describe("tokenizer", () => {
   });
 
   test("wrong references", () => {
-    // note the missing ' in the following test:
     expect(tokenize("='Sheet1!A1")).toEqual([
       { type: "OPERATOR", value: "=" },
       { type: "UNKNOWN", value: "'Sheet1!A1" },

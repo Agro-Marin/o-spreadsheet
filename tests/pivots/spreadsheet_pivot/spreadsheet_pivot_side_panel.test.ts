@@ -238,7 +238,6 @@ describe("Spreadsheet pivot side panel", () => {
     await keyDown({ key: "Enter" });
 
     activateSheet(model, sheet2Id);
-    // close the side panel and reopen it while the second sheet is active
     await click(fixture.querySelector(".o-sidePanelClose")!);
     env.openSidePanel("PivotSidePanel", { pivotId: "3" });
     await nextTick();
@@ -246,7 +245,6 @@ describe("Spreadsheet pivot side panel", () => {
       "=Sheet1!A1+Sheet2!A1"
     );
 
-    // reopen in the original sheet
     await click(fixture.querySelector(".o-sidePanelClose")!);
     activateSheet(model, sheet1Id);
     env.openSidePanel("PivotSidePanel", { pivotId: "3" });
@@ -518,7 +516,6 @@ describe("Spreadsheet pivot side panel", () => {
     await click(fixture.querySelector(".o-pivot-measure .add-dimension")!);
     await click(fixture.querySelectorAll(".o-autocomplete-value")[1]);
 
-    // Default aggregator for duration fields is "count"
     expect(model.getters.getPivotCoreDefinition("3").measures).toEqual([
       { id: "duration:count", fieldName: "duration", aggregator: "count" },
     ]);
@@ -550,7 +547,7 @@ describe("Spreadsheet pivot side panel", () => {
   });
 
   test("Can add date dimension", async () => {
-    setCellContent(model, "G1", "=PIVOT(1)"); // TODO: remove once task 4781740 is done
+    setCellContent(model, "G1", "=PIVOT(1)");
     setCellContent(model, "A1", "Date");
     setCellContent(model, "A2", "2023-01-01");
     setCellContent(model, "A3", "2023-01-02");
@@ -576,7 +573,7 @@ describe("Spreadsheet pivot side panel", () => {
   });
 
   test("All granularities are displayed in order and not more than once", async () => {
-    setCellContent(model, "G1", "=PIVOT(1)"); // TODO: remove once task 4781740 is done
+    setCellContent(model, "G1", "=PIVOT(1)");
     setCellContent(model, "A1", "Date");
     setCellContent(model, "A2", "2023-01-01");
     setCellContent(model, "A3", "2023-01-02");
@@ -613,7 +610,7 @@ describe("Spreadsheet pivot side panel", () => {
   });
 
   test("Date dimensions with undefined granularity is correctly displayed as month", async () => {
-    setCellContent(model, "G1", "=PIVOT(1)"); // TODO: remove once task 4781740 is done
+    setCellContent(model, "G1", "=PIVOT(1)");
     setCellContent(model, "A1", "Date");
     setCellContent(model, "A2", "2023-01-01");
     setCellContent(model, "A3", "2023-01-02");
@@ -627,9 +624,6 @@ describe("Spreadsheet pivot side panel", () => {
       "month"
     );
 
-    // Note:  this behaviour is somewhat buggy. The granularity was set to undefined (=month), but adding a new
-    // dimension with the same name will set the granularity to year. We decided that the additional
-    // code complexity to fix this wasn't worth it.
     await click(fixture.querySelector(".add-dimension")!);
     await click(fixture.querySelectorAll(".o-autocomplete-value")[0]);
     expect(model.getters.getPivotCoreDefinition("1").columns).toMatchObject([
@@ -644,9 +638,6 @@ describe("Spreadsheet pivot side panel", () => {
         height: 100,
         y: 0,
       }),
-      /**
-       * 'pt-1' is the class of the main div of the pivot dimension
-       */
       "pt-1": () => ({
         height: 10,
         y: 0,
@@ -737,13 +728,10 @@ describe("Spreadsheet pivot side panel", () => {
 
     await click(fixture.querySelector(".o-pivot-measure .add-dimension")!);
     await click(fixture.querySelectorAll(".o-autocomplete-value")[1]);
-    // don't notify when only dynamic pivot is visible
     expect(mockNotify).toHaveBeenCalledTimes(0);
 
-    // scroll beyond the =PIVOT formula
     setViewportOffset(model, 0, 1000);
 
-    // add a static pivot in the viewport
     const { bottom: row, right: col } = model.getters.getActiveMainViewport();
     setCellContent(model, toXC(col, row), "=PIVOT.VALUE(1)");
     await click(fixture.querySelector(".o-pivot-measure .add-dimension")!);
@@ -754,7 +742,6 @@ describe("Spreadsheet pivot side panel", () => {
       type: "info",
     });
 
-    // don't notify a second time
     await click(fixture.querySelector(".o-pivot-measure .add-dimension")!);
     await click(fixture.querySelectorAll(".o-autocomplete-value")[1]);
     expect(mockNotify).toHaveBeenCalledTimes(1);
@@ -768,14 +755,12 @@ describe("Spreadsheet pivot side panel", () => {
     });
     const pivotData = { measures: [{ id: "amount:sum", fieldName: "amount", aggregator: "sum" }] };
     addPivot(model, "B1:B2", pivotData, "2");
-    // insert the first pivot as static pivot in a new empty sheet
     const sheet2Id = "sheet2";
     createSheet(model, { sheetId: sheet2Id, activate: true });
     const reinsertStaticPivotPath = ["data", "reinsert_static_pivot", "reinsert_static_pivot_1"];
     doAction(reinsertStaticPivotPath, env, topbarMenuRegistry);
     env.openSidePanel("PivotSidePanel", { pivotId: "2" });
     await nextTick();
-    // update the pivot
     await click(fixture.querySelector(".pivot-measure .fa-eye")!);
     expect(mockNotify).toHaveBeenCalledTimes(0);
   });
@@ -865,9 +850,6 @@ describe("Spreadsheet pivot side panel", () => {
 
   test("Cannot drag a dimension when clicking its upper right icons", async () => {
     extendMockGetBoundingClientRect({
-      /**
-       * 'pt-1' is the class of the main div of the pivot dimension
-       */
       "pt-1": () => ({
         height: 10,
         y: 0,

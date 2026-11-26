@@ -27,12 +27,10 @@ interface Props {
 interface State {
   tableZoneErrors: CommandResult[];
   tableXc: string;
-  /** We want to save the state of the "hasFilter" checkbox so that toggling the header off (which
-   * disable the filters), then toggling it back on doesn't change the "hasFilter" state*/
   filtersEnabledIfPossible: boolean;
 }
 
-css/* scss */ `
+css `
   .o-table-panel {
     input.o-table-n-of-headers {
       width: 14px;

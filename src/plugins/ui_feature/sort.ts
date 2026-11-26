@@ -53,7 +53,6 @@ export class SortPlugin extends UIPlugin {
     if (!this.getters.doesIntersectMerge(sheetId, zone)) {
       return CommandResult.Success;
     }
-    /*Test the presence of single cells*/
     const singleCells = positions(zone).some(
       ({ col, row }) => !this.getters.isInMerge({ sheetId, col, row })
     );
@@ -68,7 +67,6 @@ export class SortPlugin extends UIPlugin {
       return CommandResult.Success;
     }
     const merges = this.getters.getMerges(sheetId).filter((merge) => overlap(merge, zone));
-    /*Test the presence of merges of different sizes*/
     const mergeDimension = zoneToDimension(merges[0]);
     const [widthFirst, heightFirst] = [mergeDimension.numberOfCols, mergeDimension.numberOfRows];
     if (
@@ -93,15 +91,6 @@ export class SortPlugin extends UIPlugin {
     return arrayFormulaInZone ? CommandResult.SortZoneWithArrayFormulas : CommandResult.Success;
   }
 
-  /**
-   * This function evaluates if the top row of a provided zone can be considered as a `header`
-   * by checking the following criteria:
-   * * If the left-most column top row value (topLeft) is empty, we ignore it while evaluating the criteria.
-   * 1 - Apart from the left-most column, every element of the top row must be non-empty, i.e. a cell should be present in the sheet.
-   * 2 - There should be at least one column in which the type (CellValueType) of the rop row cell differs from the type of the cell below.
-   *  For the second criteria, we ignore columns on which the cell below is empty.
-   *
-   */
   private hasHeader(sheetId: UID, items: Position[][]): boolean {
     if (items[0].length === 1) {
       return false;
@@ -110,7 +99,6 @@ export class SortPlugin extends UIPlugin {
       col.map(({ col, row }) => this.getters.getEvaluatedCell({ sheetId, col, row }).type)
     );
 
-    // ignore left-most column when topLeft cell is empty
     const topLeft = cells[0][0];
     if (topLeft === CellValueType.empty) {
       cells = cells.slice(1);
@@ -136,9 +124,8 @@ export class SortPlugin extends UIPlugin {
       sheetId,
       col: anchor.col,
       row: anchor.row,
-    }).col; // fetch anchor
+    }).col;
     const sortZone = Object.assign({}, zone);
-    // Update in case of merges in the zone
     let cellPositions = this.mainCells(sheetId, zone);
 
     if (!options.sortHeaders && this.hasHeader(sheetId, cellPositions)) {
@@ -173,7 +160,6 @@ export class SortPlugin extends UIPlugin {
           let content: string = cell.content;
           if (cell.isFormula) {
             const position = this.getters.getCellPosition(cell.id);
-            // we only have a vertical offset
             content = this.getters.getTranslatedCellFormula(
               sheetId,
               0,
@@ -191,11 +177,6 @@ export class SortPlugin extends UIPlugin {
     updateCellCommands.forEach((cmdPayload) => this.dispatch("UPDATE_CELL", cmdPayload));
   }
 
-  /**
-   * Return the distances between main merge cells in the zone.
-   * (1 if there are no merges).
-   * Note: it is assumed all merges are the same in the zone.
-   */
   private mainCellsSteps(sheetId: UID, zone: Zone): [number, number] {
     const merge = this.getters.getMerge({ sheetId, col: zone.left, row: zone.top });
     const stepX = merge ? merge.right - merge.left + 1 : 1;
@@ -203,9 +184,6 @@ export class SortPlugin extends UIPlugin {
     return [stepX, stepY];
   }
 
-  /**
-   * Return a 2D array of cells in the zone (main merge cells if there are merges)
-   */
   private mainCells(sheetId: UID, zone: Zone): CellPosition[][] {
     const [stepX, stepY] = this.mainCellsSteps(sheetId, zone);
     const cells: CellPosition[][] = [];

@@ -20,17 +20,8 @@ function getMatchingCells(
   criteria: Matrix<FunctionResultObject>,
   locale: Locale
 ): any[] {
-  // Example
 
-  // # DATABASE             # CRITERIA          # field = "C"
-  //
-  // | A | B | C |          | A | C |
-  // |===========|          |=======|
-  // | 1 | x | j |          |<2 | j |
-  // | 1 | Z | k |          |   | 7 |
-  // | 5 | y | 7 |
 
-  // 1 - Select coordinates of database columns ----------------------------------------------------
 
   const indexColNameDB: Map<string, number> = new Map();
   const dimRowDB = database.length;
@@ -38,13 +29,8 @@ function getMatchingCells(
     indexColNameDB.set(toString(database[indexCol][0]).toUpperCase(), indexCol);
   }
 
-  // Example continuation: indexColNameDB = {"A" => 0, "B" => 1, "C" => 2}
 
-  // 2 - Check if the field parameter exists in the column names of the database -------------------
 
-  // field may either be a text label corresponding to a column header in the
-  // first row of database or a numeric index indicating which column to consider,
-  // where the first column has the value 1.
   const fieldValue = field?.value;
 
   if (typeof fieldValue !== "number" && typeof fieldValue !== "string") {
@@ -79,9 +65,7 @@ function getMatchingCells(
     }
   }
 
-  // Example continuation: index = 2
 
-  // 3 - For each criteria row, find database row that correspond ----------------------------------
 
   const dimColCriteria = criteria[0].length;
 
@@ -113,8 +97,6 @@ function getMatchingCells(
         }
       }
     }
-    // Example continuation: args1 = [[1,1,5], "<2", ["j","k",7], "j"]
-    // Example continuation: args2 = [["j","k",7], "7"]
 
     if (existColNameDB) {
       if (args.length > 0) {
@@ -127,20 +109,15 @@ function getMatchingCells(
           true
         );
       } else {
-        // return indices of each database row when a criteria table row is void
         matchingRows = new Set(Array(dimColDB - 1).keys());
         break;
       }
     }
   }
 
-  // Example continuation: matchingRows = {0, 2}
 
-  // 4 - return for each database row corresponding, the cells corresponding to the field parameter
 
   const fieldCol = database[index];
-  // Example continuation:: fieldCol = ["C", "j", "k", 7]
-  // Example continuation:: matchingCells = ["j", 7]
   return [...matchingRows].map((x) => fieldCol[x + 1]);
 }
 
@@ -163,9 +140,6 @@ const databaseArgs = [
   ),
 ];
 
-// -----------------------------------------------------------------------------
-// DAVERAGE
-// -----------------------------------------------------------------------------
 export const DAVERAGE = {
   description: _t("Average of a set of values from a table-like range."),
   args: databaseArgs,
@@ -180,9 +154,6 @@ export const DAVERAGE = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// DCOUNT
-// -----------------------------------------------------------------------------
 export const DCOUNT = {
   description: _t("Counts values from a table-like range."),
   args: databaseArgs,
@@ -197,9 +168,6 @@ export const DCOUNT = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// DCOUNTA
-// -----------------------------------------------------------------------------
 export const DCOUNTA = {
   description: _t("Counts values and text from a table-like range."),
   args: databaseArgs,
@@ -214,9 +182,6 @@ export const DCOUNTA = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// DGET
-// -----------------------------------------------------------------------------
 export const DGET = {
   description: _t("Single value from a table-like range."),
   args: databaseArgs,
@@ -234,9 +199,6 @@ export const DGET = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// DMAX
-// -----------------------------------------------------------------------------
 export const DMAX = {
   description: _t("Maximum of values from a table-like range."),
   args: databaseArgs,
@@ -251,9 +213,6 @@ export const DMAX = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// DMIN
-// -----------------------------------------------------------------------------
 export const DMIN = {
   description: _t("Minimum of values from a table-like range."),
   args: databaseArgs,
@@ -268,9 +227,6 @@ export const DMIN = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// DPRODUCT
-// -----------------------------------------------------------------------------
 export const DPRODUCT = {
   description: _t("Product of values from a table-like range."),
   args: databaseArgs,
@@ -285,9 +241,6 @@ export const DPRODUCT = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// DSTDEV
-// -----------------------------------------------------------------------------
 export const DSTDEV = {
   description: _t("Standard deviation of population sample from table."),
   args: databaseArgs,
@@ -302,9 +255,6 @@ export const DSTDEV = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// DSTDEVP
-// -----------------------------------------------------------------------------
 export const DSTDEVP = {
   description: _t("Standard deviation of entire population from table."),
   args: databaseArgs,
@@ -319,9 +269,6 @@ export const DSTDEVP = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// DSUM
-// -----------------------------------------------------------------------------
 export const DSUM = {
   description: _t("Sum of values from a table-like range."),
   args: databaseArgs,
@@ -336,9 +283,6 @@ export const DSUM = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// DVAR
-// -----------------------------------------------------------------------------
 export const DVAR = {
   description: _t("Variance of population sample from table-like range."),
   args: databaseArgs,
@@ -353,9 +297,6 @@ export const DVAR = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// DVARP
-// -----------------------------------------------------------------------------
 export const DVARP = {
   description: _t("Variance of a population from a table-like range."),
   args: databaseArgs,

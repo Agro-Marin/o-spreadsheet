@@ -23,7 +23,6 @@ export class XlsxChartExtractor extends XlsxBaseExtractor {
           return this.extractComboChart(rootChartElement);
         }
 
-        // Title can be separated into multiple xml elements (for styling and such), we only import the text
         const chartTitle = this.mapOnElements(
           { parent: rootChartElement, query: "c:chart > c:title a:t" },
           (textElement): string => {
@@ -84,7 +83,6 @@ export class XlsxChartExtractor extends XlsxBaseExtractor {
   }
 
   private extractComboChart(chartElement: Element): ExcelChartDefinition {
-    // Title can be separated into multiple xml elements (for styling and such), we only import the text
     const chartTitle = this.mapOnElements(
       { parent: chartElement, query: "c:title a:t" },
       (textElement): string => {
@@ -218,10 +216,6 @@ export class XlsxChartExtractor extends XlsxBaseExtractor {
     );
   }
 
-  /**
-   * The chart type in the XML isn't explicitly defined, but there is an XML element that define the
-   * chart, and this element tag name tells us which type of chart it is. We just need to find this XML element.
-   */
   private getChartType(chartElement: Element): XLSXChartType {
     const plotAreaElement = this.querySelector(chartElement, "c:plotArea");
     if (!plotAreaElement) {

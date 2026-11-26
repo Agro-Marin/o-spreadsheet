@@ -15,7 +15,6 @@ describe("formula formatter", () => {
   });
 
   test("remove the extra parentheses", () => {
-    // should not be. But we loose the parentheses information during the parsing into an AST
     expect(prettifyContent("=(2*(((A2)+A3)))")).toBe("=2*(A2+A3)");
     expect(prettifyContent("=1+(2+(3+4))")).toBe("=1+2+3+4");
     expect(prettifyContent("=2^3%")).toBe("=2^3%");

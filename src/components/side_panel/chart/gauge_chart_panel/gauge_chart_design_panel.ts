@@ -21,7 +21,7 @@ import { ChartErrorSection } from "../building_blocks/error_section/error_sectio
 import { GeneralDesignEditor } from "../building_blocks/general_design/general_design_editor";
 import { ChartHumanizeNumbers } from "../building_blocks/humanize_numbers/humanize_numbers";
 
-css/* scss */ `
+css `
   .o-gauge-color-set {
     table {
       table-layout: fixed;
@@ -125,9 +125,6 @@ export class GaugeChartDesignPanel extends Component<Props, SpreadsheetChildEnv>
     );
   }
 
-  // ---------------------------------------------------------------------------
-  // COLOR_SECTION_TEMPLATE
-  // ---------------------------------------------------------------------------
 
   get isLowerInflectionPointInvalid() {
     return !!this.state.sectionRuleCancelledReasons?.has(

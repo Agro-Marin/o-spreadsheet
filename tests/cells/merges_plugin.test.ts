@@ -176,7 +176,7 @@ describe("merges", () => {
     });
     selectCell(model, "C4");
     expect(getSelectionAnchorCellXc(model)).toBe("C4");
-    expect(getCell(model, "C4")).toBeUndefined(); // no active cell in C4
+    expect(getCell(model, "C4")).toBeUndefined();
     moveAnchorCell(model, "up");
     expect(getSelectionAnchorCellXc(model)).toBe("C3");
     expect(model.getters.getSelection().anchor).toEqual({
@@ -232,13 +232,11 @@ describe("merges", () => {
     const model = new Model({
       sheets: [{ id: sheetId, colNumber: 10, rowNumber: 10, cells: { B2: "b2" } }],
     });
-    // B2 is not top left, so it is destructive
 
     expect(merge(model, "A1:C4", sheetId, false)).toBeCancelledBecause(
       CommandResult.MergeIsDestructive
     );
 
-    // B2 is top left, so it is not destructive
     expect(merge(model, "B2:C4", sheetId, false)).toBeSuccessfullyDispatched();
   });
 
@@ -484,13 +482,11 @@ describe("merges", () => {
   test("selecting cell next to merge => expanding selection => merging => unmerging", () => {
     const model = new Model({ sheets: [{ colNumber: 10, rowNumber: 10, merges: ["A1:A2"] }] });
 
-    //merging
     merge(model, "A1:A3");
     const mergeId = getMergeCellMap(model)[0][0];
     expect(mergeId).toBeGreaterThan(0);
     expect(getMergeCellMap(model)[0][1]).toBe(mergeId);
 
-    // unmerge. there should not be any merge left
     unMerge(model, "A1:A3");
     expect(getMergeCellMap(model)).toEqual({});
     expect(getMerges(model)).toEqual({});
@@ -499,7 +495,6 @@ describe("merges", () => {
   test("can undo and redo a merge", () => {
     const model = new Model();
 
-    // select B2:B3 and merge
     merge(model, "B2:B3");
 
     expect(getMergeCellMap(model)).toEqual(XCToMergeCellMap(model, ["B2", "B3"]));
@@ -507,12 +502,10 @@ describe("merges", () => {
       "1": { bottom: 2, id: 1, left: 1, right: 1, top: 1 },
     });
 
-    // undo
     undo(model);
     expect(Object.keys(getMergeCellMap(model))).toEqual([]);
     expect(Object.keys(getMerges(model))).toEqual([]);
 
-    // redo
     redo(model);
     expect(getMergeCellMap(model)).toEqual(XCToMergeCellMap(model, ["B2", "B3"]));
     expect(getMerges(model)).toEqual({
@@ -524,11 +517,11 @@ describe("merges", () => {
     const model = new Model();
 
     merge(model, "B2:B3");
-    selectCell(model, "B2"); // B2
+    selectCell(model, "B2");
     expect(model.getters.getSelection().zones).toEqual([{ bottom: 2, left: 1, right: 1, top: 1 }]);
     undo(model);
     expect(model.getters.getSelection().zones).toEqual([{ bottom: 2, left: 1, right: 1, top: 1 }]);
-    selectCell(model, "B2"); // B2
+    selectCell(model, "B2");
 
     expect(model.getters.getSelection().zones).toEqual([{ bottom: 1, left: 1, right: 1, top: 1 }]);
     redo(model);
@@ -540,7 +533,7 @@ describe("merges", () => {
 
     merge(model, "B2:B3");
     unMerge(model, "B2:B3");
-    selectCell(model, "B2"); // B2
+    selectCell(model, "B2");
     expect(model.getters.getSelection().zones).toEqual([{ bottom: 1, left: 1, right: 1, top: 1 }]);
     undo(model);
     expect(model.getters.getSelection().zones).toEqual([{ bottom: 2, left: 1, right: 1, top: 1 }]);

@@ -241,7 +241,7 @@ describe("Context MenuPopover hide col/row", () => {
   test("can unhide column", async () => {
     model.dispatch("HIDE_COLUMNS_ROWS", {
       sheetId: model.getters.getActiveSheetId(),
-      elements: [2], // COL_C
+      elements: [2],
       dimension: "COL",
     });
     selectColumn(model, 1, "overrideSelection");
@@ -271,7 +271,7 @@ describe("Context MenuPopover hide col/row", () => {
   test("can unhide row", async () => {
     model.dispatch("HIDE_COLUMNS_ROWS", {
       sheetId: model.getters.getActiveSheetId(),
-      elements: [3], // ROW_4
+      elements: [3],
       dimension: "ROW",
     });
     selectRow(model, 2, "overrideSelection");
@@ -319,7 +319,7 @@ describe("Adding rows footer at the end of sheet", () => {
     let top = parseInt(getElStyle(".o-grid-add-rows", "top"));
     expect(top).toBeGreaterThan(height);
 
-    deleteRows(model, range(0, numberOfRows - 3)); // only leave 3 rows
+    deleteRows(model, range(0, numberOfRows - 3));
     await nextTick();
     let end = model.getters.getRowDimensions(sheetId, 2).end;
     top = parseInt(getElStyle(".o-grid-add-rows", "top"));
@@ -411,7 +411,6 @@ describe("Adding rows footer at the end of sheet", () => {
     const { bottom } = model.getters.getActiveMainViewport();
     expect(fixture.querySelector(".o-grid-add-rows")).toBeTruthy();
 
-    // only let a very small part of the viewport to be scrollable
     freezeRows(model, bottom + 1);
     setViewportOffset(model, 0, 10000);
     await nextTick();

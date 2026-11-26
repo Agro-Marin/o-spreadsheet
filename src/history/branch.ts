@@ -31,9 +31,6 @@ export class Branch<T> {
     return this.operations[this.operations.length - 1]?.id;
   }
 
-  /**
-   * Get the id of the operation appears first in the list of operations
-   */
   getFirstOperationAmong(op1: UID, op2: UID): UID {
     for (const operation of this.operations) {
       if (operation.id === op1) {
@@ -50,9 +47,6 @@ export class Branch<T> {
     return !!this.operations.find((operation) => operation.id === operationId);
   }
 
-  /**
-   * Add the given operation as the first operation
-   */
   prepend(operation: Operation<T>) {
     const transformation = this.buildTransformation.with(operation.data);
     this.operations = [
@@ -61,9 +55,6 @@ export class Branch<T> {
     ];
   }
 
-  /**
-   * add the given operation after the given predecessorOpId
-   */
   insert(newOperation: Operation<T>, predecessorOpId: UID) {
     const transformation = this.buildTransformation.with(newOperation.data);
     const { before, operation, after } = this.locateOperation(predecessorOpId);
@@ -75,56 +66,32 @@ export class Branch<T> {
     ];
   }
 
-  /**
-   * Add the given operation as the last operation
-   */
   append(operation: Operation<T>) {
     this.operations.push(operation);
   }
 
-  /**
-   * Append operations in the given branch to this branch.
-   */
   appendBranch(branch: Branch<T>) {
     this.operations = this.operations.concat(branch.operations);
   }
 
-  /**
-   * Create and return a copy of this branch, starting after the given operationId
-   */
   fork(operationId: UID): Branch<T> {
     const { after } = this.locateOperation(operationId);
     return new Branch(this.buildTransformation, after);
   }
 
-  /**
-   * Transform all the operations in this branch with the given transformation
-   */
   transform(transformation: Transformation<T>) {
     this.operations = this.operations.map((operation) => operation.transformed(transformation));
   }
 
-  /**
-   * Cut the branch before the operation, meaning the operation
-   * and all following operations are dropped.
-   */
   cutBefore(operationId: UID) {
     this.operations = this.locateOperation(operationId).before;
   }
 
-  /**
-   * Cut the branch after the operation, meaning all following operations are dropped.
-   */
   cutAfter(operationId: UID) {
     const { before, operation } = this.locateOperation(operationId);
     this.operations = before.concat([operation]);
   }
 
-  /**
-   * Find an operation in this branch based on its id.
-   * This returns the operation itself, operations which comes before it
-   * and operation which comes after it.
-   */
   private locateOperation(operationId: UID): {
     before: Operation<T>[];
     operation: Operation<T>;

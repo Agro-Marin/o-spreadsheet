@@ -12,7 +12,7 @@ export function generateMasterChartConfig(
         .filter((ds) => !isTrendLineAxis(ds["xAxisID"]))
         .map((ds) => ({
           ...ds,
-          pointRadius: ds.showLine === false ? 2 : 0, // Show points only for scatter plots
+          pointRadius: ds.showLine === false ? 2 : 0,
         })),
     },
     options: {

@@ -22,9 +22,6 @@ export function startDnd(onPointerMove: EventFn, onPointerUp: EventFn) {
   window.addEventListener("pointerup", _onPointerUp, { capture: true });
   window.addEventListener("dragstart", _onDragStart);
   window.addEventListener("pointermove", onPointerMove);
-  // mouse wheel on window is by default a passive event.
-  // preventDefault() is not allowed in passive event handler.
-  // https://chromestatus.com/feature/6662647093133312
   window.addEventListener("wheel", onPointerMove, { passive: false });
 
   return removeListeners;

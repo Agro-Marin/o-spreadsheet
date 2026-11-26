@@ -62,9 +62,6 @@ export function getBarChartScales(
   scales = removeFalsyAttributes(scales);
 
   if (trendDatasets && trendDatasets.length && trendDatasets.some(isDefined)) {
-    /* We add a second x axis here to draw the trend lines, with the labels length being
-     * set so that the second axis points match the classical x axis
-     */
     const maxLength = Math.max(...trendDatasets.map((trendDataset) => trendDataset?.length || 0));
     scales[TREND_LINE_XAXIS_ID] = {
       ...(scales!.x as any),
@@ -113,9 +110,6 @@ export function getLineChartScales(
   }
 
   if (trendDatasets && trendDatasets.length && trendDatasets.some(isDefined)) {
-    /* We add a second x axis here to draw the trend lines, with the labels length being
-     * set so that the second axis points match the classical x axis
-     */
     scales[TREND_LINE_XAXIS_ID] = {
       ...(scales.x as any),
       display: false,
@@ -125,9 +119,6 @@ export function getLineChartScales(
       display: false,
     };
     if (axisType === "category" || axisType === "time") {
-      /* We add a second x axis here to draw the trend lines, with the labels length being
-       * set so that the second axis points match the classical x axis
-       */
       const maxLength = Math.max(...trendDatasets.map((trendDataset) => trendDataset?.length || 0));
       scales[TREND_LINE_XAXIS_ID]!["type"] = "category";
       scales[TREND_LINE_XAXIS_ID]!["labels"] = range(0, maxLength).map((x) => x.toString());
@@ -167,10 +158,6 @@ export function getWaterfallChartScales(
       grid: { display: false },
     },
     y: {
-      // TODO FIXME: we should probably remove definition.verticalAxisPosition and put everything inside axesDesign/datasets
-      // like the other charts. We cannot use helpers like `getChartAxis` here because they look into definition.dataSet
-      // which have plain wrong information, eg. the yAxisId of the dataset being "y" when the data is actually displayed
-      // on the axis to the right.
       position: definition.verticalAxisPosition,
       ticks: {
         color: chartFontColor(definition.background),
@@ -281,7 +268,7 @@ export function getFunnelChartScales(
       display: false,
     },
     y: {
-      grid: { offset: false }, // bar charts grid is offset by default
+      grid: { offset: false },
       ticks: {
         callback: function (tickValue: number) {
           return truncateLabel(this.getLabelForValue(tickValue));
@@ -309,7 +296,7 @@ export function getFunnelChartScales(
 
 function getGeoChartProjection(projection: GeoChartProjection) {
   if (projection === "conicConformal") {
-    return window.ChartGeo.geoConicConformal().rotate([100, 0]); // Centered on the US
+    return window.ChartGeo.geoConicConformal().rotate([100, 0]);
   }
   return projection;
 }
@@ -387,8 +374,6 @@ function getChartAxis(
         padding: 5,
         color: fontColor,
         callback: function (tickValue: number, index: number, ticks: Tick[]) {
-          // Category axis callback's internal tick value is the index of the label
-          // https://www.chartjs.org/docs/latest/axes/labelling.html#creating-custom-tick-formats
           return truncateLabel(this.getLabelForValue(tickValue));
         },
       },

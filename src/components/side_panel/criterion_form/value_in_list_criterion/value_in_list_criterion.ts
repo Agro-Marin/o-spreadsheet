@@ -5,7 +5,7 @@ import { RoundColorPicker } from "../../components/round_color_picker/round_colo
 import { CriterionForm } from "../criterion_form";
 import { CriterionInput } from "../criterion_input/criterion_input";
 
-css/* scss */ `
+css `
   .o-dv-list-item-delete {
     color: #666666;
     cursor: pointer;

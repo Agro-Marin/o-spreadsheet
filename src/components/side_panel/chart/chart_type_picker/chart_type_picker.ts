@@ -12,7 +12,7 @@ import { Popover, PopoverProps } from "../../../popover";
 import { Section } from "../../components/section/section";
 import { MainChartPanelStore } from "../main_chart_panel/main_chart_panel_store";
 
-css/* scss */ `
+css `
   .o-section .o-input.o-type-selector {
     height: 30px;
     padding-left: 35px;

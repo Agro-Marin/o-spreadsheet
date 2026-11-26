@@ -24,9 +24,6 @@ export class ImagePlugin extends CorePlugin<ImageState> implements ImageState {
   static getters = ["getImage", "getImagePath", "getImageSize"] as const;
   readonly fileStore?: FileStore;
   readonly images: Record<UID, Record<UID, Image | undefined> | undefined> = {};
-  /**
-   * paths of images synced with the file store server.
-   */
   readonly syncedImages: Set<Image["path"]> = new Set();
 
   constructor(config: CorePluginConfig) {
@@ -34,9 +31,6 @@ export class ImagePlugin extends CorePlugin<ImageState> implements ImageState {
     this.fileStore = config.external.fileStore;
   }
 
-  // ---------------------------------------------------------------------------
-  // Command Handling
-  // ---------------------------------------------------------------------------
 
   allowDispatch(cmd: CoreCommand) {
     switch (cmd.type) {
@@ -91,9 +85,6 @@ export class ImagePlugin extends CorePlugin<ImageState> implements ImageState {
     }
   }
 
-  /**
-   * Delete unused images from the file store
-   */
   garbageCollectExternalResources() {
     const images = new Set(this.getAllImages().map((image) => image.path));
     for (const path of this.syncedImages) {
@@ -103,9 +94,6 @@ export class ImagePlugin extends CorePlugin<ImageState> implements ImageState {
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // Getters
-  // ---------------------------------------------------------------------------
 
   getImage(figureId: UID): Image {
     for (const sheet of Object.values(this.images)) {
@@ -124,9 +112,6 @@ export class ImagePlugin extends CorePlugin<ImageState> implements ImageState {
     return this.getImage(figureId).size;
   }
 
-  // ---------------------------------------------------------------------------
-  // Private
-  // ---------------------------------------------------------------------------
 
   private addFigure(
     figureId: UID,

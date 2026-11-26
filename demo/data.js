@@ -1,9 +1,3 @@
-/**
- * We export here two datasets, useful to test and play with o-spreadsheet:
- *
- * - a demo dataset (demoData)
- * . a perf focused dataset (created by function makeLargeDataset)
- */
 
 export const demoData = {
   version: 25,
@@ -3879,7 +3873,6 @@ export const demoData = {
   customTableStyles: {},
 };
 
-// Performance dataset
 function _getColumnLetter(number) {
   return number !== -1
     ? _getColumnLetter(Math.floor(number / 26) - 1) + String.fromCharCode(65 + (number % 26))
@@ -3980,11 +3973,6 @@ function computeStringCells(cols, rows) {
 }
 
 function computeSplitVlookup(rows) {
-  /*
-   * in A1 write =SPLIT("1 2", " ")
-   * in C1, write=B2
-   * write a VLOOKUP that search in column C --> slow
-   */
   const cells = {};
   for (let row = 1; row < rows; row++) {
     cells["A" + row] = { content: `=SPLIT("1 2", " ")` };
@@ -4032,7 +4020,7 @@ export function makeLargeDataset(cols, rows, sheetsInfo = ["formulas"]) {
       name: `Sheet${index + 1}`,
       colNumber: cols,
       rowNumber: rows,
-      cols: { 1: {}, 3: {} }, // ?
+      cols: { 1: {}, 3: {} },
       rows: {},
       cells,
     });

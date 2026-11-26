@@ -92,8 +92,6 @@ describe("Color Picker buttons", () => {
     const color = "#12EF78";
     await setInputValueAndTrigger(".o-custom-input-preview input", color);
     const previewColor = toHex(getElComputedStyle(".o-color-preview", "backgroundColor"));
-    // hex <-> hsla is not a bijection, this specific color
-    // is not exactly the same when processed
     expect(previewColor).toBeSameColorAs(color, 0.01);
     await simulateClick(".o-add-button");
     expect(onColorPicked).toHaveBeenCalledWith(color);
@@ -176,7 +174,7 @@ describe("Color Picker buttons", () => {
     "#ffffff",
     "##ffffff",
     "ffffff",
-    "#FFFFFF00", // Hex + alpha
+    "#FFFFFF00",
   ])("Can input a custom HEX code, alpha is ignored", async (hexCode) => {
     await mountColorPicker();
     await simulateClick(".o-color-picker-toggler");
@@ -192,8 +190,8 @@ describe("Color Picker buttons", () => {
 
   test.each([
     "#fff#000",
-    "rgb(1,1,1)", // rgb
-    "rgb(1,1,1,0.5)", // rgba
+    "rgb(1,1,1)",
+    "rgb(1,1,1,0.5)",
   ])("refuse non strictly HEX codes", async (hexCode) => {
     await mountColorPicker();
     await simulateClick(".o-color-picker-toggler");

@@ -184,7 +184,6 @@ describe("mergeContiguousZones", () => {
     zones = mergeContiguousZones(target("C1, A2:F2"));
     expect(zones.map(zoneToXc)).toEqual(["A1:F2"]);
 
-    // Not contiguous
     zones = mergeContiguousZones(target("C1, C3"));
     expect(zones.map(zoneToXc)).toEqual(["C1", "C3"]);
   });

@@ -67,14 +67,14 @@ describe("Data validation", () => {
 
       result = addDataValidation(model, "A1", "id", {
         type: "isValueInList",
-        values: ["=56", "oi"], // Formulas are not allowed in isValueInList
+        values: ["=56", "oi"],
         displayStyle: "arrow",
       });
       expect(result).toBeCancelledBecause(CommandResult.InvalidDataValidationCriterionValue);
 
       result = addDataValidation(model, "A1", "id", {
         type: "customFormula",
-        values: ["oi"], // Only formulas are allowed in customFormula
+        values: ["oi"],
       });
       expect(result).toBeCancelledBecause(CommandResult.InvalidDataValidationCriterionValue);
     });

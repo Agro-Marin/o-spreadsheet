@@ -54,10 +54,6 @@ export class CollaborativePlugin extends UIPlugin {
     return this.session.isFullySynchronized();
   }
 
-  /**
-   * Get the list of others connected clients which are present in the same sheet
-   * and with a valid position
-   */
   getClientsToDisplay(): ClientToDisplay[] {
     try {
       this.getters.getCurrentClient();
@@ -103,16 +99,13 @@ export class CollaborativePlugin extends UIPlugin {
         continue;
       }
       const color = client.color;
-      /* Cell background */
       ctx.fillStyle = `${color}10`;
       ctx.lineWidth = 4 * thinLineWidth;
       ctx.strokeStyle = color;
       ctx.globalCompositeOperation = "multiply";
       ctx.fillRect(x, y, width, height);
-      /* Cell border */
       ctx.globalCompositeOperation = "source-over";
       ctx.strokeRect(x, y, width, height);
-      /* client name background */
       ctx.font = `bold ${DEFAULT_FONT_SIZE + 1}px ${DEFAULT_FONT}`;
     }
   }

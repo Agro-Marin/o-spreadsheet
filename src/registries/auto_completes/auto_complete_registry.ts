@@ -4,18 +4,9 @@ import { CellPosition, Getters } from "../../types";
 import { Registry } from "../registry";
 
 export interface AutoCompleteProposal {
-  /**
-   * Text to auto complete.
-   */
   text: string;
   description?: string;
-  /**
-   * Version of the text but displayed using html to highlight part of it.
-   */
   htmlContent?: HtmlContent[];
-  /**
-   * Key to use for fuzzy search.
-   */
   fuzzySearchKey?: string;
   alwaysExpanded?: boolean;
 }
@@ -37,12 +28,6 @@ interface ComposerStoreInterface {
   currentTokens: EnrichedToken[];
 }
 
-/**
- * We declare the providers in the registry as an object (rather than a class)
- * to allow a type-safe way to declare the provider.
- * We still want to be able to use `this` for the getters and dispatch for simplicity.
- * Binding happens at runtime in the composer store.
- */
 export interface AutoCompleteProviderDefinition {
   sequence?: number;
   autoSelectFirstProposal?: boolean;

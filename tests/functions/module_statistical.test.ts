@@ -1011,7 +1011,6 @@ describe("MAX formula", () => {
       C1: "=MAX(C2:C4)",
       D1: "=MAX(D2:D4)",
       E1: "=MAX(E2:E4)",
-      //
       B2: "=3",
       C2: "3",
       D2: '"9"',
@@ -3125,7 +3124,6 @@ describe("SPEARMAN formula", () => {
 
 describe("MATTHEWS formula", () => {
   test("Correctly compute result", () => {
-    //pretier-ignore
     const grid = {
       A1: "TRUE",
       B1: "TRUE",

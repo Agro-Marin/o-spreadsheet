@@ -14,8 +14,6 @@ export class DataValidationInsertionPlugin extends UIPlugin {
 
             if (!cell?.content) {
               this.dispatch("UPDATE_CELL", { ...position, content: "FALSE" });
-              // In this case, a cell has been updated in the core plugin but
-              // not yet evaluated. This can occur after a paste operation.
             } else if (cell?.content && evaluatedCell.type === CellValueType.empty) {
               let value: string | undefined;
               if (cell.content.startsWith("=")) {

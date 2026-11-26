@@ -15,7 +15,6 @@ import {
 
 const DEFAULT_STARTING_AT = 1;
 
-/** Regex matching all the words in a string */
 const wordRegex = /[A-Za-zÀ-ÖØ-öø-ÿ]+/g;
 
 const MATCH_MODE_OPTIONS = [
@@ -27,9 +26,6 @@ const MATCH_END_OPTIONS = [
   { value: 1, label: _t("Match to end") },
 ];
 
-// -----------------------------------------------------------------------------
-// CHAR
-// -----------------------------------------------------------------------------
 export const CHAR = {
   description: _t("Gets character associated with number."),
   args: [
@@ -48,9 +44,6 @@ export const CHAR = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// CLEAN
-// -----------------------------------------------------------------------------
 export const CLEAN = {
   description: _t("Remove non-printable characters from a piece of text."),
   args: [arg("text (string)", _t("The text whose non-printable characters are to be removed."))],
@@ -67,9 +60,6 @@ export const CLEAN = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// CONCATENATE
-// -----------------------------------------------------------------------------
 export const CONCATENATE = {
   description: _t("Appends strings to one another."),
   args: [
@@ -82,9 +72,6 @@ export const CONCATENATE = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// EXACT
-// -----------------------------------------------------------------------------
 export const EXACT = {
   description: _t("Tests whether two strings are identical."),
   args: [
@@ -100,9 +87,6 @@ export const EXACT = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// FIND
-// -----------------------------------------------------------------------------
 export const FIND = {
   description: _t("First position of string found in text, case-sensitive."),
   args: [
@@ -151,9 +135,6 @@ export const FIND = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// JOIN
-// -----------------------------------------------------------------------------
 export const JOIN = {
   description: _t("Concatenates elements of arrays with delimiter."),
   args: [
@@ -180,9 +161,6 @@ export const JOIN = {
   },
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// LEFT
-// -----------------------------------------------------------------------------
 export const LEFT = {
   description: _t("Substring from beginning of specified string."),
   args: [
@@ -205,9 +183,6 @@ export const LEFT = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// LEN
-// -----------------------------------------------------------------------------
 export const LEN = {
   description: _t("Length of a string."),
   args: [arg("text (string)", _t("The string whose length will be returned."))],
@@ -217,9 +192,6 @@ export const LEN = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// LOWER
-// -----------------------------------------------------------------------------
 export const LOWER = {
   description: _t("Converts a specified string to lowercase."),
   args: [arg("text (string)", _t("The string to convert to lowercase."))],
@@ -229,9 +201,6 @@ export const LOWER = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// MID
-// -----------------------------------------------------------------------------
 export const MID = {
   description: _t("A segment of a string."),
   args: [
@@ -272,9 +241,6 @@ export const MID = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// PROPER
-// -----------------------------------------------------------------------------
 export const PROPER = {
   description: _t("Capitalizes each word in a specified string."),
   args: [
@@ -297,9 +263,6 @@ export const PROPER = {
 const REGEXEXTRACT_DEFAULT_MODE = 0;
 const REGEXEXTRACT_DEFAULT_CASE_SENSITIVITY = 0;
 
-// -----------------------------------------------------------------------------
-// REGEXEXTRACT
-// -----------------------------------------------------------------------------
 export const REGEXEXTRACT = {
   description: _t("Extract text from a string based on the supplied regular expression."),
   args: [
@@ -373,9 +336,6 @@ export const REGEXEXTRACT = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// REPLACE
-// -----------------------------------------------------------------------------
 export const REPLACE = {
   description: _t("Replaces part of a text string with different text."),
   args: [
@@ -408,9 +368,6 @@ export const REPLACE = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// RIGHT
-// -----------------------------------------------------------------------------
 export const RIGHT = {
   description: _t("A substring from the end of a specified string."),
   args: [
@@ -434,9 +391,6 @@ export const RIGHT = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// SEARCH
-// -----------------------------------------------------------------------------
 export const SEARCH = {
   description: _t("First position of string found in text, ignoring case."),
   args: [
@@ -487,9 +441,6 @@ export const SEARCH = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// SPLIT
-// -----------------------------------------------------------------------------
 const SPLIT_DEFAULT_SPLIT_BY_EACH = true;
 const SPLIT_DEFAULT_REMOVE_EMPTY_TEXT = true;
 export const SPLIT = {
@@ -536,9 +487,6 @@ export const SPLIT = {
   isExported: false,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// SUBSTITUTE
-// -----------------------------------------------------------------------------
 export const SUBSTITUTE = {
   description: _t("Replaces existing text with new text in a string."),
   args: [
@@ -584,9 +532,6 @@ export const SUBSTITUTE = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// TEXTJOIN
-// -----------------------------------------------------------------------------
 
 const TEXTJOIN_DEFAULT_IGNORE_EMPTY = true;
 
@@ -635,9 +580,6 @@ export const TEXTJOIN = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// TEXTSPLIT
-// -----------------------------------------------------------------------------
 
 const TEXTSPLIT_DEFAULT_IGNORE_EMPTY = false;
 const TEXTSPLIT_DEFAULT_MATCH_MODE = 0;
@@ -707,7 +649,6 @@ export const TEXTSPLIT = {
     const cells: FunctionResultObject[][] = [];
     const regexpFlags = _matchMode === 1 ? "gi" : "g";
 
-    // only keep the row delimiters that are not in the column delimiters to prioritize spliting by columns
     const filteredRowDelimiters = _rowDelimiters.filter((delim) => !_colDelimiters.includes(delim));
     let rowParts = filteredRowDelimiters.length
       ? _text.split(new RegExp(filteredRowDelimiters.join("|"), regexpFlags))
@@ -739,9 +680,6 @@ export const TEXTSPLIT = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// TRIM
-// -----------------------------------------------------------------------------
 export const TRIM = {
   description: _t("Removes space characters."),
   args: [
@@ -753,9 +691,6 @@ export const TRIM = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// UPPER
-// -----------------------------------------------------------------------------
 export const UPPER = {
   description: _t("Converts a specified string to uppercase."),
   args: [arg("text (string)", _t("The string to convert to uppercase."))],
@@ -765,9 +700,6 @@ export const UPPER = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// TEXT
-// -----------------------------------------------------------------------------
 export const TEXT = {
   description: _t("Converts a number to text according to a specified format."),
   args: [
@@ -789,9 +721,6 @@ export const TEXT = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// VALUE
-// -----------------------------------------------------------------------------
 export const VALUE = {
   description: _t("Converts a string to a numeric value."),
   args: [arg("value (number)", _t("the string to be converted"))],
@@ -801,9 +730,6 @@ export const VALUE = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// TEXTAFTER
-// -----------------------------------------------------------------------------
 
 const TEXT_FN_DEFAULT_INSTANCE = 1;
 const TEXT_FN_DEFAULT_MATCH_MODE = 0;
@@ -872,7 +798,6 @@ export const TEXTAFTER = {
       matchIndices = matchIndices.reverse();
     }
 
-    // If _matchEnd, we act like the text is appended by the delimiter (or prepended if negative index)
     if (_matchEnd && Math.abs(_matchIndex) === matchIndices.length + 1) {
       return Math.sign(_matchIndex) > 0 ? { value: "" } : { value: _text };
     }
@@ -883,9 +808,6 @@ export const TEXTAFTER = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// TEXTBEFORE
-// -----------------------------------------------------------------------------
 
 export const TEXTBEFORE = {
   description: _t("Returns text that occurs before a given substring or delimiter."),
@@ -950,7 +872,6 @@ export const TEXTBEFORE = {
       matchIndices = matchIndices.reverse();
     }
 
-    // If _matchEnd, we act like the text is appended by the delimiter (or prepended if negative index)
     if (_matchEnd && Math.abs(_matchIndex) === matchIndices.length + 1) {
       return Math.sign(_matchIndex) > 0 ? { value: _text } : { value: "" };
     }

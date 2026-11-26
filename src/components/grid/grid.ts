@@ -83,16 +83,6 @@ import { SidePanelStore } from "../side_panel/side_panel/side_panel_store";
 import { TableResizer } from "../tables/table_resizer/table_resizer";
 import { DelayedHoveredCellStore } from "./delayed_hovered_cell_store";
 
-/**
- * The Grid component is the main part of the spreadsheet UI. It is responsible
- * for displaying the actual grid, rendering it, managing events, ...
- *
- * The grid is rendered on a canvas. 3 sub components are (sometimes) displayed
- * on top of the canvas:
- * - a composer (to edit the cell content)
- * - a horizontal resizer (to resize columns)
- * - a vertical resizer (same, for rows)
- */
 
 export type ContextMenuType =
   | "ROW"
@@ -115,9 +105,6 @@ interface Props {
   getGridSize: () => DOMDimension;
 }
 
-// -----------------------------------------------------------------------------
-// JS
-// -----------------------------------------------------------------------------
 export class Grid extends Component<Props, SpreadsheetChildEnv> {
   static template = "o-spreadsheet-Grid";
   static props = {
@@ -231,8 +218,6 @@ export class Grid extends Component<Props, SpreadsheetChildEnv> {
     this.focusDefaultElement();
   }
 
-  // this map will handle most of the actions that should happen on key down. The arrow keys are managed in the key
-  // down itself
   private keyDownMapping: { [key: string]: Function } = {
     Enter: () => {
       const cell = this.env.model.getters.getActiveCell();
@@ -261,7 +246,6 @@ export class Grid extends Component<Props, SpreadsheetChildEnv> {
       });
     },
     Escape: () => {
-      /** TODO: Clean once we introduce proper focus on sub components. Grid should not have to handle all this logic */
       if (this.cellPopovers.isOpen) {
         this.cellPopovers.close();
       } else if (this.menuState.isOpen) {
@@ -372,8 +356,8 @@ export class Grid extends Component<Props, SpreadsheetChildEnv> {
     "Ctrl+Shift+L": () => this.setHorizontalAlign("left"),
     "Ctrl+Shift+R": () => this.setHorizontalAlign("right"),
     "Ctrl+Shift+V": () => PASTE_AS_VALUE_ACTION(this.env),
-    "Ctrl+Shift+<": () => this.clearFormatting(), // for qwerty
-    "Ctrl+<": () => this.clearFormatting(), // for azerty
+    "Ctrl+Shift+<": () => this.clearFormatting(),
+    "Ctrl+<": () => this.clearFormatting(),
     "Ctrl+Shift+ ": () => {
       this.env.model.selection.selectAll();
     },
@@ -509,9 +493,6 @@ export class Grid extends Component<Props, SpreadsheetChildEnv> {
     };
   }
 
-  // ---------------------------------------------------------------------------
-  // Zone selection with mouse
-  // ---------------------------------------------------------------------------
 
   onCellClicked(
     col: HeaderIndex,
@@ -539,9 +520,6 @@ export class Grid extends Component<Props, SpreadsheetChildEnv> {
     let prevRow = row;
 
     const onMouseMove = (col: HeaderIndex, row: HeaderIndex, ev: MouseEvent) => {
-      // When selecting cells during the edition, we don't want to avoid the default
-      // browser behaviour that will select the text inside the composer
-      // (see related commit msg for more information)
       ev.preventDefault();
       if ((col !== prevCol && col !== -1) || (row !== prevRow && row !== -1)) {
         prevCol = col === -1 ? prevCol : col;
@@ -568,9 +546,6 @@ export class Grid extends Component<Props, SpreadsheetChildEnv> {
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // Keyboard interactions
-  // ---------------------------------------------------------------------------
 
   processArrows(ev: KeyboardEvent) {
     ev.preventDefault();
@@ -595,8 +570,6 @@ export class Grid extends Component<Props, SpreadsheetChildEnv> {
       handler();
       return;
     }
-    // Space key is handled separately because the default and the propagation
-    // of the event should be stopped conditionally (presence of a validation rule)
     if (keyDownString === " ") {
       this.processSpaceKey(ev);
       return;
@@ -608,9 +581,6 @@ export class Grid extends Component<Props, SpreadsheetChildEnv> {
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // Context Menu
-  // ---------------------------------------------------------------------------
 
   onInputContextMenu(ev: MouseEvent) {
     ev.preventDefault();
@@ -659,7 +629,6 @@ export class Grid extends Component<Props, SpreadsheetChildEnv> {
       return;
     }
 
-    /* If we are currently editing a cell, let the default behavior */
     if (this.composerFocusStore.activeComposer.editionMode !== "inactive") {
       return;
     }
@@ -694,7 +663,6 @@ export class Grid extends Component<Props, SpreadsheetChildEnv> {
       },
     };
     if (image) {
-      // TODO: support import of multiple images
       osClipboard.content[image.type] = image;
     }
 

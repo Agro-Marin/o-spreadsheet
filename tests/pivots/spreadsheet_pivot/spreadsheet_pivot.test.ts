@@ -383,7 +383,6 @@ describe("Spreadsheet Pivot", () => {
     setCellContent(model, "B1", "=PIVOT(1)");
     expect(model.getters.getPivot("1").getFields()).toMatchObject({ Col1: { type: "integer" } });
 
-    // field is now a date, but no granularity is specified since it was a integer when added to the pivot
     setFormat(model, "A2", "dd/mm/yyyy");
     expect(model.getters.getPivot("1").getFields()).toMatchObject({ Col1: { type: "datetime" } });
 
@@ -469,8 +468,8 @@ describe("Spreadsheet Pivot", () => {
     // prettier-ignore
     const grid = {
       A1: "Date",       B1: "Price", C1: "=PIVOT(1)",
-      A2: "2024-03-31", B2: "10", // Sunday
-      A3: "2024-04-01", B3: "20", // Monday
+      A2: "2024-03-31", B2: "10",
+      A3: "2024-04-01", B3: "20",
     };
     const model = createModelFromGrid(grid);
     addPivot(model, "A1:B3", {
@@ -492,8 +491,8 @@ describe("Spreadsheet Pivot", () => {
     // prettier-ignore
     const grid = {
       A1: "Date",       B1: "Price", C1: "=PIVOT(1)",
-      A2: "2024-03-31", B2: "10", // Sunday
-      A3: "2024-04-01", B3: "20", // Monday
+      A2: "2024-03-31", B2: "10",
+      A3: "2024-04-01", B3: "20",
     };
     const model = createModelFromGrid(grid);
     const locale = DEFAULT_LOCALES[1];
@@ -774,7 +773,7 @@ describe("Spreadsheet Pivot", () => {
   test("PIVOT.VALUE grand total with a wrong measure", () => {
     const model = createModelWithPivot("A1:I5");
 
-    setCellContent(model, "A26", "=PIVOT.VALUE(1, )"); // missing measure
+    setCellContent(model, "A26", "=PIVOT.VALUE(1, )");
     expect(getEvaluatedCell(model, "A26").value).toBe("#ERROR");
     expect(getEvaluatedCell(model, "A26").message).toBe(
       "The argument  is not a valid measure. Here are the measures: (__count:sum)"
@@ -1119,11 +1118,9 @@ describe("Spreadsheet Pivot", () => {
     setCellContent(model, "A27", '=PIVOT.VALUE(1, "Price:sum", "Date:year", 2024)');
     expect(getEvaluatedCell(model, "A27").value).toBe(30);
 
-    // year as string
     setCellContent(model, "A27", '=PIVOT.VALUE(1, "Price:sum", "Date:year", "2024")');
     expect(getEvaluatedCell(model, "A27").value).toBe(30);
 
-    // no matching value
     setCellContent(model, "A27", '=PIVOT.VALUE(1, "Price:sum", "Date:year", 1900)');
     expect(getEvaluatedCell(model, "A27").value).toBe("");
   });
@@ -1145,11 +1142,9 @@ describe("Spreadsheet Pivot", () => {
     setCellContent(model, "A27", '=PIVOT.VALUE(1, "Price:sum", "Date:quarter_number", 4)');
     expect(getEvaluatedCell(model, "A27").value).toBe(30);
 
-    // quarter as string
     setCellContent(model, "A27", '=PIVOT.VALUE(1, "Price:sum", "Date:quarter_number", "4")');
     expect(getEvaluatedCell(model, "A27").value).toBe(30);
 
-    // no matching value
     setCellContent(model, "A27", '=PIVOT.VALUE(1, "Price:sum", "Date:quarter_number", 1)');
     expect(getEvaluatedCell(model, "A27").value).toBe("");
   });
@@ -1171,11 +1166,9 @@ describe("Spreadsheet Pivot", () => {
     setCellContent(model, "A27", '=PIVOT.VALUE(1, "Price:sum", "Date:month_number", 12)');
     expect(getEvaluatedCell(model, "A27").value).toBe(30);
 
-    // month as string
     setCellContent(model, "A27", '=PIVOT.VALUE(1, "Price:sum", "Date:month_number", "12")');
     expect(getEvaluatedCell(model, "A27").value).toBe(30);
 
-    // no matching value
     setCellContent(model, "A27", '=PIVOT.VALUE(1, "Price:sum", "Date:month_number", 1)');
     expect(getEvaluatedCell(model, "A27").value).toBe("");
   });
@@ -1198,7 +1191,6 @@ describe("Spreadsheet Pivot", () => {
     setCellContent(model, "A27", '=PIVOT.VALUE(1, "Price:sum", "Date:month", "12/2024")');
     expect(getEvaluatedCell(model, "A27").value).toBe(30);
 
-    // no matching value
     setCellContent(model, "A27", '=PIVOT.VALUE(1, "Price:sum", "Date:month", "1/2024")');
     expect(getEvaluatedCell(model, "A27").value).toBe("");
   });
@@ -1220,11 +1212,9 @@ describe("Spreadsheet Pivot", () => {
     setCellContent(model, "A27", '=PIVOT.VALUE(1, "Price:sum", "Date:iso_week_number", 52)');
     expect(getEvaluatedCell(model, "A27").value).toBe(30);
 
-    // week as string
     setCellContent(model, "A27", '=PIVOT.VALUE(1, "Price:sum", "Date:iso_week_number", "52")');
     expect(getEvaluatedCell(model, "A27").value).toBe(30);
 
-    // no matching value
     setCellContent(model, "A27", '=PIVOT.VALUE(1, "Price:sum", "Date:iso_week_number", 1)');
     expect(getEvaluatedCell(model, "A27").value).toBe("");
   });
@@ -1246,11 +1236,9 @@ describe("Spreadsheet Pivot", () => {
     setCellContent(model, "A27", '=PIVOT.VALUE(1, "Price:sum", "Date:day_of_month", 28)');
     expect(getEvaluatedCell(model, "A27").value).toBe(30);
 
-    // day as string
     setCellContent(model, "A27", '=PIVOT.VALUE(1, "Price:sum", "Date:day_of_month", "28")');
     expect(getEvaluatedCell(model, "A27").value).toBe(30);
 
-    // no matching value
     setCellContent(model, "A27", '=PIVOT.VALUE(1, "Price:sum", "Date:day_of_month", 1)');
     expect(getEvaluatedCell(model, "A27").value).toBe("");
   });
@@ -1270,15 +1258,12 @@ describe("Spreadsheet Pivot", () => {
       measures: [{ id: "Price:sum", fieldName: "Price", aggregator: "sum" }],
     });
 
-    // hardcoded date string
     setCellContent(model, "A27", '=PIVOT.VALUE(1, "Price:sum", "Date:day", "2024-12-28")');
     expect(getEvaluatedCell(model, "A27").value).toBe(30);
 
-    // DATE function
     setCellContent(model, "A27", '=PIVOT.VALUE(1, "Price:sum", "Date:day", DATE(2024, 12, 28))');
     expect(getEvaluatedCell(model, "A27").value).toBe(30);
 
-    // no matching value
     setCellContent(model, "A27", '=PIVOT.VALUE(1, "Price:sum", "Date:day", "2020-12-28")');
     expect(getEvaluatedCell(model, "A27").value).toBe("");
   });
@@ -1297,18 +1282,15 @@ describe("Spreadsheet Pivot", () => {
     setCellContent(model, "A27", '=PIVOT.HEADER(1, "Price", 10)');
     expect(getEvaluatedCell(model, "A27").value).toBe(10);
 
-    // not part of the dataset
     setCellContent(model, "A27", '=PIVOT.HEADER(1, "Price", 10000)');
     expect(getEvaluatedCell(model, "A27").value).toBe("");
 
-    // not part of the dataset and not a number
     setCellContent(model, "A27", '=PIVOT.HEADER(1, "Price", "hello")');
     expect(getEvaluatedCell(model, "A27").value).toBe("#ERROR");
     expect(getEvaluatedCell(model, "A27").message).toBe(
       "The function PIVOT.HEADER expects a number value, but 'hello' is a string, and cannot be coerced to a number."
     );
 
-    // missing header value
     setCellContent(model, "A27", '=PIVOT.HEADER(1, "Price", )');
     expect(getEvaluatedCell(model, "A27").value).toBe("");
   });
@@ -1327,11 +1309,9 @@ describe("Spreadsheet Pivot", () => {
     setCellContent(model, "A27", '=PIVOT.HEADER(1, "Name", "Alice")');
     expect(getEvaluatedCell(model, "A27").value).toBe("Alice");
 
-    // not part of the dataset
     setCellContent(model, "A28", '=PIVOT.HEADER(1, "Name", "Bob")');
     expect(getEvaluatedCell(model, "A28").value).toBe("");
 
-    // missing header value
     setCellContent(model, "A29", '=PIVOT.HEADER(1, "Name", )');
     expect(getEvaluatedCell(model, "A29").value).toBe("");
   });
@@ -1354,7 +1334,6 @@ describe("Spreadsheet Pivot", () => {
     setCellContent(model, "A28", '=PIVOT.HEADER(1, "closed", false)');
     expect(getEvaluatedCell(model, "A28").value).toBe(false);
 
-    // missing header value
     setCellContent(model, "A29", '=PIVOT.HEADER(1, "closed", )');
     expect(getEvaluatedCell(model, "A29").value).toBe(false);
   });
@@ -1396,21 +1375,17 @@ describe("Spreadsheet Pivot", () => {
     setCellContent(model, "A28", '=PIVOT.HEADER(1, "Date:year", "2024")');
     expect(getEvaluatedCell(model, "A28").value).toBe(2024);
 
-    // not in the dataset
     setCellContent(model, "A29", '=PIVOT.HEADER(1, "Date:year", 2000)');
     expect(getEvaluatedCell(model, "A29").value).toBe(2000);
 
-    // missing header value
     setCellContent(model, "A30", '=PIVOT.HEADER(1, "Date:year", )');
     expect(getEvaluatedCell(model, "A30").value).toBe(0);
 
-    // without granularity
     setCellContent(model, "A31", '=PIVOT.HEADER(1, "Date", )');
     expect(getEvaluatedCell(model, "A31").message).toBe(
       "Dimensions don't match the pivot definition. Consider using a dynamic pivot formula: =PIVOT(1). Or re-insert the static pivot from the Data menu."
     );
 
-    // no a number
     setCellContent(model, "A32", '=PIVOT.HEADER(1, "Date:year", "not a number")');
     expect(getEvaluatedCell(model, "A32").message).toBe(
       "The function PIVOT.HEADER expects a number value, but 'not a number' is a string, and cannot be coerced to a number."
@@ -1433,21 +1408,17 @@ describe("Spreadsheet Pivot", () => {
     expect(getEvaluatedCell(model, "A27").value).toBe("Q4");
     expect(getEvaluatedCell(model, "A27").format).toBe("@");
 
-    // quarter as string
     setCellContent(model, "A28", '=PIVOT.HEADER(1, "Date:quarter_number", "4")');
     expect(getEvaluatedCell(model, "A28").value).toBe("Q4");
 
-    // not in the dataset
     setCellContent(model, "A29", '=PIVOT.HEADER(1, "Date:quarter_number", 1)');
     expect(getEvaluatedCell(model, "A29").value).toBe("Q1");
 
-    // missing header value
     setCellContent(model, "A30", '=PIVOT.HEADER(1, "Date:quarter_number", )');
     expect(getEvaluatedCell(model, "A30").message).toBe(
       "0 is not a valid quarter (it should be a number between 1 and 4)"
     );
 
-    // without granularity
     setCellContent(model, "A31", '=PIVOT.HEADER(1, "Date", )');
     expect(getEvaluatedCell(model, "A31").message).toBe(
       "Dimensions don't match the pivot definition. Consider using a dynamic pivot formula: =PIVOT(1). Or re-insert the static pivot from the Data menu."
@@ -1457,7 +1428,6 @@ describe("Spreadsheet Pivot", () => {
       "The function PIVOT.HEADER expects a number value, but 'not a number' is a string, and cannot be coerced to a number."
     );
 
-    // not a valid quarter
     setCellContent(model, "A33", '=PIVOT.HEADER(1, "Date:quarter_number", 5)');
     expect(getEvaluatedCell(model, "A33").message).toBe(
       "5 is not a valid quarter (it should be a number between 1 and 4)"
@@ -1482,35 +1452,29 @@ describe("Spreadsheet Pivot", () => {
     setCellContent(model, "A28", '=PIVOT.HEADER(1, "Date:month_number", "4")');
     expect(getEvaluatedCell(model, "A28").value).toBe("April");
 
-    // not in the dataset
     setCellContent(model, "A29", '=PIVOT.HEADER(1, "Date:month_number", 1)');
     expect(getEvaluatedCell(model, "A29").value).toBe("January");
 
-    // missing header value
     setCellContent(model, "A30", '=PIVOT.HEADER(1, "Date:month_number", )');
     expect(getEvaluatedCell(model, "A30").message).toBe(
       "0 is not a valid month (it should be a number between 1 and 12)"
     );
 
-    // missing header value
     setCellContent(model, "A31", '=PIVOT.HEADER(1, "Date:month_number")');
     expect(getEvaluatedCell(model, "A31").message).toBe(
       "Invalid number of arguments for the PIVOT.HEADER function. Repeatable arguments should be supplied in groups of 2, with up to 0 optional. Got 1 too many."
     );
 
-    // without granularity
     setCellContent(model, "A32", '=PIVOT.HEADER(1, "Date", )');
     expect(getEvaluatedCell(model, "A32").message).toBe(
       "Dimensions don't match the pivot definition. Consider using a dynamic pivot formula: =PIVOT(1). Or re-insert the static pivot from the Data menu."
     );
 
-    // not a number
     setCellContent(model, "A33", '=PIVOT.HEADER(1, "Date:month_number", "not a number")');
     expect(getEvaluatedCell(model, "A33").message).toBe(
       "The function PIVOT.HEADER expects a number value, but 'not a number' is a string, and cannot be coerced to a number."
     );
 
-    // not a valid month
     setCellContent(model, "A34", '=PIVOT.HEADER(1, "Date:month_number", 13)');
     expect(getEvaluatedCell(model, "A34").message).toBe(
       "13 is not a valid month (it should be a number between 1 and 12)"
@@ -1532,23 +1496,19 @@ describe("Spreadsheet Pivot", () => {
     setCellContent(model, "A27", '=PIVOT.HEADER(1, "Date:month", "4/2024")');
     expect(getEvaluatedCell(model, "A27").formattedValue).toBe("April 2024");
 
-    // not in the dataset
     setCellContent(model, "A29", '=PIVOT.HEADER(1, "Date:month", "1/2024")');
     expect(getEvaluatedCell(model, "A29").formattedValue).toBe("January 2024");
 
-    // missing header value
     setCellContent(model, "A31", '=PIVOT.HEADER(1, "Date:month")');
     expect(getEvaluatedCell(model, "A31").message).toBe(
       "Invalid number of arguments for the PIVOT.HEADER function. Repeatable arguments should be supplied in groups of 2, with up to 0 optional. Got 1 too many."
     );
 
-    // without granularity
     setCellContent(model, "A32", '=PIVOT.HEADER(1, "Date", "4/2024")');
     expect(getEvaluatedCell(model, "A32").message).toBe(
       "Dimensions don't match the pivot definition. Consider using a dynamic pivot formula: =PIVOT(1). Or re-insert the static pivot from the Data menu."
     );
 
-    // not a valid month
     setCellContent(model, "A34", '=PIVOT.HEADER(1, "Date:month", "14/2024")');
     expect(getEvaluatedCell(model, "A34").message).toBe(
       "The function PIVOT.HEADER expects a number value, but '14/2024' is a string, and cannot be coerced to a number."
@@ -1574,27 +1534,22 @@ describe("Spreadsheet Pivot", () => {
     setCellContent(model, "A28", '=PIVOT.HEADER(1, "Date:iso_week_number", "4")');
     expect(getEvaluatedCell(model, "A28").value).toBe(4);
 
-    // not in the dataset
     setCellContent(model, "A29", '=PIVOT.HEADER(1, "Date:iso_week_number", 53)');
     expect(getEvaluatedCell(model, "A29").value).toBe(53);
 
-    // missing header value
     setCellContent(model, "A30", '=PIVOT.HEADER(1, "Date:iso_week_number", )');
     expect(getEvaluatedCell(model, "A30").value).toBe(0);
 
-    // without granularity
     setCellContent(model, "A31", '=PIVOT.HEADER(1, "Date", )');
     expect(getEvaluatedCell(model, "A31").message).toBe(
       "Dimensions don't match the pivot definition. Consider using a dynamic pivot formula: =PIVOT(1). Or re-insert the static pivot from the Data menu."
     );
 
-    // not a number
     setCellContent(model, "A32", '=PIVOT.HEADER(1, "Date:iso_week_number", "not a number")');
     expect(getEvaluatedCell(model, "A32").message).toBe(
       "The function PIVOT.HEADER expects a number value, but 'not a number' is a string, and cannot be coerced to a number."
     );
 
-    // not a valid week
     setCellContent(model, "A33", '=PIVOT.HEADER(1, "Date:iso_week_number", 54)');
     expect(getEvaluatedCell(model, "A33").message).toBe(
       "54 is not a valid week (it should be a number between 0 and 53)"
@@ -1625,29 +1580,24 @@ describe("Spreadsheet Pivot", () => {
     setCellContent(model, "A28", '=PIVOT.HEADER(1, "Date:day_of_month", "4")');
     expect(getEvaluatedCell(model, "A28").value).toBe(4);
 
-    // not in the dataset
     setCellContent(model, "A29", '=PIVOT.HEADER(1, "Date:day_of_month", 31)');
     expect(getEvaluatedCell(model, "A29").value).toBe(31);
 
-    // missing header value
     setCellContent(model, "A30", '=PIVOT.HEADER(1, "Date:day_of_month", )');
     expect(getEvaluatedCell(model, "A30").message).toBe(
       "0 is not a valid day of month (it should be a number between 1 and 31)"
     );
 
-    // without granularity
     setCellContent(model, "A31", '=PIVOT.HEADER(1, "Date", )');
     expect(getEvaluatedCell(model, "A31").message).toBe(
       "Dimensions don't match the pivot definition. Consider using a dynamic pivot formula: =PIVOT(1). Or re-insert the static pivot from the Data menu."
     );
 
-    // not a number
     setCellContent(model, "A32", '=PIVOT.HEADER(1, "Date:day_of_month", "not a number")');
     expect(getEvaluatedCell(model, "A32").message).toBe(
       "The function PIVOT.HEADER expects a number value, but 'not a number' is a string, and cannot be coerced to a number."
     );
 
-    // not a valid day of month
     setCellContent(model, "A33", '=PIVOT.HEADER(1, "Date:day_of_month", 32)');
     expect(getEvaluatedCell(model, "A33").message).toBe(
       "32 is not a valid day of month (it should be a number between 1 and 31)"
@@ -1661,8 +1611,8 @@ describe("Spreadsheet Pivot", () => {
   test("PIVOT.HEADER date day_of_week groupby", () => {
     const grid = {
       A1: "Date",
-      A2: "2024-04-03", // Wednesday
-      A4: "2024-04-02", // Tuesday
+      A2: "2024-04-03",
+      A4: "2024-04-02",
     };
     const model = createModelFromGrid(grid);
     addPivot(model, "A1:A4", {
@@ -1677,29 +1627,24 @@ describe("Spreadsheet Pivot", () => {
     setCellContent(model, "A28", '=PIVOT.HEADER(1, "Date:day_of_week", "4")');
     expect(getEvaluatedCell(model, "A28").value).toBe("Wednesday");
 
-    // not in the dataset
     setCellContent(model, "A29", '=PIVOT.HEADER(1, "Date:day_of_week", 7)');
     expect(getEvaluatedCell(model, "A29").value).toBe("Saturday");
 
-    // missing header value
     setCellContent(model, "A30", '=PIVOT.HEADER(1, "Date:day_of_week", )');
     expect(getEvaluatedCell(model, "A30").message).toBe(
       "0 is not a valid day of week (it should be a number between 1 and 7)"
     );
 
-    // without granularity
     setCellContent(model, "A31", '=PIVOT.HEADER(1, "Date", )');
     expect(getEvaluatedCell(model, "A31").message).toContain(
       "Dimensions don't match the pivot definition"
     );
 
-    // not a number
     setCellContent(model, "A32", '=PIVOT.HEADER(1, "Date:day_of_week", "not a number")');
     expect(getEvaluatedCell(model, "A32").message).toBe(
       "The function PIVOT.HEADER expects a number value, but 'not a number' is a string, and cannot be coerced to a number."
     );
 
-    // not a valid day of week
     setCellContent(model, "A33", '=PIVOT.HEADER(1, "Date:day_of_week", 8)');
     expect(getEvaluatedCell(model, "A33").message).toBe(
       "8 is not a valid day of week (it should be a number between 1 and 7)"
@@ -1729,27 +1674,22 @@ describe("Spreadsheet Pivot", () => {
     setCellContent(model, "A28", '=PIVOT.HEADER(1, "Date:hour_number", "1")');
     expect(getEvaluatedCell(model, "A28").value).toBe("1h");
 
-    // not in the dataset
     setCellContent(model, "A29", '=PIVOT.HEADER(1, "Date:hour_number", 7)');
     expect(getEvaluatedCell(model, "A29").value).toBe("7h");
 
-    // missing header value
     setCellContent(model, "A30", '=PIVOT.HEADER(1, "Date:hour_number", )');
     expect(getEvaluatedCell(model, "A30").value).toBe("0h");
 
-    // without granularity
     setCellContent(model, "A31", '=PIVOT.HEADER(1, "Date", )');
     expect(getEvaluatedCell(model, "A31").message).toContain(
       "Dimensions don't match the pivot definition"
     );
 
-    // not a number
     setCellContent(model, "A32", '=PIVOT.HEADER(1, "Date:hour_number", "not a number")');
     expect(getEvaluatedCell(model, "A32").message).toBe(
       "The function PIVOT.HEADER expects a number value, but 'not a number' is a string, and cannot be coerced to a number."
     );
 
-    // not a valid hour
     setCellContent(model, "A33", '=PIVOT.HEADER(1, "Date:hour_number", 24)');
     expect(getEvaluatedCell(model, "A33").message).toBe(
       "24 is not a valid hour (it should be a number between 0 and 23)"
@@ -1779,27 +1719,22 @@ describe("Spreadsheet Pivot", () => {
     setCellContent(model, "A28", '=PIVOT.HEADER(1, "Date:minute_number", "7")');
     expect(getEvaluatedCell(model, "A28").value).toBe("7'");
 
-    // not in the dataset
     setCellContent(model, "A29", '=PIVOT.HEADER(1, "Date:minute_number", 1)');
     expect(getEvaluatedCell(model, "A29").value).toBe("1'");
 
-    // missing header value
     setCellContent(model, "A30", '=PIVOT.HEADER(1, "Date:minute_number", )');
     expect(getEvaluatedCell(model, "A30").value).toBe("0'");
 
-    // without granularity
     setCellContent(model, "A31", '=PIVOT.HEADER(1, "Date", )');
     expect(getEvaluatedCell(model, "A31").message).toContain(
       "Dimensions don't match the pivot definition"
     );
 
-    // not a number
     setCellContent(model, "A32", '=PIVOT.HEADER(1, "Date:minute_number", "not a number")');
     expect(getEvaluatedCell(model, "A32").message).toBe(
       "The function PIVOT.HEADER expects a number value, but 'not a number' is a string, and cannot be coerced to a number."
     );
 
-    // not a valid minute
     setCellContent(model, "A33", '=PIVOT.HEADER(1, "Date:minute_number", 60)');
     expect(getEvaluatedCell(model, "A33").message).toBe(
       "60 is not a valid minute (it should be a number between 0 and 59)"
@@ -1829,27 +1764,22 @@ describe("Spreadsheet Pivot", () => {
     setCellContent(model, "A28", '=PIVOT.HEADER(1, "Date:second_number", "7")');
     expect(getEvaluatedCell(model, "A28").value).toBe("7''");
 
-    // not in the dataset
     setCellContent(model, "A29", '=PIVOT.HEADER(1, "Date:second_number", 1)');
     expect(getEvaluatedCell(model, "A29").value).toBe("1''");
 
-    // missing header value
     setCellContent(model, "A30", '=PIVOT.HEADER(1, "Date:second_number", )');
     expect(getEvaluatedCell(model, "A30").value).toBe("0''");
 
-    // without granularity
     setCellContent(model, "A31", '=PIVOT.HEADER(1, "Date", )');
     expect(getEvaluatedCell(model, "A31").message).toContain(
       "Dimensions don't match the pivot definition"
     );
 
-    // not a number
     setCellContent(model, "A32", '=PIVOT.HEADER(1, "Date:second_number", "not a number")');
     expect(getEvaluatedCell(model, "A32").message).toBe(
       "The function PIVOT.HEADER expects a number value, but 'not a number' is a string, and cannot be coerced to a number."
     );
 
-    // not a valid second
     setCellContent(model, "A33", '=PIVOT.HEADER(1, "Date:second_number", 60)');
     expect(getEvaluatedCell(model, "A33").message).toBe(
       "60 is not a valid second (it should be a number between 0 and 59)"
@@ -1879,21 +1809,17 @@ describe("Spreadsheet Pivot", () => {
     setCellContent(model, "A28", '=PIVOT.HEADER(1, "Date:day", "2024-12-31")');
     expect(getEvaluatedCell(model, "A28").value).toBe(45657);
 
-    // not in the dataset
     setCellContent(model, "A29", '=PIVOT.HEADER(1, "Date:day", "2020-04-14")');
     expect(getEvaluatedCell(model, "A29").value).toBe(43935);
 
-    // missing header value
     setCellContent(model, "A30", '=PIVOT.HEADER(1, "Date:day", )');
     expect(getEvaluatedCell(model, "A30").value).toBe(0);
 
-    // without granularity
     setCellContent(model, "A31", '=PIVOT.HEADER(1, "Date", )');
     expect(getEvaluatedCell(model, "A31").message).toBe(
       "Dimensions don't match the pivot definition. Consider using a dynamic pivot formula: =PIVOT(1). Or re-insert the static pivot from the Data menu."
     );
 
-    // not a number
     setCellContent(model, "A32", '=PIVOT.HEADER(1, "Date:day", "not a number")');
     expect(getEvaluatedCell(model, "A32").message).toBe(
       "The function PIVOT.HEADER expects a number value, but 'not a number' is a string, and cannot be coerced to a number."
@@ -2045,7 +1971,6 @@ describe("Spreadsheet Pivot", () => {
     });
     expect(getEvaluatedGrid(model, "C3:C4")).toEqual([["10"], ["20"]]);
     model.dispatch("SET_FORMULA_VISIBILITY", { show: true });
-    // With fieldsType = undefined, arguments are stringified
     expect(getEvaluatedGrid(model, "C3:C4")).toEqual([
       [`=PIVOT.HEADER(1,"Price","10")`],
       [`=PIVOT.HEADER(1,"Price","20")`],
@@ -2060,7 +1985,6 @@ describe("Spreadsheet Pivot", () => {
     model.dispatch("SET_FORMULA_VISIBILITY", { show: false });
     expect(getEvaluatedGrid(model, "C3:C4")).toEqual([["10"], ["20"]]);
     model.dispatch("SET_FORMULA_VISIBILITY", { show: true });
-    // With fieldsType set, arguments are correctly normalized
     expect(getEvaluatedGrid(model, "C3:C4")).toEqual([
       [`=PIVOT.HEADER(1,"Price",10)`],
       [`=PIVOT.HEADER(1,"Price",20)`],

@@ -4,7 +4,7 @@ import { bundle } from "./tools/bundle.cjs";
 const outro = bundle.outro();
 
 const EXTENSION = {
-  esm: "esm.js", //TODO Change it to mjs
+  esm: "esm.js",
   cjs: "cjs",
   iife: "iife.js",
 };
@@ -30,7 +30,6 @@ function getConfigForFormat(format, minified = false) {
 
 function onLog(level, log, defaultHandler) {
   if (level === "warn") {
-    // escalate all warnings to errors
     defaultHandler("error", log);
   } else {
     defaultHandler(level, log);
@@ -40,7 +39,6 @@ function onLog(level, log, defaultHandler) {
 export default defineConfig((cliArgs) => {
   const format = cliArgs.format;
   if (format) {
-    // Only build one version to improve speed
     return {
       input: "src/index.ts",
       external: ["@odoo/owl", "chart.js", "luxon"],
@@ -68,7 +66,6 @@ export default defineConfig((cliArgs) => {
     };
   }
 
-  // dist build
   return {
     input: "src/index.ts",
     external: ["@odoo/owl", "chart.js", "luxon"],

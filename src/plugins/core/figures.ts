@@ -26,10 +26,7 @@ export class FigurePlugin extends CorePlugin<FigureState> implements FigureState
   readonly figures: {
     [sheet: string]: Record<UID, Figure | undefined> | undefined;
   } = {};
-  readonly insertionOrders: UID[] = []; // TODO use a list in master
-  // ---------------------------------------------------------------------------
-  // Command Handling
-  // ---------------------------------------------------------------------------
+  readonly insertionOrders: UID[] = [];
 
   adaptRanges({ applyChange }: RangeAdapterFunctions, sheetId: UID) {
     for (const figure of this.getFigures(sheetId)) {
@@ -180,8 +177,6 @@ export class FigurePlugin extends CorePlugin<FigureState> implements FigureState
     const remainingSize: number[] = new Array(numHeader + 1);
     remainingSize[numHeader] = 0;
     for (let i = numHeader - 1; i >= 0; i--) {
-      // TODO : since the row size is an UI value now, this doesn't work anymore. Using the default cell height is
-      // a temporary solution at best, but is broken.
       remainingSize[i] =
         remainingSize[i + 1] + (this.getters.getUserRowSize(sheetId, i) ?? DEFAULT_CELL_HEIGHT);
     }
@@ -231,8 +226,6 @@ export class FigurePlugin extends CorePlugin<FigureState> implements FigureState
     let { col, row } = figure;
     const offset = { ...figure.offset };
 
-    // Check figure is inside the sheet vertical boundaries
-    // This can be wrong if the offset of the figure is greater than the size of it's anchor cell
     for (rowNum = numberOfRows; availableHeight < figure.height && rowNum > 0; rowNum--) {
       availableHeight += this.getters.getUserRowSize(sheetId, rowNum - 1) ?? DEFAULT_CELL_HEIGHT;
     }
@@ -243,8 +236,6 @@ export class FigurePlugin extends CorePlugin<FigureState> implements FigureState
       offset.y = clip(offset.y, 0, Math.max(availableHeight - figure.height, 0));
     }
 
-    // Check figure is inside horinzontal sheet boundaries
-    // This can be wrong if the offset of the figure is greater than the size of it's anchor cell
     for (colNum = numberOfCols; availableWidth < figure.width && colNum > 0; colNum--) {
       availableWidth += this.getters.getColSize(sheetId, colNum - 1);
     }
@@ -325,9 +316,6 @@ export class FigurePlugin extends CorePlugin<FigureState> implements FigureState
     return CommandResult.Success;
   }
 
-  // ---------------------------------------------------------------------------
-  // Getters
-  // ---------------------------------------------------------------------------
 
   getFigures(sheetId: UID): Figure[] {
     const figures: Figure[] = [];
@@ -350,9 +338,6 @@ export class FigurePlugin extends CorePlugin<FigureState> implements FigureState
     );
   }
 
-  // ---------------------------------------------------------------------------
-  // Import/Export
-  // ---------------------------------------------------------------------------
   import(data: WorkbookData) {
     for (const sheet of data.sheets) {
       for (const figure of sheet.figures) {

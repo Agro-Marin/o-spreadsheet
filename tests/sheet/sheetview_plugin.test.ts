@@ -113,7 +113,6 @@ describe("Viewport of Simple sheet", () => {
       scrollY: 79 * DEFAULT_CELL_HEIGHT - height,
     });
 
-    // back to topleft
     selectCell(model, "A1");
     expect(model.getters.getActiveMainViewport()).toMatchObject({
       top: 0,
@@ -165,10 +164,10 @@ describe("Viewport of Simple sheet", () => {
     const { height } = model.getters.getMainViewportRect();
     expect(model.getters.getActiveSheetScrollInfo()).toMatchObject({
       scrollX: 0,
-      scrollY: height - sheetViewHeight, // max scroll
+      scrollY: height - sheetViewHeight,
     });
 
-    redo(model); // should not alter offset
+    redo(model);
     expect(model.getters.getActiveMainViewport()).toMatchObject({
       left: 0,
       right: 10,
@@ -177,7 +176,7 @@ describe("Viewport of Simple sheet", () => {
     });
     expect(model.getters.getActiveSheetScrollInfo()).toMatchObject({
       scrollX: 0,
-      scrollY: height - sheetViewHeight, // max scroll
+      scrollY: height - sheetViewHeight,
     });
   });
 
@@ -229,10 +228,10 @@ describe("Viewport of Simple sheet", () => {
 
     setViewportOffset(model, DEFAULT_CELL_WIDTH * 12.6, 0);
     expect(model.getters.getActiveMainViewport()).toMatchObject({
-      top: 0, // partially visible
+      top: 0,
       bottom: 43,
       left: 12,
-      right: 23, // partially visible
+      right: 23,
     });
     expect(model.getters.getActiveSheetScrollInfo()).toMatchObject({
       scrollX: DEFAULT_CELL_WIDTH * 12.6,
@@ -278,7 +277,7 @@ describe("Viewport of Simple sheet", () => {
       right: 25,
     });
     expect(model.getters.getActiveSheetScrollInfo()).toMatchObject({
-      scrollX: 26 * DEFAULT_CELL_WIDTH - sheetViewWidth, // fully scrolled
+      scrollX: 26 * DEFAULT_CELL_WIDTH - sheetViewWidth,
       scrollY: 0,
     });
   });
@@ -325,8 +324,8 @@ describe("Viewport of Simple sheet", () => {
 
     setViewportOffset(model, 0, DEFAULT_CELL_HEIGHT * 12.6);
     expect(model.getters.getActiveMainViewport()).toMatchObject({
-      top: 12, // partially visible
-      bottom: 56, // partially visible
+      top: 12,
+      bottom: 56,
       left: 0,
       right: 10,
     });
@@ -378,8 +377,8 @@ describe("Viewport of Simple sheet", () => {
 
     setViewportOffset(model, 0, DEFAULT_CELL_HEIGHT * 12.6);
     expect(model.getters.getActiveMainViewport()).toMatchObject({
-      top: 17, //partially visible
-      bottom: 56, //partially visible
+      top: 17,
+      bottom: 56,
       left: 4,
       right: 10,
     });
@@ -411,14 +410,12 @@ describe("Viewport of Simple sheet", () => {
   });
 
   test("cannot set offset outside of the grid", () => {
-    // negative
     setViewportOffset(model, -1, -1);
     expect(model.getters.getActiveSheetScrollInfo()).toEqual({
       scrollX: 0,
       scrollY: 0,
     });
 
-    // too large
     model.dispatch("RESIZE_SHEETVIEW", {
       height: 10 * DEFAULT_CELL_HEIGHT,
       width: 10 * DEFAULT_CELL_WIDTH,
@@ -461,7 +458,6 @@ describe("Viewport of Simple sheet", () => {
 
   test("Resize (reduce) columns correctly changes offset", () => {
     const sheetId = model.getters.getActiveSheetId();
-    //scroll max
     selectCell(model, "Z1");
     selectAll(model);
     resizeColumns(
@@ -478,7 +474,7 @@ describe("Viewport of Simple sheet", () => {
     const { width: sheetViewWidth } = model.getters.getSheetViewDimension();
     const { width } = model.getters.getMainViewportRect();
     expect(model.getters.getActiveSheetScrollInfo()).toMatchObject({
-      scrollX: width - sheetViewWidth, // max scroll
+      scrollX: width - sheetViewWidth,
       scrollY: 0,
     });
   });
@@ -502,11 +498,10 @@ describe("Viewport of Simple sheet", () => {
 
   test("Resize (reduce) rows correctly changes offset", () => {
     const numberRows = model.getters.getNumberRows(model.getters.getActiveSheetId());
-    //scroll max
     selectCell(model, "A100");
     model.selection.selectAll();
     expect(model.getters.getActiveMainViewport()).toMatchObject({
-      top: 56, // partially visble
+      top: 56,
       bottom: 99,
       left: 0,
       right: 10,
@@ -522,12 +517,12 @@ describe("Viewport of Simple sheet", () => {
     const { height } = model.getters.getMainViewportRect();
     expect(model.getters.getActiveSheetScrollInfo()).toMatchObject({
       scrollX: 0,
-      scrollY: height - sheetViewHeight, // max scroll
+      scrollY: height - sheetViewHeight,
     });
   });
 
   test("Hide/unhide Columns from leftest column", () => {
-    hideColumns(model, [0, 1, 2, 4, 5].map(numberToLetters)); // keep 3
+    hideColumns(model, [0, 1, 2, 4, 5].map(numberToLetters));
     expect(model.getters.getActiveMainViewport()).toMatchObject({
       top: 0,
       bottom: 43,
@@ -549,7 +544,7 @@ describe("Viewport of Simple sheet", () => {
       top: viewport.top,
       bottom: viewport.bottom,
       left: 2,
-      right: 12, // stops at the last visible column
+      right: 12,
     });
     expect(model.getters.getActiveSheetScrollInfo()).toMatchObject({
       scrollX: DEFAULT_CELL_WIDTH * 13 - model.getters.getSheetViewDimension().width,
@@ -558,7 +553,7 @@ describe("Viewport of Simple sheet", () => {
   });
 
   test("Hide/unhide Row from top row", () => {
-    hideRows(model, [0, 1, 2, 4, 5]); // keep 3
+    hideRows(model, [0, 1, 2, 4, 5]);
     expect(model.getters.getActiveMainViewport()).toMatchObject({
       top: 3,
       bottom: 48,
@@ -586,7 +581,7 @@ describe("Viewport of Simple sheet", () => {
     const { height } = model.getters.getMainViewportRect();
     expect(model.getters.getActiveSheetScrollInfo()).toMatchObject({
       scrollX: 0,
-      scrollY: height - sheetViewHeight, // max scroll
+      scrollY: height - sheetViewHeight,
     });
   });
 
@@ -778,7 +773,6 @@ describe("Viewport of Simple sheet", () => {
   });
 
   test("Resizing the viewport impacts current Offset", () => {
-    // set coherent size and offset limit
     model.dispatch("RESIZE_SHEETVIEW", {
       width: getDefaultSheetViewSize(),
       height: getDefaultSheetViewSize(),
@@ -788,7 +782,6 @@ describe("Viewport of Simple sheet", () => {
     let { width: gridWidth, height: gridHeight } = model.getters.getMainViewportRect();
     let { width, height } = model.getters.getSheetViewDimensionWithHeaders();
     setViewportOffset(model, gridWidth - width, gridHeight - height);
-    // de-zoom
     model.dispatch("RESIZE_SHEETVIEW", {
       width: 1250,
       height: 1250,
@@ -900,7 +893,7 @@ describe("Viewport of Simple sheet", () => {
     });
     setStyle(model, "A1:A20", { fontSize: 36 });
     for (let i = 1; i <= 20; ++i) {
-      setCellContent(model, `A${i}`, "test"); // Requires non-empty cells. Otherwise, the fontsize is not considered when computing the row height
+      setCellContent(model, `A${i}`, "test");
     }
     expect(model.getters.getActiveMainViewport()).toEqual({
       bottom: 18,
@@ -1250,7 +1243,6 @@ describe("Multi Panes viewport", () => {
     const { width } = model.getters.getSheetViewDimension();
     setSheetviewSize(model, 7.5 * DEFAULT_CELL_HEIGHT, width);
     freezeRows(model, 7);
-    // scroll at more than max value knowing that the command handler clips the payload
     setViewportOffset(model, 0, model.getters.getNumberRows(sheetId) * DEFAULT_CELL_HEIGHT);
     expect(model.getters.getActiveMainViewport()).toEqual({
       top: 99,
@@ -1266,7 +1258,6 @@ describe("Multi Panes viewport", () => {
     const { height } = model.getters.getSheetViewDimension();
     setSheetviewSize(model, height, 7.5 * DEFAULT_CELL_WIDTH);
     freezeColumns(model, 7);
-    // scroll at more than max value knowing that the command handler clips the payload
     setViewportOffset(model, model.getters.getNumberCols(sheetId) * DEFAULT_CELL_WIDTH, 0);
     expect(model.getters.getActiveMainViewport()).toEqual({
       top: 0,
@@ -1322,7 +1313,7 @@ describe("Multi Panes viewport", () => {
     const { right } = model.getters.getActiveMainViewport();
     selectCell(model, toXC(right, 0));
     expect(model.getters.getActiveSheetScrollInfo()).toMatchObject({
-      scrollX: DEFAULT_CELL_WIDTH * (right + 1) - width, // right is 0-indexed
+      scrollX: DEFAULT_CELL_WIDTH * (right + 1) - width,
       scrollY: 0,
     });
 
@@ -1345,7 +1336,7 @@ describe("Multi Panes viewport", () => {
     selectCell(model, toXC(0, bottom));
     expect(model.getters.getActiveSheetScrollInfo()).toMatchObject({
       scrollX: 0,
-      scrollY: DEFAULT_CELL_HEIGHT * (bottom + 1) - height, // bottom is 0-indexed
+      scrollY: DEFAULT_CELL_HEIGHT * (bottom + 1) - height,
     });
 
     moveAnchorCell(model, "down");
@@ -1429,8 +1420,8 @@ describe("multi sheet with different sizes", () => {
 
   test("Client resize impacts all sheets", () => {
     model.dispatch("RESIZE_SHEETVIEW", {
-      width: 2.5 * DEFAULT_CELL_WIDTH, // concretely 2.5 cells visible
-      height: 3.5 * DEFAULT_CELL_HEIGHT, // concretely 3.5 cells visible
+      width: 2.5 * DEFAULT_CELL_WIDTH,
+      height: 3.5 * DEFAULT_CELL_HEIGHT,
       gridOffsetX: 0,
       gridOffsetY: 0,
     });
@@ -1694,7 +1685,6 @@ describe("shift viewport up/down", () => {
     "viewport and selection %s do not move when its already the end of the sheet",
     (selectedCell) => {
       const sheetId = model.getters.getActiveSheetId();
-      // delete all rows except the first two ones
       deleteRows(model, range(2, model.getters.getNumberRows(sheetId)));
       selectCell(model, selectedCell);
       model.dispatch("SHIFT_VIEWPORT_DOWN");
@@ -1711,7 +1701,6 @@ describe("shift viewport up/down", () => {
     (selectedCell) => {
       const { bottom } = model.getters.getActiveMainViewport();
       const sheetId = model.getters.getActiveSheetId();
-      // delete all rows after the viewport except three
       deleteRows(model, range(bottom + 3, model.getters.getNumberRows(sheetId)));
       selectCell(model, selectedCell);
       model.dispatch("SHIFT_VIEWPORT_DOWN");
@@ -1748,7 +1737,7 @@ describe("shift viewport up/down", () => {
 describe("Partially Scrolled Viewport", () => {
   test("getRowIndex takes the partial scroll into account", () => {
     const model = new Model();
-    const rowSize = 10; // to avoid rounding issues
+    const rowSize = 10;
     resizeRows(model, range(0, 10), rowSize);
     setViewportOffset(model, 0, 2.3 * rowSize);
     expect(model.getters.getRowIndex(0)).toBe(2);
@@ -1761,7 +1750,7 @@ describe("Partially Scrolled Viewport", () => {
 
   test("getColIndex takes the partial scroll into account", () => {
     const model = new Model();
-    const colSize = 10; // to avoid rounding issues
+    const colSize = 10;
     resizeColumns(model, range(0, 10).map(numberToLetters), colSize);
     setViewportOffset(model, 2.3 * colSize, 0);
     expect(model.getters.getColIndex(0)).toBe(2);
@@ -1774,7 +1763,7 @@ describe("Partially Scrolled Viewport", () => {
 
   test("getVisibleRect takes the partial scroll into account", () => {
     const model = new Model();
-    const headerSize = 10; // to avoid rounding issues
+    const headerSize = 10;
     resizeColumns(model, range(0, 10).map(numberToLetters), headerSize);
     resizeRows(model, range(0, 10), headerSize);
     setViewportOffset(model, 0.3 * headerSize, 0.3 * headerSize);

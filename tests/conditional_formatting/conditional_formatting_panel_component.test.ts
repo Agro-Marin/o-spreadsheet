@@ -185,11 +185,9 @@ describe("UI of conditional formats", () => {
       expect(fixture.querySelector(".o-spreadsheet")!).toMatchSnapshot();
     });
     test("the list of CF has a correct preview", () => {
-      // check the html of the list (especially the colors)
       const previews = document.querySelectorAll(selectors.listPreview);
       expect(previews).toHaveLength(2);
 
-      // --> should be the style for CellIsRule
       expect(previews[0].querySelector(selectors.description.ruletype.rule)!.textContent).toBe(
         "Value is equal to 2"
       );
@@ -198,12 +196,10 @@ describe("UI of conditional formats", () => {
         window.getComputedStyle(previews[0].querySelector(selectors.previewImage)!).backgroundColor
       ).toBe("rgb(255, 0, 0)");
 
-      // --> should be a nothing of color gradient for ColorScaleRule
       expect(previews[1].querySelector(selectors.description.range)!.textContent).toBe("B1:B5");
       expect(
         window.getComputedStyle(previews[1].querySelector(selectors.previewImage)!).backgroundColor
       ).toBeSameColorAs("#fff");
-      // TODO VSC: see how we can test the gradient background image
     });
 
     test("previews are localized", async () => {
@@ -242,7 +238,6 @@ describe("UI of conditional formats", () => {
       await click(fixture.querySelectorAll(selectors.listPreview)[0]);
       await nextTick();
 
-      // change every value
       setInputValueAndTrigger(selectors.ruleEditor.range, "A1:A3");
       await changeRuleOperatorType(fixture, "beginsWithText");
       editStandaloneComposer(selectors.ruleEditor.editor.valueInput, "3");
@@ -253,7 +248,6 @@ describe("UI of conditional formats", () => {
       await click(fixture, selectors.ruleEditor.editor.strikethrough);
 
       const dispatch = spyModelDispatch(model);
-      //  click save
       await click(fixture, selectors.buttonSave);
 
       const sheetId = model.getters.getActiveSheetId();
@@ -309,7 +303,6 @@ describe("UI of conditional formats", () => {
         sheetId: model.getters.getActiveSheetId(),
         ranges: toRangesData(sheetId, "A1:A2"),
       });
-      // let the sidePanel reload the CF values
       await nextTick();
       await click(fixture.querySelectorAll(selectors.listPreview)[0]);
       await nextTick();
@@ -342,7 +335,6 @@ describe("UI of conditional formats", () => {
     test("can edit an existing ColorScaleRule", async () => {
       await click(fixture.querySelectorAll(selectors.listPreview)[1]);
       await nextTick();
-      // change every value
       setInputValueAndTrigger(selectors.ruleEditor.range, "B2:B5");
 
       await click(fixture, selectors.colorScaleEditor.minColor);
@@ -351,7 +343,6 @@ describe("UI of conditional formats", () => {
       await click(fixture, selectors.colorScaleEditor.colorPickerYellow);
 
       const dispatch = spyModelDispatch(model);
-      //  click save
       await click(fixture, selectors.buttonSave);
 
       const sheetId = model.getters.getActiveSheetId();
@@ -397,7 +388,6 @@ describe("UI of conditional formats", () => {
       await click(fixture, selectors.buttonAdd);
       await nextTick();
 
-      // change every value
       setInputValueAndTrigger(selectors.ruleEditor.range, "A1:A3");
       await changeRuleOperatorType(fixture, "beginsWithText");
       editStandaloneComposer(selectors.ruleEditor.editor.valueInput, "3");
@@ -408,7 +398,6 @@ describe("UI of conditional formats", () => {
       await click(fixture, selectors.ruleEditor.editor.strikethrough);
 
       const dispatch = spyModelDispatch(model);
-      //  click save
       await click(fixture, selectors.buttonSave);
       const sheetId = model.getters.getActiveSheetId();
       expect(dispatch).toHaveBeenNthCalledWith(1, "ADD_CONDITIONAL_FORMAT", {
@@ -439,7 +428,6 @@ describe("UI of conditional formats", () => {
       setInputValueAndTrigger(selectors.ruleEditor.range, "hello");
 
       const dispatch = spyModelDispatch(model);
-      //  click save
       await click(fixture, selectors.buttonSave);
       expect(dispatch).not.toHaveBeenCalledWith("ADD_CONDITIONAL_FORMAT");
       const errorString = document.querySelector(selectors.error);
@@ -464,7 +452,6 @@ describe("UI of conditional formats", () => {
       setInputValueAndTrigger(".o-selection-input input", "A1:A4");
       expect(document.querySelectorAll(".o-selection-input input")).toHaveLength(1);
 
-      // Add & remove a valid range
       await simulateClick(".o-add-selection");
       const range1 = document.querySelectorAll(".o-selection-input input")[1];
       await setInputValueAndTrigger(range1, "B1:B4");
@@ -472,7 +459,6 @@ describe("UI of conditional formats", () => {
       await simulateClick(remove1);
       expect(document.querySelectorAll(".o-selection-input input")).toHaveLength(1);
 
-      // Add & remove an invalid range
       await simulateClick(".o-add-selection");
       const range2 = document.querySelectorAll(".o-selection-input input")[1];
       await setInputValueAndTrigger(range2, "MERA");
@@ -480,13 +466,11 @@ describe("UI of conditional formats", () => {
       await simulateClick(remove2);
       expect(document.querySelectorAll(".o-selection-input input")).toHaveLength(1);
 
-      // Add & remove an empty range
       await simulateClick(".o-add-selection");
       const remove3 = document.querySelectorAll(".o-remove-selection")[1];
       await simulateClick(remove3);
       expect(document.querySelectorAll(".o-selection-input input")).toHaveLength(1);
 
-      // Add & remove a valid range positioned before an empty range
       await simulateClick(".o-add-selection");
       const range4 = document.querySelectorAll(".o-selection-input input")[1];
       await setInputValueAndTrigger(range4, "B1:B4");
@@ -498,7 +482,6 @@ describe("UI of conditional formats", () => {
       await changeRuleOperatorType(fixture, "isGreaterThan");
       editStandaloneComposer(selectors.ruleEditor.editor.valueInput, "ABC");
 
-      // The CF rule should be saved with the one range only
       await click(fixture, selectors.buttonSave);
       expect(model.getters.getConditionalFormats(sheetId)[2]).toMatchObject({
         ranges: ["A1:A4"],
@@ -608,15 +591,12 @@ describe("UI of conditional formats", () => {
       await click(fixture, selectors.buttonSave);
       const cfId = model.getters.getConditionalFormats(sheetId)[0].id;
 
-      // Open the panel
       await click(fixture, selectors.listPreview);
-      // Someone else changes the CF in the meantime
       model.dispatch("ADD_CONDITIONAL_FORMAT", {
         cf: createEqualCF("2", { fillColor: "#ff0000" }, cfId),
         ranges: toRangesData(sheetId, "A1:A2"),
         sheetId,
       });
-      // Press cancel
       await click(fixture, selectors.buttonCancel);
       expect(model.getters.getConditionalFormats(sheetId)[0].rule).toMatchObject({
         operator: "isEqual",
@@ -632,7 +612,7 @@ describe("UI of conditional formats", () => {
 
       await click(fixture, selectors.buttonSave);
       expect(errorMessages()).toHaveLength(1);
-      expect(selectors.listPreviewPanel).toHaveCount(0); // We stayed on the edit CF panel
+      expect(selectors.listPreviewPanel).toHaveCount(0);
     });
   });
 
@@ -640,7 +620,6 @@ describe("UI of conditional formats", () => {
     await click(fixture, selectors.buttonAdd);
     await click(fixture.querySelectorAll(selectors.cfTabSelector)[1]);
 
-    // change every value
     setInputValueAndTrigger(selectors.ruleEditor.range, "B2:B5");
     await click(fixture, selectors.colorScaleEditor.minColor);
     await click(fixture, selectors.colorScaleEditor.colorPickerBlue);
@@ -648,7 +627,6 @@ describe("UI of conditional formats", () => {
     await click(fixture, selectors.colorScaleEditor.colorPickerYellow);
 
     const dispatch = spyModelDispatch(model);
-    //  click save
     await click(fixture, selectors.buttonSave);
 
     expect(dispatch).toHaveBeenCalledWith("ADD_CONDITIONAL_FORMAT", {
@@ -676,7 +654,6 @@ describe("UI of conditional formats", () => {
 
     await click(fixture.querySelectorAll(selectors.cfTabSelector)[1]);
 
-    // change every value
     setInputValueAndTrigger(selectors.ruleEditor.range, "B2:B5");
 
     await click(fixture, selectors.colorScaleEditor.minColor);
@@ -689,7 +666,6 @@ describe("UI of conditional formats", () => {
     setInputValueAndTrigger(selectors.colorScaleEditor.maxValue, "20");
 
     const dispatch = spyModelDispatch(model);
-    //  click save
     await click(fixture, selectors.buttonSave);
 
     const sheetId = model.getters.getActiveSheetId();
@@ -720,7 +696,6 @@ describe("UI of conditional formats", () => {
 
     await click(fixture.querySelectorAll(selectors.cfTabSelector)[1]);
 
-    // change every value
     setInputValueAndTrigger(selectors.ruleEditor.range, "B2:B5");
 
     await click(fixture, selectors.colorScaleEditor.minColor);
@@ -733,7 +708,6 @@ describe("UI of conditional formats", () => {
     setInputValueAndTrigger(selectors.colorScaleEditor.maxValue, "90");
 
     const dispatch = spyModelDispatch(model);
-    //  click save
     await click(fixture, selectors.buttonSave);
 
     const sheetId = model.getters.getActiveSheetId();
@@ -764,7 +738,6 @@ describe("UI of conditional formats", () => {
 
     await click(fixture.querySelectorAll(selectors.cfTabSelector)[1]);
 
-    // change every value
     setInputValueAndTrigger(selectors.ruleEditor.range, "B2:B5");
 
     await click(fixture, selectors.colorScaleEditor.minColor);
@@ -777,7 +750,6 @@ describe("UI of conditional formats", () => {
     setInputValueAndTrigger(selectors.colorScaleEditor.maxValue, "90");
 
     const dispatch = spyModelDispatch(model);
-    //  click save
     await click(fixture, selectors.buttonSave);
 
     const sheetId = model.getters.getActiveSheetId();
@@ -808,7 +780,6 @@ describe("UI of conditional formats", () => {
 
     await click(fixture.querySelectorAll(selectors.cfTabSelector)[1]);
 
-    // change every value
     setInputValueAndTrigger(selectors.ruleEditor.range, "B2:B5");
 
     await click(fixture, selectors.colorScaleEditor.minColor);
@@ -827,7 +798,6 @@ describe("UI of conditional formats", () => {
     setInputValueAndTrigger(selectors.colorScaleEditor.maxValue, "100");
 
     const dispatch = spyModelDispatch(model);
-    //  click save
     await click(fixture, selectors.buttonSave);
 
     const sheetId = model.getters.getActiveSheetId();
@@ -881,7 +851,6 @@ describe("UI of conditional formats", () => {
 
     await click(fixture.querySelectorAll(selectors.cfTabSelector)[1]);
 
-    // change every value
     setInputValueAndTrigger(selectors.ruleEditor.range, "B2:B5");
 
     await setInputValueAndTrigger(selectors.colorScaleEditor.minType, "number");
@@ -904,7 +873,6 @@ describe("UI of conditional formats", () => {
 
     await click(fixture.querySelectorAll(selectors.cfTabSelector)[1]);
 
-    // change every value
     setInputValueAndTrigger(selectors.ruleEditor.range, "B2:B5");
 
     await setInputValueAndTrigger(selectors.colorScaleEditor.minType, "number");
@@ -937,7 +905,6 @@ describe("UI of conditional formats", () => {
 
     await click(fixture.querySelectorAll(selectors.cfTabSelector)[1]);
 
-    // change every value
     setInputValueAndTrigger(selectors.ruleEditor.range, "B2:B5");
 
     setInputValueAndTrigger(selectors.colorScaleEditor.minType, "number");
@@ -966,7 +933,6 @@ describe("UI of conditional formats", () => {
 
       await click(fixture.querySelectorAll(selectors.cfTabSelector)[1]);
 
-      // change every value
       setInputValueAndTrigger(selectors.ruleEditor.range, "B2:B5");
 
       setInputValueAndTrigger(selectors.colorScaleEditor.minType, "number");
@@ -993,7 +959,6 @@ describe("UI of conditional formats", () => {
 
       await click(fixture.querySelectorAll(selectors.cfTabSelector)[1]);
 
-      // change every value
       setInputValueAndTrigger(selectors.ruleEditor.range, "B2:B5");
 
       setInputValueAndTrigger(selectors.colorScaleEditor.minType, "number");
@@ -1023,7 +988,6 @@ describe("UI of conditional formats", () => {
 
       await click(fixture.querySelectorAll(selectors.cfTabSelector)[1]);
 
-      // change every value
       setInputValueAndTrigger(selectors.ruleEditor.range, "B2:B5");
 
       setInputValueAndTrigger(selectors.colorScaleEditor.minType, "number");
@@ -1048,7 +1012,6 @@ describe("UI of conditional formats", () => {
 
     await click(fixture.querySelectorAll(selectors.cfTabSelector)[1]);
 
-    // change every value
     setInputValueAndTrigger(selectors.ruleEditor.range, "B2:B5");
 
     setInputValueAndTrigger(selectors.colorScaleEditor.minType, "formula");
@@ -1068,7 +1031,6 @@ describe("UI of conditional formats", () => {
 
     await click(fixture.querySelectorAll(selectors.cfTabSelector)[1]);
 
-    // change every value
     setInputValueAndTrigger(selectors.ruleEditor.range, "B2:B5");
 
     setInputValueAndTrigger(selectors.colorScaleEditor.minType, "number");
@@ -1150,7 +1112,6 @@ describe("UI of conditional formats", () => {
 
     await click(fixture.querySelectorAll(selectors.cfTabSelector)[1]);
 
-    // change every value
     setInputValueAndTrigger(selectors.ruleEditor.range, "B2:B5");
 
     setInputValueAndTrigger(selectors.colorScaleEditor.minType, "formula");
@@ -1240,11 +1201,9 @@ describe("UI of conditional formats", () => {
 
       await click(fixture.querySelectorAll(selectors.cfTabSelector)[2]);
 
-      // change every value
       setInputValueAndTrigger(selectors.ruleEditor.range, "B2:B5");
 
       const dispatch = spyModelDispatch(model);
-      //  click save
       await click(fixture, selectors.buttonSave);
 
       const sheetId = model.getters.getActiveSheetId();
@@ -1334,7 +1293,7 @@ describe("UI of conditional formats", () => {
 
     await click(fixture.querySelectorAll(selectors.cfTabSelector)[2]);
 
-    const row = document.querySelectorAll(".o-inflection tr")[1 + iconIndex]; // +1 for the <table> headers
+    const row = document.querySelectorAll(".o-inflection tr")[1 + iconIndex];
     const iconElement = row.querySelectorAll("div")[0];
     await click(iconElement);
 
@@ -1342,7 +1301,6 @@ describe("UI of conditional formats", () => {
     await click(newIcon);
 
     const dispatch = spyModelDispatch(model);
-    //  click save
     await click(fixture, selectors.buttonSave);
 
     const sheetId = model.getters.getActiveSheetId();
@@ -1520,11 +1478,9 @@ describe("UI of conditional formats", () => {
 
     await click(fixture.querySelectorAll(selectors.cfTabSelector)[3]);
 
-    // change every value
     setInputValueAndTrigger(selectors.ruleEditor.range, "B2:B5");
 
     const dispatch = spyModelDispatch(model);
-    //  click save
     await click(fixture, selectors.buttonSave);
 
     const sheetId = model.getters.getActiveSheetId();

@@ -24,10 +24,6 @@ interface SnapReturn {
   horizontalSnapLine?: SnapLine<HFigureAxisType>;
 }
 
-/**
- * Try to snap the given figure to other figures when moving the figure, and return the snapped
- * figure and the possible snap lines, if any were found
- */
 export function snapForMove(
   getters: Getters,
   figureToSnap: FigureUI,
@@ -52,7 +48,6 @@ export function snapForMove(
   const { y: viewportY, x: viewportX } = getters.getMainViewportCoordinates();
   const { scrollY, scrollX } = getters.getActiveSheetScrollInfo();
 
-  // If the snap cause the figure to change pane, we need to also apply the scroll as an offset
   if (horizontalSnapLine) {
     figureToSnap.y -= horizontalSnapLine.snapOffset;
 
@@ -82,10 +77,6 @@ export function snapForMove(
   return { snappedFigure: figureToSnap, verticalSnapLine, horizontalSnapLine };
 }
 
-/**
- * Try to snap the given figure to the other figures when resizing the figure, and return the snapped
- * figure and the possible snap lines, if any were found
- */
 export function snapForResize(
   getters: Getters,
   resizeDirX: -1 | 0 | 1,
@@ -93,7 +84,6 @@ export function snapForResize(
   figureToSnap: FigureUI,
   otherFigures: FigureUI[]
 ): SnapReturn {
-  // Vertical snap line
   const verticalSnapLine = getSnapLine(
     getters,
     figureToSnap,
@@ -110,7 +100,6 @@ export function snapForResize(
     }
   }
 
-  // Horizontal snap line
   const horizontalSnapLine = getSnapLine(
     getters,
     figureToSnap,
@@ -230,7 +219,6 @@ function getSnapLine<T extends HFigureAxisType[] | VFigureAxisType[]>(
   return closestMatch;
 }
 
-/** Check if two axes are close enough to snap */
 function canSnap(axisPosition1: Pixel, axisPosition2: Pixel) {
   return Math.abs(axisPosition1 - axisPosition2) <= SNAP_MARGIN;
 }

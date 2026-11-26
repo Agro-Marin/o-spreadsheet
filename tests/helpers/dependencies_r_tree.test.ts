@@ -85,7 +85,7 @@ describe("DependenciesRTree", () => {
     ]);
     rTree.remove({
       boundingBox: toBoundedRange("Sheet1", "A1:B1"),
-      data: toBoundedRange("Sheet1", "C2"), // remove only C2
+      data: toBoundedRange("Sheet1", "C2"),
     });
     expect(Array.from(rTree.search(toBoundedRange("Sheet1", "A1")))).toEqual([
       toBoundedRange("Sheet1", "C1"),

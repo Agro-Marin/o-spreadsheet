@@ -143,7 +143,7 @@ describe("ISERR formula", () => {
     expect(evaluateCell("A1", { A1: "=ISERR(3%)" })).toBe(false);
     expect(evaluateCell("A1", { A1: "=ISERR(NA())" })).toBe(false);
 
-    expect(evaluateCell("A1", { A1: "=ISERR(1/0)" })).toBe(true); // corresponds to #ERROR error
+    expect(evaluateCell("A1", { A1: "=ISERR(1/0)" })).toBe(true);
   });
 
   test("functional tests on cell arguments", () => {
@@ -159,9 +159,9 @@ describe("ISERR formula", () => {
     expect(evaluateCell("A1", { A1: "=ISERR(A2)", A2: "=123" })).toBe(false);
     expect(evaluateCell("A1", { A1: "=ISERR(A2)", A2: "=NA()" })).toBe(false);
 
-    expect(evaluateCell("A1", { A1: "=ISERR(A2)", A2: "=A2" })).toBe(true); // corresponds to #CYCLE error
-    expect(evaluateCell("A1", { A1: "=ISERR(A2)", A2: "=(+" })).toBe(true); // corresponds to #BAD_EXPR error
-    expect(evaluateCell("A1", { A1: "=ISERR(A2)", A2: "=SQRT(-1)" })).toBe(true); // corresponds to #ERROR error
+    expect(evaluateCell("A1", { A1: "=ISERR(A2)", A2: "=A2" })).toBe(true);
+    expect(evaluateCell("A1", { A1: "=ISERR(A2)", A2: "=(+" })).toBe(true);
+    expect(evaluateCell("A1", { A1: "=ISERR(A2)", A2: "=SQRT(-1)" })).toBe(true);
   });
 });
 
@@ -175,8 +175,8 @@ describe("ISERROR formula", () => {
     expect(evaluateCell("A1", { A1: "=ISERROR(1)" })).toBe(false);
     expect(evaluateCell("A1", { A1: "=ISERROR(3%)" })).toBe(false);
 
-    expect(evaluateCell("A1", { A1: "=ISERROR(1/0)" })).toBe(true); // corresponds to #ERROR error
-    expect(evaluateCell("A1", { A1: "=ISERROR(NA())" })).toBe(true); // corresponds to #N/A error
+    expect(evaluateCell("A1", { A1: "=ISERROR(1/0)" })).toBe(true);
+    expect(evaluateCell("A1", { A1: "=ISERROR(NA())" })).toBe(true);
   });
 
   test("functional tests on cell arguments", () => {
@@ -191,10 +191,10 @@ describe("ISERROR formula", () => {
     expect(evaluateCell("A1", { A1: "=ISERROR(A2)", A2: "=false" })).toBe(false);
     expect(evaluateCell("A1", { A1: "=ISERROR(A2)", A2: "=123" })).toBe(false);
 
-    expect(evaluateCell("A1", { A1: "=ISERROR(A2)", A2: "=A2" })).toBe(true); // corresponds to #CYCLE error
-    expect(evaluateCell("A1", { A1: "=ISERROR(A2)", A2: "=(+" })).toBe(true); // corresponds to #BAD_EXPR error
-    expect(evaluateCell("A1", { A1: "=ISERROR(A2)", A2: "=SQRT(-1)" })).toBe(true); // corresponds to #ERROR error
-    expect(evaluateCell("A1", { A1: "=ISERROR(A2)", A2: "=NA()" })).toBe(true); // corresponds to #N/A error
+    expect(evaluateCell("A1", { A1: "=ISERROR(A2)", A2: "=A2" })).toBe(true);
+    expect(evaluateCell("A1", { A1: "=ISERROR(A2)", A2: "=(+" })).toBe(true);
+    expect(evaluateCell("A1", { A1: "=ISERROR(A2)", A2: "=SQRT(-1)" })).toBe(true);
+    expect(evaluateCell("A1", { A1: "=ISERROR(A2)", A2: "=NA()" })).toBe(true);
   });
 });
 
@@ -242,7 +242,7 @@ describe("ISNA formula", () => {
     expect(evaluateCell("A1", { A1: "=ISNA(FALSE)" })).toBe(false);
     expect(evaluateCell("A1", { A1: "=ISNA(1)" })).toBe(false);
     expect(evaluateCell("A1", { A1: "=ISNA(3%)" })).toBe(false);
-    expect(evaluateCell("A1", { A1: "=ISNA(1/0)" })).toBe(false); // corresponds to #ERROR error
+    expect(evaluateCell("A1", { A1: "=ISNA(1/0)" })).toBe(false);
 
     expect(evaluateCell("A1", { A1: "=ISNA(NA())" })).toBe(true);
   });
@@ -258,9 +258,9 @@ describe("ISNA formula", () => {
     expect(evaluateCell("A1", { A1: "=ISNA(A2)", A2: "=true" })).toBe(false);
     expect(evaluateCell("A1", { A1: "=ISNA(A2)", A2: "=false" })).toBe(false);
     expect(evaluateCell("A1", { A1: "=ISNA(A2)", A2: "=123" })).toBe(false);
-    expect(evaluateCell("A1", { A1: "=ISNA(A2)", A2: "=A2" })).toBe(false); // corresponds to #CYCLE error
-    expect(evaluateCell("A1", { A1: "=ISNA(A2)", A2: "=(+" })).toBe(false); // corresponds to #BAD_EXPR error
-    expect(evaluateCell("A1", { A1: "=ISNA(A2)", A2: "=SQRT(-1)" })).toBe(false); // corresponds to #ERROR error
+    expect(evaluateCell("A1", { A1: "=ISNA(A2)", A2: "=A2" })).toBe(false);
+    expect(evaluateCell("A1", { A1: "=ISNA(A2)", A2: "=(+" })).toBe(false);
+    expect(evaluateCell("A1", { A1: "=ISNA(A2)", A2: "=SQRT(-1)" })).toBe(false);
 
     expect(evaluateCell("A1", { A1: "=ISNA(A2)", A2: "=NA()" })).toBe(true);
   });
@@ -289,9 +289,9 @@ describe("ISBLANK formula", () => {
     expect(evaluateCell("A1", { A1: "=ISBLANK(A2)", A2: "=true" })).toBe(false);
     expect(evaluateCell("A1", { A1: "=ISBLANK(A2)", A2: "=false" })).toBe(false);
     expect(evaluateCell("A1", { A1: "=ISBLANK(A2)", A2: "=123" })).toBe(false);
-    expect(evaluateCell("A1", { A1: "=ISBLANK(A2)", A2: "=A2" })).toBe(false); // corresponds to #CYCLE error
-    expect(evaluateCell("A1", { A1: "=ISBLANK(A2)", A2: "=(+" })).toBe(false); // corresponds to #BAD_EXPR error
-    expect(evaluateCell("A1", { A1: "=ISBLANK(A2)", A2: "=SQRT(-1)" })).toBe(false); // corresponds to #ERROR error
+    expect(evaluateCell("A1", { A1: "=ISBLANK(A2)", A2: "=A2" })).toBe(false);
+    expect(evaluateCell("A1", { A1: "=ISBLANK(A2)", A2: "=(+" })).toBe(false);
+    expect(evaluateCell("A1", { A1: "=ISBLANK(A2)", A2: "=SQRT(-1)" })).toBe(false);
   });
 });
 

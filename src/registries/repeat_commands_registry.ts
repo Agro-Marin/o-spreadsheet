@@ -28,14 +28,6 @@ type LocalRepeatTransform = (
   childCommands: readonly CoreCommand[]
 ) => CoreCommand[] | LocalCommand | undefined;
 
-/**
- *  Registry containing all the command that can be repeated on redo, and function to transform them
- *  to the current state of the model.
- *
- * If the transform function is undefined, the command will be transformed using generic transformations.
- * (change the sheetId, the row, the col, the target, the ranges, to the current active sheet & selection)
- *
- */
 export const repeatCommandTransformRegistry = new Registry<RepeatTransform>();
 
 repeatCommandTransformRegistry.add("UPDATE_CELL", genericRepeat);

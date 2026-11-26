@@ -41,7 +41,6 @@ describe("Chart animations in dashboard", () => {
     expect(".o-figure").toHaveCount(1);
     expect(mockedChart.config.options.animation.animateRotate).toBe(true);
 
-    // Scroll the figure out of the viewport and back in
     model.dispatch("SET_VIEWPORT_OFFSET", { offsetX: 0, offsetY: 500 });
     await nextTick();
     expect(".o-figure").toHaveCount(0);
@@ -62,12 +61,10 @@ describe("Chart animations in dashboard", () => {
 
     expect(mockedChart.config.options.animation).toEqual({ animateRotate: true });
 
-    // Dispatch a command that doesn't change the chart data
     setCellContent(model, "A50", "6");
     await nextTick();
     expect(mockedChart.config.options.animation).toBe(false);
 
-    // Change the chart data
     setCellContent(model, "A2", "6");
     await nextTick();
     expect(mockedChart.config.options.animation).toEqual({ animateRotate: true });

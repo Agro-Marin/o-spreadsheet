@@ -292,7 +292,6 @@ describe("function addMetaInfoFromArg", () => {
   });
 
   test("with optional arg after repeatable argument", () => {
-    // like the SWITCH function
     const useRepeatables = {
       description: "function with many repeatable argument",
       compute: (arg) => {
@@ -335,7 +334,6 @@ describe("function addMetaInfoFromArg", () => {
   });
 
   test("with 2 optionals arg after 3 repeatable arguments", () => {
-    // like the SWITCH function
     const useRepeatables = {
       description: "function with many repeatable argument",
       compute: (arg) => {
@@ -379,7 +377,6 @@ describe("function addMetaInfoFromArg", () => {
   });
 
   test("with required arg after repeatable argument", () => {
-    // like the SWITCH function
     const useRepeatables = {
       description: "function with many repeatable argument",
       compute: (arg) => {
@@ -419,7 +416,6 @@ describe("function addMetaInfoFromArg", () => {
   });
 
   test("with required arg after optional argument", () => {
-    // like the SWITCH function
     const useRepeatables = {
       description: "function with many repeatable argument",
       compute: (arg) => {
@@ -456,7 +452,6 @@ describe("function addMetaInfoFromArg", () => {
   });
 
   test("a random case", () => {
-    // like the SWITCH function
     const useRepeatables = {
       description: "function with many repeatable argument",
       compute: (arg) => {

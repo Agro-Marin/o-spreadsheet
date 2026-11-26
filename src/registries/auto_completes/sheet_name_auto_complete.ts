@@ -13,7 +13,7 @@ autoCompleteProviders.add("sheet_names", {
         const sheetName = getCanonicalSymbolName(this.getters.getSheetName(sheetId));
         return {
           text: sheetName,
-          fuzzySearchKey: sheetName.startsWith("'") ? sheetName : "'" + sheetName, // typing a single quote is a way to avoid matching function names
+          fuzzySearchKey: sheetName.startsWith("'") ? sheetName : "'" + sheetName,
         };
       });
     }

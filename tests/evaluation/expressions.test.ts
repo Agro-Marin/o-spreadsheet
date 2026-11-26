@@ -1,9 +1,5 @@
 import { evaluateCell } from "../test_helpers/helpers";
 
-/**
- * Tests in this file are supposed to test mostly the compiler/functions parts,
- * not the semantic of the recursive evaluation of formulas.
- */
 
 describe("expression evaluation", () => {
   test("arithmetic expressions", () => {
@@ -12,23 +8,18 @@ describe("expression evaluation", () => {
   });
 
   test("comparisons", () => {
-    // eq
     expect(evaluateCell("A1", { A1: "=2 = 1" })).toBe(false);
     expect(evaluateCell("A1", { A1: "=2 = 2" })).toBe(true);
 
-    // gt
     expect(evaluateCell("A1", { A1: "=2 > 1" })).toBe(true);
     expect(evaluateCell("A1", { A1: "=1 > 2" })).toBe(false);
     expect(evaluateCell("A1", { A1: "=1 > 1" })).toBe(false);
-    // gte
     expect(evaluateCell("A1", { A1: "=1 >= 1" })).toBe(true);
     expect(evaluateCell("A1", { A1: "=1 >= 0" })).toBe(true);
     expect(evaluateCell("A1", { A1: "=-1 >= 3" })).toBe(false);
-    // lt
     expect(evaluateCell("A1", { A1: "=1 < 2" })).toBe(true);
     expect(evaluateCell("A1", { A1: "=2 < 2" })).toBe(false);
     expect(evaluateCell("A1", { A1: "=3 < 2" })).toBe(false);
-    // lte
     expect(evaluateCell("A1", { A1: "=1 <= 2" })).toBe(true);
     expect(evaluateCell("A1", { A1: "=2 <= 2" })).toBe(true);
     expect(evaluateCell("A1", { A1: "=3 <= 2" })).toBe(false);

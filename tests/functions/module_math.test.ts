@@ -281,9 +281,6 @@ describe("CEILING / CEILING.MATH / CEILING.PRECISE / ISO.CEILING formulas", () =
   });
 
   test.each([
-    // Concerning CEILING function
-    // if "a" is negative and "b" is negative, rounds a number down (and not up)
-    // the nearest integer multiple of b
     ["-7.89", "0.2", -7.8],
     ["-7.89", "-0.2", -8],
   ])("CEILING: if factor negative, rounds number down", (a, b, expected) => {
@@ -291,9 +288,6 @@ describe("CEILING / CEILING.MATH / CEILING.PRECISE / ISO.CEILING formulas", () =
   });
 
   test.each([
-    // Concerning CEILING.MATH function
-    // if "a" is negative and "c" different 0, rounds a number down (and not up)
-    // the nearest integer multiple of b
     ["7.89", "0.2", "0", 8],
     ["7.89", "0.2", "1", 8],
     ["-7.89", "0.2", "0", -7.8],
@@ -1454,9 +1448,6 @@ describe("FLOOR / FLOOR.MATH / FLOOR.PRECISE formulas", () => {
   });
 
   test.each([
-    // Concerning FLOOR function
-    // if "a" is negative and "b" is negative, rounds a number up (and not down)
-    // the nearest integer multiple of b
     ["-7.89", "0.2", -8],
     ["-7.89", "-0.2", -7.8],
   ])("FLOOR: if factor negative, rouds number down", (a, b, expected) => {
@@ -1464,9 +1455,6 @@ describe("FLOOR / FLOOR.MATH / FLOOR.PRECISE formulas", () => {
   });
 
   test.each([
-    // Concerning FLOOR.MATH function
-    // if "a" is negative and "c" different 0, rounds a number up (and not down)
-    // the nearest integer multiple of b
     ["7.89", "0.2", "0", 7.8],
     ["7.89", "0.2", "1", 7.8],
     ["-7.89", "0.2", "0", -8],
@@ -3041,31 +3029,31 @@ describe("SUBTOTAL formula", () => {
         A2: "2",
         A3: "3",
         A4: `="42`,
-        B1: "=SUBTOTAL(1, A1:A4)", // AVERAGE
-        C1: "=SUBTOTAL(2, A1:A4)", // COUNT
-        D1: "=SUBTOTAL(3, A1:A4)", // COUNTA
-        E1: "=SUBTOTAL(4, A1:A4)", // MAX
-        F1: "=SUBTOTAL(5, A1:A4)", // MIN
-        G1: "=SUBTOTAL(6, A1:A4)", // PRODUCT
-        H1: "=SUBTOTAL(7, A1:A4)", // STDEV
-        I1: "=SUBTOTAL(8, A1:A4)", // STDEVP
-        J1: "=SUBTOTAL(9, A1:A4)", // SUM
-        K1: "=SUBTOTAL(10, A1:A4)", // VAR
-        L1: "=SUBTOTAL(11, A1:A4)", // VARP
+        B1: "=SUBTOTAL(1, A1:A4)",
+        C1: "=SUBTOTAL(2, A1:A4)",
+        D1: "=SUBTOTAL(3, A1:A4)",
+        E1: "=SUBTOTAL(4, A1:A4)",
+        F1: "=SUBTOTAL(5, A1:A4)",
+        G1: "=SUBTOTAL(6, A1:A4)",
+        H1: "=SUBTOTAL(7, A1:A4)",
+        I1: "=SUBTOTAL(8, A1:A4)",
+        J1: "=SUBTOTAL(9, A1:A4)",
+        K1: "=SUBTOTAL(10, A1:A4)",
+        L1: "=SUBTOTAL(11, A1:A4)",
       };
 
       const gridResult = evaluateGrid(grid);
-      expect(gridResult.B1).toBe(2); // AVERAGE
-      expect(gridResult.C1).toBe(3); // COUNT
-      expect(gridResult.D1).toBe(4); // COUNTA
-      expect(gridResult.E1).toBe(3); // MAX
-      expect(gridResult.F1).toBe(1); // MIN
-      expect(gridResult.G1).toBe(6); // PRODUCT
-      expect(gridResult.H1).toBeCloseTo(1.0, 9); // STDEV
-      expect(gridResult.I1).toBeCloseTo(0.8164965809, 9); // STDEVP
-      expect(gridResult.J1).toBe(6); // SUM
-      expect(gridResult.K1).toBe(1); // VAR
-      expect(gridResult.L1).toBeCloseTo(0.6666666666, 9); // VARP
+      expect(gridResult.B1).toBe(2);
+      expect(gridResult.C1).toBe(3);
+      expect(gridResult.D1).toBe(4);
+      expect(gridResult.E1).toBe(3);
+      expect(gridResult.F1).toBe(1);
+      expect(gridResult.G1).toBe(6);
+      expect(gridResult.H1).toBeCloseTo(1.0, 9);
+      expect(gridResult.I1).toBeCloseTo(0.8164965809, 9);
+      expect(gridResult.J1).toBe(6);
+      expect(gridResult.K1).toBe(1);
+      expect(gridResult.L1).toBeCloseTo(0.6666666666, 9);
     });
   });
 
@@ -3076,7 +3064,7 @@ describe("SUBTOTAL formula", () => {
       setCellContent(model, "A3", "2");
       setCellContent(model, "A4", "3");
       hideRows(model, [2]);
-      setCellContent(model, "A1", "=SUBTOTAL(109, A2:A4)"); // 109: SUM ignoring hidden rows
+      setCellContent(model, "A1", "=SUBTOTAL(109, A2:A4)");
       expect(getEvaluatedCell(model, "A1").value).toBe(4);
     });
 
@@ -3085,7 +3073,7 @@ describe("SUBTOTAL formula", () => {
       setCellContent(model, "A2", "1");
       setCellContent(model, "A3", "2");
       setCellContent(model, "A4", "3");
-      setCellContent(model, "A1", "=SUBTOTAL(109, A2:A4)"); // 109: SUM ignoring hidden rows
+      setCellContent(model, "A1", "=SUBTOTAL(109, A2:A4)");
       hideRows(model, [2]);
       expect(getEvaluatedCell(model, "A1").value).toBe(4);
     });
@@ -3095,7 +3083,7 @@ describe("SUBTOTAL formula", () => {
       setCellContent(model, "A2", "1");
       setCellContent(model, "A3", "2");
       setCellContent(model, "A4", "3");
-      setCellContent(model, "A1", "=SUBTOTAL(109, A2:A4)"); // 109: SUM ignoring hidden rows
+      setCellContent(model, "A1", "=SUBTOTAL(109, A2:A4)");
       hideRows(model, [1, 2, 3]);
       unhideRows(model, [2]);
       expect(getEvaluatedCell(model, "A1").value).toBe(2);
@@ -3108,7 +3096,7 @@ describe("SUBTOTAL formula", () => {
     setCellContent(model, "A3", "2");
     setCellContent(model, "A4", "3");
     hideRows(model, [2]);
-    setCellContent(model, "A1", "=SUBTOTAL(109, A2:A4)"); // 109: SUM ignoring hidden rows
+    setCellContent(model, "A1", "=SUBTOTAL(109, A2:A4)");
     expect(getEvaluatedCell(model, "A1").value).toBe(4);
   });
 
@@ -3116,11 +3104,11 @@ describe("SUBTOTAL formula", () => {
     const grid = {
       A1: "1",
       A2: "1",
-      A3: "= 10 + ABS(SUBTOTAL(9, A1:A2))", // SUM
+      A3: "= 10 + ABS(SUBTOTAL(9, A1:A2))",
       A4: "1",
       A5: "1",
-      A6: "= 10 + ABS(SUBTOTAL(9, A1:A5))", // SUM
-      A7: "=SUBTOTAL(2, A1:A6)", // COUNT
+      A6: "= 10 + ABS(SUBTOTAL(9, A1:A5))",
+      A7: "=SUBTOTAL(2, A1:A6)",
     };
 
     const gridResult = evaluateGrid(grid);
@@ -3150,7 +3138,7 @@ describe("SUBTOTAL formula", () => {
       setCellContent(model, "A4", "3");
       createTableWithFilter(model, "A1:A4");
       updateFilter(model, "A1", ["2"]);
-      setCellContent(model, "B1", "=SUBTOTAL(9, A2:A4)"); // SUM aggregate function
+      setCellContent(model, "B1", "=SUBTOTAL(9, A2:A4)");
       expect(getEvaluatedCell(model, "B1").value).toBe(4);
     });
 
@@ -3160,7 +3148,7 @@ describe("SUBTOTAL formula", () => {
       setCellContent(model, "A2", "1");
       setCellContent(model, "A3", "2");
       setCellContent(model, "A4", "3");
-      setCellContent(model, "B1", "=SUBTOTAL(9, A2:A4)"); // SUM aggregate function
+      setCellContent(model, "B1", "=SUBTOTAL(9, A2:A4)");
       createTableWithFilter(model, "A1:A4");
       updateFilter(model, "A1", ["2"]);
       expect(getEvaluatedCell(model, "B1").value).toBe(4);
@@ -3169,7 +3157,7 @@ describe("SUBTOTAL formula", () => {
 
   test("multiple ranges", () => {
     const grid = {
-      A1: "=SUBTOTAL(9, B2:B3, B2:B3)", // SUM
+      A1: "=SUBTOTAL(9, B2:B3, B2:B3)",
       B2: "1",
       B3: "2",
     };
@@ -3179,13 +3167,13 @@ describe("SUBTOTAL formula", () => {
 
   test("handling errors in ranges", () => {
     const grid = {
-      A1: "=SUBTOTAL(9, A2:A4)", // SUM
+      A1: "=SUBTOTAL(9, A2:A4)",
       A2: "1",
       A3: "=1/0",
       A4: "3",
     };
 
     const gridResult = evaluateGrid(grid);
-    expect(gridResult.A1).toBe("#DIV/0!"); // Error in range
+    expect(gridResult.A1).toBe("#DIV/0!");
   });
 });

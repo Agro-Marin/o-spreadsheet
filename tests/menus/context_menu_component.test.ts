@@ -137,8 +137,6 @@ async function renderContextMenu(
   width = 1000,
   height = 1000
 ): Promise<[number, number]> {
-  // x, y are relative to the upper left grid corner, but the menu
-  // props must take the top bar into account.
   fixture = makeTestFixture();
   ({ fixture, model, parent } = await mountComponent(ContextMenuParent, {
     props: {
@@ -166,7 +164,7 @@ const subMenu: Action[] = createActions([
 ]);
 
 class ContextMenuParent extends Component {
-  static template = xml/* xml */ `
+  static template = xml `
     <div class="o-spreadsheet">
       <MenuPopover
         onClose="() => this.onClose()"
@@ -297,12 +295,10 @@ describe("Context MenuPopover integration tests", () => {
     await rightClickCell(model, "B1");
     expect(getSelectionAnchorCellXc(model)).toBe("B1");
 
-    // click on 'copy' menu item
     await simulateClick(".o-menu div[data-name='copy']");
 
     await rightClickCell(model, "B2");
 
-    // click on 'paste' menu item
     await simulateClick(".o-menu div[data-name='paste']");
     expect(getCellContent(model, "B1")).toBe("b1");
     expect(getCellContent(model, "B2")).toBe("b1");
@@ -313,15 +309,12 @@ describe("Context MenuPopover integration tests", () => {
 
     await rightClickCell(model, "B1");
 
-    // click on 'cut' menu item
     await simulateClick(".o-menu div[data-name='cut']");
 
-    // right click on B2
     await rightClickCell(model, "B2");
     await nextTick();
     expect(getSelectionAnchorCellXc(model)).toBe("B2");
 
-    // click on 'paste' menu item
     await simulateClick(".o-menu div[data-name='paste']");
 
     expect(getCell(model, "B1")).toBeUndefined();
@@ -387,14 +380,12 @@ describe("Context MenuPopover integration tests", () => {
     await rightClickCell(model, "C8");
 
     const menu = fixture.querySelector(".o-menu")!;
-    // scroll
     menu.dispatchEvent(
       new WheelEvent("wheel", { deltaY: 300, deltaX: 300, deltaMode: 0, bubbles: true })
     );
     menu.dispatchEvent(new Event("scroll", { bubbles: true }));
     await nextTick();
 
-    // grid always at (0, 0) scroll position
     expect(verticalScrollBar.scrollTop).toBe(0);
     expect(horizontalScrollBar.scrollLeft).toBe(0);
   });
@@ -410,14 +401,11 @@ describe("Context MenuPopover integration tests", () => {
 
     const menu = fixture.querySelector(".o-menu")!;
 
-    // start move at (310, 210) touch position
     triggerTouchEvent(menu, "touchstart", { clientX: 310, clientY: 210, identifier: 1 });
 
-    // move down;
     triggerTouchEvent(menu, "touchstart", { clientX: 310, clientY: 180, identifier: 1 });
 
     await nextTick();
-    // grid always at (0, 0) scroll position
     expect(verticalScrollBar.scrollTop).toBe(0);
     expect(horizontalScrollBar.scrollLeft).toBe(0);
   });
@@ -879,7 +867,7 @@ describe("Context menu react to grid size changes", () => {
 
     model.dispatch("RESIZE_SHEETVIEW", { width: 500, height: 500 });
     await nextTick();
-    await nextTick(); // First render hides the parent menu, second closes the submenu
+    await nextTick();
 
     menus = fixture.querySelectorAll(".o-popover");
     expect(menus[0]?.style.display).toBe("none");
@@ -898,7 +886,7 @@ describe("Context menu react to grid size changes", () => {
 
     model.dispatch("RESIZE_SHEETVIEW", { width: 500 + MENU_WIDTH / 2, height: 1000 });
     await nextTick();
-    await nextTick(); // First render moves the parent menu, second closes the submenu
+    await nextTick();
 
     menus = fixture.querySelectorAll(".o-popover");
     expect(menus[0]?.style.left).toBe(`${500 - MENU_WIDTH}px`);

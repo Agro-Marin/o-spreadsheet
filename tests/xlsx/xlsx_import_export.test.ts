@@ -27,23 +27,7 @@ import {
 import { getBorder, getCell, getEvaluatedCell } from "../test_helpers/getters_helpers";
 import { toRangesData } from "../test_helpers/helpers";
 
-/**
- * Testing to export a model to xlsx then import this xlsx
- *
- * Some side effects of exporting to xlsx then re-importing:
- *  - cols/row without a size will now have a explicitly defined size, close to the default size but not exactly the same (rounding error)
- *  - figure position : at export we add FIGURE_BORDER_WIDTH to the position of the chart, so the charts at 0,0 are nicely displayed
- *          in excel, without their border being hidden below the overlay. We cannot subtract -FIGURE_BORDER_WIDTH at import, as
- *          this could lead to negative coordinates. The position of the figures is thus slightly off when exporting the re-importing.
- *  - charts: datasetHaveTitles boolean is lost. The dataset ranges that will be exported (and re-imported )are the
- *          ranges without the dataset titles (the range minus the first cell of the range) when datasetHaveTitles was true.
- *
- * Some current bugs:
- *  - IconSet CF with icons from different iconsets is badly exported
- *  - trying to export to xlsx a figure alone (without a chart) crash. It's not possible to create an empty figure in practice, but still.
- */
 
-/** */
 function exportToXlsxThenImport(model: Model) {
   const exported = model.exportXLSX();
   const dataToImport = {};

@@ -165,7 +165,7 @@ describe("Carousel figure", () => {
     expect(model.getters.getCarousel(carouselFigureId).items).toHaveLength(0);
 
     const newFigures = model.getters.getFigures(sheetId);
-    expect(newFigures).toHaveLength(2); // the carousel is still there, but without chart
+    expect(newFigures).toHaveLength(2);
     expect(newFigures[0].tag).toBe("carousel");
     expect(model.getters.getCarousel(carouselFigureId).items).toHaveLength(0);
     expect(newFigures[1].tag).toBe("chart");

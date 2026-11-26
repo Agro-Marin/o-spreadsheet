@@ -24,7 +24,6 @@ export interface Filter {
   readonly id: UID;
   readonly rangeWithHeaders: Range;
   readonly col: number;
-  /** The filtered zone doesn't includes the headers of the table */
   readonly filteredRange: Range | undefined;
 }
 
@@ -56,7 +55,6 @@ export interface TableElementStyle {
 }
 
 export interface TableBorder extends Border {
-  // used to describe borders inside of a zone
   horizontal?: BorderDescr;
   vertical?: BorderDescr;
 }
@@ -79,11 +77,6 @@ export interface TableStyle {
   headerRow?: TableElementStyle;
   totalRow?: TableElementStyle;
 
-  // Exist in OpenXML. Not implemented ATM.
-  // firstHeaderCell: TableElementStyle;
-  // lastHeaderCell: TableElementStyle;
-  // firstTotalCell: TableElementStyle;
-  // lastTotalCell: TableElementStyle;
 }
 
 export type TableStyleTemplateName =

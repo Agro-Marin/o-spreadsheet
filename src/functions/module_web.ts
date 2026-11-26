@@ -4,9 +4,6 @@ import { AddFunctionDescription, FunctionResultObject, Maybe } from "../types";
 import { arg } from "./arguments";
 import { toLocaleString, toString } from "./helpers";
 
-// -----------------------------------------------------------------------------
-// HYPERLINK
-// -----------------------------------------------------------------------------
 export const HYPERLINK = {
   description: _t("Creates a hyperlink in a cell."),
   args: [

@@ -47,38 +47,7 @@ import { FilterEvaluationPlugin } from "../plugins/ui_stateful/filter_evaluation
 import { HeaderPositionsUIPlugin } from "../plugins/ui_stateful/header_positions";
 import { GridSelectionPlugin } from "../plugins/ui_stateful/selection";
 import { SheetViewPlugin } from "../plugins/ui_stateful/sheetview";
-// -----------------------------------------------------------------------------
-// Getters
-// -----------------------------------------------------------------------------
 
-/**
- * Union of all getter names of a plugin.
- *
- * e.g. With the following plugin
- * ```ts
- * class MyPlugin {
- *   static getters = [
- *     "getCell",
- *     "getCellValue",
- *   ] as const;
- *   getCell() { ... }
- *   getCellValue() { ... }
- * }
- * ```
- * `type Names = GetterNames<typeof MyPlugin>` is equivalent to
- * `type Names = "getCell" | "getCellValue"`
- *
- * Some technical comments:
- *
- * - Since the getter names are in a static array, the type of the plugin must
- *   be given, not the class itself.
- *
- * - we need to index the getters array with every index:
- *   `Plugin["getters"][0] | Plugin["getters"][1] | Plugin["getters"][2] | ...`
- *   which is equivalent to `Plugin["getters"][0 | 1 | 2 | ...]`.
- *   This can be generalized because the union of all indices `0 | 1 | 2 | 3 | ...`
- *   is actually the type `number`.
- */
 type GetterNames<Plugin extends { getters: readonly string[] }> = Plugin["getters"][number];
 
 /**

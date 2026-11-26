@@ -16,9 +16,6 @@ import {
 import { setSelection } from "./commands_helpers";
 import { getPlugin } from "./helpers";
 
-/**
- * Get the active XC
- */
 export function getSelectionAnchorCellXc(model: Model): string {
   const { col, row } = model.getters.getSelection().anchor.cell;
   return toXC(col, row);
@@ -29,9 +26,6 @@ export function getActivePosition(model: Model): string {
   return toXC(col, row);
 }
 
-/**
- * Get the cell at the given XC
- */
 export function getCell(
   model: Model,
   xc: string,
@@ -59,10 +53,6 @@ export function getCellError(
   return cell.type === CellValueType.error ? cell.message : undefined;
 }
 
-/**
- * Get the string representation of the content of a cell (the value for formula
- * cell, or the formula, depending on ShowFormula)
- */
 export function getCellContent(
   model: Model,
   xc: string,
@@ -75,9 +65,6 @@ export function getCellContent(
   );
 }
 
-/**
- * Get the string representation of the content of a range of cells
- */
 export function getEvaluatedGrid(
   model: Model,
   range: string,
@@ -112,10 +99,6 @@ export function getEvaluatedCells(
   return content;
 }
 
-/**
- * Get the string representation of the content of a cell, and always formula
- * for formula cells
- */
 export function getCellText(
   model: Model,
   xc: string,
@@ -159,9 +142,6 @@ export function getRangeValues(
   return model.getters.getRangeValues(model.getters.getRangeFromSheetXC(sheetId, xc));
 }
 
-/**
- * Get the borders at the given XC
- */
 export function getBorder(
   model: Model,
   xc: string,
@@ -171,9 +151,6 @@ export function getBorder(
   return model.getters.getCellBorder({ sheetId, col, row });
 }
 
-/**
- * Get the computed borders at the given XC
- */
 export function getComputedBorder(
   model: Model,
   xc: string,
@@ -183,9 +160,6 @@ export function getComputedBorder(
   return model.getters.getCellComputedBorder({ sheetId, col, row });
 }
 
-/**
- * Get the list of the merges
- */
 export function getMerges(model: Model): Record<number, Merge> {
   const merges = model.getters.getMerges(model.getters.getActiveSheetId());
   return Object.fromEntries(merges.map((merge) => [merge.id, merge]));

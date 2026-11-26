@@ -70,7 +70,6 @@ beforeEach(() => {
 describe("Functions autocomplete", () => {
   beforeEach(async () => {
     ({ model, fixture, parent } = await mountComposerWrapper());
-    // start composition
     parent.startComposition();
     await nextTick();
     composerEl = fixture.querySelector("div.o-composer")!;
@@ -316,7 +315,6 @@ describe("Functions autocomplete", () => {
       expect(composerStore.currentContent).toBe("=SUM(B1");
       expect(fixture.querySelector(".o-autocomplete-value")).toBeNull();
 
-      // now that a reference is selected, arrow up/down should select cells, not select a proposal
       await keyDown({ key: "ArrowDown" });
       expect(composerStore.currentContent).toBe("=SUM(B2");
     });
@@ -347,16 +345,13 @@ describe("Functions autocomplete", () => {
       expect(document.activeElement).toBe(composerEl);
       expect(fixture.querySelectorAll(".o-autocomplete-value")).toHaveLength(1);
 
-      // hide the auto-complete
       await click(fixture, ".fa-times-circle");
       expect(fixture.querySelectorAll(".o-autocomplete-value")).toHaveLength(0);
 
-      // Enter should CONFIRM as-typed (no autocomplete) and stop edition
       await keyDown({ key: "Enter" });
       expect(getCellText(model, "A1")).toBe("=SU");
       expect(composerStore.editionMode).toBe("inactive");
 
-      // show it again
       await typeInComposer("=SU");
       await click(fixture, ".fa-question-circle");
       expect(fixture.querySelectorAll(".o-autocomplete-value")).toHaveLength(1);
@@ -484,7 +479,6 @@ describe("Data validation autocomplete", () => {
 describe("Autocomplete parenthesis", () => {
   beforeEach(async () => {
     ({ model, fixture, parent } = await mountComposerWrapper());
-    // start composition
     parent.startComposition();
     await nextTick();
     composerEl = fixture.querySelector("div.o-composer")!;
@@ -513,7 +507,6 @@ describe("Autocomplete parenthesis", () => {
     await typeInComposer("=sum(1,2)");
     await keyDown({ key: "Enter" });
     selectCell(model, "A1");
-    //edit A1
     parent.setEdition({});
     composerStore.changeComposerCursorSelection(1, 4);
     await nextTick();
@@ -524,16 +517,13 @@ describe("Autocomplete parenthesis", () => {
 
   test("=S( + edit S with autocomplete does not add left parenthesis", async () => {
     composerEl = await typeInComposer("=S(");
-    // go behind the letter "S"
     composerStore.changeComposerCursorSelection(2, 2);
     await nextTick();
-    // show autocomplete
     await typeInComposer("U", false);
     expect(composerStore.currentContent).toBe("=SU(");
     expect(composerStore.composerSelection).toEqual({ start: 3, end: 3 });
     expect(document.activeElement).toBe(composerEl);
     expect(fixture.querySelectorAll(".o-autocomplete-value")).toHaveLength(1);
-    // select the SUM function
     await click(fixture.querySelector(".o-autocomplete-value")!);
     expect(composerEl.textContent).toBe("=SUM(");
     expect(composerEl.querySelector(".selector-flag")).toBeTruthy();
@@ -598,7 +588,7 @@ describe("composer Assistant", () => {
     expect(assistantEL.style.width).toBe("300px");
     const containerEL = fixture.querySelector<HTMLElement>(".o-composer-assistant-container")!;
 
-    expect(containerEL.style.top).toBe(`-3px`); // 3px for the border and margin
+    expect(containerEL.style.top).toBe(`-3px`);
     expect(containerEL.style.transform).toBe(`translate(0, -100%)`);
   });
 
@@ -726,7 +716,6 @@ test("aucomplete supports values with similar names", async () => {
     selectProposal() {},
   });
   ({ fixture, parent } = await mountComposerWrapper());
-  // start composition
   parent.startComposition();
   await nextTick();
   composerEl = fixture.querySelector("div.o-composer")!;

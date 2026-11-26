@@ -72,7 +72,7 @@ describe("Grid component in dashboard mode", () => {
     model.updateMode("dashboard");
     await nextTick();
 
-    const y = DEFAULT_CELL_HEIGHT + 1 + MIN_CELL_TEXT_MARGIN; // +1 to skip grid lines
+    const y = DEFAULT_CELL_HEIGHT + 1 + MIN_CELL_TEXT_MARGIN;
     const leftB = DEFAULT_CELL_WIDTH * 2 - GRID_ICON_EDGE_LENGTH - GRID_ICON_MARGIN;
     const leftC = DEFAULT_CELL_WIDTH * 3 - GRID_ICON_EDGE_LENGTH - GRID_ICON_MARGIN;
 
@@ -143,13 +143,13 @@ describe("Grid component in dashboard mode", () => {
     model.updateMode("dashboard");
     await nextTick();
 
-    await simulateClick("div.o-dashboard-clickable-cell", 10, 10); // first visible cell
+    await simulateClick("div.o-dashboard-clickable-cell", 10, 10);
     expect(fn).toHaveBeenCalledWith(0, 0);
 
     setViewportOffset(
       model,
-      DEFAULT_CELL_WIDTH /** scroll to column B */,
-      9 * DEFAULT_CELL_HEIGHT /** scroll to row 10 */
+      DEFAULT_CELL_WIDTH ,
+      9 * DEFAULT_CELL_HEIGHT
     );
     await nextTick();
     await simulateClick("div.o-dashboard-clickable-cell", 10, 10);
@@ -194,7 +194,6 @@ describe("Grid component in dashboard mode", () => {
     await simulateClick("div.o-dashboard-clickable-cell", 10, 10, { bubbles: true, button: 1 });
     expect(fn).toHaveBeenCalledWith(true);
     expect(fn).toHaveBeenCalledTimes(2);
-    // any button different from left or middle click should not trigger the action
     await simulateClick("div.o-dashboard-clickable-cell", 10, 10, { bubbles: true, button: 2 });
     expect(fn).toHaveBeenCalledTimes(2);
   });
@@ -254,7 +253,7 @@ describe("Grid component in dashboard mode", () => {
     model.updateMode("dashboard");
     await nextTick();
 
-    expect("div.o-dashboard-clickable-cell").toHaveCount(0); // because center icon => no clickable cell
+    expect("div.o-dashboard-clickable-cell").toHaveCount(0);
 
     horizontalAlign = "right";
     model.dispatch("EVALUATE_CELLS");
@@ -289,7 +288,7 @@ describe("Grid component in dashboard mode", () => {
 
     model.updateMode("dashboard");
     await nextTick();
-    await nextTick(); // Need to wait one render to have correct grid position with the resize observers
+    await nextTick();
 
     expect("div.o-dashboard-clickable-cell").toHaveStyle({
       left: "0px",

@@ -8,7 +8,7 @@ import { useHighlightsOnHover } from "../../../helpers/highlight_hook";
 import { ICONS } from "../../../icons/icons";
 import { CfTerms } from "../../../translations_terms";
 
-css/* scss */ `
+css `
   .o-spreadsheet .o-cf-preview {
     &.o-cf-cursor-ptr {
       cursor: pointer;

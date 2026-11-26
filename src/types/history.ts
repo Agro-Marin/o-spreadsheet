@@ -80,15 +80,7 @@ export interface WorkbookHistory<Plugin> {
 export type Transformation<T = unknown> = (dataToTransform: T) => T;
 
 export interface TransformationFactory<T = unknown> {
-  /**
-   * Build a transformation function to transform any operation as if the execution of
-   * a previous `operation` was omitted.
-   */
   without: (operation: T) => Transformation<T>;
-  /**
-   * Build a transformation function to transform any operation as if a new `operation` was
-   * executed before.
-   */
   with: (operation: T) => Transformation<T>;
 }
 

@@ -42,36 +42,18 @@ import { Registry } from "./registry";
 
 export type CriterionEvaluator = {
   type: GenericCriterionType;
-  /**
-   * Checks if a value is valid for the given criterion.
-   *
-   * The value and the criterion values should be in canonical form (non-localized), and formulas should
-   * be evaluated.
-   */
   isValueValid: (
     value: CellValue,
     criterion: EvaluatedCriterion,
     getters: Getters,
     sheetId: UID
   ) => boolean;
-  /**
-   * Returns the error string to display when the value is not valid.
-   *
-   * The criterion values should be in canonical form (non-localized), and formulas should be evaluated.
-   */
   getErrorString: (criterion: EvaluatedCriterion, getters: Getters, sheetId: UID) => string;
-  /**
-   * Checks if a criterion value is valid.
-   *
-   * The value should be in canonical form (non-localized).
-   */
   isCriterionValueValid: (value: string) => boolean;
-  /** Return the number of values that the criterion must contains. Return undefined if the criterion can have any number of values */
   numberOfValues: (criterion: GenericCriterion) => number | undefined;
   name: string;
   getPreview: (criterion: GenericCriterion, getters: Getters) => string;
 
-  /** Error string when a criterion value is invalid */
   criterionValueErrorString: string;
   allowedValues?: "onlyLiterals" | "onlyFormulas";
 };
@@ -125,7 +107,6 @@ criterionEvaluatorRegistry.add("isEqualText", {
   getPreview: (criterion) => _t('Text is exactly "%s"', criterion.values[0]),
 });
 
-/** Note: this regex doesn't allow for all the RFC-compliant mail addresses but should be enough for our purpose. */
 const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,63}$/;
 criterionEvaluatorRegistry.add("isEmail", {
   type: "isEmail",

@@ -13,7 +13,7 @@ import { TableStylePreview } from "../../tables/table_style_preview/table_style_
 import { RoundColorPicker } from "../components/round_color_picker/round_color_picker";
 import { Section } from "../components/section/section";
 
-css/* scss */ `
+css `
   .o-table-style-editor-panel {
     .o-table-style-list-item {
       margin: 2px 7px;

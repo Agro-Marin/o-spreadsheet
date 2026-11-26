@@ -19,7 +19,7 @@ import { SidePanelCollapsible } from "../../side_panel/components/collapsible/si
 import { FilterMenuCriterion } from "../filter_menu_criterion/filter_menu_criterion";
 import { FilterMenuValueList } from "../filter_menu_value_list/filter_menu_value_list";
 
-css/* scss */ `
+css `
   .o-filter-menu {
     width: 245px;
     padding: 8px 0;
@@ -137,7 +137,6 @@ export class FilterMenu extends Component<Props, SpreadsheetChildEnv> {
     const filteredZone = filter.filteredRange.zone;
 
     for (let row = filteredZone.top; row <= filteredZone.bottom; row++) {
-      // 100 rows should be enough to determine the type, let's not loop on 10,000 rows for nothing
       if (row > 100) {
         break;
       }

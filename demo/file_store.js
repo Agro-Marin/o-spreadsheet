@@ -1,12 +1,9 @@
 export class FileStore {
   serverUrl = "http://localhost:9090/upload-image";
 
-  /**
-   * Upload a file to the server to be saved. Returns the path of the file
-   */
   async upload(file) {
     const fd = new FormData();
-    fd.append("image", file /*, optional filename */);
+    fd.append("image", file );
     const res = await fetch(this.serverUrl, {
       method: "POST",
       body: fd,

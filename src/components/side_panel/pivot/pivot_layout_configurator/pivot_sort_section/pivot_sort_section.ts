@@ -17,7 +17,7 @@ interface Props {
   pivotId: UID;
 }
 
-css/* scss */ `
+css `
   .o-pivot-sort {
     .o-sort-card {
       width: fit-content;

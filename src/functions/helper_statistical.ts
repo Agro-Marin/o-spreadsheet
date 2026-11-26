@@ -108,17 +108,6 @@ function prepareDataForRegression(X: Matrix<number>, Y: Matrix<number>, newX: Ma
   return { _X, _newX };
 }
 
-/*
- * This function performs a linear regression on the data set. It returns an array with two elements.
- * The first element is the slope, and the second element is the intercept.
- * The linear regression line is: y = slope*x + intercept
- * The function use the least squares method to find the best fit for the data set :
- * see https://www.mathsisfun.com/data/least-squares-regression.html
- *     https://www.statology.org/standard-error-of-estimate/
- *     https://agronomy4future.org/?p=16670
- *     https://vitalflux.com/interpreting-f-statistics-in-linear-regression-formula-examples/
- *     https://web.ist.utl.pt/~ist11038/compute/errtheory/,regression/regrthroughorigin.pdf
- */
 
 export function fullLinearRegression(
   X: Matrix<number>,
@@ -208,14 +197,6 @@ export function fullLinearRegression(
   return returned;
 }
 
-/*
-  This function performs a polynomial regression on the data set. It returns the coefficients of
-  the polynomial function that best fits the data set.
-  The polynomial function is: y = c0 + c1*x + c2*x^2 + ... + cn*x^n, where n is the order (degree)
-  of the polynomial. The returned coefficients are then in the form: [c0, c1, c2, ..., cn]
-  The function is based on the method of least squares :
-  see: https://mathworld.wolfram.com/LeastSquaresFittingPolynomial.html
-*/
 export function polynomialRegression(
   flatY: number[],
   flatX: number[],
@@ -292,7 +273,6 @@ export function getMovingAverageValues(
   windowSize = DEFAULT_WINDOW_SIZE
 ): Point[] {
   const values: Point[] = [];
-  // Fill the starting values with null until we have a full window
   for (let i = 0; i < windowSize - 1; i++) {
     values.push({ x: labels[i], y: NaN });
   }

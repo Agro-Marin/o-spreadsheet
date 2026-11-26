@@ -112,14 +112,12 @@ export function localizeContent(content: string, locale: Locale) {
     : localizeLiteral(content, locale);
 }
 
-/** Change a number string to its canonical form (en_US locale) */
 export function canonicalizeNumberValue(content: string, locale: Locale) {
   return isFormula(content)
     ? canonicalizeFormula(content, locale)
     : canonicalizeNumberLiteral(content, locale);
 }
 
-/** Change a formula to its canonical form (en_US locale) */
 function canonicalizeFormula(formula: string, locale: Locale) {
   return _localizeFormula(
     formula.startsWith("+") ? "=" + formula.slice(1) : formula,
@@ -128,7 +126,6 @@ function canonicalizeFormula(formula: string, locale: Locale) {
   );
 }
 
-/** Change a formula from the canonical form to the given locale */
 export function localizeFormula(formula: string, locale: Locale) {
   return _localizeFormula(formula, DEFAULT_LOCALE, locale);
 }
@@ -265,7 +262,6 @@ function changeCFRuleLocale(
   rule = deepCopy(rule);
   switch (rule.type) {
     case "CellIsRule":
-      // Only change value for number operators
       switch (rule.operator) {
         case "isBetween":
         case "isNotBetween":

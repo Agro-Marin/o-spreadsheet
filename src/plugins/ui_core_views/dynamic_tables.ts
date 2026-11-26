@@ -77,7 +77,6 @@ export class DynamicTablesPlugin extends CoreViewPlugin {
     const tables: Table[] = [];
     const coreTables = this.getters.getCoreTables(sheetId);
 
-    // First we create the static tables, so we can use them to compute collision with dynamic tables
     for (const table of coreTables) {
       if (table.type === "dynamic") {
         continue;
@@ -86,15 +85,12 @@ export class DynamicTablesPlugin extends CoreViewPlugin {
     }
     const staticTables = [...tables];
 
-    // Then we create the dynamic tables
     for (const coreTable of coreTables) {
       if (coreTable.type !== "dynamic") {
         continue;
       }
       const table = this.coreTableToTable(sheetId, coreTable);
       let tableZone = table.range.zone;
-      // Reduce the zone to avoid collision with static tables. Per design, dynamic tables can't overlap with other
-      // dynamic tables, because formulas cannot spread on the same area, so we don't need to check for that.
       for (const staticTable of staticTables) {
         const staticTableZone = staticTable.range.zone;
         if (!overlap(tableZone, staticTableZone)) {
@@ -169,13 +165,6 @@ export class DynamicTablesPlugin extends CoreViewPlugin {
     return headers.some((header) => header.col === col && header.row === row);
   }
 
-  /**
-   * Check if we can create a dynamic table on the given zones.
-   * - The zones must be continuous
-   * - The union of the zones must be either:
-   *    - A single cell that contains an array formula
-   *    - All the spread cells of a single array formula
-   */
   canCreateDynamicTableOnZones(sheetId: UID, zones: Zone[]): boolean {
     if (!areZonesContinuous(zones)) {
       return false;
@@ -232,7 +221,6 @@ export class DynamicTablesPlugin extends CoreViewPlugin {
     return tableId + "_" + tableCol;
   }
 
-  /** Check if a table contains array formula, as we cannot have them in a table in Excel */
   private isTableExcelExportable(sheetId: UID, table: CoreTable): boolean {
     if (table.type === "dynamic") {
       return false;
@@ -259,7 +247,6 @@ export class DynamicTablesPlugin extends CoreViewPlugin {
         sheet.styles = sheet.styles || {};
         sheet.borders = sheet.borders || {};
 
-        // If the table is not exportable to excel, we apply the cell styles to individual cells instead
         for (const position of positions(table.range.zone)) {
           const cellPosition = { sheetId: sheet.id, ...position };
           const style = this.getters.getCellComputedStyle(cellPosition);

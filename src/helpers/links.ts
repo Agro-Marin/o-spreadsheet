@@ -3,26 +3,14 @@ import { _t } from "../translation";
 import { CellValue, CommandResult, Getters, Link, SpreadsheetChildEnv } from "../types";
 import { isMarkdownLink, isSheetUrl, isWebLink, parseMarkdownLink, parseSheetUrl } from "./misc";
 
-/**
- * Add the `https` prefix to the url if it's missing
- */
 export function withHttps(url: string): string {
   return !/^https?:\/\//i.test(url) ? `https://${url}` : url;
 }
 
-//------------------------------------------------------------------------------
-// URL Registry
-//------------------------------------------------------------------------------
 
 export interface LinkSpec {
   readonly match: (url: string) => boolean;
   readonly createLink: (url: string, label: string) => Link;
-  /**
-   * String used to display the URL in components.
-   * Particularly useful for special links (sheet, etc.)
-   * - a simple web link displays the raw url
-   * - a link to a sheet displays the sheet name
-   */
   readonly urlRepresentation: (url: string, getters: Getters) => string;
   readonly open: (url: string, env: SpreadsheetChildEnv, isMiddleClick?: boolean) => void;
   readonly sequence: number;

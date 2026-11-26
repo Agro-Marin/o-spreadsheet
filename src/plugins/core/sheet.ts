@@ -86,9 +86,6 @@ export class SheetPlugin extends CorePlugin<SheetState> implements SheetState {
   readonly sheets: Record<UID, Sheet | undefined> = {};
   readonly cellPosition: Record<UID, CellPosition | undefined> = {};
 
-  // ---------------------------------------------------------------------------
-  // Command Handling
-  // ---------------------------------------------------------------------------
 
   allowDispatch(cmd: CoreCommand) {
     const genericChecks = this.chainValidations(
@@ -247,14 +244,8 @@ export class SheetPlugin extends CorePlugin<SheetState> implements SheetState {
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // Import/Export
-  // ---------------------------------------------------------------------------
 
   import(data: WorkbookData) {
-    // we need to fill the sheetIds mapping first, because otherwise formulas
-    // that depends on a sheet not already imported will not be able to be
-    // compiled
     for (const sheet of data.sheets) {
       this.sheetIdsMapName[toStandardizedSheetName(sheet.name)] = sheet.id;
     }
@@ -320,9 +311,6 @@ export class SheetPlugin extends CorePlugin<SheetState> implements SheetState {
     this.exportSheets(data);
   }
 
-  // ---------------------------------------------------------------------------
-  // Getters
-  // ---------------------------------------------------------------------------
 
   getGridLinesVisibility(sheetId: UID): boolean {
     return this.getSheet(sheetId).areGridLinesVisible;
@@ -344,16 +332,10 @@ export class SheetPlugin extends CorePlugin<SheetState> implements SheetState {
     return this.getSheet(sheetId).isVisible;
   }
 
-  /**
-   * Return the sheet name. Throw if the sheet is not found.
-   */
   getSheetName(sheetId: UID): string {
     return this.getSheet(sheetId).name;
   }
 
-  /**
-   * Return the sheet name or undefined if the sheet doesn't exist.
-   */
   tryGetSheetName(sheetId: UID): string | undefined {
     return this.tryGetSheet(sheetId)?.name;
   }
@@ -464,7 +446,6 @@ export class SheetPlugin extends CorePlugin<SheetState> implements SheetState {
     return {
       ...zone,
       bottom: isFullCol ? undefined : zone.bottom,
-      // cannot be unbounded in the 2 dimensions at once
       right: isFullRow && !isFullCol ? undefined : zone.right,
     };
   }
@@ -483,10 +464,6 @@ export class SheetPlugin extends CorePlugin<SheetState> implements SheetState {
     this.history.update("sheets", sheetId, "panes", panes);
   }
 
-  /**
-   * Checks if all non-frozen header indices are present in the provided elements of selected rows/columns.
-   * This validation ensures that all rows or columns cannot be deleted when frozen panes exist.
-   */
   checkElementsIncludeAllNonFrozenHeaders(
     sheetId: UID,
     dimension: Dimension,
@@ -504,9 +481,6 @@ export class SheetPlugin extends CorePlugin<SheetState> implements SheetState {
     return includesAll(elements, indicesToCheck);
   }
 
-  // ---------------------------------------------------------------------------
-  // Row/Col manipulation
-  // ---------------------------------------------------------------------------
 
   getCommandZones(cmd: Command): Zone[] {
     const zones: Zone[] = [];
@@ -527,10 +501,6 @@ export class SheetPlugin extends CorePlugin<SheetState> implements SheetState {
     return zones;
   }
 
-  /**
-   * Check if zones in the command are well formed and
-   * not outside the sheet.
-   */
   checkZonesExistInSheet(sheetId: UID, zones: Zone[]): CommandResult {
     if (!zones.every(isZoneValid)) {
       return CommandResult.InvalidRange;
@@ -554,9 +524,6 @@ export class SheetPlugin extends CorePlugin<SheetState> implements SheetState {
     }
   }
 
-  /**
-   * Set the cell at a new position and clear its previous position.
-   */
   private setNewPosition(cellId: UID, sheetId: UID, col: HeaderIndex, row: HeaderIndex) {
     const currentPosition = this.cellPosition[cellId];
     if (currentPosition) {
@@ -570,9 +537,6 @@ export class SheetPlugin extends CorePlugin<SheetState> implements SheetState {
     this.history.update("sheets", sheetId, "rows", row, "cells", col, cellId);
   }
 
-  /**
-   * Remove the cell at the given position (if there's one)
-   */
   private clearPosition(sheetId: UID, col: HeaderIndex, row: HeaderIndex) {
     const cellId = this.sheets[sheetId]?.rows[row].cells[col];
     if (cellId) {
@@ -793,11 +757,8 @@ export class SheetPlugin extends CorePlugin<SheetState> implements SheetState {
    * @param columns Columns to delete
    */
   private removeColumns(sheet: Sheet, columns: HeaderIndex[]) {
-    // This is necessary because we have to delete elements in correct order:
-    // begin with the end.
     columns.sort((a, b) => b - a);
     for (const column of columns) {
-      // Move the cells.
       this.moveCellOnColumnsDeletion(sheet, column);
     }
     const numberOfCols = this.sheets[sheet.id]!.numberOfCols;
@@ -820,17 +781,12 @@ export class SheetPlugin extends CorePlugin<SheetState> implements SheetState {
    * @param rows Rows to delete
    */
   private removeRows(sheet: Sheet, rows: HeaderIndex[]) {
-    // This is necessary because we have to delete elements in correct order:
-    // begin with the end.
     rows.sort((a, b) => b - a);
 
     for (const group of groupConsecutive(rows)) {
-      // indexes are sorted in the descending order
       const from = group[group.length - 1];
       const to = group[0];
-      // Move the cells.
       this.moveCellOnRowsDeletion(sheet, from, to);
-      // Effectively delete the rows
       this.updateRowsStructureOnDeletion(sheet, from, to);
     }
     const count = rows.filter((row) => row < sheet.panes.ySplit).length;
@@ -846,7 +802,6 @@ export class SheetPlugin extends CorePlugin<SheetState> implements SheetState {
     quantity: number
   ) {
     const index = position === "before" ? column : column + 1;
-    // Move the cells.
     this.moveCellsOnAddition(sheet, index, quantity, "columns");
 
     const numberOfCols = this.sheets[sheet.id]!.numberOfCols;
@@ -860,7 +815,6 @@ export class SheetPlugin extends CorePlugin<SheetState> implements SheetState {
     const index = position === "before" ? row : row + 1;
     this.addEmptyRows(sheet, quantity);
 
-    // Move the cells.
     this.moveCellsOnAddition(sheet, index, quantity, "rows");
 
     if (index < sheet.panes.ySplit) {
@@ -895,9 +849,6 @@ export class SheetPlugin extends CorePlugin<SheetState> implements SheetState {
     }
   }
 
-  /**
-   * Move the cells after a column or rows insertion
-   */
   private moveCellsOnAddition(
     sheet: Sheet,
     addedElement: HeaderIndex,
@@ -930,14 +881,6 @@ export class SheetPlugin extends CorePlugin<SheetState> implements SheetState {
     }
   }
 
-  /**
-   * Move all the cells that are from the row under `deleteToRow` up to `deleteFromRow`
-   *
-   * b.e.
-   * move vertically with delete from 3 and delete to 5 will first clear all the cells from lines 3 to 5,
-   * then take all the row starting at index 6 and add them back at index 3
-   *
-   */
   private moveCellOnRowsDeletion(
     sheet: Sheet,
     deleteFromRow: HeaderIndex,
@@ -1017,10 +960,6 @@ export class SheetPlugin extends CorePlugin<SheetState> implements SheetState {
     return { rowNumber, colNumber };
   }
 
-  /**
-   * Check that any "sheetId" in the command matches an existing
-   * sheet.
-   */
   private checkSheetExists(cmd: CoreCommand): CommandResult {
     if (cmd.type !== "CREATE_SHEET" && "sheetId" in cmd && this.sheets[cmd.sheetId] === undefined) {
       return CommandResult.InvalidSheetId;
@@ -1030,10 +969,6 @@ export class SheetPlugin extends CorePlugin<SheetState> implements SheetState {
     return CommandResult.Success;
   }
 
-  /**
-   * Check if zones in the command are well formed and
-   * not outside the sheet.
-   */
   private checkZonesAreInSheet(cmd: CoreCommand): CommandResult {
     if (!("sheetId" in cmd)) {
       return CommandResult.Success;

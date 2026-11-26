@@ -40,10 +40,6 @@ export interface PivotCoreDimension {
 }
 
 export interface PivotCoreMeasure {
-  /**
-   * Identifier of the measure, `technicalName:aggregator{:autoIncrementedNumber}`.
-   * It's used to identify the measure in the pivot formula.
-   */
   id: string;
   userDefinedName?: string;
   fieldName: string;
@@ -147,7 +143,7 @@ export interface PivotTableData {
   cols: PivotTableColumn[][];
   rows: PivotTableRow[];
   measures: string[];
-  fieldsType?: Record<string, string | undefined>; // TODO Make it mandatory when JSON migration is available
+  fieldsType?: Record<string, string | undefined>;
 }
 
 export interface PivotHeaderCell {
@@ -198,7 +194,6 @@ export interface PivotNode {
 
 export type PivotDomain = PivotNode[];
 
-/** Pivot domain splitted for the domain related to the pivot's rows and columns  */
 export interface PivotColRowDomain {
   colDomain: PivotDomain;
   rowDomain: PivotDomain;

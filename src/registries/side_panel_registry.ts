@@ -22,18 +22,11 @@ import { _t } from "../translation";
 import { Getters, SpreadsheetChildEnv, UID } from "../types";
 import { Registry } from "./registry";
 
-//------------------------------------------------------------------------------
-// Side Panel Registry
-//------------------------------------------------------------------------------
 
 export interface SidePanelContent {
   title: string | ((env: SpreadsheetChildEnv, props: object) => string);
   Body: any;
   Footer?: any;
-  /**
-   * A callback used to validate the props or generate new props
-   * based on the current state of the spreadsheet model, using the getters.
-   */
   computeState?: (getters: Getters, initialProps: object) => SidePanelState;
 }
 
@@ -145,7 +138,6 @@ sidePanelRegistry.add("PivotMeasureDisplayPanel", {
   Body: PivotMeasureDisplayPanel,
   computeState: (getters: Getters, props: PivotMeasureDisplayPanel["props"]) => {
     try {
-      // This will throw if the pivot or measure does not exist
       getters.getPivot(props.pivotId).getMeasure(props.measure.id);
       return {
         isOpen: true,

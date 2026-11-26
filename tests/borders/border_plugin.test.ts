@@ -26,13 +26,12 @@ import {
   getCellContent,
   getComputedBorder,
 } from "../test_helpers/getters_helpers";
-import "../test_helpers/helpers"; // to have getcontext mocks
+import "../test_helpers/helpers";
 
 describe("borders", () => {
   test("can add and remove a border, on empty cell", () => {
     const model = new Model();
 
-    // select B2, set its top border, then clear it
     selectCell(model, "B2");
     setZoneBorders(model, { position: "top" });
     expect(getBorder(model, "B2")).toEqual({ top: DEFAULT_BORDER_DESC });
@@ -40,21 +39,18 @@ describe("borders", () => {
 
     expect(getBorder(model, "B2")).toBeNull();
 
-    // select B2, set its left border, then clear it
     selectCell(model, "B2");
     setZoneBorders(model, { position: "left" });
     expect(getBorder(model, "B2")).toEqual({ left: DEFAULT_BORDER_DESC });
     setZoneBorders(model, { position: "clear" });
     expect(getCell(model, "B2")).toBeUndefined();
 
-    // select B2, set its bottom border, then clear it
     selectCell(model, "B2");
     setZoneBorders(model, { position: "bottom" });
     expect(getBorder(model, "B2")).toEqual({ bottom: DEFAULT_BORDER_DESC });
     setZoneBorders(model, { position: "clear" });
     expect(getCell(model, "B2")).toBeUndefined();
 
-    // select B2, set its right border, then clear it
     selectCell(model, "B2");
     setZoneBorders(model, { position: "right" });
     expect(getBorder(model, "B2")).toEqual({ right: DEFAULT_BORDER_DESC });
@@ -65,16 +61,13 @@ describe("borders", () => {
   test("can add and remove a top border, on existing cell", () => {
     const model = new Model();
 
-    // select B2
     setCellContent(model, "B2", "content");
     selectCell(model, "B2");
 
-    // set a border top
     setZoneBorders(model, { position: "top" });
 
     expect(getBorder(model, "B2")).toEqual({ top: DEFAULT_BORDER_DESC });
 
-    // clear borders
     setZoneBorders(model, { position: "clear" });
     expect(getBorder(model, "B2")).toBeNull();
   });
@@ -82,11 +75,9 @@ describe("borders", () => {
   test("can add and remove a top border, on a selection", () => {
     const model = new Model();
 
-    // select B2:C2
     selectCell(model, "B2");
     setAnchorCorner(model, "C2");
 
-    // set a border top
     setZoneBorders(model, { position: "top" });
 
     expect(getBorder(model, "B2")).toEqual({ top: DEFAULT_BORDER_DESC });
@@ -96,16 +87,13 @@ describe("borders", () => {
   test("can clear a zone", () => {
     const model = new Model();
 
-    // select C3 and add a border
     selectCell(model, "C3");
     setZoneBorders(model, { position: "top" });
     expect(getBorder(model, "C3")).toBeDefined();
 
-    // select A1:F6
     selectCell(model, "A1");
     setAnchorCorner(model, "F6");
 
-    // clear all borders
     setZoneBorders(model, { position: "clear" });
 
     expect(getCell(model, "C3")).toBeUndefined();
@@ -217,11 +205,9 @@ describe("borders", () => {
   test("can set all borders in a zone", () => {
     const model = new Model();
 
-    // select B2, then expand selection to B2:C3
     selectCell(model, "B2");
     setAnchorCorner(model, "C3");
 
-    // set all borders
     setZoneBorders(model, { position: "all" });
     const all = {
       left: DEFAULT_BORDER_DESC,
@@ -238,11 +224,9 @@ describe("borders", () => {
   test("setting top border in a zone only set top row", () => {
     const model = new Model();
 
-    // select B2, then expand selection to B2:C3
     selectCell(model, "B2");
     setAnchorCorner(model, "C3");
 
-    // set all borders
     setZoneBorders(model, { position: "top" });
     const border = {
       top: DEFAULT_BORDER_DESC,
@@ -256,12 +240,10 @@ describe("borders", () => {
   test("clearing a common border in a neighbour cell", () => {
     const model = new Model();
 
-    // select B2, then set its right border
     selectCell(model, "B2");
     setZoneBorders(model, { position: "right" });
     expect(getBorder(model, "B2")).toEqual({ right: DEFAULT_BORDER_DESC });
 
-    // select C2 then clear it
     selectCell(model, "C2");
     setZoneBorders(model, { position: "clear" });
     expect(getCell(model, "B2")).toBeUndefined();
@@ -270,11 +252,9 @@ describe("borders", () => {
   test("setting external border in a zone works", () => {
     const model = new Model();
 
-    // select B2, then expand selection to B2:D4
     selectCell(model, "B2");
     setAnchorCorner(model, "D4");
 
-    // set external borders
     setZoneBorders(model, { position: "external" });
     expect(getBorder(model, "B2")).toEqual({ top: DEFAULT_BORDER_DESC, left: DEFAULT_BORDER_DESC });
     expect(getBorder(model, "C2")).toEqual({ top: DEFAULT_BORDER_DESC });
@@ -299,7 +279,6 @@ describe("borders", () => {
   test("setting internal horizontal borders in a zone works", () => {
     const model = new Model();
 
-    // select B2, then expand selection to B2:C4
     selectCell(model, "B2");
     setAnchorCorner(model, "C4");
 
@@ -329,7 +308,6 @@ describe("borders", () => {
   test("setting internal vertical borders in a zone works", () => {
     const model = new Model();
 
-    // select B2, then expand selection to B2:D4
     selectCell(model, "B2");
     setAnchorCorner(model, "D4");
 
@@ -365,7 +343,6 @@ describe("borders", () => {
   test("setting internal  borders in a zone works", () => {
     const model = new Model();
 
-    // select B2, then expand selection to B2:D4
     selectCell(model, "B2");
     setAnchorCorner(model, "D4");
 
@@ -424,7 +401,6 @@ describe("borders", () => {
   test("deleting a cell with a border does not remove the border", () => {
     const model = new Model();
 
-    // select B2 and set its top border
     setCellContent(model, "B2", "content");
     selectCell(model, "B2");
     setZoneBorders(model, { position: "top" });
@@ -837,11 +813,9 @@ describe("Grid manipulation", () => {
     setZoneBorders(model, { position: "top" }, ["D2"]);
     setZoneBorders(model, { position: "external" }, ["B3"]);
     expect(getBorder(model, "B3")).toEqual({ top: b, bottom: b, left: b, right: b });
-    // deleted as the borders are different
     expect(getBorder(model, "B2")).toBeNull();
     expect(getBorder(model, "A3")).toBeNull();
     expect(getBorder(model, "C3")).toBeNull();
-    // untouched as the border are the same
     expect(getBorder(model, "D2")).toEqual({ top: DEFAULT_BORDER_DESC });
   });
 

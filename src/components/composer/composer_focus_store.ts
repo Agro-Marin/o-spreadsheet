@@ -3,7 +3,7 @@ import { ComposerFocusType, EditionMode } from "../../types";
 import { ComposerSelection } from "./composer/abstract_composer_store";
 
 export interface ComposerInterface {
-  id: string; // for testing purposes only
+  id: string;
   editionMode: EditionMode;
   startEdition(content?: string, selection?: ComposerSelection): void;
   stopEdition(): void;
@@ -69,9 +69,6 @@ export class ComposerFocusStore extends SpreadsheetStore {
     return;
   }
 
-  /**
-   * Start the edition or update the content if it's already started.
-   */
   private setComposerContent({
     content,
     selection,

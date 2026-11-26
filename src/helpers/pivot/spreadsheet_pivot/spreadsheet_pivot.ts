@@ -55,10 +55,6 @@ interface SpreadsheetPivotParams extends PivotParams {
 
 interface MetaData {
   fields: PivotFields;
-  /**
-   * This array contains the keys of the fields. It is used to keep the order
-   * of the fields as they are in the range.
-   */
   fieldKeys: TechnicalName[];
 }
 
@@ -70,38 +66,16 @@ enum ReloadType {
   ALL = 4,
 }
 
-/**
- * This class represents a pivot table that is created from a range of cells.
- * It will extract the fields from the first row of the range and the data from
- * the rest of the rows.
- */
 export class SpreadsheetPivot implements Pivot<SpreadsheetPivotRuntimeDefinition> {
   readonly type = "SPREADSHEET";
   private getters: Getters;
   private _definition: SpreadsheetPivotRuntimeDefinition | undefined;
   private coreDefinition: SpreadsheetPivotCoreDefinition;
   private metaData: MetaData = { fields: {}, fieldKeys: [] };
-  /**
-   * This array contains the data entries of the pivot. Each entry is an object
-   * that contains the values of the fields for a row.
-   */
   private dataEntries: DataEntries = [];
-  /**
-   * This object contains the pivot table structure. It is created from the
-   * data entries and the pivot definition.
-   */
   private collapsedTable: SpreadsheetPivotTable | undefined;
   private expandedTable: SpreadsheetPivotTable | undefined;
-  /**
-   * This error is set when the range is invalid. It is used to show an error
-   * message to the user.
-   */
   private invalidRangeError: EvaluationError | Error | undefined;
-  /**
-   * This flag is used to know when the pivot needs to be reloaded. It's only
-   * used in the evaluation process. At the end of each cycle, the flag is set
-   * to true so the pivot is reloaded in the next cycle.
-   */
   needsReevaluation: boolean = true;
 
   constructor(custom: ModelConfig["custom"], params: SpreadsheetPivotParams) {
@@ -455,10 +429,6 @@ export class SpreadsheetPivot implements Pivot<SpreadsheetPivotRuntimeDefinition
     }
   }
 
-  /**
-   * Create the fields from the given range. It will extract all the fields from
-   * the first row of the range.
-   */
   private extractFieldsFromRange(range: Range): MetaData {
     const fields: PivotFields = {};
     const fieldKeys: TechnicalName[] = [];

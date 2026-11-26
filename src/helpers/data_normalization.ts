@@ -8,10 +8,6 @@ type ItemsDic<T> = { [id: number]: T };
 const globalReverseLookup = new WeakMap<ItemsDic<any>, ReverseLookup>();
 const globalIdCounter = new WeakMap<ItemsDic<any>, number>();
 
-/**
- * Get the id of the given item (its key in the given dictionary).
- * If the given item does not exist in the dictionary, it creates one with a new id.
- */
 export function getItemId<T>(item: T, itemsDic: ItemsDic<T>) {
   if (!globalReverseLookup.has(itemsDic)) {
     globalReverseLookup.set(itemsDic, new Map());
@@ -25,7 +21,6 @@ export function getItemId<T>(item: T, itemsDic: ItemsDic<T>) {
     return id;
   }
 
-  // Generate new Id if the item didn't exist in the dictionary
   const newId = globalIdCounter.get(itemsDic)! + 1;
   reverseLookup.set(canonical, newId);
   globalIdCounter.set(itemsDic, newId);

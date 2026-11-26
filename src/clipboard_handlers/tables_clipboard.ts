@@ -66,7 +66,6 @@ export class TableClipboardHandler extends AbstractCellClipboardHandler<
         const coreTable = this.getters.getCoreTable(position);
         const tableZone = coreTable?.range.zone;
         let copiedTable: CopiedTable | undefined = undefined;
-        // Copy whole table
         if (
           !copiedTablesIds.has(table.id) &&
           coreTable &&
@@ -108,10 +107,6 @@ export class TableClipboardHandler extends AbstractCellClipboardHandler<
     };
   }
 
-  /**
-   * Get the style to copy for a cell. We need to copy both the table style and the cell style, because
-   * UPDATE_CELL replace the whole style of the cell with the style of the command, it doesn't merge the two.
-   */
   private getTableStyleToCopy(cellPosition: CellPosition): TableStyle {
     const styleFromTable = this.getters.getCellTableStyle(cellPosition);
     const cellStyle = this.getters.getCellStyle(cellPosition);
@@ -204,8 +199,6 @@ export class TableClipboardHandler extends AbstractCellClipboardHandler<
       });
     }
 
-    // We cannot check for dynamic tables, because at this point the paste can have changed the evaluation, and the
-    // dynamic tables are not yet computed
     if (this.getters.getCoreTable(position) || options?.pasteOption === "asValue") {
       return;
     }

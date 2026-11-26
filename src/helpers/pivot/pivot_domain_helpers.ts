@@ -21,9 +21,6 @@ export function getDomainOfParentCol(pivot: Pivot, domain: PivotDomain): PivotDo
   return [...colDomain.slice(0, colDomain.length - 1), ...rowDomain];
 }
 
-/**
- * Split a pivot domain into the part related to the rows of the pivot, and the part related to the columns.
- */
 export function domainToColRowDomain(pivot: Pivot, domain: PivotDomain): PivotColRowDomain {
   const rowFields = pivot.definition.rows.map((c) => c.nameWithGranularity);
   const rowDomain = domain.filter((node) => rowFields.includes(node.field));
@@ -97,12 +94,6 @@ function walkDomainTree(
   return currentTreeNode;
 }
 
-/**
- * Get the domain parent of the given domain with the field `parentFieldName` as leaf of the domain.
- *
- * In practice, if the `parentFieldName` is a row in the pivot, the helper will return a domain with the same column
- * domain, and with a row domain all groupBys children to `parentFieldName` removed.
- */
 export function getFieldParentDomain(
   pivot: Pivot,
   parentFieldName: string,
@@ -128,9 +119,6 @@ export function getFieldParentDomain(
   return [...rowDomain, ...colDomain];
 }
 
-/**
- * Replace in the domain the value of the field `fieldNameWithGranularity` with the given `value`
- */
 export function replaceFieldValueInDomain(
   domain: PivotDomain,
   fieldNameWithGranularity: string,
@@ -149,9 +137,6 @@ export function isFieldInDomain(nameWithGranularity: string, domain: PivotDomain
   return domain.some((node) => node.field === nameWithGranularity);
 }
 
-/**
- * Check if the field is in the rows or columns of the pivot
- */
 export function getFieldDimensionType(pivot: Pivot, nameWithGranularity: string): "row" | "column" {
   const rowFields = pivot.definition.rows.map((c) => c.nameWithGranularity);
   if (rowFields.includes(nameWithGranularity)) {
@@ -164,9 +149,6 @@ export function getFieldDimensionType(pivot: Pivot, nameWithGranularity: string)
   throw new Error(`Field ${nameWithGranularity} not found in pivot`);
 }
 
-/**
- * Replace in the given domain the value of the field `fieldNameWithGranularity` with the previous or next value.
- */
 export function getPreviousOrNextValueDomain(
   pivot: Pivot,
   domain: PivotDomain,
@@ -205,34 +187,6 @@ export function domainNodeToString(domainNode: PivotNode | undefined): string {
   return domainNode ? `${domainNode.field}=${domainNode.value}` : "";
 }
 
-/**
- *
- * For the ranking, the pivot cell values of a column (or row) at the same depth are grouped together before being sorted
- * and ranked.
- *
- * The grouping of a pivot cell is done with both the value of the domain nodes that are parent of the field
- * `fieldNameWithGranularity` and the value of the last node of the domain of the pivot cell, if it's not the field
- * `fieldNameWithGranularity`.
- *
- * For example, let's take a pivot grouped by (Date:year, Stage, User, Product), where we want to rank by "Stage" field.
- * The domain nodes parents of the "Stage" are [Date:year]. The pivot cell with domain:
- * - [Date:year=2021] is not ranked because it does not contain the "Stage" field
- * - [Date:year=2021, Stage=Lead] is grouped with the cells [Date:year=2021, Stage=*, User=None, Product=None],
- *      and then ranked within the group
- * - [Date:year=2021, Stage=Lead, User=Bob] is grouped with the cells [Date:year=2021, Stage=*, User=Bob, Product=None],
- *      and then ranked within the group
- * - [Date:year=2021, Stage=Lead, User=Bob, Product=Table] is grouped with the cells [Date:year=2021, Stage=*, User=*, Product=Table],
- *      and then ranked within the group
- *
- * If we rank the pivot on "User" instead, the parent domain becomes [Date:year, Sage] .The cell with domain:
- * - [Date:year=2021] is not ranked because it does not contain the "Stage" field
- * - [Date:year=2021, Stage=Lead] is not ranked because it does not contain the "User" field
- * - [Date:year=2021, Stage=Lead, User=Bob] is grouped with the cells [Date:year=2021, Stage=Lead, User=Bob, Product=None],
- *      and then ranked within the group
- * - [Date:year=2021, Stage=Lead, User=Bob, Product=Table] is grouped with the cells with [Date:year=2021, Stage=Lead, User=*, Product=Table],
- *     and then ranked within the group
- *
- */
 export function getRankingDomainKey(domain: PivotDomain, fieldNameWithGranularity: string): string {
   const index = domain.findIndex((node) => node.field === fieldNameWithGranularity);
   if (index === -1) {
@@ -246,11 +200,6 @@ export function getRankingDomainKey(domain: PivotDomain, fieldNameWithGranularit
   );
 }
 
-/**
- * The running total domain is the domain without the field `fieldNameWithGranularity`, ie. we do the running total of
- * all the pivot cells of the column that have any value for the field `fieldNameWithGranularity` and the same value for
- * the other fields.
- */
 export function getRunningTotalDomainKey(
   domain: PivotDomain,
   fieldNameWithGranularity: string

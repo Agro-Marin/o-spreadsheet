@@ -59,12 +59,7 @@ export class InternalViewport {
     this.adjustViewportOffsetY();
   }
 
-  // PUBLIC
 
-  /** Returns the maximum size (in Pixels) of the viewport relative to its allocated client size
-   * When the viewport grid size is smaller than its client width (resp. height), it will return
-   * the client width (resp. height).
-   */
   getMaxSize(): DOMDimension {
     const lastCol = this.getters.findLastVisibleColRowIndex(this.sheetId, "COL", {
       first: this.boundaries.left,
@@ -80,30 +75,25 @@ export class InternalViewport {
 
     let width = lastColEnd - this.offsetCorrectionX;
     if (this.canScrollHorizontally) {
-      width = Math.max(width, this.viewportWidth); // if the viewport grid size is smaller than its client width, return client width
+      width = Math.max(width, this.viewportWidth);
     }
 
     let height = lastRowEnd - this.offsetCorrectionY;
     if (this.canScrollVertically) {
-      height = Math.max(height, this.viewportHeight); // if the viewport grid size is smaller than its client height, return client height
+      height = Math.max(height, this.viewportHeight);
 
       if (
         lastRowEnd + FOOTER_HEIGHT > height &&
         !this.getters.isReadonly() &&
         this.viewportHeight > FOOTER_HEIGHT
       ) {
-        height += FOOTER_HEIGHT; // if the footer is visible, we add its height to the viewport height
+        height += FOOTER_HEIGHT;
       }
     }
 
     return { width, height };
   }
 
-  /**
-   * Return the index of a column given an offset x, based on the pane left
-   * visible cell.
-   * It returns -1 if no column is found.
-   */
   getColIndex(x: Pixel): HeaderIndex {
     if (x < this.offsetCorrectionX || x > this.offsetCorrectionX + this.viewportWidth) {
       return -1;
@@ -115,11 +105,6 @@ export class InternalViewport {
     );
   }
 
-  /**
-   * Return the index of a row given an offset y, based on the pane top
-   * visible cell.
-   * It returns -1 if no row is found.
-   */
   getRowIndex(y: Pixel): HeaderIndex {
     if (y < this.offsetCorrectionY || y > this.offsetCorrectionY + this.viewportHeight) {
       return -1;
@@ -131,11 +116,6 @@ export class InternalViewport {
     );
   }
 
-  /**
-   * This function will make sure that the provided cell position (or current selected position) is part of
-   * the pane that is actually displayed on the client. We therefore adjust the offset of the pane
-   * until it contains the cell completely.
-   */
   adjustPosition(position: Position) {
     const sheetId = this.sheetId;
     const mainCellPosition = this.getters.getMainCellPosition({ sheetId, ...position });
@@ -190,11 +170,6 @@ export class InternalViewport {
     this.adjustViewportZoneY();
   }
 
-  /**
-   *
-   * Computes the visible coordinates & dimensions of a given zone inside the viewport
-   *
-   */
   getVisibleRect(zone: Zone): Rect | undefined {
     const targetZone = intersection(zone, this);
     const scrollDeltaX = this.snapCorrection.x;
@@ -264,7 +239,6 @@ export class InternalViewport {
     }
     const sheetId = this.sheetId;
     const headers = this.getters.getNumberHeaders(sheetId, dimension);
-    // using a binary search:
     let start = startIndex;
     let end = headers;
     while (start <= end && start !== headers && end !== -1) {
@@ -298,9 +272,6 @@ export class InternalViewport {
     this.adjustViewportZoneY();
   }
 
-  /** Corrects the viewport's horizontal offset based on the current structure
-   *  To make sure that at least one column is visible inside the viewport.
-   */
   private adjustViewportOffsetX() {
     if (this.canScrollHorizontally) {
       const { width: viewportWidth } = this.getMaxSize();
@@ -311,9 +282,6 @@ export class InternalViewport {
     this.adjustViewportZoneX();
   }
 
-  /** Corrects the viewport's vertical offset based on the current structure
-   *  To make sure that at least one row is visible inside the viewport.
-   */
   private adjustViewportOffsetY() {
     if (this.canScrollVertically) {
       const { height: paneHeight } = this.getMaxSize();
@@ -324,15 +292,12 @@ export class InternalViewport {
     this.adjustViewportZoneY();
   }
 
-  /** Updates the pane zone and snapped offset based on its horizontal
-   * offset (will find Left) and its width (will find Right) */
   private adjustViewportZoneX() {
     this.left = this.searchHeaderIndex("COL", this.offsetX, this.boundaries.left);
     this.right = Math.min(
       this.boundaries.right,
       this.searchHeaderIndex(
         "COL",
-        // if we hit the border of two cells, we want to match the previous
         Math.max(this.viewportWidth + this.snapCorrection.x - 0.1),
         this.left
       )
@@ -348,15 +313,12 @@ export class InternalViewport {
     }
   }
 
-  /** Updates the pane zone and snapped offset based on its vertical
-   * offset (will find Top) and its width (will find Bottom) */
   private adjustViewportZoneY() {
     this.top = this.searchHeaderIndex("ROW", this.offsetY, this.boundaries.top);
     this.bottom = Math.min(
       this.boundaries.bottom,
       this.searchHeaderIndex(
         "ROW",
-        // if we hit the border of two cells, we want to match the previous
         Math.max(this.viewportHeight + this.snapCorrection.y - 0.1, 0),
         this.top
       )
@@ -372,9 +334,6 @@ export class InternalViewport {
     }
   }
 
-  /** represents the part of the header on the topLeft that could be partially
-   * hidden due to the scroll
-   * */
   private get snapCorrection() {
     return {
       x: Math.abs(

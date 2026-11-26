@@ -41,7 +41,7 @@ import {
   getCellContent,
   getCellText,
   getEvaluatedCell,
-} from "../test_helpers/getters_helpers"; // to have getcontext mocks
+} from "../test_helpers/getters_helpers";
 import "../test_helpers/helpers";
 import { flattenHighlightRange } from "../test_helpers/helpers";
 import { makeStore, makeStoreWithModel } from "../test_helpers/stores";
@@ -63,13 +63,11 @@ function editCell(model: Model, xc: string, content: string) {
 describe("edition", () => {
   test("adding and removing a cell (by setting its content to empty string", () => {
     const sheetId = model.getters.getActiveSheetId();
-    // adding
     composerStore.startEdition("a");
     composerStore.stopEdition();
     expect(model.getters.getEvaluatedCells(sheetId)).toHaveLength(1);
     expect(getCellContent(model, "A1")).toBe("a");
 
-    // removing
     composerStore.startEdition();
     composerStore.setCurrentContent("");
     composerStore.stopEdition();
@@ -80,7 +78,6 @@ describe("edition", () => {
     setCellContent(model, "A2", "a2");
     setStyle(model, "A2", { fillColor: "red" });
 
-    // removing
     expect(getCellContent(model, "A2")).toBe("a2");
     selectCell(model, "A2");
     model.dispatch("DELETE_CONTENT", {
@@ -513,9 +510,9 @@ describe("edition", () => {
     createSheet(model, { sheetId: "42", name: "Sheet2" });
     const sheet1 = model.getters.getSheetIds()[0];
     const sheet2 = model.getters.getSheetIds()[1];
-    selectCell(model, "B2"); // Sheet1!B2
+    selectCell(model, "B2");
     activateSheet(model, sheet2);
-    selectCell(model, "D3"); // Sheet2!D3
+    selectCell(model, "D3");
     activateSheet(model, sheet1);
     composerStore.startEdition("=");
     activateSheet(model, sheet2);
@@ -656,7 +653,6 @@ describe("edition", () => {
     setCellContent(model, "A1", "123456789123456789123456789");
     selectCell(model, "A1");
 
-    // replacing lest significant digits by zeroes is a JS limitation.
     expect(composerStore.currentContent).toBe("123456789123456790000000000");
   });
 
@@ -728,7 +724,7 @@ describe("edition", () => {
     const notificationStore = container.get(NotificationStore);
     const spyNotify = jest.spyOn(notificationStore, "raiseError");
     composerStore.startEdition();
-    const content = "=" + "+1".repeat(500); // 1001 characters
+    const content = "=" + "+1".repeat(500);
     composerStore.setCurrentContent(content);
     composerStore.stopEdition();
 
@@ -843,7 +839,6 @@ describe("edition", () => {
 
     test("Loop references changes adjacent references", async () => {
       composerStore.startEdition("=A1+A2");
-      // cursor just before +
       composerStore.changeComposerCursorSelection(3, 6);
       composerStore.cycleReferences();
       expect(composerStore.currentContent).toEqual("=$A$1+$A$2");
@@ -852,7 +847,6 @@ describe("edition", () => {
 
     test("Loop references only change selected elements", async () => {
       composerStore.startEdition("=A1+A2");
-      // cursor just after +
       composerStore.changeComposerCursorSelection(4, 6);
       composerStore.cycleReferences();
       expect(composerStore.currentContent).toEqual("=A1+$A$2");
@@ -861,7 +855,6 @@ describe("edition", () => {
 
     test("Loop references reduces selection to select references only", async () => {
       composerStore.startEdition("=SUM(A1+A2)+SUM(B1)");
-      // selection in the middle of SUMs
       composerStore.changeComposerCursorSelection(6, 13);
       composerStore.cycleReferences();
       expect(composerStore.currentContent).toEqual("=SUM($A$1+$A$2)+SUM(B1)");
@@ -936,7 +929,6 @@ describe("edition", () => {
       });
 
       test("Decimal numbers with dots are still detected in other locales", () => {
-        // This is not a functional requirement but rather a limitation of the implementation.
         updateLocale(model, FR_LOCALE);
         editCell(model, "A1", "3.14");
         expect(getEvaluatedCell(model, "A1").type).toBe(CellValueType.number);
@@ -993,7 +985,6 @@ describe("edition", () => {
       });
 
       test("Decimal numbers with dots are still detected in other locales", () => {
-        // This is not a functional requirement but rather a limitation of the implementation.
         updateLocale(model, FR_LOCALE);
         editCell(model, "A1", "=3.14");
         expect(getEvaluatedCell(model, "A1").type).toBe(CellValueType.number);
@@ -1116,7 +1107,6 @@ describe("edition", () => {
     expect(model.getters.getNumberCols(sheetId)).toBe(numberOfCols + 4 + 20);
     expect(getCell(model, cellOnLastCol)?.content).toBe("=TRANSPOSE(A1:A5)");
 
-    // A current unavoidable limitation is that we have multiple history steps (add cols + update cell)
     undo(model);
     expect(model.getters.getNumberCols(sheetId)).toBe(numberOfCols + 4 + 20);
     expect(getCellContent(model, cellOnLastCol)).toBe("");
@@ -1147,7 +1137,6 @@ describe("edition", () => {
     const firstSheetId = model.getters.getActiveSheetId();
     selectCell(model, "A100");
     hideRows(model, [99]);
-    // right now, the selection is hidden as it's set on A100
     createSheet(model, { sheetId: "sheet2", activate: true });
     composerStore.startEdition(`=`);
     activateSheet(model, firstSheetId);
@@ -1180,14 +1169,12 @@ describe("edition", () => {
       const { store } = makeStoreWithModel(model, CellComposerStore);
       store.startEdition("=A1+A2");
       expect(store.editionMode).toBe("editing");
-      // select A1
       store.changeComposerCursorSelection(2, 2);
       store.toggleEditionMode();
       expect(store.editionMode).toBe("selecting");
       store.toggleEditionMode();
       expect(store.editionMode).toBe("editing");
 
-      // select A2
       store.changeComposerCursorSelection(5, 5);
       store.toggleEditionMode();
       expect(store.editionMode).toBe("selecting");

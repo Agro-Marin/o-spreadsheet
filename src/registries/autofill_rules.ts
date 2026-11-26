@@ -11,13 +11,6 @@ import { AutofillModifier, Cell, CellValueType, DEFAULT_LOCALE, DIRECTION } from
 import { EvaluatedCell, LiteralCell } from "./../types/cells";
 import { Registry } from "./registry";
 
-/**
- * An AutofillRule is used to generate what to do when we need to autofill
- * a cell. (In a AutofillGenerator, see plugins/autofill.ts)
- *
- * When we generate the rules to autofill, we take the first matching rule
- * (ordered by sequence), and we generate the AutofillModifier with generateRule
- */
 export interface AutofillRule {
   condition: (cell: Cell, cells: (Cell | undefined)[]) => boolean;
   generateRule: (cell: Cell, cells: (Cell | undefined)[], direction: DIRECTION) => AutofillModifier;
@@ -37,10 +30,6 @@ const stringPrefixRegExp = /^(.*\D+)/;
 const alphaNumericValueRegExp = /^(.*\D+)(\d+)$/;
 const leadingZerosRegex = /^0*/;
 
-/**
- * Get the consecutive evaluated cells that can pass the filter function (e.g. certain type filter).
- * Return the one which contains the given cell
- */
 function getGroup(
   cell: Cell,
   cells: (Cell | undefined)[],
@@ -68,9 +57,6 @@ function getGroup(
   return group;
 }
 
-/**
- * Get the average steps between numbers
- */
 function getAverageIncrement(group: number[]) {
   const averages: number[] = [];
   let last = group[0];
@@ -82,9 +68,6 @@ function getAverageIncrement(group: number[]) {
   return averages.reduce((a, b) => a + b, 0) / averages.length;
 }
 
-/**
- * Get the step for a group
- */
 function calculateIncrementBasedOnGroup(group: number[]) {
   let increment = 1;
   if (group.length >= 2) {
@@ -93,12 +76,6 @@ function calculateIncrementBasedOnGroup(group: number[]) {
   return increment;
 }
 
-/**
- * Iterates on a list of date intervals.
- * if every interval is the same, return the interval
- * Otherwise return undefined
- *
- */
 function getEqualInterval(intervals: CalendarDateInterval[]): CalendarDateInterval | undefined {
   if (intervals.length < 2) {
     return intervals[0] || { years: 0, months: 0, days: 0 };
@@ -113,20 +90,6 @@ function getEqualInterval(intervals: CalendarDateInterval[]): CalendarDateInterv
   return equal ? intervals[0] : undefined;
 }
 
-/**
- * Based on a group of dates, calculate the increment that should be applied
- * to the next date.
- *
- * This will compute the date difference in calendar terms (years, months, days)
- * In order to make abstraction of leap years and months with different number of days.
- *
- * In case the dates are not equidistant in calendar terms, no rule can be extrapolated
- * In case of equidistant dates, we either have in that order:
- *  - exact date interval (e.g. +n year OR +n month OR +n day) in which case we increment by the same interval
- *  - exact day interval (e.g. +n days) in which case we increment by the same day interval
- *  - equidistant dates but not the same interval, in which case we return increment of the same interval
- *
- * */
 function calculateDateIncrementBasedOnGroup(group: number[]) {
   if (group.length < 2) {
     return 1;
@@ -138,15 +101,12 @@ function calculateDateIncrementBasedOnGroup(group: number[]) {
 
   const datesEquidistantInterval = getEqualInterval(datesIntervals);
   if (datesEquidistantInterval === undefined) {
-    // dates are not equidistant in terms of years, months or days, thus no rule can be extrapolated
     return undefined;
   }
 
-  // The dates are apart by an exact interval of years, months or days
-  // but not a combination of them
   const exactDateInterval =
     Object.values(datesEquidistantInterval).filter((value) => value !== 0).length === 1;
-  const isSameDay = Object.values(datesEquidistantInterval).every((el) => el === 0); // handles time values (strict decimals)
+  const isSameDay = Object.values(datesEquidistantInterval).every((el) => el === 0);
 
   if (!exactDateInterval || isSameDay) {
     const timeIntervals = jsDates
@@ -199,11 +159,9 @@ autofillRulesRegistry
           evaluatedCell.type === CellValueType.text &&
           alphaNumericValueRegExp.test(evaluatedCell.value)
       )
-        // get consecutive alphanumeric cells, no matter what the prefix is
         .filter((cell) => prefix === (cell.value ?? "").toString().match(stringPrefixRegExp)![0])
         .map((cell) => (cell.value ?? "").toString().match(numberPostfixRegExp)![0]);
 
-      // find the length of number with the most leading zeros
       const mostLeadingZeros: [string, number] = group.reduce(
         (candidate: [string, number], current) => {
           const currentLength = current.match(leadingZerosRegex)![0].length;
@@ -264,9 +222,6 @@ autofillRulesRegistry
       if (increment === undefined) {
         return { type: "COPY_MODIFIER" };
       }
-      /**  requires to detect the current date (requires to be an integer value  with the right format)
-       * detect  if year  or if month or if day then extrapolate increment required (+1 month, +1 year + 1 day)
-       */
       const evaluation = evaluateLiteral(cell, { locale: DEFAULT_LOCALE });
       if (typeof increment === "object") {
         return {

@@ -66,9 +66,6 @@ export interface NeedleOptions {
   display?: boolean;
   borderColor?: Color;
   backgroundColor?: Color;
-  /**
-   * Needle width as the percentage of the chart area width
-   */
   width?: number;
 }
 

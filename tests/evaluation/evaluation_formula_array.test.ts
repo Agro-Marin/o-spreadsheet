@@ -123,7 +123,7 @@ describe("evaluate formulas that return an array", () => {
     setCellContent(model, "A2", "coucou");
     expect(getEvaluatedCell(model, "A1").value).toBe("#SPILL!");
 
-    addColumns(model, "before", "A", 1); // this forces a full re-evaluation
+    addColumns(model, "before", "A", 1);
     deleteContent(model, ["B2"]);
     expect(getEvaluatedCell(model, "B1").value).toBe(42);
   });
@@ -632,7 +632,7 @@ describe("evaluate formulas that return an array", () => {
     });
 
     test("formulas with cross spread dependencies depends on a cycle limit", () => {
-      const spy = jest.spyOn(console, "warn").mockImplementation(); // Avoid unwanted logs spam
+      const spy = jest.spyOn(console, "warn").mockImplementation();
       setCellContent(model, "A1", "=MFILL(2,1,D1+1)");
       setCellContent(model, "C1", "=MFILL(2,1,B1+1)");
       expect(getEvaluatedCell(model, "A1").value).toBe(31);
@@ -697,7 +697,6 @@ describe("evaluate formulas that return an array", () => {
       setCellContent(model, "H6", "=E6");
       expect(getEvaluatedCell(model, "A1").value).toBe(1);
 
-      // Force a reevaluation to avoid the incremental evaluation following each update_cell
       model.dispatch("EVALUATE_CELLS");
       expect(getEvaluatedCell(model, "A1").value).toBe(1);
     });
@@ -716,7 +715,7 @@ describe("evaluate formulas that return an array", () => {
       setCellContent(model, "A1", "0");
       setCellContent(model, "A2", "1");
       setCellContent(model, "A5", "=TRANSPOSE(A1:A2)");
-      setCellContent(model, "B1", "=INCREMENTONEVAL(A5)"); // depends on array formula (main cell)
+      setCellContent(model, "B1", "=INCREMENTONEVAL(A5)");
       expect(c).toEqual(1);
       setCellContent(model, "A2", "2");
       expect(c).toEqual(2);
@@ -736,7 +735,7 @@ describe("evaluate formulas that return an array", () => {
       setCellContent(model, "A1", "0");
       setCellContent(model, "A2", "1");
       setCellContent(model, "A5", "=TRANSPOSE(A1:A2)");
-      setCellContent(model, "B1", "=INCREMENTONEVAL(B5)"); // depends on array formula (not the main cell)
+      setCellContent(model, "B1", "=INCREMENTONEVAL(B5)");
       expect(c).toEqual(1);
       setCellContent(model, "A2", "2");
       expect(c).toEqual(2);
@@ -798,12 +797,11 @@ describe("evaluate formulas that return an array", () => {
             name: "sheet2",
             cells: {
               A1: "=MFILL(1,3,42)",
-              A4: "=MEDIAN(A2:A3)", // depends only on spread values (not on sheet2!A1)
+              A4: "=MEDIAN(A2:A3)",
             },
           },
         ],
       });
-      // initially, cells are evaluated in this order: [sheet1!A1, sheet2!A1, sheet2!A4]
       expect(getEvaluatedCell(model, "A1").value).toBe(42);
     });
 
@@ -812,8 +810,8 @@ describe("evaluate formulas that return an array", () => {
         sheets: [
           {
             cells: {
-              A1: "=B2:B3", // evaluated first
-              B1: "=C1:C3", // invalidates A1
+              A1: "=B2:B3",
+              B1: "=C1:C3",
               C1: "1",
               C2: "2",
               C3: "3",

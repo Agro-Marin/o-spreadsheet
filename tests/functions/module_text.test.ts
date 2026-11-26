@@ -571,8 +571,8 @@ describe("REGEXEXTRACT function", () => {
     ["Hello there my guy", "\\s[a-z]+", 1, 0, [" there", " my", " guy"]],
     ["word boundary", "\\b[a-z]+", 1, 0, ["word", "boundary"]],
     ["Hello There My Guy", "(\\s[a-z]+)+", 1, 1, [" There My Guy"]],
-    ["Hello There My Guy", "(\\s[a-z]+)+", 2, 1, [" Guy"]], // Repeated capturing group, only last one is returned
-    ["VAT:21% PRICE:200€", ".*:([0-9]+).*:([0-9]+)", 2, 0, ["21", "200"]], // Multiple capturing groups
+    ["Hello There My Guy", "(\\s[a-z]+)+", 2, 1, [" Guy"]],
+    ["VAT:21% PRICE:200€", ".*:([0-9]+).*:([0-9]+)", 2, 0, ["21", "200"]],
   ])(
     "various function results =REGEXEXTRACT(%s, %s, %s, %s)",
     (arg0: string, arg1: string, arg2: number, arg3: number, expectedResult: string[]) => {
@@ -1066,7 +1066,6 @@ describe("TEXTAFTER function", () => {
   test("setting match_end parameter to 1 treats the end of the text as a delimiter", () => {
     const text = "report.final.v2.pdf";
 
-    // With positive indexes
     expect(evaluateCell("A2", { A1: text, A2: '=TEXTAFTER(A1, "pdf", 1, , 0)' })).toBe("");
     expect(evaluateCell("A2", { A1: text, A2: '=TEXTAFTER(A1, "pdf", 1, , 1)' })).toBe("");
 
@@ -1076,7 +1075,6 @@ describe("TEXTAFTER function", () => {
     expect(evaluateCell("A2", { A1: text, A2: '=TEXTAFTER(A1, "pdf", 3, , 0)' })).toBe("#N/A");
     expect(evaluateCell("A2", { A1: text, A2: '=TEXTAFTER(A1, "pdf", 3, , 1)' })).toBe("#N/A");
 
-    // With negative indexes
     expect(evaluateCell("A2", { A1: text, A2: '=TEXTAFTER(A1, "pdf", -1, , 0)' })).toBe("");
     expect(evaluateCell("A2", { A1: text, A2: '=TEXTAFTER(A1, "pdf", -1, , 1)' })).toBe("");
 
@@ -1162,7 +1160,6 @@ describe("TEXTBEFORE function", () => {
   test("setting match_end parameter to 1 treats the end of the text as a delimiter", () => {
     const text = "report.final.v2.pdf";
 
-    // With positive indexes
     expect(evaluateCell("A2", { A1: text, A2: '=TEXTBEFORE(A1, "pdf", 1, , 0)' })).toBe(
       "report.final.v2."
     );
@@ -1176,7 +1173,6 @@ describe("TEXTBEFORE function", () => {
     expect(evaluateCell("A2", { A1: text, A2: '=TEXTBEFORE(A1, "pdf", 3, , 0)' })).toBe("#N/A");
     expect(evaluateCell("A2", { A1: text, A2: '=TEXTBEFORE(A1, "pdf", 3, , 1)' })).toBe("#N/A");
 
-    // With negative indexes
     expect(evaluateCell("A2", { A1: text, A2: '=TEXTBEFORE(A1, "pdf", -1, , 0)' })).toBe(
       "report.final.v2."
     );

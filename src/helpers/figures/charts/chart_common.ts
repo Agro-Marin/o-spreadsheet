@@ -45,14 +45,7 @@ export const SPREADSHEET_TO_EXCEL_TRENDLINE_TYPE_MAPPING = {
   trailingMovingAverage: "movingAvg",
 } as const;
 
-/**
- * This file contains helpers that are common to different charts (mainly
- * line, bar and pie charts)
- */
 
-/**
- * Adapt ranges of a chart which support DataSet (dataSets and LabelRange).
- */
 export function updateChartRangesWithDataSets(
   getters: CoreGetters,
   applyChange: ApplyRangeChange,
@@ -103,10 +96,6 @@ export function updateChartRangesWithDataSets(
   };
 }
 
-/**
- * Duplicate the dataSets. All ranges on sheetIdFrom are adapted to target
- * sheetIdTo.
- */
 export function duplicateDataSetsInDuplicatedSheet(
   sheetIdFrom: UID,
   sheetIdTo: UID,
@@ -122,10 +111,6 @@ export function duplicateDataSetsInDuplicatedSheet(
   });
 }
 
-/**
- * Duplicate a range. If the range is on the sheetIdFrom, the range will target
- * sheetIdTo.
- */
 export function duplicateLabelRangeInDuplicatedSheet(
   sheetIdFrom: UID,
   sheetIdTo: UID,
@@ -134,9 +119,6 @@ export function duplicateLabelRangeInDuplicatedSheet(
   return range ? duplicateRangeInDuplicatedSheet(sheetIdFrom, sheetIdTo, range) : undefined;
 }
 
-/**
- * Adapt a single range of a chart
- */
 export function adaptChartRange(
   range: Range | undefined,
   applyChange: ApplyRangeChange
@@ -153,9 +135,6 @@ export function adaptChartRange(
   }
 }
 
-/**
- * Create the dataSet objects from xcs
- */
 export function createDataSets(
   getters: CoreGetters,
   customizedDataSets: CustomizedDataSet[],
@@ -169,10 +148,8 @@ export function createDataSets(
     if (invalidSheetName || invalidXc) {
       continue;
     }
-    // It's a rectangle. We treat all columns (arbitrary) as different data series.
     if (zone.left !== zone.right && zone.top !== zone.bottom) {
       if (zone.right === undefined) {
-        // Should never happens because of the allowDispatch of charts, but just making sure
         continue;
       }
 
@@ -203,7 +180,6 @@ export function createDataSets(
         });
       }
     } else {
-      /* 1 cell, 1 row or 1 column */
       dataSets.push({
         ...createDataSet(
           getters,
@@ -252,9 +228,6 @@ function createDataSet(
   }
 }
 
-/**
- * Transform a dataSet to a ExcelDataSet
- */
 export function toExcelDataset(getters: CoreGetters, ds: DataSet): ExcelChartDataset {
   const labelZone = ds.labelCell?.zone;
   let dataZone = ds.dataRange.zone;
@@ -320,10 +293,6 @@ export function toExcelLabelRange(
   return getters.getRangeString(range, "forceSheetReference", { useBoundedReference: true });
 }
 
-/**
- * Transform a chart definition which supports dataSets (dataSets and LabelRange)
- * with an executed command
- */
 export function transformChartDefinitionWithDataSetsWithZone<T extends ChartWithDataSetDefinition>(
   chartSheetId: UID,
   definition: T,
@@ -363,10 +332,6 @@ export function transformChartDefinitionWithDataSetsWithZone<T extends ChartWith
   };
 }
 
-/**
- * Choose a font color based on a background color.
- * The font is white with a dark background.
- */
 export function chartFontColor(backgroundColor: Color | undefined): Color {
   if (!backgroundColor) {
     return "#000000";
@@ -439,7 +404,7 @@ export function getChartPositionAtCenterOfViewport(
   return {
     x: x + scrollX + Math.max(0, (width - chartSize.width) / 2),
     y: y + scrollY + Math.max(0, (height - chartSize.height) / 2),
-  }; // Position at the center of the scrollable viewport
+  };
 }
 
 export function getDefinedAxis(definition: GenericDefinition<ChartWithDataSetDefinition>): {

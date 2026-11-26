@@ -248,7 +248,7 @@ describe("core", () => {
     expect(
       model.getters.zoneToXC(
         model.getters.getActiveSheetId(),
-        /*A1*/ { top: 0, left: 0, right: 0, bottom: 0 }
+         { top: 0, left: 0, right: 0, bottom: 0 }
       )
     ).toBe("A1");
   });
@@ -258,7 +258,7 @@ describe("core", () => {
     expect(
       model.getters.zoneToXC(
         model.getters.getActiveSheetId(),
-        /*A1:B2*/ { top: 0, left: 0, right: 1, bottom: 1 }
+         { top: 0, left: 0, right: 1, bottom: 1 }
       )
     ).toBe("A1:B2");
   });
@@ -268,7 +268,7 @@ describe("core", () => {
     expect(
       model.getters.zoneToXC(
         model.getters.getActiveSheetId(),
-        /*A2:B3*/ { top: 1, bottom: 2, left: 0, right: 1 }
+         { top: 1, bottom: 2, left: 0, right: 1 }
       )
     ).toBe("A1:B3");
   });
@@ -280,7 +280,7 @@ describe("core", () => {
     expect(
       model.getters.zoneToXC(
         model.getters.getActiveSheetId(),
-        /*A2:B4*/ { top: 1, bottom: 3, left: 0, right: 1 }
+         { top: 1, bottom: 3, left: 0, right: 1 }
       )
     ).toBe("A1:B5");
   });
@@ -290,7 +290,7 @@ describe("core", () => {
     expect(
       model.getters.zoneToXC(
         model.getters.getActiveSheetId(),
-        /*A2:B2*/ { top: 1, bottom: 1, left: 0, right: 1 }
+         { top: 1, bottom: 1, left: 0, right: 1 }
       )
     ).toBe("A1");
   });
@@ -547,7 +547,7 @@ describe("history", () => {
         ],
         formats: { "1": "#,##0", "2": "mm/dd/yyyy" },
       });
-      activateSheet(model, sheet2Id); // evaluate Sheet2
+      activateSheet(model, sheet2Id);
       expect(getRangeFormattedValues(model, "A1:A3", sheet1Id)).toEqual(["1,000", "", "2,000"]);
       expect(getRangeFormattedValues(model, "$A$1:$A$3", sheet1Id)).toEqual(["1,000", "", "2,000"]);
       expect(getRangeFormattedValues(model, "Sheet1!A1:A3", sheet1Id)).toEqual([

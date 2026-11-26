@@ -38,48 +38,7 @@ type SheetViewports = {
   bottomRight: InternalViewport;
 };
 
-/**
- *   EdgeScrollCases Schema
- *
- *  The dots/double dots represent a freeze (= a split of viewports)
- *  In this example, we froze vertically between columns D and E
- *  and horizontally between rows 4 and 5.
- *
- *  One can see that we scrolled horizontally from column E to G and
- *  vertically from row 5 to 7.
- *
- *     A  B  C  D   G  H  I  J  K  L  M  N  O  P  Q  R  S  T
- *     _______________________________________________________
- *  1 |           :                                           |
- *  2 |           :                                           |
- *  3 |           :        B   ↑                 6            |
- *  4 |           :        |   |                 |            |
- *     ····················+···+·················+············|
- *  7 |           :        |   |                 |            |
- *  8 |           :        ↓   2                 |            |
- *  9 |           :                              |            |
- * 10 |       A --+--→                           |            |
- * 11 |           :                              |            |
- * 12 |           :                              |            |
- * 13 |        ←--+-- 1                          |            |
- * 14 |           :                              |        3 --+--→
- * 15 |           :                              |            |
- * 16 |           :                              |            |
- * 17 |       5 --+-------------------------------------------+--→
- * 18 |           :                              |            |
- * 19 |           :                  4           |            |
- * 20 |           :                  |           |            |
- *     ______________________________+___________| ____________
- *                                   |           |
- *                                   ↓           ↓
- */
 
-/**
- * Viewport plugin.
- *
- * This plugin manages all things related to all viewport states.
- *
- */
 export class SheetViewPlugin extends UIPlugin {
   static getters = [
     "getColIndex",
@@ -114,12 +73,6 @@ export class SheetViewPlugin extends UIPlugin {
 
   private viewports: Record<UID, SheetViewports | undefined> = {};
 
-  /**
-   * The viewport dimensions are usually set by one of the components
-   * (i.e. when grid component is mounted) to properly reflect its state in the DOM.
-   * In the absence of a component (standalone model), is it mandatory to set reasonable default values
-   * to ensure the correct operation of this plugin.
-   */
   private sheetViewWidth: Pixel = getDefaultSheetViewSize();
   private sheetViewHeight: Pixel = getDefaultSheetViewSize();
   private gridOffsetX: Pixel = 0;
@@ -128,9 +81,6 @@ export class SheetViewPlugin extends UIPlugin {
   private sheetsWithDirtyViewports: Set<UID> = new Set();
   private shouldAdjustViewports: boolean = false;
 
-  // ---------------------------------------------------------------------------
-  // Command Handling
-  // ---------------------------------------------------------------------------
 
   allowDispatch(cmd: LocalCommand): CommandResult | CommandResult[] {
     switch (cmd.type) {
@@ -156,7 +106,6 @@ export class SheetViewPlugin extends UIPlugin {
       if (event.mode === "updateAnchor") {
         const oldZone = event.previousAnchor.zone;
         const newZone = event.anchor.zone;
-        // altering a zone should not move the viewport in a dimension that wasn't changed
         const { top, bottom, left, right } = this.getMainInternalViewport(sheetId);
         if (oldZone.left === newZone.left && oldZone.right === newZone.right) {
           col = left > col || col > right ? left : col;
@@ -174,7 +123,6 @@ export class SheetViewPlugin extends UIPlugin {
   }
 
   handle(cmd: Command) {
-    // changing the evaluation can hide/show rows because of data filters
     if (invalidateEvaluationCommands.has(cmd.type)) {
       for (const sheetId of this.getters.getSheetIds()) {
         this.sheetsWithDirtyViewports.add(sheetId);
@@ -239,8 +187,6 @@ export class SheetViewPlugin extends UIPlugin {
         this.sheetsWithDirtyViewports.add(cmd.sheetId);
         break;
       case "UPDATE_CELL":
-        // Either the content, format or style can impact the header sizes of a sheet
-        // As such, every command can have a potential effect on the viewport
         for (const sheetId of this.getters.getSheetIds()) {
           this.sheetsWithDirtyViewports.add(sheetId);
         }
@@ -282,25 +228,12 @@ export class SheetViewPlugin extends UIPlugin {
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // Getters
-  // ---------------------------------------------------------------------------
 
-  /**
-   * Return the index of a column given an offset x, based on the viewport left
-   * visible cell.
-   * It returns -1 if no column is found.
-   */
   getColIndex(x: Pixel): HeaderIndex {
     const sheetId = this.getters.getActiveSheetId();
     return Math.max(...this.getSubViewports(sheetId).map((viewport) => viewport.getColIndex(x)));
   }
 
-  /**
-   * Return the index of a row given an offset y, based on the viewport top
-   * visible cell.
-   * It returns -1 if no row is found.
-   */
   getRowIndex(y: Pixel): HeaderIndex {
     const sheetId = this.getters.getActiveSheetId();
     return Math.max(...this.getSubViewports(sheetId).map((viewport) => viewport.getRowIndex(y)));
@@ -324,16 +257,11 @@ export class SheetViewPlugin extends UIPlugin {
     return { x: this.gridOffsetX, y: this.gridOffsetY };
   }
 
-  /** type as pane, not viewport but basically pane extends viewport */
   getActiveMainViewport(): Viewport {
     const sheetId = this.getters.getActiveSheetId();
     return this.getMainViewport(sheetId);
   }
 
-  /**
-   * Return the DOM scroll info of the active sheet, ie. the offset between the viewport left/top side and
-   * the grid left/top side, corresponding to the scroll of the scrollbars and not snapped to the grid.
-   */
   getActiveSheetScrollInfo(): SheetDOMScrollInfo {
     const sheetId = this.getters.getActiveSheetId();
     const viewport = this.getMainInternalViewport(sheetId);
@@ -347,7 +275,6 @@ export class SheetViewPlugin extends UIPlugin {
     const sheetId = this.getters.getActiveSheetId();
     const viewports = this.getSubViewports(sheetId);
 
-    //TODO ake another commit to eimprove this
     return [...new Set(viewports.map((v) => range(v.left, v.right + 1)).flat())].filter(
       (col) => col >= 0 && !this.getters.isHeaderHidden(sheetId, "COL", col)
     );
@@ -361,9 +288,6 @@ export class SheetViewPlugin extends UIPlugin {
     );
   }
 
-  /**
-   * Get the positions of all the cells that are visible in the viewport, taking merges into account.
-   */
   getVisibleCellPositions(): CellPosition[] {
     const visibleCols = this.getSheetViewVisibleCols();
     const visibleRows = this.getSheetViewVisibleRows();
@@ -383,9 +307,6 @@ export class SheetViewPlugin extends UIPlugin {
     return positions;
   }
 
-  /**
-   * Return the main viewport maximum size relative to the client size.
-   */
   getMainViewportRect(): Rect {
     const sheetId = this.getters.getActiveSheetId();
     const viewport = this.getMainInternalViewport(sheetId);
@@ -431,42 +352,28 @@ export class SheetViewPlugin extends UIPlugin {
     return offset;
   }
 
-  /**
-   * Check if a given position is visible in the viewport.
-   */
   isVisibleInViewport({ sheetId, col, row }: CellPosition): boolean {
     return this.getSubViewports(sheetId).some((pane) => pane.isVisible(col, row));
   }
 
-  // => returns the new offset
   getEdgeScrollCol(x: number, previousX: number, startingX: number): EdgeScrollInfo {
     let canEdgeScroll = false;
     let direction: ScrollDirection = 0;
     let delay = 0;
-    /** 4 cases : See EdgeScrollCases Schema at the top
-     * 1. previous in XRight > XLeft
-     * 3. previous in XRight > outside
-     * 5. previous in Left > outside
-     * A. previous in Left > right
-     * with X a position taken in the bottomRIght (aka scrollable) viewport
-     */
     const { xSplit } = this.getters.getPaneDivisions(this.getters.getActiveSheetId());
     const { width } = this.getSheetViewDimension();
     const { x: offsetCorrectionX } = this.getMainViewportCoordinates();
     const currentOffsetX = this.getActiveSheetScrollInfo().scrollX;
 
     if (x > width) {
-      // 3 & 5
       canEdgeScroll = true;
       delay = scrollDelay(x - width);
       direction = 1;
     } else if (x < offsetCorrectionX && startingX >= offsetCorrectionX && currentOffsetX > 0) {
-      // 1
       canEdgeScroll = true;
       delay = scrollDelay(offsetCorrectionX - x);
       direction = -1;
     } else if (xSplit && previousX < offsetCorrectionX && x > offsetCorrectionX) {
-      // A
       canEdgeScroll = true;
       delay = scrollDelay(x);
       direction = "reset";
@@ -478,13 +385,6 @@ export class SheetViewPlugin extends UIPlugin {
     let canEdgeScroll = false;
     let direction: ScrollDirection = 0;
     let delay = 0;
-    /** 4 cases : See EdgeScrollCases Schema at the top
-     * 2. previous in XBottom > XTop
-     * 4. previous in XRight > outside
-     * 6. previous in Left > outside
-     * B. previous in Left > right
-     * with X a position taken in the bottomRIght (aka scrollable) viewport
-     */
     const { ySplit } = this.getters.getPaneDivisions(this.getters.getActiveSheetId());
 
     const { height } = this.getSheetViewDimension();
@@ -492,17 +392,14 @@ export class SheetViewPlugin extends UIPlugin {
     const currentOffsetY = this.getActiveSheetScrollInfo().scrollY;
 
     if (y > height) {
-      // 4 & 6
       canEdgeScroll = true;
       delay = scrollDelay(y - height);
       direction = 1;
     } else if (y < offsetCorrectionY && startingY >= offsetCorrectionY && currentOffsetY > 0) {
-      // 2
       canEdgeScroll = true;
       delay = scrollDelay(offsetCorrectionY - y);
       direction = -1;
     } else if (ySplit && previousY < offsetCorrectionY && y > offsetCorrectionY) {
-      // B
       canEdgeScroll = true;
       delay = scrollDelay(y);
       direction = "reset";
@@ -510,46 +407,27 @@ export class SheetViewPlugin extends UIPlugin {
     return { canEdgeScroll, direction, delay };
   }
 
-  /**
-   * Computes the coordinates and size to draw the zone on the canvas
-   */
   getVisibleRect(zone: Zone): Rect {
     const rect = this.getVisibleRectWithoutHeaders(zone);
     return { ...rect, x: rect.x + this.gridOffsetX, y: rect.y + this.gridOffsetY };
   }
 
-  /**
-   * Computes the coordinates and size to draw the zone without taking the grid offset into account
-   */
   getVisibleRectWithoutHeaders(zone: Zone): Rect {
     const sheetId = this.getters.getActiveSheetId();
     return this.mapViewportsToRect(sheetId, (viewport) => viewport.getVisibleRect(zone));
   }
 
-  /**
-   * Computes the actual size and position (:Rect) of the zone on the canvas
-   * regardless of the viewport dimensions.
-   */
   getRect(zone: Zone): Rect {
     const sheetId = this.getters.getActiveSheetId();
     const rect = this.mapViewportsToRect(sheetId, (viewport) => viewport.getFullRect(zone));
     return { ...rect, x: rect.x + this.gridOffsetX, y: rect.y + this.gridOffsetY };
   }
 
-  /**
-   * Computes the actual size and position (:Rect) of the zone on the canvas
-   * regardless of the viewport dimensions.
-   */
   getRectWithoutHeaders(zone: Zone): Rect {
     const sheetId = this.getters.getActiveSheetId();
     return this.mapViewportsToRect(sheetId, (viewport) => viewport.getFullRect(zone));
   }
 
-  /**
-   * Returns the position of the MainViewport relatively to the start of the grid (without headers)
-   * It corresponds to the summed dimensions of the visible cols/rows (in x/y respectively)
-   * situated before the pane divisions.
-   */
   getMainViewportCoordinates(): DOMCoordinates {
     const sheetId = this.getters.getActiveSheetId();
     const { xSplit, ySplit } = this.getters.getPaneDivisions(sheetId);
@@ -558,10 +436,6 @@ export class SheetViewPlugin extends UIPlugin {
     return { x, y };
   }
 
-  /**
-   * Returns the size, start and end coordinates of a column relative to the left
-   * column of the current viewport
-   */
   getColDimensionsInViewport(sheetId: UID, col: HeaderIndex): HeaderDimensions {
     const { top } = this.getMainInternalViewport(sheetId);
     const zone = {
@@ -575,10 +449,6 @@ export class SheetViewPlugin extends UIPlugin {
     return { start, size: width, end: start + width };
   }
 
-  /**
-   * Returns the size, start and end coordinates of a row relative to the top row
-   * of the current viewport
-   */
   getRowDimensionsInViewport(sheetId: UID, row: HeaderIndex): HeaderDimensions {
     const { left } = this.getMainInternalViewport(sheetId);
     const zone = {
@@ -606,9 +476,6 @@ export class SheetViewPlugin extends UIPlugin {
     });
   }
 
-  // ---------------------------------------------------------------------------
-  // Private
-  // ---------------------------------------------------------------------------
 
   private ensureMainViewportExist(sheetId: UID) {
     if (!this.viewports[sheetId]) {
@@ -685,7 +552,6 @@ export class SheetViewPlugin extends UIPlugin {
     return this.viewports[sheetId]!.bottomRight;
   }
 
-  /** gets rid of deprecated sheetIds */
   private cleanViewports() {
     const newViewport = {};
     for (const sheetId of this.getters.getSheetIds()) {
@@ -803,9 +669,6 @@ export class SheetViewPlugin extends UIPlugin {
     this.viewports[sheetId] = sheetViewports;
   }
 
-  /**
-   * Adjust the viewport such that the anchor position is visible
-   */
   private refreshViewport(sheetId: UID, anchorPosition: Position) {
     this.getSubViewports(sheetId).forEach((viewport) => {
       viewport.adjustViewportZone();
@@ -813,11 +676,6 @@ export class SheetViewPlugin extends UIPlugin {
     });
   }
 
-  /**
-   * Shift the viewport vertically and move the selection anchor
-   * such that it remains at the same place relative to the
-   * viewport top.
-   */
   private shiftVertically(offset: Pixel) {
     const sheetId = this.getters.getActiveSheetId();
     const { top } = this.getMainInternalViewport(sheetId);
@@ -830,11 +688,6 @@ export class SheetViewPlugin extends UIPlugin {
     }
   }
 
-  /**
-   * Return the index of a col given a negative offset x, based on the main viewport top
-   * visible cell of the main viewport.
-   * It returns -1 if no col is found.
-   */
   private getColIndexLeftOfMainViewport(x: Pixel): HeaderIndex {
     if (x >= 0) {
       return -1;
@@ -849,11 +702,6 @@ export class SheetViewPlugin extends UIPlugin {
     return Math.max(col, 0);
   }
 
-  /**
-   * Return the index of a row given a negative offset y, based on the main viewport top
-   * visible cell of the main viewport.
-   * It returns -1 if no row is found.
-   */
   private getRowIndexTopOfMainViewport(y: Pixel): HeaderIndex {
     if (y >= 0) {
       return -1;

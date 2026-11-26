@@ -12,7 +12,7 @@ import { Style } from "../../types";
 import { ImageSVG } from "../../types/image";
 import { css } from "../helpers";
 
-css/* scss */ `
+css `
   .o-spreadsheet {
     .o-icon {
       display: flex;
@@ -38,9 +38,6 @@ css/* scss */ `
 
 export type IconSetType = keyof typeof ICON_SETS;
 
-// -----------------------------------------------------------------------------
-// We need here the svg of the icons that we need to convert to images for the renderer
-// -----------------------------------------------------------------------------
 const ARROW_DOWN: ImageSVG = {
   name: "ARROW_DOWN",
   width: 448,
@@ -211,16 +208,16 @@ export const CHECKBOX_CHECKED: ImageSVG = {
 
 export function getPivotIconSvg(isCollapsed: boolean, isHovered: boolean): ImageSVG {
   const symbolPath = isCollapsed
-    ? "M149,235 h213 v43 h-213 M235,149 h43 v213 h-43" // +
-    : "M149,235 h213 v43 h-213"; // -
+    ? "M149,235 h213 v43 h-213 M235,149 h43 v213 h-43"
+    : "M149,235 h213 v43 h-213";
 
   return {
     name: "PIVOT_ICON",
     width: 512,
     height: 512,
     paths: [
-      { path: "M21,21 h469 v469 h-469", fillColor: isHovered ? GRAY_900 : "#777" }, // borders
-      { path: "M64,64 v384 h384 v-384", fillColor: isHovered ? GRAY_200 : "#eee" }, // background
+      { path: "M21,21 h469 v469 h-469", fillColor: isHovered ? GRAY_900 : "#777" },
+      { path: "M64,64 v384 h384 v-384", fillColor: isHovered ? GRAY_200 : "#eee" },
       { path: symbolPath, fillColor: isHovered ? GRAY_900 : "#777" },
     ],
   };

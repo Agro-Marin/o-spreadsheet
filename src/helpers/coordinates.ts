@@ -1,19 +1,7 @@
-//------------------------------------------------------------------------------
-// Coordinate
-//------------------------------------------------------------------------------
 
 import { HeaderIndex, Position, RangePart } from "../types";
 import { TokenizingChars } from "./misc";
 
-/**
- * Convert a (col) number to the corresponding letter.
- *
- * Examples:
- *     0 => 'A'
- *     25 => 'Z'
- *     26 => 'AA'
- *     27 => 'AB'
- */
 export function numberToLetters(n: number): string {
   if (n < 0) {
     throw new Error(`number must be positive. Got ${n}`);
@@ -48,7 +36,6 @@ function isCharADigit(char: string) {
   return char >= "0" && char <= "9";
 }
 
-// we limit the max column to 3 letters and max row to 7 digits for performance reasons
 export const MAX_COL = lettersToNumber("ZZZ");
 export const MAX_ROW = 9999998;
 
@@ -86,15 +73,6 @@ export function consumeDigits(chars: TokenizingChars): number {
   return num;
 }
 
-/**
- * Convert a "XC" coordinate to cartesian coordinates.
- *
- * Examples:
- *   A1 => [0,0]
- *   B3 => [1,2]
- *
- * Note: it also accepts lowercase coordinates, but not fixed references
- */
 export function toCartesian(xc: string): Position {
   const chars = new TokenizingChars(xc);
 
@@ -116,15 +94,6 @@ export function toCartesian(xc: string): Position {
   return { col, row };
 }
 
-/**
- * Convert from cartesian coordinate to the "XC" coordinate system.
- *
- * Examples:
- *   - 0,0 => A1
- *   - 1,2 => B3
- *   - 0,0, {colFixed: false, rowFixed: true} => A$1
- *   - 1,2, {colFixed: true, rowFixed: false} => $B3
- */
 export function toXC(
   col: HeaderIndex,
   row: HeaderIndex,

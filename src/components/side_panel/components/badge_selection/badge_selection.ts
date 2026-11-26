@@ -14,7 +14,7 @@ interface Props {
   selectedValue: string;
 }
 
-css/* scss */ `
+css `
   .o-badge-selection {
     gap: 1px;
     button.o-button {

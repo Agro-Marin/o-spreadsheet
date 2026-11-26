@@ -99,14 +99,12 @@ function drawGauge(ctx: CanvasRenderingContext2D, config: RenderingParams) {
 
   const gaugeAngle = gauge.percentage === 1 ? 0 : Math.PI * (1 + gauge.percentage);
 
-  // Gauge background
   ctx.strokeStyle = GAUGE_BACKGROUND_COLOR;
   ctx.beginPath();
   ctx.lineWidth = gauge.arcWidth;
   ctx.arc(arcCenterX, arcCenterY, arcRadius, gaugeAngle, 0);
   ctx.stroke();
 
-  // Gauge value
   ctx.strokeStyle = gauge.color;
   ctx.beginPath();
   ctx.arc(arcCenterX, arcCenterY, arcRadius, Math.PI, gaugeAngle);
@@ -137,7 +135,7 @@ function drawInflectionValues(ctx: CanvasRenderingContext2D, config: RenderingPa
   const { x: rectX, y: rectY, width, height } = config.gauge.rect;
   for (const inflectionValue of config.inflectionValues) {
     ctx.save();
-    ctx.translate(rectX + width / 2 - 0.5, rectY + height - 0.5); // -0.5 for sharper lines. see RendererPlugin.drawBorders comment
+    ctx.translate(rectX + width / 2 - 0.5, rectY + height - 0.5);
     ctx.rotate(Math.PI / 2 - inflectionValue.rotation);
 
     ctx.lineWidth = 2;
@@ -188,12 +186,10 @@ export function getGaugeRenderingConfig(
   };
 
   let gaugeValueFontSize = GAUGE_DEFAULT_VALUE_FONT_SIZE;
-  // Scale down the font size if the gaugeRect is too small
   if (gaugeRect.height < 300) {
     gaugeValueFontSize = gaugeValueFontSize * (gaugeRect.height / 300);
   }
 
-  // Scale down the font size if the text is too long
   const maxTextWidth = gaugeRect.width / 2;
   const gaugeLabel = runtime.gaugeValue?.label || "-";
   if (computeTextWidth(ctx, gaugeLabel, { fontSize: gaugeValueFontSize }, "px") > maxTextWidth) {
@@ -285,10 +281,6 @@ export function getGaugeRenderingConfig(
   };
 }
 
-/**
- * Get the rectangle in which the gauge will be drawn, based on the bounding rectangle of the canvas and leaving
- * space for the title and labels.
- */
 function getGaugeRect(boundingRect: Rect, title?: string) {
   const titleHeight = title ? GAUGE_TITLE_SECTION_HEIGHT : 0;
   const drawHeight = boundingRect.height - GAUGE_PADDING_BOTTOM - titleHeight - GAUGE_PADDING_TOP;
@@ -312,11 +304,6 @@ function getGaugeRect(boundingRect: Rect, title?: string) {
   };
 }
 
-/**
- * Get the infliction values of the gauge, and where to draw them (the angle from the center of the gauge at which they are drawn).
- *
- * Also compute an offset for the text so that it doesn't overlap with other text.
- */
 function getInflectionValues(
   runtime: GaugeAnimatedRuntime,
   gaugeRect: Rect,
@@ -341,12 +328,12 @@ function getInflectionValues(
     const angle = Math.PI - Math.PI * percentage;
 
     const textRect = getRectangleTangentToCircle(
-      angle, // angle between X axis and the point where the rectangle is tangent to the circle
-      gaugeRect.height + GAUGE_INFLECTION_LABEL_BOTTOM_MARGIN, // radius of the gauge circle + margin below text
-      gaugeCircleCenter.x, // center of the gauge circle
-      gaugeCircleCenter.y, // center of the gauge circle
-      labelWidth + 2, // width of the text + some margin
-      GAUGE_LABELS_FONT_SIZE // height of the text
+      angle,
+      gaugeRect.height + GAUGE_INFLECTION_LABEL_BOTTOM_MARGIN,
+      gaugeCircleCenter.x,
+      gaugeCircleCenter.y,
+      labelWidth + 2,
+      GAUGE_LABELS_FONT_SIZE
     );
     const offset = inflectionValuesTextRects.some((rect) => doRectanglesIntersect(rect, textRect))
       ? GAUGE_LABELS_FONT_SIZE
@@ -390,20 +377,12 @@ function getSegmentsOfRectangle(rectangle: UnalignedRectangle): Segment[] {
   ];
 }
 
-/**
- * Check if two segment intersect. The case where the segments are colinear (both segments on the same line)
- * is not handled.
- */
 function doSegmentIntersect(segment1: Segment, segment2: Segment): boolean {
   const A = segment1.start;
   const B = segment1.end;
   const C = segment2.start;
   const D = segment2.end;
 
-  /**
-   * Line segment intersection algorithm
-   * https://bryceboe.com/2006/10/23/line-segment-intersection-algorithm/
-   */
   function ccw(a: PixelPosition, b: PixelPosition, c: PixelPosition) {
     return (c.y - a.y) * (b.x - a.x) > (b.y - a.y) * (c.x - a.x);
   }
@@ -439,11 +418,9 @@ function getRectangleTangentToCircle(
 ): UnalignedRectangle {
   const cos = Math.cos(angle);
   const sin = Math.sin(angle);
-  // x, y are the distance from the center of the circle to the point where the rectangle is tangent to the circle
   const x = cos * radius;
   const y = sin * radius;
-  // x2, y2 are the distance from the point the rectangle is tangent to the circle to the bottom left corner of the rectangle
-  const x2 = sin * (rectWidth / 2); // cos(angle + 90°) = sin(angle)
+  const x2 = sin * (rectWidth / 2);
   const y2 = cos * (rectWidth / 2);
 
   const bottomRight = {
@@ -456,7 +433,6 @@ function getRectangleTangentToCircle(
     y: circleCenterY - (y + y2),
   };
 
-  // Same as above but for the top corners of the rectangle (radius + rectangle height instead of radius)
   const xp = cos * (radius + rectHeight);
   const yp = sin * (radius + rectHeight);
 

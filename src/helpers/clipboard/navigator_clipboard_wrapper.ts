@@ -16,7 +16,6 @@ export function instantiateClipboard(): ClipboardInterface {
 }
 
 class WebClipboardWrapper implements ClipboardInterface {
-  // Can be undefined because navigator.clipboard doesn't exist in old browsers
   constructor(private clipboard: Clipboard | undefined) {}
 
   async write(clipboardContent: OSClipboardContent): Promise<void> {
@@ -24,11 +23,6 @@ class WebClipboardWrapper implements ClipboardInterface {
       try {
         await this.clipboard?.write(this.getClipboardItems(clipboardContent));
       } catch (e) {
-        /**
-         * Some browsers do not support writing custom mimetypes in the clipboard.
-         * Therefore, we try to catch any errors and fallback on writing only standard
-         * mimetypes to prevent the whole copy action from crashing.
-         */
         console.log(
           "Failed to write on the clipboard, falling back to plain/html text. Error %s",
           e

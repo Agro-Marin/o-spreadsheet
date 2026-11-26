@@ -54,16 +54,10 @@ export class SelectiveHistory<T = unknown> {
     this.HEAD_OPERATION = initial;
   }
 
-  /**
-   * Return the operation identified by its id.
-   */
   get(operationId: UID): T {
     return this.tree.findOperation(this.HEAD_BRANCH, operationId).operation.data;
   }
 
-  /**
-   * Append a new operation as the last one
-   */
   append(operationId: UID, data: T) {
     const operation = new Operation(operationId, data);
     const branch = this.tree.getLastBranch();
@@ -72,11 +66,6 @@ export class SelectiveHistory<T = unknown> {
     this.HEAD_OPERATION = operation;
   }
 
-  /**
-   * Insert a new operation after a specific operation (may not be the last operation).
-   * Following operations will be transformed according
-   * to the new operation.
-   */
   insert(operationId: UID, data: T, insertAfter: UID) {
     const operation = new Operation<T>(operationId, data);
     this.revertTo(insertAfter);
@@ -122,17 +111,11 @@ export class SelectiveHistory<T = unknown> {
     }
   }
 
-  /**
-   * Revert the state as it was *before* the given operation was executed.
-   */
   private revertBefore(operationId: UID) {
     const execution = this.tree.revertedExecution(this.HEAD_BRANCH).stopWith(operationId);
     this.revert(execution);
   }
 
-  /**
-   * Revert the state as it was *after* the given operation was executed.
-   */
   private revertTo(operationId: UID | null) {
     const execution = operationId
       ? this.tree.revertedExecution(this.HEAD_BRANCH).stopBefore(operationId)
@@ -140,9 +123,6 @@ export class SelectiveHistory<T = unknown> {
     this.revert(execution);
   }
 
-  /**
-   * Revert an execution
-   */
   private revert(execution: OperationSequence<T>) {
     for (const { next, operation, isCancelled } of execution) {
       if (!isCancelled) {
@@ -155,9 +135,6 @@ export class SelectiveHistory<T = unknown> {
     }
   }
 
-  /**
-   * Replay the operations between the current HEAD_BRANCH and the end of the tree
-   */
   private fastForward() {
     const operations = this.HEAD_OPERATION
       ? this.tree.execution(this.HEAD_BRANCH).startAfter(this.HEAD_OPERATION.id)

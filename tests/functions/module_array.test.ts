@@ -117,7 +117,7 @@ describe("ARRAY.CONSTRAIN function", () => {
       A1: "=ARRAY.CONSTRAIN(A1000:B1000, 2, 2)",
     };
     const model = createModelFromGrid(grid);
-    expect(getRangeValuesAsMatrix(model, "A1")).toEqual([[0]]); // ideally, it should be an array of the same size as the constraint, but for now, we just return 0
+    expect(getRangeValuesAsMatrix(model, "A1")).toEqual([[0]]);
   });
 });
 
@@ -590,15 +590,15 @@ describe("FREQUENCY function", () => {
     const model = createModelFromGrid(grid);
     setCellContent(model, "D1", "=FREQUENCY(A1:A3, A1)");
     expect(getRangeValuesAsMatrix(model, "D1:D2")).toEqual([
-      [1], // elements <= 1
-      [2], // elements > 1
+      [1],
+      [2],
     ]);
     expect(checkFunctionDoesntSpreadBeyondRange(model, "D1:D2")).toBeTruthy();
 
     setCellContent(model, "D1", "=FREQUENCY(A1:A3, 1)");
     expect(getRangeValuesAsMatrix(model, "D1:D2")).toEqual([
-      [1], // elements <= 1
-      [2], // elements > 1
+      [1],
+      [2],
     ]);
     expect(checkFunctionDoesntSpreadBeyondRange(model, "D1:D2")).toBeTruthy();
   });
@@ -615,10 +615,10 @@ describe("FREQUENCY function", () => {
     const model = createModelFromGrid(grid);
     setCellContent(model, "D1", "=FREQUENCY(A1:A6, C1:C3)");
     expect(getRangeValuesAsMatrix(model, "D1:D4")).toEqual([
-      [1], // elements <= 1
-      [2], // 1 < elements <= 3
-      [2], // 3 < elements <= 5
-      [0], // 5 < elements
+      [1],
+      [2],
+      [2],
+      [0],
     ]);
     expect(checkFunctionDoesntSpreadBeyondRange(model, "D1:D4")).toBeTruthy();
   });
@@ -690,8 +690,8 @@ describe("FREQUENCY function", () => {
     const model = createModelFromGrid(grid);
     setCellContent(model, "D1", "=FREQUENCY(A1:A4, 1)");
     expect(getRangeValues(model, "D1:D2")).toEqual([
-      0, // elements <= 1
-      1, // elements > 1
+      0,
+      1,
     ]);
     expect(checkFunctionDoesntSpreadBeyondRange(model, "D1:D2")).toBeTruthy();
   });
@@ -1073,7 +1073,7 @@ describe("SUMX2MY2 function", () => {
     expect(getEvaluatedCell(model, "E1").value).toEqual(-3);
 
     setCellContent(model, "E1", "=SUMX2MY2(A2:A3, B2:B3)");
-    expect(getEvaluatedCell(model, "E1").value).toEqual("#ERROR"); // No valid X/Y pairs
+    expect(getEvaluatedCell(model, "E1").value).toEqual("#ERROR");
   });
 
   test("SUMX2MY2 accepts errors in arguments", () => {
@@ -1120,7 +1120,7 @@ describe("SUMX2PY2 function", () => {
     expect(getEvaluatedCell(model, "E1").value).toEqual(5);
 
     setCellContent(model, "E1", "=SUMX2PY2(A2:A3, B2:B3)");
-    expect(getEvaluatedCell(model, "E1").value).toEqual("#ERROR"); // No valid X/Y pairs
+    expect(getEvaluatedCell(model, "E1").value).toEqual("#ERROR");
   });
 
   test("SUMX2PY2 accepts errors in arguments", () => {
@@ -1166,7 +1166,7 @@ describe("SUMXMY2 function", () => {
     expect(getEvaluatedCell(model, "E1").value).toEqual(1);
 
     setCellContent(model, "E1", "=SUMXMY2(A2:A3, B2:B3)");
-    expect(getEvaluatedCell(model, "E1").value).toEqual("#ERROR"); // No valid X/Y pairs
+    expect(getEvaluatedCell(model, "E1").value).toEqual("#ERROR");
   });
 
   test("SUMX2PY2 accepts errors in arguments", () => {
@@ -1238,23 +1238,19 @@ describe("TOCOL function", () => {
 
   test("Argument ignore", () => {
     const grid = { A1: "=KABOUM", B1: "B1", B2: "B2" };
-    // ignore=0, keep all
     const model = createModelFromGrid(grid);
     setCellContent(model, "D1", "=TOCOL(A1:B2, 0)");
     expect(getRangeValuesAsMatrix(model, "D1:D4")).toEqual([["#BAD_EXPR"], ["B1"], [0], ["B2"]]);
     expect(checkFunctionDoesntSpreadBeyondRange(model, "D1:D4")).toBeTruthy();
 
-    // ignore=1, ignore empty cells
     setCellContent(model, "D1", "=TOCOL(A1:B2, 1)");
     expect(getRangeValuesAsMatrix(model, "D1:D4")).toEqual([["#BAD_EXPR"], ["B1"], ["B2"], [null]]);
     expect(checkFunctionDoesntSpreadBeyondRange(model, "D1:D3")).toBeTruthy();
 
-    // ignore=2, ignore error cells
     setCellContent(model, "D1", "=TOCOL(A1:B2, 2)");
     expect(getRangeValuesAsMatrix(model, "D1:D4")).toEqual([["B1"], [0], ["B2"], [null]]);
     expect(checkFunctionDoesntSpreadBeyondRange(model, "D1:D3")).toBeTruthy();
 
-    // ignore=3, ignore empty cells and error cells
     setCellContent(model, "D1", "=TOCOL(A1:B2, 3)");
     expect(getRangeValuesAsMatrix(model, "D1:D4")).toEqual([["B1"], ["B2"], [null], [null]]);
     expect(checkFunctionDoesntSpreadBeyondRange(model, "D1:D2")).toBeTruthy();
@@ -1334,23 +1330,19 @@ describe("TOROW function", () => {
 
   test("Argument ignore", () => {
     const grid = { A1: "=KABOUM", B1: "B1", B2: "B2" };
-    // ignore=0, keep all
     const model = createModelFromGrid(grid);
     setCellContent(model, "D1", "=TOROW(A1:B2, 0)");
     expect(getRangeValuesAsMatrix(model, "D1:G1")).toEqual([["#BAD_EXPR", "B1", 0, "B2"]]);
     expect(checkFunctionDoesntSpreadBeyondRange(model, "D1:G1")).toBeTruthy();
 
-    // ignore=1, ignore empty cells
     setCellContent(model, "D1", "=TOROW(A1:B2, 1)");
     expect(getRangeValuesAsMatrix(model, "D1:G1")).toEqual([["#BAD_EXPR", "B1", "B2", null]]);
     expect(checkFunctionDoesntSpreadBeyondRange(model, "D1:F1")).toBeTruthy();
 
-    // // ignore=2, ignore error cells
     setCellContent(model, "D1", "=TOROW(A1:B2, 2)");
     expect(getRangeValuesAsMatrix(model, "D1:G1")).toEqual([["B1", 0, "B2", null]]);
     expect(checkFunctionDoesntSpreadBeyondRange(model, "D1:F1")).toBeTruthy();
 
-    // // ignore=3, ignore empty cells and error cells
     setCellContent(model, "D1", "=TOROW(A1:B2, 3)");
     expect(getRangeValuesAsMatrix(model, "D1:G1")).toEqual([["B1", "B2", null, null]]);
     expect(checkFunctionDoesntSpreadBeyondRange(model, "D1:E1")).toBeTruthy();
@@ -1578,7 +1570,6 @@ describe("WRAPCOLS function", () => {
   test("array padding", () => {
     const grid = { A1: "A1", A2: "A2", A3: "A3" };
 
-    // pad with 0 by default
     const model = createModelFromGrid(grid);
     setCellContent(model, "D1", "=WRAPCOLS(A1:A3, 2)");
     expect(getRangeValuesAsMatrix(model, "D1:E2")).toEqual([
@@ -1587,7 +1578,6 @@ describe("WRAPCOLS function", () => {
     ]);
     expect(checkFunctionDoesntSpreadBeyondRange(model, "D1:E2")).toBeTruthy();
 
-    // pad_with argument value
     setCellContent(model, "D1", '=WRAPCOLS(A1:A3, 2, "padding")');
     expect(getRangeValuesAsMatrix(model, "D1:E2")).toEqual([
       ["A1", "A3"],
@@ -1679,7 +1669,6 @@ describe("WRAPROWS function", () => {
   test("array padding", () => {
     const grid = { A1: "A1", A2: "A2", A3: "A3", A4: "A4" };
 
-    // pad with 0 by default
     const model = createModelFromGrid(grid);
     setCellContent(model, "D1", "=WRAPROWS(A1:A4, 3)");
     expect(getRangeValuesAsMatrix(model, "D1:F2")).toEqual([
@@ -1688,7 +1677,6 @@ describe("WRAPROWS function", () => {
     ]);
     expect(checkFunctionDoesntSpreadBeyondRange(model, "D1:F2")).toBeTruthy();
 
-    // pad_with argument value
     setCellContent(model, "D1", '=WRAPROWS(A1:A4, 3, "padding")');
     expect(getRangeValuesAsMatrix(model, "D1:F2")).toEqual([
       ["A1", "A2", "A3"],

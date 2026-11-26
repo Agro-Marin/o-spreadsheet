@@ -167,9 +167,6 @@ function newtonMethod(
   return x;
 }
 
-// -----------------------------------------------------------------------------
-// ACCRINTM
-// -----------------------------------------------------------------------------
 export const ACCRINTM = {
   description: _t("Accrued interest of security paying at maturity."),
   args: [
@@ -218,9 +215,6 @@ export const ACCRINTM = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// AMORLINC
-// -----------------------------------------------------------------------------
 export const AMORLINC = {
   description: _t("Depreciation for an accounting period."),
   args: [
@@ -285,19 +279,6 @@ export const AMORLINC = {
       );
     }
 
-    /**
-     * https://wiki.documentfoundation.org/Documentation/Calc_Functions/AMORLINC
-     *
-     * AMORLINC period 0 = cost * rate * YEARFRAC(purchase date, first period end)
-     * AMORLINC period n = cost * rate
-     * AMORLINC at the last period is such that the remaining deprecated cost is equal to the salvage value.
-     *
-     * The period is and rounded to 1 if < 1 truncated if > 1,
-     *
-     * Compatibility note :
-     * If (purchase date) === (first period end), on GSheet the deprecation at the first period is 0, and on Excel
-     * it is a full period deprecation. We choose to use the Excel behaviour.
-     */
 
     const roundedPeriod = _period < 1 && _period > 0 ? 1 : Math.trunc(_period);
 
@@ -315,9 +296,6 @@ export const AMORLINC = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// COUPDAYS
-// -----------------------------------------------------------------------------
 export const COUPDAYS = {
   description: _t("Days in coupon period containing settlement date."),
   args: COUPON_FUNCTION_ARGS,
@@ -343,7 +321,6 @@ export const COUPDAYS = {
       return new EvaluationError(expectDayCountConventionIsValid(_dayCountConvention));
     }
 
-    // https://wiki.documentfoundation.org/Documentation/Calc_Functions/COUPDAYS
     if (_dayCountConvention === 1) {
       const before = COUPPCD.compute.bind(this)(
         settlement,
@@ -366,9 +343,6 @@ export const COUPDAYS = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// COUPDAYBS
-// -----------------------------------------------------------------------------
 export const COUPDAYBS = {
   description: _t("Days from settlement until next coupon."),
   args: COUPON_FUNCTION_ARGS,
@@ -415,17 +389,11 @@ export const COUPDAYBS = {
 
     const y1 = dateCouponBeforeStart.getFullYear();
     const y2 = startDate.getFullYear();
-    const m1 = dateCouponBeforeStart.getMonth() + 1; // +1 because months in js start at 0 and it's confusing
+    const m1 = dateCouponBeforeStart.getMonth() + 1;
     const m2 = startDate.getMonth() + 1;
     let d1 = dateCouponBeforeStart.getDate();
     let d2 = startDate.getDate();
 
-    /**
-     * Rules based on https://en.wikipedia.org/wiki/Day_count_convention#30/360_US
-     *
-     * These are slightly modified (no mention of if investment is EOM and rules order is modified),
-     * but from my testing this seems the rules used by Excel/GSheet.
-     */
     if (
       m1 === 2 &&
       m2 === 2 &&
@@ -449,9 +417,6 @@ export const COUPDAYBS = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// COUPDAYSNC
-// -----------------------------------------------------------------------------
 export const COUPDAYSNC = {
   description: _t("Days from settlement until next coupon."),
   args: COUPON_FUNCTION_ARGS,
@@ -510,9 +475,6 @@ export const COUPDAYSNC = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// COUPNCD
-// -----------------------------------------------------------------------------
 export const COUPNCD = {
   description: _t("Next coupon date after the settlement date."),
   args: COUPON_FUNCTION_ARGS,
@@ -554,9 +516,6 @@ export const COUPNCD = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// COUPNUM
-// -----------------------------------------------------------------------------
 export const COUPNUM = {
   description: _t("Number of coupons between settlement and maturity."),
   args: COUPON_FUNCTION_ARGS,
@@ -597,9 +556,6 @@ export const COUPNUM = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// COUPPCD
-// -----------------------------------------------------------------------------
 export const COUPPCD = {
   description: _t("Last coupon date prior to or on the settlement date."),
   args: COUPON_FUNCTION_ARGS,
@@ -637,9 +593,6 @@ export const COUPPCD = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// CUMIPMT
-// -----------------------------------------------------------------------------
 export const CUMIPMT = {
   description: _t("Cumulative interest paid over a set of periods."),
   args: [
@@ -707,9 +660,6 @@ export const CUMIPMT = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// CUMPRINC
-// -----------------------------------------------------------------------------
 export const CUMPRINC = {
   description: _t("Cumulative principal paid over a set of periods."),
   args: [
@@ -777,9 +727,6 @@ export const CUMPRINC = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// DB
-// -----------------------------------------------------------------------------
 export const DB = {
   description: _t("Depreciation via declining balance method."),
   args: [
@@ -792,7 +739,6 @@ export const DB = {
     ),
     arg("month (number, optional)", _t("The number of months in the first year of depreciation.")),
   ],
-  // to do: replace by dollar format
   compute: function (
     cost: Maybe<FunctionResultObject>,
     salvage: Maybe<FunctionResultObject>,
@@ -829,7 +775,6 @@ export const DB = {
     const monthPart = _month / 12;
 
     let rate = 1 - Math.pow(_salvage / _cost, 1 / _life);
-    // round to 3 decimal places
     rate = Math.round(rate * 1000) / 1000;
 
     let before = _cost;
@@ -851,9 +796,6 @@ export const DB = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// DDB
-// -----------------------------------------------------------------------------
 const DEFAULT_DDB_DEPRECIATION_FACTOR = 2;
 const DEFAULT_DDB_FORMAT = "#,##0.00";
 export const DDB = {
@@ -931,9 +873,6 @@ export const DDB = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// DISC
-// -----------------------------------------------------------------------------
 export const DISC = {
   description: _t("Discount rate of a security based on price."),
   args: [
@@ -984,25 +923,12 @@ export const DISC = {
       return new EvaluationError(expectRedemptionStrictlyPositive(_redemption));
     }
 
-    /**
-     * https://support.microsoft.com/en-us/office/disc-function-71fce9f3-3f05-4acf-a5a3-eac6ef4daa53
-     *
-     * B = number of days in year, depending on year basis
-     * DSM = number of days from settlement to maturity
-     *
-     *        redemption - price          B
-     * DISC = ____________________  *    ____
-     *            redemption             DSM
-     */
     const yearsFrac = getYearFrac(_settlement, _maturity, _dayCountConvention);
     return (_redemption - _price) / _redemption / yearsFrac;
   },
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// DOLLARDE
-// -----------------------------------------------------------------------------
 export const DOLLARDE = {
   description: _t("Convert a decimal fraction to decimal value."),
   args: [
@@ -1033,9 +959,6 @@ export const DOLLARDE = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// DOLLARFR
-// -----------------------------------------------------------------------------
 export const DOLLARFR = {
   description: _t("Convert a decimal value to decimal fraction."),
   args: [
@@ -1063,9 +986,6 @@ export const DOLLARFR = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// DURATION
-// -----------------------------------------------------------------------------
 export const DURATION = {
   description: _t("Number of periods for an investment to reach a value."),
   args: [
@@ -1127,8 +1047,6 @@ export const DURATION = {
     const timeFirstYear = years - Math.trunc(years) || 1 / _frequency;
     const nbrCoupons = Math.ceil(years * _frequency);
 
-    // The DURATION function return the Macaulay duration
-    // See example: https://en.wikipedia.org/wiki/Bond_duration#Formulas
 
     const cashFlowFromCoupon = _rate / _frequency;
     const yieldPerPeriod = _yield / _frequency;
@@ -1148,9 +1066,6 @@ export const DURATION = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// EFFECT
-// -----------------------------------------------------------------------------
 export const EFFECT = {
   description: _t("Annual effective interest rate."),
   args: [
@@ -1171,15 +1086,11 @@ export const EFFECT = {
       return new EvaluationError(expectPeriodsByYearStrictlyPositive(periods));
     }
 
-    // https://en.wikipedia.org/wiki/Nominal_interest_rate#Nominal_versus_effective_interest_rate
     return Math.pow(1 + nominal / periods, periods) - 1;
   },
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// FV
-// -----------------------------------------------------------------------------
 const DEFAULT_PRESENT_VALUE = 0;
 
 function fv(r: number, n: number, p: number, pv: number, t: number): number {
@@ -1205,7 +1116,6 @@ export const FV = {
       PAYMENT_TIMING_OPTIONS
     ),
   ],
-  // to do: replace by dollar format
   compute: function (
     rate: Maybe<FunctionResultObject>,
     numberOfPeriods: Maybe<FunctionResultObject>,
@@ -1228,9 +1138,6 @@ export const FV = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// FVSCHEDULE
-// -----------------------------------------------------------------------------
 export const FVSCHEDULE = {
   description: _t("Future value of principal from series of rates."),
   args: [
@@ -1251,9 +1158,6 @@ export const FVSCHEDULE = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// INTRATE
-// -----------------------------------------------------------------------------
 export const INTRATE = {
   description: _t("Calculates effective interest rate."),
   args: [
@@ -1303,22 +1207,12 @@ export const INTRATE = {
       return new EvaluationError(expectDayCountConventionIsValid(_dayCountConvention));
     }
 
-    /**
-     * https://wiki.documentfoundation.org/Documentation/Calc_Functions/INTRATE
-     *
-     *             (Redemption  - Investment) / Investment
-     * INTRATE =  _________________________________________
-     *              YEARFRAC(settlement, maturity, basis)
-     */
     const yearFrac = getYearFrac(_settlement, _maturity, _dayCountConvention);
     return (_redemption - _investment) / _investment / yearFrac;
   },
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// IPMT
-// -----------------------------------------------------------------------------
 function impt(r: number, per: number, n: number, pv: number, fv: number, type: number) {
   return pmt(r, n, pv, fv, type) - ppmt(r, per, n, pv, fv, type);
 }
@@ -1362,9 +1256,6 @@ export const IPMT = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// IRR
-// -----------------------------------------------------------------------------
 const DEFAULT_RATE_GUESS = 0.1;
 export const IRR = {
   description: _t("Internal rate of return given periodic cashflows."),
@@ -1388,8 +1279,6 @@ export const IRR = {
       return new EvaluationError(expectRateGuessStrictlyGreaterThanMinusOne(_rateGuess));
     }
 
-    // check that values contains at least one positive value and one negative value
-    // and extract number present in the cashFlowAmount argument
 
     let positive = false;
     let negative = false;
@@ -1415,11 +1304,7 @@ export const IRR = {
 
     const firstAmount = amounts.shift();
 
-    // The result of IRR is the rate at which the NPV() function will return zero with the given values.
-    // This algorithm uses the Newton's method on the NPV function to determine the result
-    // Newton's method: https://en.wikipedia.org/wiki/Newton%27s_method
 
-    // As the NPV function isn't continuous, we apply the Newton's method on the numerator of the NPV formula.
 
     function npvNumerator(rate: number, startValue: number, values: number[]): number {
       const nbrValue = values.length;
@@ -1454,9 +1339,6 @@ export const IRR = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// ISPMT
-// -----------------------------------------------------------------------------
 export const ISPMT = {
   description: _t("Returns the interest paid at a particular period of an investment."),
   args: [
@@ -1486,9 +1368,6 @@ export const ISPMT = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// MDURATION
-// -----------------------------------------------------------------------------
 export const MDURATION = {
   description: _t("Modified Macaulay duration."),
   args: [
@@ -1537,9 +1416,6 @@ export const MDURATION = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// MIRR
-// -----------------------------------------------------------------------------
 export const MIRR = {
   description: _t("Modified internal rate of return."),
   args: [
@@ -1570,23 +1446,6 @@ export const MIRR = {
       .map((val) => toNumber(val, this.locale));
     const n = cashFlow.length;
 
-    /**
-     * https://en.wikipedia.org/wiki/Modified_internal_rate_of_return
-     *
-     *         /  FV(positive cash flows, reinvestment rate) \  ^ (1 / (n - 1))
-     * MIRR = |  ___________________________________________  |                 - 1
-     *         \   - PV(negative cash flows, finance rate)   /
-     *
-     * with n the number of cash flows.
-     *
-     * You can compute FV and PV as :
-     *
-     * FV =    SUM      [ (cashFlow[i]>0 ? cashFlow[i] : 0) * (1 + rRate)**(n - i-1) ]
-     *       i= 0 => n
-     *
-     * PV =    SUM      [ (cashFlow[i]<0 ? cashFlow[i] : 0) / (1 + fRate)**i ]
-     *       i= 0 => n
-     */
 
     let fv = 0;
     let pv = 0;
@@ -1609,9 +1468,6 @@ export const MIRR = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// NOMINAL
-// -----------------------------------------------------------------------------
 export const NOMINAL = {
   description: _t("Annual nominal interest rate."),
   args: [
@@ -1632,15 +1488,11 @@ export const NOMINAL = {
       return new EvaluationError(expectPeriodsByYearStrictlyPositive(periods));
     }
 
-    // https://en.wikipedia.org/wiki/Nominal_interest_rate#Nominal_versus_effective_interest_rate
     return (Math.pow(effective + 1, 1 / periods) - 1) * periods;
   },
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// NPER
-// -----------------------------------------------------------------------------
 export const NPER = {
   description: _t("Number of payment periods for an investment."),
   args: [
@@ -1672,20 +1524,6 @@ export const NPER = {
     const fv = toNumber(futureValue, this.locale);
     const t = toBoolean(endOrBeginning) ? 1 : 0;
 
-    /**
-     * https://wiki.documentfoundation.org/Documentation/Calc_Functions/NPER
-     *
-     * 0 = pv * (1 + r)^N + fv + [ p * (1 + r * t) * ((1 + r)^N - 1) ] / r
-     *
-     * We solve the equation for N:
-     *
-     * with C = [ p * (1 + r * t)] / r and
-     *      R = 1 + r
-     *
-     * => 0 = pv * R^N + C * R^N - C + fv
-     * <=> (C - fv) = R^N * (pv + C)
-     * <=> log[(C - fv) / (pv + C)] = N * log(R)
-     */
     if (r === 0) {
       return -(fv + pv) / p;
     }
@@ -1695,9 +1533,6 @@ export const NPER = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// NPV
-// -----------------------------------------------------------------------------
 
 function npvResult(r: number, startValue: number, values: Arg[], locale: Locale) {
   let i = 0;
@@ -1721,7 +1556,6 @@ export const NPV = {
     arg("cashflow1 (number, range<number>)", _t("The first future cash flow.")),
     arg("cashflow2 (number, range<number>, repeating)", _t("Additional future cash flows.")),
   ],
-  // to do: replace by dollar format
   compute: function (discount: Maybe<FunctionResultObject>, ...values: Arg[]) {
     const _discount = toNumber(discount, this.locale);
 
@@ -1737,9 +1571,6 @@ export const NPV = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// PDURATION
-// -----------------------------------------------------------------------------
 export const PDURATION = {
   description: _t("Computes the number of periods needed for an investment to reach a value."),
   args: [
@@ -1771,20 +1602,10 @@ export const PDURATION = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// PMT
-// -----------------------------------------------------------------------------
 function pmt(r: number, n: number, pv: number, fv: number, t: number): number {
   if (n <= 0) {
     throw new EvaluationError(expectNumberOfPeriodsStrictlyPositive(n));
   }
-  /**
-   * https://wiki.documentfoundation.org/Documentation/Calc_Functions/PMT
-   *
-   * 0 = pv * (1 + r)^N + fv + [ p * (1 + r * t) * ((1 + r)^N - 1) ] / r
-   *
-   * We simply the equation for p
-   */
   if (r === 0) {
     return -(fv + pv) / n;
   }
@@ -1828,9 +1649,6 @@ export const PMT = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// PPMT
-// -----------------------------------------------------------------------------
 function ppmt(
   r: number,
   per: number,
@@ -1895,9 +1713,6 @@ export const PPMT = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// PV
-// -----------------------------------------------------------------------------
 export const PV = {
   description: _t("Present value of an annuity investment."),
   args: [
@@ -1914,7 +1729,6 @@ export const PV = {
       PAYMENT_TIMING_OPTIONS
     ),
   ],
-  // to do: replace by dollar format
   compute: function (
     rate: Maybe<FunctionResultObject>,
     numberOfPeriods: Maybe<FunctionResultObject>,
@@ -1929,7 +1743,6 @@ export const PV = {
     const p = toNumber(paymentAmount, this.locale);
     const fv = toNumber(futureValue, this.locale);
     const type = toBoolean(endOrBeginning) ? 1 : 0;
-    // https://wiki.documentfoundation.org/Documentation/Calc_Functions/PV
     return {
       value: r
         ? -((p * (1 + r * type) * ((1 + r) ** n - 1)) / r + fv) / (1 + r) ** n
@@ -1940,9 +1753,6 @@ export const PV = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// PRICE
-// -----------------------------------------------------------------------------
 export const PRICE = {
   description: _t("Price of a security paying periodic interest."),
   args: [
@@ -2040,9 +1850,6 @@ export const PRICE = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// PRICEDISC
-// -----------------------------------------------------------------------------
 export const PRICEDISC = {
   description: _t("Price of a discount security."),
   args: [
@@ -2094,23 +1901,12 @@ export const PRICEDISC = {
       return new EvaluationError(expectRedemptionStrictlyPositive(_redemption));
     }
 
-    /**
-     * https://support.microsoft.com/en-us/office/pricedisc-function-d06ad7c1-380e-4be7-9fd9-75e3079acfd3
-     *
-     * B = number of days in year, depending on year basis
-     * DSM = number of days from settlement to maturity
-     *
-     * PRICEDISC = redemption - discount * redemption * (DSM/B)
-     */
     const yearsFrac = getYearFrac(_settlement, _maturity, _dayCountConvention);
     return _redemption - _discount * _redemption * yearsFrac;
   },
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// PRICEMAT
-// -----------------------------------------------------------------------------
 export const PRICEMAT = {
   description: _t(
     "Calculates the price of a security paying interest at maturity, based on expected yield."
@@ -2169,32 +1965,6 @@ export const PRICEMAT = {
       return new EvaluationError(expectYieldPositiveOrZero(_yield));
     }
 
-    /**
-     * https://support.microsoft.com/en-us/office/pricemat-function-52c3b4da-bc7e-476a-989f-a95f675cae77
-     *
-     * B = number of days in year, depending on year basis
-     * DSM = number of days from settlement to maturity
-     * DIM = number of days from issue to maturity
-     * DIS = number of days from issue to settlement
-     *
-     *             100 + (DIM/B * rate * 100)
-     *  PRICEMAT =  __________________________   - (DIS/B * rate * 100)
-     *              1 + (DSM/B * yield)
-     *
-     * The ratios number_of_days / days_in_year are computed using the YEARFRAC function, that handle
-     * differences due to day count conventions.
-     *
-     * Compatibility note :
-     *
-     * Contrary to GSheet and OpenOffice, Excel doesn't seems to always use its own YEARFRAC function
-     * to compute PRICEMAT, and give different values for some combinations of dates and day count
-     * conventions ( notably for leap years and dayCountConvention = 1 (Actual/Actual)).
-     *
-     * Our function PRICEMAT give us the same results as LibreOffice Calc.
-     * Google Sheet use the formula with YEARFRAC, but its YEARFRAC function results are different
-     * from the results of Excel/LibreOffice, thus we get different values with PRICEMAT.
-     *
-     */
     const settlementToMaturity = getYearFrac(_settlement, _maturity, _dayCount);
     const issueToSettlement = getYearFrac(_settlement, _issue, _dayCount);
     const issueToMaturity = getYearFrac(_issue, _maturity, _dayCount);
@@ -2207,9 +1977,6 @@ export const PRICEMAT = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// RATE
-// -----------------------------------------------------------------------------
 const RATE_GUESS_DEFAULT = 0.1;
 export const RATE = {
   description: _t("Interest rate of an annuity investment."),
@@ -2263,7 +2030,6 @@ export const RATE = {
     fv -= payment * type;
     pv += payment * type;
 
-    // https://github.com/apache/openoffice/blob/trunk/main/sc/source/core/tool/interpr2.cxx
     const func = (rate: number) => {
       const powN = Math.pow(1 + rate, n);
       const intResult = (powN - 1) / rate;
@@ -2286,9 +2052,6 @@ export const RATE = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// RECEIVED
-// -----------------------------------------------------------------------------
 export const RECEIVED = {
   description: _t("Amount received at maturity for a security."),
   args: [
@@ -2342,26 +2105,12 @@ export const RECEIVED = {
       return new EvaluationError(expectDiscountStrictlyPositive(_discount));
     }
 
-    /**
-     * https://support.microsoft.com/en-us/office/received-function-7a3f8b93-6611-4f81-8576-828312c9b5e5
-     *
-     *                    investment
-     * RECEIVED = _________________________
-     *              1 - discount * DSM / B
-     *
-     * with DSM = number of days from settlement to maturity and B = number of days in a year
-     *
-     * The ratio DSM/B can be computed with the YEARFRAC function to take the dayCountConvention into account.
-     */
     const yearsFrac = getYearFrac(_settlement, _maturity, _dayCountConvention);
     return _investment / (1 - _discount * yearsFrac);
   },
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// RRI
-// -----------------------------------------------------------------------------
 export const RRI = {
   description: _t(
     "Computes the rate needed for an investment to reach a specific value within a specific number of periods."
@@ -2384,19 +2133,11 @@ export const RRI = {
       return new EvaluationError(expectNumberOfPeriodsStrictlyPositive(n));
     }
 
-    /**
-     * https://support.microsoft.com/en-us/office/rri-function-6f5822d8-7ef1-4233-944c-79e8172930f4
-     *
-     * RRI = (future value / present value) ^ (1 / number of periods) - 1
-     */
     return (fv / pv) ** (1 / n) - 1;
   },
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// SLN
-// -----------------------------------------------------------------------------
 export const SLN = {
   description: _t("Depreciation of an asset using the straight-line method."),
   args: [
@@ -2413,8 +2154,6 @@ export const SLN = {
     const _salvage = toNumber(salvage, this.locale);
     const _life = toNumber(life, this.locale);
 
-    // No assertion is done on the values of the arguments to be compatible with Excel/Gsheet that don't check the values.
-    // It's up to the user to make sure the arguments make sense, which is good design because the user is smart.
 
     return {
       value: (_cost - _salvage) / _life,
@@ -2424,9 +2163,6 @@ export const SLN = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// SYD
-// -----------------------------------------------------------------------------
 export const SYD = {
   description: _t("Depreciation via sum of years digit method."),
   args: [
@@ -2459,14 +2195,6 @@ export const SYD = {
       return new EvaluationError(expectPeriodSmallerOrEqualToLife(_period, _life));
     }
 
-    /**
-     * This deprecation method use the sum of digits of the periods of the life as the deprecation factor.
-     * For example for a life = 5, we have a deprecation factor or 1 + 2 + 3 + 4 + 5 = 15 = life * (life + 1) / 2 = F.
-     *
-     * The deprecation for a period p is then computed based on F and the remaining lifetime at the period P.
-     *
-     * deprecation = (cost - salvage) * (number of remaining periods / F)
-     */
 
     const deprecFactor = (_life * (_life + 1)) / 2;
     const remainingPeriods = _life - _period + 1;
@@ -2479,20 +2207,8 @@ export const SYD = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// TBILLPRICE
-// -----------------------------------------------------------------------------
 
 function tBillPrice(start: number, end: number, disc: number): number {
-  /**
-   * https://support.microsoft.com/en-us/office/tbillprice-function-eacca992-c29d-425a-9eb8-0513fe6035a2
-   *
-   * TBILLPRICE = 100 * (1 - discount * DSM / 360)
-   *
-   * with DSM = number of days from settlement to maturity
-   *
-   * The ratio DSM/360 can be computed with the YEARFRAC function with dayCountConvention = 2 (actual/360).
-   */
   const yearFrac = getYearFrac(start, end, 2);
   return 100 * (1 - disc * yearFrac);
 }
@@ -2539,9 +2255,6 @@ export const TBILLPRICE = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// TBILLEQ
-// -----------------------------------------------------------------------------
 export const TBILLEQ = {
   description: _t("Equivalent rate of return for a US Treasury bill."),
   args: [
@@ -2579,32 +2292,6 @@ export const TBILLEQ = {
       return new EvaluationError(expectDiscountStrictlySmallerThanOne(disc));
     }
 
-    /**
-     * https://support.microsoft.com/en-us/office/tbilleq-function-2ab72d90-9b4d-4efe-9fc2-0f81f2c19c8c
-     *
-     *               365 * discount
-     * TBILLEQ = ________________________
-     *            360 - discount * DSM
-     *
-     * with DSM = number of days from settlement to maturity
-     *
-     * What is not indicated in the Excel documentation is that this formula only works for duration between settlement
-     * and maturity that are less than 6 months (182 days). This is because US Treasury bills use semi-annual interest,
-     * and thus we have to take into account the compound interest for the calculation.
-     *
-     * For this case, the formula becomes (Treasury Securities and Derivatives, by Frank J. Fabozzi, page 49)
-     *
-     *            -2X + 2* SQRT[ X² - (2X - 1) * (1 - 100/p) ]
-     * TBILLEQ = ________________________________________________
-     *                            2X - 1
-     *
-     * with X = DSM / (number of days in a year),
-     *  and p is the price, computed with TBILLPRICE
-     *
-     * Note that from my tests in Excel, we take (number of days in a year) = 366 ONLY if DSM is 366, not if
-     * the settlement year is a leap year.
-     *
-     */
 
     const nDays = DAYS.compute.bind(this)({ value: end }, { value: start });
     if (nDays <= 182) {
@@ -2623,9 +2310,6 @@ export const TBILLEQ = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// TBILLYIELD
-// -----------------------------------------------------------------------------
 export const TBILLYIELD = {
   description: _t("The yield of a US Treasury bill based on price."),
   args: [
@@ -2660,18 +2344,6 @@ export const TBILLYIELD = {
       return new EvaluationError(expectPriceStrictlyPositive(p));
     }
 
-    /**
-     * https://support.microsoft.com/en-us/office/tbillyield-function-6d381232-f4b0-4cd5-8e97-45b9c03468ba
-     *
-     *              100 - price     360
-     * TBILLYIELD = ____________ * _____
-     *                 price        DSM
-     *
-     * with DSM = number of days from settlement to maturity
-     *
-     * The ratio DSM/360 can be computed with the YEARFRAC function with dayCountConvention = 2 (actual/360).
-     *
-     */
 
     const yearFrac = getYearFrac(start, end, 2);
     return ((100 - p) / p) * (1 / yearFrac);
@@ -2679,9 +2351,6 @@ export const TBILLYIELD = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// VDB
-// -----------------------------------------------------------------------------
 const DEFAULT_VDB_NO_SWITCH = false;
 export const VDB = {
   description: _t("Variable declining balance. WARNING : does not handle decimal periods."),
@@ -2719,10 +2388,6 @@ export const VDB = {
     const _cost = toNumber(cost, this.locale);
     const _salvage = toNumber(salvage, this.locale);
     const _life = toNumber(life, this.locale);
-    /* TODO : handle decimal periods
-     * on end_period it looks like it is a simple linear function, but I cannot understand exactly how
-     * decimals periods are handled with start_period.
-     */
     const _startPeriod = Math.trunc(toNumber(startPeriod, this.locale));
     const _endPeriod = Math.trunc(toNumber(endPeriod, this.locale));
     const _factor = toNumber(factor, this.locale);
@@ -2772,7 +2437,6 @@ export const VDB = {
     let resultDeprec = 0;
     let isLinearDeprec = false;
     for (let i = 0; i < _endPeriod; i++) {
-      // compute the current deprecation, or keep the last one if we reached a stage of linear deprecation
       if (!isLinearDeprec || _noSwitch) {
         const doubleDeprec = previousCost * doubleDeprecFactor;
 
@@ -2799,9 +2463,6 @@ export const VDB = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// XIRR
-// -----------------------------------------------------------------------------
 export const XIRR = {
   description: _t("Internal rate of return given non-periodic cash flows."),
   args: [
@@ -2854,22 +2515,6 @@ export const XIRR = {
     const dates = Array.from(map.keys());
     const values = dates.map((date) => map.get(date)!);
 
-    /**
-     * https://support.microsoft.com/en-us/office/xirr-function-de1242ec-6477-445b-b11b-a303ad9adc9d
-     *
-     * The rate is computed iteratively by trying to solve the equation
-     *
-     *
-     * 0 =    SUM     [ P_i * (1 + rate) ^((d_0 - d_i) / 365) ]  + P_0
-     *     i = 1 => n
-     *
-     * with P_i = price number i
-     *      d_i = date number i
-     *
-     * This function is not defined for rate < -1. For the case where we get rates < -1 in the Newton method, add
-     * a fallback for a number very close to -1 to continue the Newton method.
-     *
-     */
     const func = (rate: number) => {
       let value = values[0];
       for (const i of range(1, values.length)) {
@@ -2887,7 +2532,6 @@ export const XIRR = {
       return deriv;
     };
     const nanFallback = (previousFallback: number | undefined) => {
-      // -0.9 => -0.99 => -0.999 => ...
       if (!previousFallback) {
         return -0.9;
       }
@@ -2899,9 +2543,6 @@ export const XIRR = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// XNPV
-// -----------------------------------------------------------------------------
 export const XNPV = {
   description: _t("Net present value given to non-periodic cash flows.."),
   args: [
@@ -2944,7 +2585,6 @@ export const XNPV = {
       return _cashFlows[0];
     }
 
-    // aggregate values of the same date
     const map = new Map<number, number>();
     for (const i of range(0, _dates.length)) {
       const date = _dates[i];
@@ -2957,20 +2597,6 @@ export const XNPV = {
     const dates = Array.from(map.keys());
     const values = dates.map((date) => map.get(date)!);
 
-    /**
-     * https://support.microsoft.com/en-us/office/xirr-function-de1242ec-6477-445b-b11b-a303ad9adc9d
-     *
-     * The present value is computed using
-     *
-     *
-     * NPV =    SUM     [ P_i *(1 + rate) ^((d_0 - d_i) / 365) ]  + P_0
-     *       i = 1 => n
-     *
-     * with P_i = price number i
-     *      d_i = date number i
-     *
-     *
-     */
     let pv = values[0];
     for (const i of range(1, values.length)) {
       const dateDiff = (dates[0] - dates[i]) / 365;
@@ -2981,9 +2607,6 @@ export const XNPV = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// YIELD
-// -----------------------------------------------------------------------------
 
 export const YIELD = {
   description: _t("Annual yield of a security paying periodic interest."),
@@ -3066,14 +2689,8 @@ export const YIELD = {
       );
     }
 
-    // The result of YIELD function is the yield at which the PRICE function will return the given price.
-    // This algorithm uses the Newton's method on the PRICE function to determine the result.
-    // Newton's method: https://en.wikipedia.org/wiki/Newton%27s_method
 
-    // As the PRICE function isn't continuous, we apply the Newton's method on the numerator of the PRICE formula.
 
-    // For simplicity, it is not yield but yieldFactorPerPeriod (= 1 + yield / frequency) which will be calibrated in Newton's method.
-    // yield can be deduced from yieldFactorPerPeriod in sequence.
 
     function priceNumerator(
       price: number,
@@ -3133,9 +2750,6 @@ export const YIELD = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// YIELDDISC
-// -----------------------------------------------------------------------------
 export const YIELDDISC = {
   description: _t("Annual yield of a discount security."),
   args: [
@@ -3186,22 +2800,12 @@ export const YIELDDISC = {
       return new EvaluationError(expectRedemptionStrictlyPositive(_redemption));
     }
 
-    /**
-     * https://wiki.documentfoundation.org/Documentation/Calc_Functions/YIELDDISC
-     *
-     *                    (redemption / price) - 1
-     * YIELDDISC = _____________________________________
-     *             YEARFRAC(settlement, maturity, basis)
-     */
     const yearFrac = getYearFrac(_settlement, _maturity, _dayCountConvention);
     return (_redemption / _price - 1) / yearFrac;
   },
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// YIELDMAT
-// -----------------------------------------------------------------------------
 
 export const YIELDMAT = {
   description: _t("Annual yield of a security paying interest at maturity."),

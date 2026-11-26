@@ -1,7 +1,6 @@
 import { IconSetType } from "../components/icons/icons";
 import { ExcelIconSet } from "../types/xlsx";
 
-/** In XLSX color format (no #)  */
 export const AUTO_COLOR = "000000";
 
 export const XLSX_ICONSET_MAP: Record<IconSetType, ExcelIconSet> = {
@@ -65,24 +64,16 @@ export const ARRAY_FORMULA_URI = "bdbb8cdc-fa1e-496e-a857-3c3f30c029c3";
 export const RELATIONSHIP_NSR =
   "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
 
-export const HEIGHT_FACTOR = 0.75; // 100px => 75 u
+export const HEIGHT_FACTOR = 0.75;
 
-/**
- * Excel says its default column width is 8.43 characters (64px)
- * which makes WIDTH_FACTOR = 0.1317, but it doesn't work well
- * 0.143 is a value from dev's experiments.
- */
 export const WIDTH_FACTOR = 0.143;
 
-/** unit : maximum number of characters a column can hold at the standard font size. What. */
 export const EXCEL_DEFAULT_COL_WIDTH = 8.43;
-/** unit : points */
 export const EXCEL_DEFAULT_ROW_HEIGHT = 12.75;
 
 export const EXCEL_IMPORT_DEFAULT_NUMBER_OF_COLS = 30;
 export const EXCEL_IMPORT_DEFAULT_NUMBER_OF_ROWS = 100;
 
-/** The possible values for the XLSX polynomial trendline order are defined by the ST_Order simple type (§21.2.3.29) */
 export const MAX_XLSX_POLYNOMIAL_DEGREE = 6;
 
 export const FIRST_NUMFMT_ID = 164;
@@ -103,10 +94,6 @@ export const FORCE_DEFAULT_ARGS_FUNCTIONS: Record<string, functionDefaultArg[]> 
   IFERROR: [{ type: "NUMBER", value: 0 }],
 };
 
-/**
- * This list contains all "future" functions that are not compatible with older versions of Excel
- * For more information, see https://docs.microsoft.com/en-us/openspecs/office_standards/ms-xlsx/5d1b6d44-6fc1-4ecd-8fef-0b27406cc2bf
- */
 export const NON_RETROCOMPATIBLE_FUNCTIONS = [
   "ACOT",
   "ACOTH",

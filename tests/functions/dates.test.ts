@@ -4,9 +4,6 @@ import { DEFAULT_LOCALE } from "../../src/types";
 const CURRENT_YEAR = DateTime.now().getFullYear();
 const locale = DEFAULT_LOCALE;
 
-// -----------------------------------------------------------------------------
-// Test on date
-// -----------------------------------------------------------------------------
 
 describe("date helpers: can detect and parse various dates", () => {
   test("can properly convert various dates in a large time span", () => {
@@ -215,7 +212,7 @@ describe("date helpers: can detect and parse various dates", () => {
 
   test("does not parse invalid dates", () => {
     expect(parseDateTime("100/100/2099", locale)).toBeNull();
-    expect(parseDateTime("20/10/2020", locale)).toBeNull(); // 20 is not a valid month
+    expect(parseDateTime("20/10/2020", locale)).toBeNull();
     expect(parseDateTime("02/29/2020", locale)).not.toBeNull();
     expect(parseDateTime("02/30/2020", locale)).toBeNull();
     expect(parseDateTime("02/28/2021", locale)).not.toBeNull();
@@ -251,9 +248,6 @@ describe("date helpers: can detect and parse various dates", () => {
   });
 });
 
-// -----------------------------------------------------------------------------
-// Test on time
-// -----------------------------------------------------------------------------
 
 describe("date helpers: can detect and parse various times", () => {
   test("can detect and parse 'hh:mm' times", () => {
@@ -477,12 +471,8 @@ describe("date helpers: can detect and parse various times", () => {
   });
 });
 
-// -----------------------------------------------------------------------------
-// Test on date and time
-// -----------------------------------------------------------------------------
 
 describe("date helpers: can detect and parse various datetimes (with '/' separator)", () => {
-  // m/d/yyyy
 
   test("can detect and parse 'm/d/yyyy hh:mm' datetime", () => {
     expect(parseDateTime("4/20/2020 12:09", locale)).toEqual({
@@ -521,7 +511,6 @@ describe("date helpers: can detect and parse various datetimes (with '/' separat
     });
   });
 
-  // yyyy/m/d
 
   test("can detect and parse 'yyyy/m/d hh:mm' datetime", () => {
     expect(parseDateTime("2020/4/20 12:09", locale)).toEqual({
@@ -560,7 +549,6 @@ describe("date helpers: can detect and parse various datetimes (with '/' separat
     });
   });
 
-  // mm/dd/yyyy
 
   test("can detect and parse 'mm/dd/yyyy hh:mm' datetime", () => {
     expect(parseDateTime("03/20/2010 12:09", locale)).toEqual({
@@ -600,7 +588,6 @@ describe("date helpers: can detect and parse various datetimes (with '/' separat
     });
   });
 
-  // yyyy/mm/dd
 
   test("can detect and parse 'yyyy/mm/dd hh:mm' datetime", () => {
     expect(parseDateTime("2010/03/20 12:09", locale)).toEqual({
@@ -639,7 +626,6 @@ describe("date helpers: can detect and parse various datetimes (with '/' separat
     });
   });
 
-  // m/d
 
   test("can detect and parse 'm/d hh:mm' datetime", () => {
     const d = parseDateTime("1/3 12:09", locale)!;
@@ -669,7 +655,6 @@ describe("date helpers: can detect and parse various datetimes (with '/' separat
     expect(d.format).toBe("m/d hh:mm:ss a");
   });
 
-  // mm/dd
 
   test("can detect and parse 'mm/dd hh:mm' datetime", () => {
     const d = parseDateTime("1/03 12:09", locale)!;
@@ -701,7 +686,6 @@ describe("date helpers: can detect and parse various datetimes (with '/' separat
 });
 
 describe("date helpers: can detect and parse various datetime (with ' ' separator)", () => {
-  // m d yyyy
 
   test("can detect and parse 'm d yyyy hh:mm' datetime", () => {
     expect(parseDateTime("4 20 2020 12:09", locale)).toEqual({
@@ -740,7 +724,6 @@ describe("date helpers: can detect and parse various datetime (with ' ' separato
     });
   });
 
-  // yyyy m d
 
   test("can detect and parse 'yyyy m d hh:mm' datetime", () => {
     expect(parseDateTime("2020 4 20 12:09", locale)).toEqual({
@@ -779,7 +762,6 @@ describe("date helpers: can detect and parse various datetime (with ' ' separato
     });
   });
 
-  // mm dd yyyy
 
   test("can detect and parse 'mm dd yyyy hh:mm' datetime", () => {
     expect(parseDateTime("03 20 2010 12:09", locale)).toEqual({
@@ -818,7 +800,6 @@ describe("date helpers: can detect and parse various datetime (with ' ' separato
     });
   });
 
-  // yyyy mm dd
 
   test("can detect and parse 'yyyy mm dd hh:mm' datetime", () => {
     expect(parseDateTime("2010 03 20 12:09", locale)).toEqual({
@@ -857,7 +838,6 @@ describe("date helpers: can detect and parse various datetime (with ' ' separato
     });
   });
 
-  // m d
 
   test("can detect and parse 'm d hh:mm' datetime", () => {
     const d = parseDateTime("1 3 12:09", locale)!;
@@ -884,7 +864,6 @@ describe("date helpers: can detect and parse various datetime (with ' ' separato
     expect(d.format).toBe("m d hh:mm:ss a");
   });
 
-  // mm dd
 
   test("can detect and parse 'mm dd hh:mm' datetime", () => {
     const d = parseDateTime("1 03 12:09", locale)!;
@@ -925,27 +904,22 @@ describe("Date formats with various locales", () => {
   const ymdDateFormat = "yyyy/mm/dd";
 
   test.each([
-    // 4 digits year at start of string
     ["2012 03 01", mdyDateFormat, new DateTime(2012, 2, 1), "yyyy mm dd"],
     ["2012 03 01", dmyDateFormat, new DateTime(2012, 2, 1), "yyyy mm dd"],
     ["2012 03 01", ymdDateFormat, new DateTime(2012, 2, 1), "yyyy mm dd"],
 
-    // 4 digits year at start of string
     ["2012-03", mdyDateFormat, new DateTime(2012, 2, 1), "yyyy-mm"],
     ["2012-03", dmyDateFormat, new DateTime(2012, 2, 1), "yyyy-mm"],
     ["2012-03", ymdDateFormat, new DateTime(2012, 2, 1), "yyyy-mm"],
 
-    // 4 digits year at end of string
     ["01/03/2012", mdyDateFormat, new DateTime(2012, 0, 3), "mm/dd/yyyy"],
     ["01/03/2012", dmyDateFormat, new DateTime(2012, 2, 1), "dd/mm/yyyy"],
     ["01/03/2012", ymdDateFormat, new DateTime(2012, 2, 1), "dd/mm/yyyy"],
 
-    // 2 digits year in date string
     ["01 03 12", mdyDateFormat, new DateTime(2012, 0, 3), "mm dd yy"],
     ["01 03 12", dmyDateFormat, new DateTime(2012, 2, 1), "dd mm yy"],
     ["01 03 12", ymdDateFormat, new DateTime(2001, 2, 12), "yy mm dd"],
 
-    // date strings with only 2 parts in date
     ["2-3", mdyDateFormat, new DateTime(CURRENT_YEAR, 1, 3), "m-d"],
     ["2-3", dmyDateFormat, new DateTime(CURRENT_YEAR, 2, 2), "d-m"],
     ["2-3", ymdDateFormat, new DateTime(CURRENT_YEAR, 1, 3), "m-d"],
@@ -961,7 +935,6 @@ describe("Date formats with various locales", () => {
   );
 
   test("No date detected for invalid dates", () => {
-    // DMY locale
     expect(parseDateTime("01 13 01", dmyLocale)).toBeNull();
     expect(parseDateTime("31 01 01", dmyLocale)).not.toBeNull();
     expect(parseDateTime("32 01 01", dmyLocale)).toBeNull();
@@ -972,7 +945,6 @@ describe("Date formats with various locales", () => {
     expect(parseDateTime("10 -02 04", dmyLocale)).toBeNull();
     expect(parseDateTime("10 02 -04", dmyLocale)).toBeNull();
 
-    // MDY locale
     expect(parseDateTime("13 01 01", mdyLocale)).toBeNull();
     expect(parseDateTime("01 31 01", mdyLocale)).not.toBeNull();
     expect(parseDateTime("01 32 01", mdyLocale)).toBeNull();
@@ -983,7 +955,6 @@ describe("Date formats with various locales", () => {
     expect(parseDateTime("02 -10 04", mdyLocale)).toBeNull();
     expect(parseDateTime("02 10 -04", mdyLocale)).toBeNull();
 
-    // YMD locale
     expect(parseDateTime("01 13 01", ymdLocale)).toBeNull();
     expect(parseDateTime("01 01 31", ymdLocale)).not.toBeNull();
     expect(parseDateTime("01 01 32", ymdLocale)).toBeNull();
@@ -1010,7 +981,6 @@ describe("Number of digits in year/month/days in format", () => {
   });
 
   test("yy or yyyy format depending on the number of year digits in the string", () => {
-    // This is GSheet behaviour. Excel always outputs "yyyy" and doesn't recognize "1-3-002"
     expect(parseDateTime("1-3-2", locale)).toMatchObject({ format: "m-d-yyyy" });
     expect(parseDateTime("1-3-02", locale)).toMatchObject({ format: "m-d-yy" });
     expect(parseDateTime("1-3-002", locale)).toMatchObject({ format: "m-d-yyyy" });
@@ -1021,8 +991,6 @@ describe("Number of digits in year/month/days in format", () => {
 describe("Datetime", () => {
   test("isoWeekNumber", () => {
     expect(parseDateTime("2020/01/01", locale)?.jsDate?.getIsoWeek()).toBe(1);
-    // Week 53 in 2020. The first Thursday in 2021 is on the 7th of January.
-    // So, 1st to 3rd of January are in week 53 of 2020 (Friday, Saturday and Sunday).
     expect(parseDateTime("2021/01/01", locale)?.jsDate?.getIsoWeek()).toBe(53);
     expect(parseDateTime("2021/01/02", locale)?.jsDate?.getIsoWeek()).toBe(53);
     expect(parseDateTime("2021/01/03", locale)?.jsDate?.getIsoWeek()).toBe(53);
@@ -1037,7 +1005,6 @@ describe("Datetime", () => {
     expect(parseDateTime("2024/01/01", locale)?.jsDate?.getIsoWeek()).toBe(1);
     expect(parseDateTime("2024/02/29", locale)?.jsDate?.getIsoWeek()).toBe(9);
     expect(parseDateTime("2024/12/29", locale)?.jsDate?.getIsoWeek()).toBe(52);
-    // 2nd of January 2025 is the first thursday of the year, so week 1 starts on the 30th of December 2024
     expect(parseDateTime("2024/12/30", locale)?.jsDate?.getIsoWeek()).toBe(1);
   });
 });

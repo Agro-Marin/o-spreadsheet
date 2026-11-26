@@ -57,11 +57,6 @@ import {
   parseXML,
 } from "./helpers/xml_helpers";
 
-/**
- * Return the spreadsheet data in the Office Open XML file format.
- * See ECMA-376 standard.
- * https://www.ecma-international.org/publications-and-standards/standards/ecma-376/
- */
 export function getXLSX(data: ExcelWorkbookData): XLSXExport {
   data = fixLengthySheetNames(data);
   data = purgeSingleRowTables(data);
@@ -94,7 +89,7 @@ function createWorkbook(data: ExcelWorkbookData, construct: XLSXStructure): XLSX
       ["sheetId", parseInt(index) + 1],
       ["r:id", `rId${parseInt(index) + 1}`],
     ];
-    sheetNodes.push(escapeXml/*xml*/ `
+    sheetNodes.push(escapeXml `
       <sheet ${formatAttributes(attributes)} />
     `);
 
@@ -103,7 +98,7 @@ function createWorkbook(data: ExcelWorkbookData, construct: XLSXStructure): XLSX
       target: `worksheets/sheet${index}.xml`,
     });
   }
-  const xml = escapeXml/*xml*/ `
+  const xml = escapeXml `
     <workbook ${formatAttributes(namespaces)}>
       <sheets>
         ${joinXmlNodes(sheetNodes)}
@@ -129,7 +124,6 @@ function createWorksheets(data: ExcelWorkbookData, construct: XLSXStructure): XL
     const tablesNode = createTablesForSheet(sheet, sheetIndex, currentTableIndex, construct, files);
     currentTableIndex += sheet.tables.length;
 
-    // Figures and Charts
     let drawingNode = escapeXml``;
     const drawingRelIds: string[] = [];
     for (const chart of sheet.charts) {
@@ -158,7 +152,6 @@ function createWorksheets(data: ExcelWorkbookData, construct: XLSXStructure): XL
         continue;
       }
       const extension = IMAGE_MIMETYPE_TO_EXTENSION_MAPPING[mimeType];
-      // only support exporting images with mimetypes specified in the mapping
       if (extension === undefined) {
         continue;
       }
@@ -197,10 +190,10 @@ function createWorksheets(data: ExcelWorkbookData, construct: XLSXStructure): XL
           "drawing"
         )
       );
-      drawingNode = escapeXml/*xml*/ `<drawing r:id="${drawingRelId}" />`;
+      drawingNode = escapeXml `<drawing r:id="${drawingRelId}" />`;
     }
 
-    const sheetXml = escapeXml/*xml*/ `
+    const sheetXml = escapeXml `
       <worksheet ${formatAttributes(namespaces)}>
         ${addSheetProperties(sheet)}
         ${addSheetViews(sheet)}
@@ -217,7 +210,7 @@ function createWorksheets(data: ExcelWorkbookData, construct: XLSXStructure): XL
     `;
     files.push(createXMLFile(parseXML(sheetXml), `xl/worksheets/sheet${sheetIndex}.xml`, "sheet"));
   }
-  const sheetMetadataXml = escapeXml/*xml*/ `
+  const sheetMetadataXml = escapeXml `
     <metadata xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:xda="http://schemas.microsoft.com/office/spreadsheetml/2017/dynamicarray">
         <metadataTypes count="1">
             <metadataType name="XLDAPR" minSupportedVersion="120000" copy="1" pasteAll="1"
@@ -256,11 +249,6 @@ function createWorksheets(data: ExcelWorkbookData, construct: XLSXStructure): XL
   return files;
 }
 
-/**
- * Create xlsx files for each tables contained in the given sheet, and add them to the XLSXStructure ans XLSXExportFiles.
- *
- * Return an XML string that should be added in the sheet to link these table to the sheet.
- */
 function createTablesForSheet(
   sheetData: ExcelSheetData,
   sheetId: string,
@@ -290,10 +278,10 @@ function createTablesForSheet(
       )
     );
 
-    tableParts.push(escapeXml/*xml*/ `<tablePart r:id="${tableRelId}" />`);
+    tableParts.push(escapeXml `<tablePart r:id="${tableRelId}" />`);
     currentTableId++;
   }
-  return escapeXml/*xml*/ `
+  return escapeXml `
     <tableParts count="${sheetData.tables.length}">
       ${joinXmlNodes(tableParts)}
     </tableParts>
@@ -305,7 +293,7 @@ function createStylesSheet(construct: XLSXStructure): XLSXExportFile {
     ["xmlns", NAMESPACE["styleSheet"]],
     ["xmlns:r", RELATIONSHIP_NSR],
   ];
-  const styleXml = escapeXml/*xml*/ `
+  const styleXml = escapeXml `
     <styleSheet ${formatAttributes(namespaces)}>
       ${addNumberFormats(construct.numFmts)}
       ${addFonts(construct.fonts)}
@@ -327,12 +315,12 @@ function createSharedStrings(strings: string[]): XLSXExportFile {
 
   const stringNodes = strings.map((string) => {
     if (string.trim() !== string) {
-      return escapeXml/*xml*/ `<si><t xml:space="preserve">${string}</t></si>`;
+      return escapeXml `<si><t xml:space="preserve">${string}</t></si>`;
     }
-    return escapeXml/*xml*/ `<si><t>${string}</t></si>`;
+    return escapeXml `<si><t>${string}</t></si>`;
   });
 
-  const xml = escapeXml/*xml*/ `
+  const xml = escapeXml `
     <sst ${formatAttributes(namespaces)}>
       ${joinXmlNodes(stringNodes)}
     </sst>
@@ -353,11 +341,11 @@ function createRelsFiles(relsFiles: XLSXRelFile[]): XLSXExportFile[] {
       if (rel.targetMode) {
         attributes.push(["TargetMode", rel.targetMode]);
       }
-      relationNodes.push(escapeXml/*xml*/ `
+      relationNodes.push(escapeXml `
         <Relationship ${formatAttributes(attributes)} />
       `);
     }
-    const xml = escapeXml/*xml*/ `
+    const xml = escapeXml `
       <Relationships xmlns="${NAMESPACE["Relationships"]}">
         ${joinXmlNodes(relationNodes)}
       </Relationships>
@@ -369,7 +357,6 @@ function createRelsFiles(relsFiles: XLSXRelFile[]): XLSXExportFile[] {
 
 function createContentTypes(files: XLSXExportFile[]): XLSXExportXMLFile {
   const overrideNodes: XMLString[] = [];
-  // hard-code supported image mimetypes
   const imageDefaultNodes = Object.entries(IMAGE_MIMETYPE_TO_EXTENSION_MAPPING).map(
     ([mimetype, extension]) => createDefaultXMLElement(extension, mimetype)
   );
@@ -388,7 +375,7 @@ function createContentTypes(files: XLSXExportFile[]): XLSXExportXMLFile {
     ["ContentType", "application/xml"],
   ];
 
-  const xml = escapeXml/*xml*/ `
+  const xml = escapeXml `
     <Types xmlns="${NAMESPACE["Types"]}">
       ${joinXmlNodes(Object.values(imageDefaultNodes))}
       <Default ${formatAttributes(relsAttributes)} />
@@ -406,7 +393,7 @@ function createRelRoot(): XLSXExportFile {
     ["Target", "xl/workbook.xml"],
   ];
 
-  const xml = escapeXml/*xml*/ `
+  const xml = escapeXml `
     <Relationships xmlns="${NAMESPACE["Relationships"]}">
       <Relationship ${formatAttributes(attributes)} />
     </Relationships>
@@ -414,11 +401,6 @@ function createRelRoot(): XLSXExportFile {
   return createXMLFile(parseXML(xml), "_rels/.rels");
 }
 
-/**
- * Excel sheet names are maximum 31 characters while o-spreadsheet do not have this limit.
- * This method converts the sheet names to be within the 31 characters limit.
- * The cells/charts referencing this sheet will be updated accordingly.
- */
 export function fixLengthySheetNames(data: ExcelWorkbookData): ExcelWorkbookData {
   const nameMapping: Record<string, string> = {};
   const newNames: string[] = [];
@@ -450,10 +432,6 @@ export function fixLengthySheetNames(data: ExcelWorkbookData): ExcelWorkbookData
   return JSON.parse(stringifiedData);
 }
 
-/** Excel files do not support tables with a single row the defined range
- * Since those tables are not really useful (no filtering/limited styling)
- * This function filters out all tables with a single row.
- */
 export function purgeSingleRowTables(data: ExcelWorkbookData): ExcelWorkbookData {
   for (const sheet of data.sheets) {
     sheet.tables = sheet.tables.filter(

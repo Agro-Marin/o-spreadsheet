@@ -299,14 +299,14 @@ describe("renderer", () => {
 
     drawGridRenderer(ctx);
 
-    expect(textAligns).toEqual(["left", "left", "left", "left"]); // A1-C1-A2-C2
+    expect(textAligns).toEqual(["left", "left", "left", "left"]);
 
     textAligns = [];
     setCellContent(model, "A1", "1");
     setCellContent(model, "C1", "1");
     drawGridRenderer(ctx);
 
-    expect(textAligns).toEqual(["right", "right", "right", "right"]); // A1-C1-A2-C2
+    expect(textAligns).toEqual(["right", "right", "right", "right"]);
   });
 
   test("fillstyle of cell will be rendered", () => {
@@ -518,14 +518,11 @@ describe("renderer", () => {
     const fingerprints = container.get(FormulaFingerprintStore);
     fingerprints.enable();
 
-    // a colored cell but no fingerprint (it's a string)
     setStyle(model, "A2", { fillColor: "#DC6CDF" });
     setCellContent(model, "A2", "Hi");
 
-    // a cell with a formula
     setCellContent(model, "A3", '="hello"');
 
-    // a formula within a merge
     merge(model, "A4:A5");
     setCellContent(model, "A4", '="merge"');
 
@@ -646,14 +643,14 @@ describe("renderer", () => {
 
     drawGridRenderer(ctx);
 
-    expect(textAligns).toEqual(["left", "left", "left", "left"]); // A1-C1-A2:B2-C2:D2
+    expect(textAligns).toEqual(["left", "left", "left", "left"]);
 
     textAligns = [];
     setCellContent(model, "A1", "1");
     setCellContent(model, "C1", "1");
     drawGridRenderer(ctx);
 
-    expect(textAligns).toEqual(["right", "left", "right", "right"]); // A1-C1-A2:B2-C2:D2. C1 is still in overflow
+    expect(textAligns).toEqual(["right", "left", "right", "right"]);
   });
 
   test("formulas in a merge, evaluating to a boolean are properly aligned", () => {
@@ -855,18 +852,15 @@ describe("renderer", () => {
       drawGridRenderer(ctx);
 
       box = getBoxFromText(gridRendererStore, overflowingContent);
-      // no clip
       expect(box.clipRect).toBeUndefined();
       expect(box.isOverflow).toBeTruthy();
 
-      // no clipping at the left
       setCellContent(model, "A1", "Content at the left");
       drawGridRenderer(ctx);
       box = getBoxFromText(gridRendererStore, overflowingContent);
       expect(box.clipRect).toBeUndefined();
       expect(box.isOverflow).toBeTruthy();
 
-      // clipping at the right
       setCellContent(model, "C1", "Content at the right");
       drawGridRenderer(ctx);
       box = getBoxFromText(gridRendererStore, overflowingContent);
@@ -904,18 +898,15 @@ describe("renderer", () => {
       drawGridRenderer(ctx);
 
       box = getBoxFromText(gridRendererStore, overflowingNumber);
-      // no clip
       expect(box.clipRect).toBeUndefined();
       expect(box.isOverflow).toBeTruthy();
 
-      // no clipping at the left
       setCellContent(model, "A1", "Content at the left");
       drawGridRenderer(ctx);
       box = getBoxFromText(gridRendererStore, overflowingNumber);
       expect(box.clipRect).toBeUndefined();
       expect(box.isOverflow).toBeTruthy();
 
-      // clipping at the right
       setCellContent(model, "C1", "Content at the right");
       drawGridRenderer(ctx);
       box = getBoxFromText(gridRendererStore, overflowingNumber);
@@ -951,18 +942,15 @@ describe("renderer", () => {
     drawGridRenderer(ctx);
 
     box = getBoxFromText(gridRendererStore, overflowingText);
-    // no clip
     expect(box.clipRect).toBeUndefined();
     expect(box.isOverflow).toBeTruthy();
 
-    // no clipping at the right
     setCellContent(model, "C1", "Content at the left");
     drawGridRenderer(ctx);
     box = getBoxFromText(gridRendererStore, overflowingText);
     expect(box.clipRect).toBeUndefined();
     expect(box.isOverflow).toBeTruthy();
 
-    // clipping at the left
     setCellContent(model, "A1", "Content at the right");
     drawGridRenderer(ctx);
     box = getBoxFromText(gridRendererStore, overflowingText);
@@ -976,7 +964,6 @@ describe("renderer", () => {
 
   test("Overflowing centered content is clipped on left side correctly without overlapping", () => {
     const overflowingContent = "I am a very long long long long long long text";
-    // using alternative col size to clarify the computations
     const colSize = 5;
     const { drawGridRenderer, model, gridRendererStore } = setRenderer(
       new Model({
@@ -998,7 +985,7 @@ describe("renderer", () => {
 
     const centeredBox = getBoxFromText(gridRendererStore, overflowingContent);
     expect(centeredBox.clipRect).toEqual({
-      x: DEFAULT_CELL_WIDTH, // clipped to the left
+      x: DEFAULT_CELL_WIDTH,
       y: 0,
       width: 2 * (colSize + DEFAULT_CELL_WIDTH),
       height: DEFAULT_CELL_HEIGHT,
@@ -1007,7 +994,6 @@ describe("renderer", () => {
 
   test("Overflowing centered content is clipped on right side correctly without overlapping", () => {
     const overflowingContent = "I am a very long long long long long long text";
-    // using alternative col size to clarify the computations
     const colSize = 5;
     const { drawGridRenderer, model, gridRendererStore } = setRenderer(
       new Model({
@@ -1134,9 +1120,9 @@ describe("renderer", () => {
 
       const box = getBoxFromText(gridRendererStore, overflowingText);
       expect(box.clipRect).toEqual({
-        x: DEFAULT_CELL_WIDTH, // clipped to the left
+        x: DEFAULT_CELL_WIDTH,
         y: 0,
-        width: 20, // clipped to the right
+        width: 20,
         height: model.getters.getRowSize("sheet1", 0),
       });
     }
@@ -1167,9 +1153,9 @@ describe("renderer", () => {
 
       const box = getBoxFromText(gridRendererStore, overflowingText);
       expect(box.clipRect).toEqual({
-        x: DEFAULT_CELL_WIDTH, // clipped to the left
+        x: DEFAULT_CELL_WIDTH,
         y: 0,
-        width: 20, // clipped to the right
+        width: 20,
         height: model.getters.getRowSize("sheet1", 0),
       });
     }
@@ -1336,16 +1322,16 @@ describe("renderer", () => {
   });
 
   test.each([
-    ["right", ["left"], { left: 1, right: 1, top: 1, bottom: 1 }], // align right, left border => clipped on cell zone
-    ["right", ["left", "right"], { left: 1, right: 1, top: 1, bottom: 1 }], // align right, left + right border => clipped on cell zone
-    ["right", ["right"], undefined], // align right, right border => no clip
+    ["right", ["left"], { left: 1, right: 1, top: 1, bottom: 1 }],
+    ["right", ["left", "right"], { left: 1, right: 1, top: 1, bottom: 1 }],
+    ["right", ["right"], undefined],
 
-    ["left", ["right"], { left: 1, right: 1, top: 1, bottom: 1 }], // align left, right border => clipped on cell zone
-    ["left", ["left", "right"], { left: 1, right: 1, top: 1, bottom: 1 }], // align left, left + right border => clipped on cell zone
-    ["left", ["left"], undefined], // align left, left border => no clip
+    ["left", ["right"], { left: 1, right: 1, top: 1, bottom: 1 }],
+    ["left", ["left", "right"], { left: 1, right: 1, top: 1, bottom: 1 }],
+    ["left", ["left"], undefined],
 
-    ["center", ["left", "right"], { left: 1, right: 1, top: 1, bottom: 1 }], // align center, left + right border => clipped on cell zone
-    ["center", ["left"], { left: 1, right: 2, top: 1, bottom: 1 }], // align center, right border => clipped left
+    ["center", ["left", "right"], { left: 1, right: 1, top: 1, bottom: 1 }],
+    ["center", ["left"], { left: 1, right: 2, top: 1, bottom: 1 }],
   ])(
     "cells aligned %s with borders %s are correctly clipped",
     (align: string, borders: string[], expectedClipRectZone: Zone | undefined) => {
@@ -1411,9 +1397,9 @@ describe("renderer", () => {
   });
 
   test.each([
-    ["right", { left: 1, right: 2, top: 0, bottom: 0 }], // align right, left border => clipped on cell zone
-    ["left", { left: 2, right: 3, top: 0, bottom: 0 }], // align left, left + right border => clipped on cell zone
-    ["center", { left: 1, right: 3, top: 0, bottom: 0 }], // align center, right border => clipped left
+    ["right", { left: 1, right: 2, top: 0, bottom: 0 }],
+    ["left", { left: 2, right: 3, top: 0, bottom: 0 }],
+    ["center", { left: 1, right: 3, top: 0, bottom: 0 }],
   ])(
     "Cell text overflowing on multiple cells is cut as soon as it encounter a border with align %s",
     (align: string, expectedClipRectZone: Zone | undefined) => {
@@ -1451,7 +1437,6 @@ describe("renderer", () => {
     );
     resizeColumns(model, ["A"], 10);
 
-    // Text + MIN_CELL_TEXT_MARGIN  <= col size, no clip
     let ctx = new MockGridRenderingContext(model, 1000, 1000, {});
     let text = "a".repeat(10 - MIN_CELL_TEXT_MARGIN);
     setCellContent(model, "A1", text);
@@ -1459,7 +1444,6 @@ describe("renderer", () => {
     box = getBoxFromText(gridRendererStore, text);
     expect(box.clipRect).toBeUndefined();
 
-    // Text + MIN_CELL_TEXT_MARGIN  > col size, clip text
     ctx = new MockGridRenderingContext(model, 1000, 1000, {});
     text = "a".repeat(10);
     setCellContent(model, "A1", text);
@@ -1530,9 +1514,6 @@ describe("renderer", () => {
   });
 
   test("Error red triangle is correctly displayed/hidden", () => {
-    /* Test if the error upper-right red triangle is correctly displayed
-     * according to the kind of error
-     */
     const { drawGridRenderer, model, gridRendererStore } = setRenderer(
       new Model({
         sheets: [
@@ -1567,25 +1548,25 @@ describe("renderer", () => {
       },
     });
     drawGridRenderer(ctx);
-    const boxA1 = getBoxFromText(gridRendererStore, "#N/A"); //NotAvailableError => Shouldn't display
+    const boxA1 = getBoxFromText(gridRendererStore, "#N/A");
     expect(boxA1.isError).toBeFalsy();
-    const boxB1 = getBoxFromText(gridRendererStore, "#CYCLE"); //CycleError => Should display
+    const boxB1 = getBoxFromText(gridRendererStore, "#CYCLE");
     expect(boxB1.isError).toBeTruthy();
     expect(filled[0][0]).toBe(boxB1.x + boxB1.width - 5);
     expect(filled[0][1]).toBe(boxB1.y);
-    const boxC1 = getBoxFromText(gridRendererStore, "#REF"); //BadReferenceError => Should display
+    const boxC1 = getBoxFromText(gridRendererStore, "#REF");
     expect(boxB1.isError).toBeTruthy();
     expect(filled[1][0]).toBe(boxC1.x + boxC1.width - 5);
     expect(filled[1][1]).toBe(boxC1.y);
-    const boxD1 = getBoxFromText(gridRendererStore, "#BAD_EXPR"); //BadExpressionError => Should display
+    const boxD1 = getBoxFromText(gridRendererStore, "#BAD_EXPR");
     expect(boxD1.isError).toBeTruthy();
     expect(filled[2][0]).toBe(boxD1.x + boxD1.width - 5);
     expect(filled[2][1]).toBe(boxD1.y);
-    const boxE1 = getBoxFromText(gridRendererStore, "#DIV/0!"); // DivisionByZero => Should display
+    const boxE1 = getBoxFromText(gridRendererStore, "#DIV/0!");
     expect(boxE1.isError).toBeTruthy();
     expect(filled[3][0]).toBe(boxE1.x + boxE1.width - 5);
     expect(filled[3][1]).toBe(boxE1.y);
-    const boxF1 = getBoxFromText(gridRendererStore, "#ERROR"); // GeneralError => Should display
+    const boxF1 = getBoxFromText(gridRendererStore, "#ERROR");
     expect(boxF1.isError).toBeTruthy();
     expect(filled[4][0]).toBe(boxF1.x + boxF1.width - 5);
     expect(filled[4][1]).toBe(boxF1.y);
@@ -1610,13 +1591,11 @@ describe("renderer", () => {
       },
     });
 
-    // Default Model displaying grid lines
     strokeColors = [];
     drawGridRenderer(ctx);
     expect(strokeColors).toContain(toHex(SELECTION_BORDER_COLOR));
     expect(strokeColors).toContain(toHex(SELECTION_BORDER_COLOR));
 
-    // dashboard mode
     model.updateMode("dashboard");
     strokeColors = [];
     drawGridRenderer(ctx);
@@ -1643,20 +1622,18 @@ describe("renderer", () => {
       },
     });
 
-    // Default Model displaying grid lines
     strokeColors = [];
     drawGridRenderer(ctx);
     expect(strokeColors).toContain(toHex(CELL_BORDER_COLOR));
     expect(strokeColors).toContain(toHex(SELECTION_BORDER_COLOR));
 
-    // model without grid lines
     model.dispatch("SET_GRID_LINES_VISIBILITY", { sheetId: "Sheet1", areGridLinesVisible: false });
     strokeColors = [];
     drawGridRenderer(ctx);
 
     expect(strokeColors).toEqual([
-      toHex(SELECTION_BORDER_COLOR), // selection drawGrid
-      toHex(SELECTION_BORDER_COLOR), // selection drawGrid
+      toHex(SELECTION_BORDER_COLOR),
+      toHex(SELECTION_BORDER_COLOR),
     ]);
   });
 
@@ -1678,26 +1655,23 @@ describe("renderer", () => {
     const ctx = new MockGridRenderingContext(model, 1000, 1000, {
       onFunctionCall: (val, args) => {
         if (val === "fillText") {
-          verticalStartPoints.push(args[2]); // args[2] corespond to "y"
+          verticalStartPoints.push(args[2]);
         }
       },
     });
 
-    // vertical top point
     let verticalStartPoints: any[] = [];
     setStyle(model, "A1", { verticalAlign: "top" });
     drawGridRenderer(ctx);
 
     expect(verticalStartPoints[0]).toEqual(5);
 
-    // vertical middle point
     verticalStartPoints = [];
     setStyle(model, "A1", { verticalAlign: "middle" });
     drawGridRenderer(ctx);
 
     expect(verticalStartPoints[0]).toEqual(18);
 
-    // vertical bottom point
     verticalStartPoints = [];
     setStyle(model, "A1", { verticalAlign: "bottom" });
     drawGridRenderer(ctx);
@@ -1725,28 +1699,25 @@ describe("renderer", () => {
     const ctx = new MockGridRenderingContext(model, 1000, 1000, {
       onFunctionCall: (val, args) => {
         if (val === "fillText") {
-          verticalStartPoints.push(args[2]); // args[2] corespond to "y"
+          verticalStartPoints.push(args[2]);
         }
       },
     });
 
     setStyle(model, "A1", { wrapping: "wrap" });
 
-    // with verticalAlign top
     let verticalStartPoints: any[] = [];
     setStyle(model, "A1", { verticalAlign: "top" });
     drawGridRenderer(ctx);
 
     expect(verticalStartPoints[0]).toEqual(5);
 
-    // with verticalAlign middle
     verticalStartPoints = [];
     setStyle(model, "A1", { verticalAlign: "middle" });
     drawGridRenderer(ctx);
 
     expect(verticalStartPoints[0]).toEqual(5);
 
-    // with verticalAlign bottom
     verticalStartPoints = [];
     setStyle(model, "A1", { verticalAlign: "bottom" });
     drawGridRenderer(ctx);
@@ -1762,7 +1733,6 @@ describe("renderer", () => {
     let gridRendererStore: GridRenderer;
 
     function getCellOverflowingBackgroundDims() {
-      // first draw of white rectangle is the spreadsheet's background
       const instruction = fillWhiteRectInstructions[1];
       if (!instruction) {
         return undefined;
@@ -1876,7 +1846,6 @@ describe("renderer", () => {
       setStyle(model, "A1", { wrapping: "wrap" });
       resizeColumns(model, ["A"], 14);
 
-      // Split length = 14 - 2*MIN_CELL_TEXT_MARGIN = 6 letters (1 letter = 1px in the tests)
       const splittedText = ["ThisIs", "AVeryV", "eryLon", "gText"];
 
       drawGridRenderer(ctx);
@@ -1892,7 +1861,6 @@ describe("renderer", () => {
         setStyle(model, "A1", { wrapping: "wrap", align });
         resizeColumns(model, ["A"], 14);
 
-        // Split length = 14 - 2*MIN_CELL_TEXT_MARGIN = 6 letters (1 letter = 1px in the tests)
         const splittedText = ["ThisIs", "AVeryV", "eryLon", "gText"];
 
         drawGridRenderer(ctx);
@@ -2298,7 +2266,7 @@ describe("renderer", () => {
       [box] = gridRendererStore["getGridBoxes"](toZone("A1"));
       expect(box.style.textColor).toBeUndefined();
       expect(box.chip).toEqual({
-        color: "#E7E9ED", // default color
+        color: "#E7E9ED",
         height: 15,
         width: 86,
         x: 5,
@@ -2385,7 +2353,6 @@ describe("renderer", () => {
     setCellContent(model, "A1", "1");
     freezeColumns(model, 2);
     freezeRows(model, 1);
-    // Don't account for headers for the grid
     model.updateMode("dashboard");
     const spyFn = jest.fn();
     const ctx = new MockGridRenderingContext(model, 1000, 1000, {

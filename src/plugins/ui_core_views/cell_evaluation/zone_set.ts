@@ -45,9 +45,6 @@ export class ZoneSet {
     return result;
   }
 
-  /**
-   * iterator of all the zones in the ZoneSet
-   */
   [Symbol.iterator](): IterableIterator<Zone> {
     return constructZonesFromProfiles<Zone>(this.profilesStartingPosition, this.profiles)[
       Symbol.iterator

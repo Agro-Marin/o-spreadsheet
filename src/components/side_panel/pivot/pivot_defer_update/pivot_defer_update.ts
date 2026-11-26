@@ -5,7 +5,7 @@ import { css } from "../../../helpers/css";
 import { Checkbox } from "../../components/checkbox/checkbox";
 import { Section } from "../../components/section/section";
 
-css/* scss */ `
+css `
   .pivot-defer-update {
     min-height: 40px;
   }

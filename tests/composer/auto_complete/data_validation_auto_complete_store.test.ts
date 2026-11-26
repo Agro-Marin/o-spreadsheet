@@ -47,7 +47,7 @@ describe("Data validation auto complete", () => {
     expect(proposals.map((p) => p.htmlContent)).toEqual([
       [
         {
-          backgroundColor: GRAY_200, // default color
+          backgroundColor: GRAY_200,
           classes: ["badge rounded-pill fs-6 fw-normal w-100 mt-1 text-start"],
           color: undefined,
           value: "hello",
@@ -80,7 +80,7 @@ describe("Data validation auto complete", () => {
     expect(proposals.map((p) => p.htmlContent)).toEqual([
       [
         {
-          backgroundColor: GRAY_200, // default color
+          backgroundColor: GRAY_200,
           classes: ["badge rounded-pill fs-6 fw-normal w-100 mt-1 text-start"],
           color: undefined,
           value: "hello",

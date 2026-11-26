@@ -24,7 +24,6 @@ const NMI2M = 1852;
 const LY2M = 9.46073047258e15;
 
 const UNITS = {
-  // WEIGHT UNITs : Standard = gramme
   g: { ...standard, category: "weight" },
   u: { ...transformFromFactor(1.66053e-24), category: "weight" },
   grain: { ...transformFromFactor(0.0647989), category: "weight" },
@@ -37,7 +36,6 @@ const UNITS = {
   ton: { ...transformFromFactor(907184.74), category: "weight" },
   uk_ton: { ...transformFromFactor(1016046.9), category: "weight" },
 
-  // DISTANCE UNITS : Standard = meter
   m: { ...standard, category: "distance" },
   km: { ...transformFromFactor(1000), category: "distance" },
   ang: { ...transformFromFactor(ANG2M), category: "distance" },
@@ -53,14 +51,12 @@ const UNITS = {
   ly: { ...transformFromFactor(LY2M), category: "distance" },
   parsec: { ...transformFromFactor(3.0856775814914e16), category: "distance" },
 
-  // TIME UNITS : Standard = second
   sec: { ...standard, category: "time" },
   min: { ...transformFromFactor(60), category: "time" },
   hr: { ...transformFromFactor(3600), category: "time" },
   day: { ...transformFromFactor(86400), category: "time" },
   yr: { ...transformFromFactor(31556952), category: "time" },
 
-  // PRESSURE UNITS : Standard = Pascal
   Pa: { ...standard, category: "pressure" },
   bar: { ...transformFromFactor(100000), category: "pressure" },
   mmHg: { ...transformFromFactor(133.322), category: "pressure" },
@@ -68,13 +64,11 @@ const UNITS = {
   psi: { ...transformFromFactor(6894.76), category: "pressure" },
   atm: { ...transformFromFactor(101325), category: "pressure" },
 
-  // FORCE UNITS : Standard = Newton
   N: { ...standard, category: "force" },
   dyn: { ...transformFromFactor(1e-5), category: "force" },
   pond: { ...transformFromFactor(0.00980665), category: "force" },
   lbf: { ...transformFromFactor(4.44822), category: "force" },
 
-  // ENERGY UNITS : Standard = Joule
   J: { ...standard, category: "energy" },
   eV: { ...transformFromFactor(1.60218e-19), category: "energy" },
   e: { ...transformFromFactor(1e-7), category: "energy" },
@@ -85,16 +79,13 @@ const UNITS = {
   Wh: { ...transformFromFactor(3600), category: "energy" },
   HPh: { ...transformFromFactor(2684520), category: "energy" },
 
-  // POWER UNITS : Standard = Watt
   W: { ...standard, category: "power" },
   PS: { ...transformFromFactor(735.499), category: "power" },
   HP: { ...transformFromFactor(745.7), category: "power" },
 
-  // MAGNETISM UNITS : Standard = Tesla
   T: { ...standard, category: "magnetism" },
   ga: { ...transformFromFactor(1e-4), category: "magnetism" },
 
-  // TEMPERATURE UNITS : Standard = Kelvin
   K: { ...standard, category: "temperature" },
   C: {
     transform: (T) => T + 273.15,
@@ -113,7 +104,6 @@ const UNITS = {
     category: "temperature",
   },
 
-  // VOLUME UNITS : Standard = cubic meter
   "m^3": { ...standard, category: "volume", order: 3 },
   "ang^3": { ...transformFromFactor(Math.pow(ANG2M, 3)), category: "volume", order: 3 },
   "Picapt^3": { ...transformFromFactor(Math.pow(PICAPT2M, 3)), category: "volume", order: 3 },
@@ -140,7 +130,6 @@ const UNITS = {
   "Nmi^3": { ...transformFromFactor(Math.pow(NMI2M, 3)), category: "volume", order: 3 },
   "ly^3": { ...transformFromFactor(Math.pow(LY2M, 3)), category: "volume", order: 3 },
 
-  // AREA UNITS : Standard = square meter
   "m^2": { ...standard, category: "area", order: 2 },
   "ang^2": { ...transformFromFactor(Math.pow(ANG2M, 2)), category: "area", order: 2 },
   "Picapt^2": { ...transformFromFactor(Math.pow(PICAPT2M, 2)), category: "area", order: 2 },
@@ -156,11 +145,9 @@ const UNITS = {
   "Nmi^2": { ...transformFromFactor(Math.pow(NMI2M, 2)), category: "area", order: 2 },
   "ly^2": { ...transformFromFactor(Math.pow(LY2M, 2)), category: "area", order: 2 },
 
-  // INFORMATION UNITS : Standard = bit
   bit: { ...standard, category: "information" },
   byte: { ...transformFromFactor(8), category: "information" },
 
-  // SPEED UNITS : Standard = m/s
   "m/s": { ...standard, category: "speed" },
   "m/hr": { ...transformFromFactor(1 / 3600), category: "speed" },
   "km/hr": { ...transformFromFactor(1 / 3.6), category: "speed" },

@@ -175,7 +175,6 @@ export function getLineChartDatasets(
 
     const color = colors.next();
     if (axisType && ["linear", "time"].includes(axisType)) {
-      // Replace empty string labels by undefined to make sure chartJS doesn't decide that "" is the same as 0
       data = data.map((y, index) => ({ x: labels[index] || undefined, y }));
     }
 
@@ -183,7 +182,7 @@ export function getLineChartDatasets(
       label,
       data,
       hidden,
-      tension: 0, // 0 -> render straight lines, which is much faster
+      tension: 0,
       borderColor: color,
       backgroundColor: areaChart ? setColorAlpha(color, LINE_FILL_TRANSPARENCY) : color,
       pointBackgroundColor: color,
@@ -315,7 +314,7 @@ export function getRadarChartDatasets(
     };
     if (fill) {
       dataset.backgroundColor = setColorAlpha(borderColor, LINE_FILL_TRANSPARENCY);
-      dataset.fill = "start"; // fills from the start of the axes (default is to start at 0)
+      dataset.fill = "start";
     }
     datasets.push(dataset);
   }
@@ -496,18 +495,6 @@ function sunburstGroupBy(
     .sort((a, b) => b.value - a.value);
 }
 
-/**
- * Transform a tree into a "pyramid" array, ie. an array in which each level is an array of nodes at the same depth.
- *
- * Example:
- * ```
- *       A                  [
- *      / \                    [A],
- *     B   C       ===>        [B, C],
- *    / \   \                  [D, E, F],
- *   D   E   F              ]
- *  ```
- */
 function pyramidizeTree(tree: SunburstTreeNode[]): SunburstTreeNode[][] {
   const flattened: SunburstTreeNode[][] = [];
   const queue = [...tree];
@@ -572,8 +559,8 @@ export function getTreeMapChartDatasets(
         ...getTextStyle(definition.valuesDesign, TreeMapChartDefaults.valuesDesign),
         formatter: (ctx) => {
           return [
-            showLabels ? ctx.raw.g : undefined, // group name
-            showValues ? formatValue(ctx.raw.v, localeFormat) : undefined, // formatted value
+            showLabels ? ctx.raw.g : undefined,
+            showValues ? formatValue(ctx.raw.v, localeFormat) : undefined,
           ].filter(isDefined);
         },
       },
@@ -657,12 +644,6 @@ function getTrendingLineDataSet(
   };
 }
 
-/**
- * If the chart is a stacked area chart, we want to fill until the next dataset.
- * If the chart is a simple area chart, we want to fill until the origin (bottom axis).
- *
- * See https://www.chartjs.org/docs/latest/charts/area.html#filling-modes
- */
 function getFillingMode(index: number, stackedChart: boolean): string {
   if (!stackedChart) {
     return "origin";

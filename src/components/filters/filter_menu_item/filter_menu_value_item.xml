@@ -9,7 +9,6 @@
         <t t-if="this.props.value === ''">(Blanks)</t>
         <t t-else="" t-esc="this.props.value"/>
       </t>
-      <!-- toString because t-set with a body creates a LazyValue instead of a string -->
       <Checkbox
         name="value.toString()"
         value="this.props.isChecked"

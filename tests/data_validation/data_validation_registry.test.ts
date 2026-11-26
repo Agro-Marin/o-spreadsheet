@@ -223,7 +223,6 @@ describe("Data validation registry", () => {
         return evaluator.isValueValid(dateNumber, testCriterion, getters, sheetId);
       };
 
-      // Last day of month
       jest.setSystemTime(new Date("2021-05-31 12:00:00").getTime());
       testCriterion.dateValue = "lastMonth";
       expect(isValueValid("06/01/2021")).toEqual(false);
@@ -231,7 +230,6 @@ describe("Data validation registry", () => {
       expect(isValueValid("05/01/2021")).toEqual(true);
       expect(isValueValid("04/30/2021")).toEqual(false);
 
-      // // Day in the end of march. There is no "31" in February, so last month is from today to March 1
       jest.setSystemTime(new Date("2021-03-30 12:00:00").getTime());
       testCriterion.dateValue = "lastMonth";
       expect(isValueValid("03/31/2021")).toEqual(false);
@@ -239,7 +237,6 @@ describe("Data validation registry", () => {
       expect(isValueValid("03/01/2021")).toEqual(true);
       expect(isValueValid("02/28/2021")).toEqual(false);
 
-      // // Last day of year
       jest.setSystemTime(new Date("2021-12-31 12:00:00").getTime());
       testCriterion.dateValue = "lastYear";
       expect(isValueValid("12/31/2020")).toEqual(false);
@@ -247,7 +244,6 @@ describe("Data validation registry", () => {
       expect(isValueValid("12/31/2021")).toEqual(true);
       expect(isValueValid("01/01/2022")).toEqual(false);
 
-      // Leap year. There is no 29 Feb in last year, so last year is from today to 28 Feb of last year
       jest.setSystemTime(new Date("2020-02-29 12:00:00").getTime());
       testCriterion.dateValue = "lastYear";
       expect(isValueValid("03/01/2020")).toEqual(false);
@@ -711,9 +707,6 @@ describe("Data validation registry", () => {
     const criterion: DataValidationCriterion = { type: "isBoolean", values: [] };
 
     test.each([
-      // ["FALSE", true],
-      // ["TRUE", true],
-      // ["", true],
       ["hello", false],
     ])("Valid values %s", (testValue, expectedResult) => {
       expect(isValueValid(testValue, criterion)).toEqual(expectedResult);
@@ -746,7 +739,6 @@ describe("Data validation registry", () => {
   describe("Custom formula", () => {
     const evaluator = criterionEvaluatorRegistry.get("customFormula");
 
-    // Same behaviour as Excel/Gsheet: numbers result are valid except 0, string/empty values are not valid
     test.each([
       [true, true],
       [false, false],
@@ -755,8 +747,6 @@ describe("Data validation registry", () => {
       ["text", false],
       ["", false],
     ])("Valid values %s", (criterionValue, expectedResult) => {
-      // Criterion value will be a formula, but will be evaluated by the EvaluationDataValidationPlugin before
-      // being passed to the evaluator. The cell value is ignored, only the criterion formula result is of interest.
       const criterion: EvaluatedCriterion = { type: "customFormula", values: [criterionValue] };
       expect(evaluator.isValueValid("", criterion, getters, sheetId)).toEqual(expectedResult);
     });

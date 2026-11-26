@@ -98,7 +98,6 @@ export class DataValidationClipboardHandler extends AbstractCellClipboardHandler
       if (!rule) {
         const targetRule = this.getters.getValidationRuleForCell(target);
         if (targetRule) {
-          // Remove the data validation rule on the target cell
           this.adaptDataValidationRule(target.sheetId, targetRule, [], [zone]);
         }
         return;
@@ -152,9 +151,6 @@ export class DataValidationClipboardHandler extends AbstractCellClipboardHandler
     );
   }
 
-  /**
-   * Add or remove XCs to a given data validation rule.
-   */
   private adaptDataValidationRule(
     sheetId: UID,
     rule: DataValidationRule,
@@ -176,7 +172,6 @@ export class DataValidationClipboardHandler extends AbstractCellClipboardHandler
   private executeQueuedChanges() {
     for (const sheetId in this.queuedChanges) {
       for (const { toAdd, toRemove, rule: dv } of this.queuedChanges[sheetId]) {
-        // Remove the zones first in case the same position is in toAdd and toRemove
         const dvZones = dv.ranges.map((range) => range.zone);
         const withRemovedZones = recomputeZones(dvZones, toRemove);
         const newDvZones = recomputeZones([...withRemovedZones, ...toAdd], []);

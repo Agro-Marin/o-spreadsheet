@@ -14,8 +14,7 @@ interface Props {
   type: "row" | "col" | "measure";
 }
 
-// don't use bg-white since it's flipped to dark in dark mode and we don't support dark mode
-css/* scss */ `
+css `
   .pivot-dimension {
     background-color: white;
     border: 1px solid ${GRAY_300};

@@ -7,10 +7,6 @@ export class StateObserver {
   private changes: HistoryChange[] | undefined;
   private commands: CoreCommand[] = [];
 
-  /**
-   * Record the changes which could happen in the given callback, save them in a
-   * new revision with the given id and userId.
-   */
   recordChanges(callback: () => void): { changes: HistoryChange[]; commands: CoreCommand[] } {
     this.changes = [];
     this.commands = [];

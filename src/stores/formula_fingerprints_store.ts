@@ -43,29 +43,12 @@ import { SpreadsheetStore } from "./spreadsheet_store";
  * Each fingerprint is then assigned a color to visually represent the formula's behavior.
  */
 
-/**
- * A 3-dimensional vector capturing a formula’s dependency or content.
- */
 type ReferenceVector = {
-  /**
-   * The relative offset in the X coordinate of the referenced cell.
-   * - relative references (B1): coordinates are adjusted based on the formula's position.
-   * - absolute references ($B$1): fixed positions are used, based on spreadsheet coordinates.
-   */
   dx: number;
-  /**
-   * The relative offset in the Y coordinate of the referenced cell.
-   **/
   dy: number;
-  /**
-   * The sheet offset of the referenced cell.
-   */
   dSheet: number;
 };
 
-/**
- * A string that represents the shape of a formula.
- */
 type Fingerprint = string;
 
 export class FormulaFingerprintStore extends SpreadsheetStore {
@@ -170,9 +153,6 @@ export class FormulaFingerprintStore extends SpreadsheetStore {
     const colCellOffset = position.col;
     const rowCellOffset = position.row;
     const positionSheetIndex = this.getters.getSheetIds().indexOf(position.sheetId);
-    // As an optimization, we do not build each reference vector individually
-    // to sum them up, but instead we directly add each component to the resulting
-    // vector. This is equivalent to summing up all reference vectors.
     const fingerprintVector: ReferenceVector = {
       dx: 0,
       dy: 0,
@@ -184,8 +164,6 @@ export class FormulaFingerprintStore extends SpreadsheetStore {
       const rangeSheetIndex = this.getters.getSheetIds().indexOf(range.sheetId);
       fingerprintVector.dSheet = rangeSheetIndex - positionSheetIndex;
 
-      // in relative mode, we offset the col and row by the cell's position
-      // in absolute mode, we offset the col and row relative to the sheet
       const isLeftUnbounded = isFullRowRange(range) && !range.unboundedZone.hasHeader;
       const isTopUnbounded = isFullColRange(range) && !range.unboundedZone.hasHeader;
       const leftOffset = isLeftUnbounded || left?.colFixed ? 0 : colCellOffset;

@@ -4,30 +4,11 @@ import { DEBUGGER_CHAR } from "./tokenizer";
 
 const ASSOCIATIVE_OPERATORS = ["*", "+", "&"];
 
-/**
- * Pretty-prints formula ASTs into readable formulas.
- *
- * Implements a Wadler-inspired pretty printer:
- * it converts an AST into a `Doc` structure,
- * and then chooses between compact (flat) or expanded (with
- * line breaks and indentation) layouts depending on space.
- *
- * References:
- * - https://lik.ai/blog/how-a-pretty-printer-works/
- * - Wadler, "A prettier printer": https://homepages.inf.ed.ac.uk/wadler/papers/prettier/prettier.pdf
- */
 export function prettify(ast: AST, width = 60): string {
-  return "=" + print(astToDoc(ast), width - 1); // width-1 because of the leading '='
+  return "=" + print(astToDoc(ast), width - 1);
 }
 
-// ---------------------------------------
-// Doc structure
-// ---------------------------------------
 
-/**
- * A `Doc` represents alternative layouts (tree of layouts) for pretty-printing.
- * The printer chooses the layout that fits best within the available width.
- */
 type Doc = string | ChooseBetween | Concat | Nest | InsertLine;
 
 type ChooseBetween = { type: "chooseBetween"; doc1: Doc; doc2: Doc };
@@ -35,56 +16,31 @@ type Concat = { type: "concat"; docs: Doc[] };
 type Nest = { type: "nest"; indentLevel: number; doc: Doc };
 type InsertLine = { type: "insertLine" };
 
-/**
- * A possible line break.
- * Printed as either space or newline.
- */
 function line(): InsertLine {
   return { type: "insertLine" };
 }
 
-/**
- * Increase indentation for a nested block.
- */
 function nest(indentLevel: number, doc: Doc): Nest {
   return { type: "nest", indentLevel, doc };
 }
 
-/**
- * Combines multiple docs into a single doc, concatenating them side by side
- * without any line breaks or indentation.
- */
 function concat(docs: Doc[]): Concat {
   return { type: "concat", docs };
 }
 
-/**
- * Marks a document as a unit to be printed "flat" (all on one line)
- * if it fits within the width, otherwise with line breaks.
- */
 function group(doc: Doc): ChooseBetween {
   return chooseBetween(flatten(doc), doc);
 }
 
-/**
- * Creates a choice between two alternative layouts.
- * The formatter tries `doc1`; if it does not fit within
- * the line width, it falls back to `doc2`.
- */
 function chooseBetween(doc1: Doc, doc2: Doc): ChooseBetween {
   return { type: "chooseBetween", doc1, doc2 };
 }
 
-/**
- * Flattens a doc into its single-line form.
- */
 function flatten(doc: Doc): Doc {
   if (typeof doc === "string") {
     return doc;
   }
   if (doc.type === "chooseBetween") {
-    // Normally should be "chooseBetween(flatten(doc.doc1), flatten(doc.doc2))",
-    // but this is simplified for performance reasons.
     return flatten(doc.doc1);
   }
   if (doc.type === "concat") {
@@ -103,14 +59,7 @@ function flatten(doc: Doc): Doc {
   return doc;
 }
 
-// ---------------------------------------
-// Printer part
-// ---------------------------------------
 
-/**
- * A linked list for string segments.
- * Used to avoid large string concatenations during layout selection.
- */
 interface LinkedString {
   subString: string;
   next: LinkedString | null;
@@ -120,17 +69,10 @@ const getIndentationString = memoize(function getIndentationString(indentLevel: 
   return "\n" + "\t".repeat(indentLevel);
 });
 
-/**
- * Converts a `Doc` into a string representation that fits within
- * the specified width.
- */
 function print(doc: Doc, width: number): string {
   return stringify(selectBestLayout(width, doc));
 }
 
-/**
- * Join all segments of a LinkedString into the final string.
- */
 function stringify(linkedString: LinkedString | null): string {
   let result = "";
   while (linkedString) {
@@ -140,9 +82,6 @@ function stringify(linkedString: LinkedString | null): string {
   return result;
 }
 
-/**
- * Layout selection for a `Doc` that fits within the given width.
- */
 function selectBestLayout(width: number, doc: Doc): LinkedString | null {
   const head: RestToFitNode = {
     indentLevel: 0,
@@ -152,9 +91,6 @@ function selectBestLayout(width: number, doc: Doc): LinkedString | null {
   return _selectBestLayout(width, 0, head);
 }
 
-/**
- * A specialized linked list node for tracking the remaining `Doc` to fit.
- */
 interface RestToFitNode {
   indentLevel: number;
   doc: Doc;
@@ -211,9 +147,6 @@ function _selectBestLayout(
   return null;
 }
 
-/**
- * Check if a layout fits on a single line within width.
- */
 function fits(width: number, linkedString: LinkedString | null): boolean {
   while (linkedString) {
     if (linkedString.subString[0] === "\n") {
@@ -275,9 +208,6 @@ function astToDoc(ast: AST): Doc {
   }
 }
 
-/**
- * Wraps a `Doc` in parentheses (with optional function name).
- */
 function wrapInParentheses(doc: Doc, functionName: undefined | string = undefined): Doc {
   const docToConcat = ["(", nest(1, concat([line(), doc])), line(), ")"];
   if (functionName) {
@@ -286,9 +216,6 @@ function wrapInParentheses(doc: Doc, functionName: undefined | string = undefine
   return group(concat(docToConcat));
 }
 
-/**
- * Converts an ast formula to the corresponding string
- */
 export function astToFormula(ast: AST): string {
   const debugPrefix = ast.debug ? `${DEBUGGER_CHAR}` : "";
   switch (ast.type) {

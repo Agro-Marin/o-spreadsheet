@@ -1,6 +1,3 @@
-/**
- * Map of the different types of conversions warnings and their name in error messages
- */
 export enum WarningTypes {
   DiagonalBorderNotSupported = "Diagonal Borders",
   BorderStyleNotSupported = "Border style",

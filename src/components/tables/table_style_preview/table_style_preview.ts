@@ -18,7 +18,7 @@ interface Props {
   onClick?: () => void;
 }
 
-css/* scss */ `
+css `
   .o-table-style-list-item {
     border: 1px solid transparent;
     border-radius: 4px;

@@ -7,7 +7,7 @@ import { useSpreadsheetRect } from "../../helpers/position_hook";
 
 const BUBBLE_ARROW_SIZE = 7;
 
-css/* scss */ `
+css `
   .o-spreadsheet {
     .o-speech-bubble {
       background-color: white;

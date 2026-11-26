@@ -16,7 +16,7 @@ export interface TableStylesPopoverProps {
   popoverProps?: PopoverProps;
 }
 
-css/* scss */ `
+css `
   .o-table-style-popover {
     /* 7 tables preview + padding by line */
     width: calc((66px + 4px * 2) * 7 + 1.5rem * 2);

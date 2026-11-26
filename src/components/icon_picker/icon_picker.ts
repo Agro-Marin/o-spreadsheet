@@ -8,7 +8,7 @@ interface Props {
   onIconPicked: (icon: string) => void;
 }
 
-css/* scss */ `
+css `
   .o-icon-picker {
     position: absolute;
     z-index: ${ComponentsImportance.IconPicker};

@@ -210,7 +210,6 @@ describe("UI Helpers", () => {
     test("paste a zone with more than one value will warn user", async () => {
       copy(model, "A1:A2");
 
-      // select C4 and F6
       selectCell(model, "C4");
       addCellToSelection(model, "F6");
 
@@ -508,10 +507,8 @@ describe("UI Helpers", () => {
       model = new Model(modelData);
     });
     test("Failed Sort of merges with single adjacent cell with and without interactive mode", () => {
-      // add value in adjacent cell
       setCellContent(model, "E6", "Bad Cell!", sheetId);
 
-      // sort
       const zone = toZone("B2:B8");
       const contiguousZone = model.getters.getContiguousZone(sheetId, zone);
       anchor = toCartesian("B2");
@@ -534,10 +531,8 @@ describe("UI Helpers", () => {
 
     test("Failed Sort of merges with adjacent merge with and without interactive mode", () => {
       const sheetId = model.getters.getActiveSheetId();
-      //add merge [cols:2, rows: 1] above existing merges
       setCellContent(model, "B1", "Bad Merge!", sheetId);
       merge(model, "B1:C1");
-      // sort
       const zone = toZone("B2:B8");
       const contiguousZone = model.getters.getContiguousZone(sheetId, zone);
 

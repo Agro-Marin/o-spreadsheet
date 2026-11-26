@@ -21,11 +21,11 @@ export function addNumberFormats(numFmts: XLSXNumFormat[]): XMLString {
       ["numFmtId", parseInt(index) + FIRST_NUMFMT_ID],
       ["formatCode", numFmt.format],
     ];
-    numFmtNodes.push(escapeXml/*xml*/ `
+    numFmtNodes.push(escapeXml `
       <numFmt ${formatAttributes(numFmtAttrs)}/>
     `);
   }
-  return escapeXml/*xml*/ `
+  return escapeXml `
     <numFmts count="${numFmts.length}">
       ${joinXmlNodes(numFmtNodes)}
     </numFmts>
@@ -34,27 +34,27 @@ export function addNumberFormats(numFmts: XLSXNumFormat[]): XMLString {
 
 function addFont(font: Partial<XLSXFont>): XMLString {
   if (isObjectEmptyRecursive(font)) {
-    return escapeXml/*xml*/ ``;
+    return escapeXml ``;
   }
-  return escapeXml/*xml*/ `
+  return escapeXml `
     <font>
-      ${font.bold ? escapeXml/*xml*/ `<b />` : ""}
-      ${font.italic ? escapeXml/*xml*/ `<i />` : ""}
-      ${font.underline ? escapeXml/*xml*/ `<u />` : ""}
-      ${font.strike ? escapeXml/*xml*/ `<strike />` : ""}
-      ${font.size ? escapeXml/*xml*/ `<sz val="${font.size}" />` : ""}
+      ${font.bold ? escapeXml `<b />` : ""}
+      ${font.italic ? escapeXml `<i />` : ""}
+      ${font.underline ? escapeXml `<u />` : ""}
+      ${font.strike ? escapeXml `<strike />` : ""}
+      ${font.size ? escapeXml `<sz val="${font.size}" />` : ""}
       ${
         font.color && font.color.rgb
-          ? escapeXml/*xml*/ `<color rgb="${toXlsxHexColor(font.color.rgb)}" />`
+          ? escapeXml `<color rgb="${toXlsxHexColor(font.color.rgb)}" />`
           : ""
       }
-      ${font.name ? escapeXml/*xml*/ `<name val="${font.name}" />` : ""}
+      ${font.name ? escapeXml `<name val="${font.name}" />` : ""}
     </font>
   `;
 }
 
 export function addFonts(fonts: XLSXFont[]): XMLString {
-  return escapeXml/*xml*/ `
+  return escapeXml `
     <fonts count="${fonts.length}">
       ${joinXmlNodes(Object.values(fonts).map(addFont))}
     </fonts>
@@ -65,13 +65,13 @@ export function addFills(fills: XLSXFill[]): XMLString {
   const fillNodes: XMLString[] = [];
   for (const fill of Object.values(fills)) {
     if (fill.reservedAttribute !== undefined) {
-      fillNodes.push(escapeXml/*xml*/ `
+      fillNodes.push(escapeXml `
         <fill>
           <patternFill patternType="${fill.reservedAttribute}" />
         </fill>
       `);
     } else {
-      fillNodes.push(escapeXml/*xml*/ `
+      fillNodes.push(escapeXml `
         <fill>
           <patternFill patternType="solid">
             <fgColor rgb="${toXlsxHexColor(fill.fgColor!.rgb!)}" />
@@ -81,7 +81,7 @@ export function addFills(fills: XLSXFill[]): XMLString {
       `);
     }
   }
-  return escapeXml/*xml*/ `
+  return escapeXml `
     <fills count="${fills.length}">
     ${joinXmlNodes(fillNodes)}
     </fills>
@@ -91,7 +91,7 @@ export function addFills(fills: XLSXFill[]): XMLString {
 export function addBorders(borders: XLSXBorder[]): XMLString {
   const borderNodes: XMLString[] = [];
   for (const border of Object.values(borders)) {
-    borderNodes.push(escapeXml/*xml*/ `
+    borderNodes.push(escapeXml `
       <border>
         <left ${formatBorderAttribute(border["left"])}>
           ${addBorderColor(border["left"])}
@@ -111,7 +111,7 @@ export function addBorders(borders: XLSXBorder[]): XMLString {
       </border>
     `);
   }
-  return escapeXml/*xml*/ `
+  return escapeXml `
     <borders count="${borders.length}">
       ${joinXmlNodes(borderNodes)}
     </borders>
@@ -129,7 +129,7 @@ function addBorderColor(description: XLSXBorderDescr | undefined): XMLString {
   if (!description) {
     return escapeXml``;
   }
-  return escapeXml/*xml*/ `
+  return escapeXml `
     <color ${formatAttributes([["rgb", toXlsxHexColor(description.color.rgb!)]])}/>
   `;
 }
@@ -143,7 +143,6 @@ export function addStyles(styles: XLSXStyle[]): XMLString {
       ["fontId", style.fontId],
       ["borderId", style.borderId],
     ];
-    // Note: the apply${substyleName} does not seem to be required
     const alignAttrs: XMLAttributes = [];
     if (style.alignment && style.alignment.vertical) {
       alignAttrs.push(["vertical", style.alignment.vertical]);
@@ -159,28 +158,25 @@ export function addStyles(styles: XLSXStyle[]): XMLString {
     }
 
     if (alignAttrs.length > 0) {
-      attributes.push(["applyAlignment", "1"]); // for Libre Office
+      attributes.push(["applyAlignment", "1"]);
       styleNodes.push(
-        escapeXml/*xml*/ `<xf ${formatAttributes(attributes)}><alignment ${formatAttributes(
+        escapeXml `<xf ${formatAttributes(attributes)}><alignment ${formatAttributes(
           alignAttrs
         )} /></xf> `
       );
     } else {
-      styleNodes.push(escapeXml/*xml*/ `<xf ${formatAttributes(attributes)} />`);
+      styleNodes.push(escapeXml `<xf ${formatAttributes(attributes)} />`);
     }
   }
-  return escapeXml/*xml*/ `
+  return escapeXml `
     <cellXfs count="${styles.length}">
       ${joinXmlNodes(styleNodes)}
     </cellXfs>
   `;
 }
 
-/**
- * DXFS : Differential Formatting Records - Conditional formats
- */
 export function addCellWiseConditionalFormatting(
-  dxfs: XLSXDxf[] // cell-wise CF
+  dxfs: XLSXDxf[]
 ): XMLString {
   const dxfNodes: XMLString[] = [];
   for (const dxf of dxfs) {
@@ -190,7 +186,7 @@ export function addCellWiseConditionalFormatting(
     }
     let fillNode: XMLString = escapeXml``;
     if (dxf.fill) {
-      fillNode = escapeXml/*xml*/ `
+      fillNode = escapeXml `
         <fill>
           <patternFill>
             <bgColor rgb="${toXlsxHexColor(dxf.fill.fgColor!.rgb!)}" />
@@ -198,14 +194,14 @@ export function addCellWiseConditionalFormatting(
         </fill>
       `;
     }
-    dxfNodes.push(escapeXml/*xml*/ `
+    dxfNodes.push(escapeXml `
       <dxf>
         ${fontNode}
         ${fillNode}
       </dxf>
     `);
   }
-  return escapeXml/*xml*/ `
+  return escapeXml `
     <dxfs count="${dxfs.length}">
       ${joinXmlNodes(dxfNodes)}
     </dxfs>

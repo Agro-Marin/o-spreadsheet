@@ -578,8 +578,8 @@ describe("sheets", () => {
     renameSheet(model, sheet2, nextName);
     activateSheet(model, sheet1);
     expect(getCellText(model, "A1")).toBe("='NEXT NAME'!A1");
-    undo(model); // Activate Sheet
-    undo(model); // Rename sheet
+    undo(model);
+    undo(model);
     activateSheet(model, sheet1);
     expect(getCellText(model, "A1")).toBe("=NEW_NAME!A1");
   });

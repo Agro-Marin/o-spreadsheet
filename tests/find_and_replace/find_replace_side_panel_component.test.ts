@@ -47,7 +47,6 @@ function changeSearchScope(scope: SearchOptions["searchScope"]) {
 
 async function inputSearchValue(value: string) {
   setInputValueAndTrigger(selectors.inputSearch, value);
-  /** Fake timers use to control debounceSearch in Find and Replace */
   jest.runOnlyPendingTimers();
   await nextTick();
 }
@@ -182,7 +181,7 @@ describe("find and replace sidePanel component", () => {
       expect(document.querySelector(selectors.searchRange)).toBeFalsy();
       changeSearchScope("specificRange");
       await nextTick();
-      await nextTick(); // selection input need 2 nextTicks because ¯\_(ツ)_/¯
+      await nextTick();
 
       expect(document.querySelector(selectors.searchRange)).toBeTruthy();
       await setInputValueAndTrigger(selectors.searchRange, "A1:B2", "onlyInput");
@@ -205,7 +204,6 @@ describe("find and replace sidePanel component", () => {
         DEFAULT_CELL_WIDTH / 2,
         DEFAULT_CELL_HEIGHT / 2
       );
-      // let at least a rendering to mimic a realistic behaviour. The compopents could render between the events
       await nextTick();
       triggerMouseEvent(
         ".o-grid-overlay",
@@ -226,7 +224,7 @@ describe("find and replace sidePanel component", () => {
       async (scope) => {
         changeSearchScope("specificRange");
         await nextTick();
-        await nextTick(); // selection input need 2 nextTicks because ¯\_(ツ)_/¯
+        await nextTick();
         setInputValueAndTrigger(selectors.searchRange, "A1:B2");
         await nextTick();
         await click(fixture, selectors.confirmSearchRange);
@@ -245,7 +243,7 @@ describe("find and replace sidePanel component", () => {
       setCellContent(model, "A1", "1");
       changeSearchScope("specificRange");
       await inputSearchValue("1");
-      await nextTick(); // selection input need 2 nextTicks because ¯\_(ツ)_/¯
+      await nextTick();
 
       expect(fixture.querySelector(selectors.searchRange)).toBeTruthy();
       expect(getMatchesCount()).toMatchObject({ specificRange: 0 });
@@ -268,7 +266,7 @@ describe("find and replace sidePanel component", () => {
 
     test("search match count is removed when input is cleared", async () => {
       setCellContent(model, "A1", "Hello");
-      await setInputValueAndTrigger(selectors.inputSearch, "Hel"); // wait the next render to check if the count is displayed
+      await setInputValueAndTrigger(selectors.inputSearch, "Hel");
       expect(fixture.querySelector(".o-input-count")).toBeNull();
       jest.runOnlyPendingTimers();
       await nextTick();
@@ -436,7 +434,7 @@ describe("find and replace sidePanel component", () => {
   test("Invalid ranges are not stored", async () => {
     changeSearchScope("specificRange");
     await nextTick();
-    await nextTick(); // selection input need 2 nextTicks because ¯\_(ツ)_/¯
+    await nextTick();
     (fixture.querySelector(selectors.searchRange) as HTMLInputElement).focus();
     setInputValueAndTrigger(selectors.searchRange, "thisIsInvalid");
     await nextTick();

@@ -50,7 +50,6 @@ function getBoxFromXc(xc: string): Box {
 
 const originalEasingFns: Record<string, keyof typeof EASING_FN> = {};
 beforeAll(() => {
-  // Make all animation linear for easier testing
   for (const item of cellAnimationRegistry.getAll()) {
     originalEasingFns[item.id] = item.easingFn;
     item.easingFn = "linear";
@@ -334,7 +333,7 @@ describe("Individual animation tests", () => {
     setCellContent(model, "A1", "newText");
     drawGrid();
     const a2Box = getBoxFromXc("A2");
-    const originalContentY = a2Box.y + DEFAULT_CELL_HEIGHT - 13 - MIN_CELL_TEXT_MARGIN + 1; // 13: text height, 1: to avoid borders
+    const originalContentY = a2Box.y + DEFAULT_CELL_HEIGHT - 13 - MIN_CELL_TEXT_MARGIN + 1;
     expect(a2Box.content).toEqual(undefined);
     expect(getBoxFromXc("A2-text-slide-in")).toMatchObject({
       content: { textLines: ["newText"], y: originalContentY - DEFAULT_CELL_HEIGHT },
@@ -386,9 +385,6 @@ describe("Individual animation tests", () => {
     drawGrid();
     animationFrameCallback(0);
 
-    // For the sliding animation, even if the original box isn't clipped we still need to clip the texts of the animation
-    // to make one appear and the other one disappear. The y/height should be the box y/height, and the width/x should be
-    // larger than the text so it doesn't get clipped
     const getClipRectForText = (text: string) => ({
       width: 10 + 2 * (text.length + MIN_CELL_TEXT_MARGIN),
       x: DEFAULT_CELL_WIDTH - (text.length + MIN_CELL_TEXT_MARGIN),
@@ -396,7 +392,6 @@ describe("Individual animation tests", () => {
       height: DEFAULT_CELL_HEIGHT,
     });
 
-    // Text don't need to be clipped; we still need to clip the Y/height for the animation.
     expect(getBoxFromXc("B2-text-slide-in").clipRect).toMatchObject(getClipRectForText(longText));
     expect(getBoxFromXc("B2-text-slide-out").clipRect).toMatchObject(getClipRectForText("0"));
     animationFrameCallback(CELL_ANIMATION_DURATION);
@@ -410,7 +405,6 @@ describe("Individual animation tests", () => {
     drawGrid();
     animationFrameCallback(0);
 
-    // Text was clipped, but don't need to be clipped anymore
     expect(getBoxFromXc("B2-text-slide-in").clipRect).toMatchObject(getClipRectForText("small"));
     expect(getBoxFromXc("B2-text-slide-out").clipRect).toMatchObject(clipRectOfLongText);
     animationFrameCallback(CELL_ANIMATION_DURATION);
@@ -419,7 +413,6 @@ describe("Individual animation tests", () => {
     drawGrid();
     animationFrameCallback(0);
 
-    // Text wasn't clipped, but need to be clipped now
     expect(getBoxFromXc("B2-text-slide-in").clipRect).toMatchObject(clipRectOfLongText);
     expect(getBoxFromXc("B2-text-slide-out").clipRect).toMatchObject(getClipRectForText("small"));
   });
@@ -435,7 +428,6 @@ describe("Individual animation tests", () => {
     const a2Box = getBoxFromXc("A2");
     expect(a2Box.icons.left).toBeDefined();
 
-    // We want the icons in the box (for text positioning) but don't want the actual svg/components to be rendered
     const emptyIcon = { ...a2Box.icons.left, svg: undefined, component: undefined };
     expect(getBoxFromXc("A2-text-slide-in").icons.left).toEqual(emptyIcon);
     expect(getBoxFromXc("A2-text-slide-out").icons.left).toEqual(emptyIcon);

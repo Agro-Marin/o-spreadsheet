@@ -4,7 +4,6 @@ const recomputeZonesFromXC = function (xcs: string[], xcsToRemove: string[]): st
   return recomputeZones(xcs.map(toUnboundedZone), xcsToRemove.map(toUnboundedZone)).map(zoneToXc);
 };
 
-// Only to test result after modifyProfiles
 function computeProfiles(xcs: string[], xcsToRemove: string[]): Map<number, number[]> {
   const zones = xcs.map(toUnboundedZone);
   const zonesToRemove = xcsToRemove.map(toUnboundedZone);
@@ -17,9 +16,6 @@ function computeProfiles(xcs: string[], xcsToRemove: string[]): Map<number, numb
   return profiles;
 }
 
-// This 'describe' is here to test the modifyProfile function that is an intermediate step in the recomputeZones process.
-// We test the intermediate step and not the final result because this step is both complex and fundamental in the recompute.
-// You can find more information in the "recompute_zone" file.
 describe("modifyProfiles", () => {
   test("modifProfiles with one range", () => {
     const conf1 = ["C3:E5"];
@@ -346,7 +342,6 @@ describe("modifyProfiles", () => {
         [0, []],
         [1, [2, 4]],
         [2, [2, 5]],
-        // WITHOUT REMOVE SAME CONTIGUOUS PROFILES [3, [2, 5]],
         [5, []],
       ]);
       expect(computeProfiles(conf1, [])).toEqual(result);
@@ -359,7 +354,6 @@ describe("modifyProfiles", () => {
       const result = new Map<number, number[]>([
         [0, []],
         [2, [2, 5]],
-        // WITHOUT REMOVE SAME CONTIGUOUS PROFILES [4, [2, 5]],
         [5, []],
       ]);
       expect(computeProfiles(conf1, [])).toEqual(result);
@@ -372,7 +366,6 @@ describe("modifyProfiles", () => {
       const result = new Map<number, number[]>([
         [0, []],
         [2, [2, 5]],
-        // WITHOUT REMOVE SAME CONTIGUOUS PROFILES [3, [2, 5]],
         [5, []],
       ]);
       expect(computeProfiles(conf1, [])).toEqual(result);
@@ -385,7 +378,6 @@ describe("modifyProfiles", () => {
       const result = new Map<number, number[]>([
         [0, []],
         [2, [2, 5]],
-        // WITHOUT REMOVE SAME CONTIGUOUS PROFILES [4, [2, 5]],
         [5, [2, 4]],
         [6, []],
       ]);
@@ -441,7 +433,6 @@ describe("modifyProfiles", () => {
         [0, []],
         [1, [3, 5]],
         [2, [2, 5]],
-        // WITHOUT REMOVE SAME CONTIGUOUS PROFILES [3, [2, 5]],
         [5, []],
       ]);
       expect(computeProfiles(conf1, [])).toEqual(result);
@@ -454,7 +445,6 @@ describe("modifyProfiles", () => {
       const result = new Map<number, number[]>([
         [0, []],
         [2, [2, 5]],
-        // WITHOUT REMOVE SAME CONTIGUOUS PROFILES [4, [2, 5]],
         [5, []],
       ]);
       expect(computeProfiles(conf1, [])).toEqual(result);
@@ -467,7 +457,6 @@ describe("modifyProfiles", () => {
       const result = new Map<number, number[]>([
         [0, []],
         [2, [2, 5]],
-        // WITHOUT REMOVE SAME CONTIGUOUS PROFILES [3, [2, 5]],
         [5, []],
       ]);
       expect(computeProfiles(conf1, [])).toEqual(result);
@@ -480,7 +469,6 @@ describe("modifyProfiles", () => {
       const result = new Map<number, number[]>([
         [0, []],
         [2, [2, 5]],
-        // WITHOUT REMOVE SAME CONTIGUOUS PROFILES [4, [2, 5]],
         [5, [3, 5]],
         [6, []],
       ]);

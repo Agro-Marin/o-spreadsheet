@@ -45,7 +45,7 @@ describe("evaluateCells", () => {
       C1: "1.2e4",
       C2: "1e5",
       C3: "-1e3",
-      D1: "1.1.1", // not a number
+      D1: "1.1.1",
     };
     expect(evaluateGrid(grid)).toEqual({
       A1: 1,
@@ -76,12 +76,12 @@ describe("evaluateCells", () => {
       C1: "=1.2e4",
       C2: "=1e5",
       C3: "=-1e3",
-      D1: "=1.1.1", // not a number
+      D1: "=1.1.1",
     };
     expect(evaluateGrid(grid)).toEqual({
       A1: 1,
       A2: 1.1,
-      A3: "#BAD_EXPR", // commas are not allowed as thousand separator in formulas
+      A3: "#BAD_EXPR",
       A4: "#BAD_EXPR",
       A5: 0.3,
       B1: 0.01,
@@ -269,8 +269,8 @@ describe("evaluateCells", () => {
   });
 
   test.each([
-    "=1/0", // bad evaluation
-    "=", // bad expression
+    "=1/0",
+    "=",
   ])("setting a format on an error cell keeps the error", (formula) => {
     const model = new Model();
     setCellContent(model, "A1", formula);

@@ -111,7 +111,7 @@ export function toUnboundedZone(xc: string): UnboundedZone {
   const bottom = orderedZone.bottom;
   const right = orderedZone.right;
   if ((bottom !== undefined && bottom > MAX_ROW) || (right !== undefined && right > MAX_COL)) {
-    throw new Error(`Range string out of bounds: ${xc}`); // limit the size of the zone for performance
+    throw new Error(`Range string out of bounds: ${xc}`);
   }
   if (bottom === undefined && right === undefined) {
     throw new Error(
@@ -147,11 +147,6 @@ export function isXcValid(xc: string): boolean {
   return isZoneValid(zone);
 }
 
-/**
- * Check that the given string is a correct xc representation (ie a valid zone). The try-catch
- * added over the ixXcValid call is necessary because the function can throw an error if the
- * string is not convertible to a zone by the toUnboundedZone function.
- */
 export function isXcRepresentation(xc: string): boolean {
   try {
     return isXcValid(xc);
@@ -160,13 +155,7 @@ export function isXcRepresentation(xc: string): boolean {
   }
 }
 
-/**
- * Check that the zone has valid coordinates and in
- * the correct order.
- */
 export function isZoneValid(zone: Zone | UnboundedZone): boolean {
-  // Typescript *should* prevent this kind of errors but
-  // it's better to be on the safe side at runtime as well.
   const { bottom, top, left, right } = zone;
   if (
     (bottom !== undefined && isNaN(bottom)) ||
@@ -179,9 +168,6 @@ export function isZoneValid(zone: Zone | UnboundedZone): boolean {
   return isZoneOrdered(zone) && zone.top >= 0 && zone.left >= 0;
 }
 
-/**
- * Check that the zone properties are in the correct order.
- */
 export function isZoneOrdered(zone: Zone | UnboundedZone): boolean {
   return (
     (zone.bottom === undefined || (zone.bottom >= zone.top && zone.bottom >= 0)) &&
@@ -189,10 +175,6 @@ export function isZoneOrdered(zone: Zone | UnboundedZone): boolean {
   );
 }
 
-/**
- * Convert from zone to a cartesian reference
- *
- */
 export function zoneToXc(zone: Zone | UnboundedZone): string {
   const { top, bottom, left, right } = zone;
   const hasHeader = "hasHeader" in zone ? zone.hasHeader : false;
@@ -212,11 +194,6 @@ export function zoneToXc(zone: Zone | UnboundedZone): string {
   throw new Error("Bad zone format");
 }
 
-/**
- * Expand a zone after inserting columns or rows.
- *
- * Don't resize the zone if a col/row was added right before/after the row but only move the zone.
- */
 export function expandZoneOnInsertion<Z extends UnboundedZone | Zone>(
   zone: Z,
   start: "left" | "top",
@@ -238,9 +215,6 @@ export function expandZoneOnInsertion<Z extends UnboundedZone | Zone>(
   return { ...zone };
 }
 
-/**
- * Update the selection after column/row addition
- */
 export function updateSelectionOnInsertion(
   selection: Zone,
   start: "left" | "top",
@@ -261,9 +235,6 @@ export function updateSelectionOnInsertion(
   return { ...selection };
 }
 
-/**
- * Update the selection after column/row deletion
- */
 export function updateSelectionOnDeletion(
   zone: Zone,
   start: "left" | "top",
@@ -284,9 +255,6 @@ export function updateSelectionOnDeletion(
   return { ...zone, [start]: newStart, [end]: newEnd };
 }
 
-/**
- * Reduce a zone after deletion of elements
- */
 export function reduceZoneOnDeletion<Z extends UnboundedZone | Zone>(
   zone: Z,
   start: "left" | "top",
@@ -318,9 +286,6 @@ export function reduceZoneOnDeletion<Z extends UnboundedZone | Zone>(
   return { ...zone, [start]: newStart, [end]: newEnd };
 }
 
-/**
- * Compute the union of multiple zones.
- */
 export function union(...zones: Zone[]): Zone {
   return {
     top: Math.min(...zones.map((zone) => zone.top)),
@@ -330,9 +295,6 @@ export function union(...zones: Zone[]): Zone {
   };
 }
 
-/**
- * Compute the union of multiple unbounded zones.
- */
 export function unionUnboundedZones(...zones: UnboundedZone[]): UnboundedZone {
   return {
     top: Math.min(...zones.map((zone) => zone.top)),
@@ -346,9 +308,6 @@ export function unionUnboundedZones(...zones: UnboundedZone[]): UnboundedZone {
   };
 }
 
-/**
- * Compute the intersection of two zones. Returns nothing if the two zones don't overlap
- */
 export function intersection(z1: Zone, z2: Zone): Zone | undefined {
   if (!overlap(z1, z2)) {
     return undefined;
@@ -361,19 +320,12 @@ export function intersection(z1: Zone, z2: Zone): Zone | undefined {
   };
 }
 
-/**
- * Two zones are equal if they represent the same area, so we clearly cannot use
- * reference equality.
- */
 export function isEqual(z1: Zone, z2: Zone): boolean {
   return (
     z1.left === z2.left && z1.right === z2.right && z1.top === z2.top && z1.bottom === z2.bottom
   );
 }
 
-/**
- * Return true if two zones overlap, false otherwise.
- */
 export function overlap(z1: Zone, z2: Zone): boolean {
   if (z1.bottom < z2.top || z2.bottom < z1.top) {
     return false;
@@ -384,9 +336,6 @@ export function overlap(z1: Zone, z2: Zone): boolean {
   return true;
 }
 
-/**
- * Returns true if any two zones in the given list overlap.
- */
 export function hasOverlappingZones(zones: Zone[]): boolean {
   for (let i = 0; i < zones.length - 1; i++) {
     for (let j = i + 1; j < zones.length; j++) {
@@ -403,9 +352,6 @@ export function isInside(col: number, row: number, zone: Zone): boolean {
   return col >= left && col <= right && row >= top && row <= bottom;
 }
 
-/**
- * Check if a zone is inside another
- */
 export function isZoneInside(smallZone: Zone, biggerZone: Zone): boolean {
   return (
     smallZone.left >= biggerZone.left &&
@@ -453,9 +399,6 @@ export function excludeTopLeft(zone: Zone): Zone[] {
   return [leftColumnZone, rightPartZone];
 }
 
-/**
- * Array of all positions in the zone.
- */
 export function positions(zone: Zone): Position[] {
   const positions: Position[] = [];
 
@@ -468,9 +411,6 @@ export function positions(zone: Zone): Position[] {
   return positions;
 }
 
-/**
- * Array of all cell positions in the zone.
- */
 export function cellPositions(sheetId: UID, zone: Zone): CellPosition[] {
   const positions: CellPosition[] = [];
 
@@ -518,10 +458,6 @@ export function createAdaptedZone<
   const offsetX = dimension === "both" ? by[0] : dimension === "columns" ? by : 0;
   const offsetY = dimension === "both" ? by[1] : dimension === "rows" ? by : 0;
 
-  // For full columns/rows, we have to make the distinction between the one that have a header and
-  // whose start should be moved (eg. A2:A), and those who don't (eg. A:A)
-  // The only time we don't want to move the start of the zone is if the zone is a full column (or a full row)
-  // without header and that we are adding/removing a row (or a column)
   const hasHeader = "hasHeader" in zone ? zone.hasHeader : false;
   let shouldStartBeMoved: boolean;
   if (isFullCol(zone) && !hasHeader) {
@@ -546,11 +482,6 @@ export function createAdaptedZone<
   return newZone;
 }
 
-/**
- * Returns a Zone array with unique occurrence of each zone.
- * For each multiple occurrence, the occurrence with the largest index is kept.
- * This allows to always have the last selection made in the last position.
- * */
 export function uniqueZones(zones: Zone[]): Zone[] {
   return zones
     .reverse()
@@ -568,10 +499,6 @@ export function uniqueZones(zones: Zone[]): Zone[] {
     .reverse();
 }
 
-/**
- * This function will find all overlapping zones in an array and transform them
- * into an union of each one.
- * */
 export function mergeOverlappingZones(zones: Zone[]) {
   return zones.reduce((dissociatedZones: Zone[], zone) => {
     const nextIndex = dissociatedZones.length;
@@ -586,10 +513,6 @@ export function mergeOverlappingZones(zones: Zone[]) {
   }, []);
 }
 
-/**
- * This function will compare the modifications of selection to determine
- * a cell that is part of the new zone and not the previous one.
- */
 export function findCellInNewZone(oldZone: Zone, currentZone: Zone): Position {
   let col: number, row: number;
   const { left: oldLeft, right: oldRight, top: oldTop, bottom: oldBottom } = oldZone!;
@@ -599,7 +522,6 @@ export function findCellInNewZone(oldZone: Zone, currentZone: Zone): Position {
   } else if (right !== oldRight) {
     col = right;
   } else {
-    // left and right don't change
     col = left;
   }
   if (top !== oldTop) {
@@ -607,7 +529,6 @@ export function findCellInNewZone(oldZone: Zone, currentZone: Zone): Position {
   } else if (bottom !== oldBottom) {
     row = bottom;
   } else {
-    // top and bottom don't change
     row = top;
   }
   return { col, row };
@@ -617,7 +538,6 @@ export function positionToZone(position: Position): Zone {
   return { left: position.col, right: position.col, top: position.row, bottom: position.row };
 }
 
-/** Transform a zone into a zone with only its top-left position */
 export function zoneToTopLeft(zone: Zone): Zone {
   return { ...zone, right: zone.left, bottom: zone.top };
 }
@@ -630,23 +550,16 @@ export function isFullCol(zone: UnboundedZone): boolean {
   return zone.bottom === undefined;
 }
 
-/** Returns the area of a zone */
 export function getZoneArea(zone: Zone): number {
   return (zone.bottom - zone.top + 1) * (zone.right - zone.left + 1);
 }
 
-/**
- * Checks if a single zone crosses any of the frozen panes based on the vertical and horizontal split.
- */
 export function doesZoneCrossFrozenPane(zone: Zone, xSplit: number, ySplit: number): boolean {
   return (
     (zone.left < xSplit && xSplit <= zone.right) || (zone.top < ySplit && ySplit <= zone.bottom)
   );
 }
 
-/**
- * Checks if any of the given zones crosses any of the frozen panes.
- */
 export function doesAnyZoneCrossFrozenPane(zones: Zone[], xSplit: number, ySplit: number): boolean {
   return zones.some((zone) => doesZoneCrossFrozenPane(zone, xSplit, ySplit));
 }
@@ -666,10 +579,6 @@ export function boundUnboundedZone(
   throw new Error("Bad zone format");
 }
 
-/**
- * Check if the zones are continuous, ie. if they can be merged into a single zone without
- * including cells outside the zones
- * */
 export function areZonesContinuous(zones: Zone[]): boolean {
   if (zones.length < 2) {
     return true;
@@ -677,7 +586,6 @@ export function areZonesContinuous(zones: Zone[]): boolean {
   return recomputeZones(zones).length === 1;
 }
 
-/** Return all the columns in the given list of zones */
 export function getZonesCols(zones: Zone[]): Set<number> {
   const set = new Set<number>();
   for (const zone of recomputeZones(zones)) {
@@ -688,10 +596,6 @@ export function getZonesCols(zones: Zone[]): Set<number> {
   return set;
 }
 
-/**
- * Returns one merged zone per column,
- * spanning the full vertical range across all input zones.
- */
 export function getZonesByColumns(zones: Zone[]): Zone[] {
   const map = new Map<number, Zone>();
   for (const zone of zones) {
@@ -708,7 +612,6 @@ export function getZonesByColumns(zones: Zone[]): Zone[] {
   return Array.from(map.values());
 }
 
-/** Return all the rows in the given list of zones */
 export function getZonesRows(zones: Zone[]): Set<number> {
   const set = new Set<number>();
   for (const zone of recomputeZones(zones)) {
@@ -730,9 +633,6 @@ export function unionPositionsToZone(positions: Position[]): Zone {
   return zone;
 }
 
-/**
- * Check if two zones are contiguous, ie. that they share a border
- */
 export function areZoneContiguous(zone1: Zone, zone2: Zone) {
   if (zone1.right + 1 === zone2.left || zone1.left === zone2.right + 1) {
     return (
@@ -749,9 +649,6 @@ export function areZoneContiguous(zone1: Zone, zone2: Zone) {
   return false;
 }
 
-/**
- * Merge contiguous and overlapping zones that are in the array into bigger zones
- */
 export function mergeContiguousZones(zones: Zone[]) {
   const mergedZones = [...zones];
   let hasMerged = true;

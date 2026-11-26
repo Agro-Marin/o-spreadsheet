@@ -16,7 +16,6 @@ declare module "chart.js" {
   }
 }
 
-/** This is a chartJS plugin that will draw the values of each data next to the point/bar/pie slice */
 export const chartShowValuesPlugin: Plugin = {
   id: "chartShowValuesPlugin",
   afterDatasetsDraw(chart: any, args, options: ChartShowValuesPluginOptions) {
@@ -32,7 +31,7 @@ export const chartShowValuesPlugin: Plugin = {
 
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.miterLimit = 1; // Avoid sharp artifacts on strokeText
+    ctx.miterLimit = 1;
 
     switch (chart.config.type) {
       case "pie":
@@ -57,7 +56,7 @@ export const chartShowValuesPlugin: Plugin = {
 };
 
 function drawTextWithBackground(text: string, x: number, y: number, ctx: CanvasRenderingContext2D) {
-  ctx.lineWidth = 3; // Stroke the text with a big lineWidth width to have some kind of background
+  ctx.lineWidth = 3;
   ctx.strokeText(text, x, y);
   ctx.lineWidth = 1;
   ctx.fillText(text, x, y);
@@ -92,7 +91,7 @@ function drawLineOrBarOrRadarChartValues(
       } else {
         const yZeroLine = yAxisScale.getPixelForValue(0);
         const distanceFromAxisOrigin = Math.abs(yZeroLine - point.y);
-        const textHeight = 12; // ChartJS default text height
+        const textHeight = 12;
 
         if (distanceFromAxisOrigin < textHeight) {
           yPosition = value < 0 ? yZeroLine + textHeight / 2 : yZeroLine - textHeight / 2;
@@ -101,7 +100,6 @@ function drawLineOrBarOrRadarChartValues(
         }
       }
 
-      // Avoid overlapping texts with same X
       if (!textsPositions[xPosition]) {
         textsPositions[xPosition] = [];
       }
@@ -130,7 +128,7 @@ function drawHorizontalBarChartValues(
 
   for (const dataset of chart._metasets) {
     if (isTrendLineAxis(dataset.xAxisID)) {
-      return; // ignore trend lines
+      return;
     }
     const xAxisScale = chart.scales[dataset.xAxisID];
     const xZeroLine = xAxisScale.getPixelForValue(0);
@@ -156,7 +154,6 @@ function drawHorizontalBarChartValues(
         xPosition = value < 0 ? point.x + point.width / 2 : point.x - point.width / 2;
       }
 
-      // Avoid overlapping texts with same Y
       if (!textsPositions[yPosition]) {
         textsPositions[yPosition] = [];
       }
@@ -194,11 +191,10 @@ function drawPieChartValues(
       const y = bar.y + midRadius * Math.sin(midAngle);
       const displayValue = options.callback(value, dataset, i);
 
-      const textHeight = 12; // ChartJS default
+      const textHeight = 12;
       const textWidth = computeTextWidth(ctx, displayValue, { fontSize: textHeight }, "px");
 
       const radius = outerRadius - innerRadius;
-      // Check if the text fits in the slice. Not perfect, but good enough heuristic.
       if (textWidth >= radius || radius < textHeight) {
         continue;
       }

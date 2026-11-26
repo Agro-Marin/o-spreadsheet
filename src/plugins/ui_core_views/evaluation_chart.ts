@@ -66,9 +66,6 @@ export class EvaluationChartPlugin extends CoreViewPlugin<EvaluationChartState> 
     return this.charts[chartId] as ChartRuntime;
   }
 
-  /**
-   * Get the background and textColor of a chart based on the color of the first cell of the main range of the chart.
-   */
   getStyleOfSingleCellChart(
     chartBackground: Color | undefined,
     mainRange: Range | undefined

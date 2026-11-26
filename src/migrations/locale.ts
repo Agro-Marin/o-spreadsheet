@@ -1,5 +1,3 @@
-// FIXME: Remove this map when Firefox supports getWeekInfo
-// https:developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale/getWeekInfo
 export const WEEK_START = {
   am_ET: 7,
   ar_001: 6,

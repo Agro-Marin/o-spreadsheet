@@ -39,7 +39,6 @@ describe("data", () => {
   test("give default col size if not specified", () => {
     const model = new Model();
     const sheet = model.getters.getActiveSheetId();
-    // 96 is default cell width
     expect(model.getters.getColSize(sheet, 0)).toEqual(DEFAULT_CELL_WIDTH);
     expect(model.getters.getColSize(sheet, 1)).toEqual(DEFAULT_CELL_WIDTH);
   });
@@ -86,7 +85,6 @@ describe("Migrations", () => {
     const data = model.exportData();
     const cells = data.sheets[0].cells;
     expect(data.version).toBe(getCurrentVersion());
-    // formulas are de-normalized with version 9
     expect(cells.A1).toBe("=A1");
     expect(cells.A2).toBe("=1");
     expect(cells.A3).toBe(`="hello"`);
@@ -638,7 +636,7 @@ describe("Migrations", () => {
     expect(model.getters.getPivot("1").definition.sortedColumn).toBe(undefined);
     expect(model.getters.getPivot("2").definition.sortedColumn).toEqual(
       data.pivots["2"].sortedColumn
-    ); // unchanged
+    );
   });
 
   test("migrate version 18.4.1: convert cf types", () => {
@@ -733,7 +731,7 @@ describe("Migrations", () => {
           model: "partner",
           rows: [],
           sortedColumn: {
-            measure: "probability", // should be "probability:sum"
+            measure: "probability",
             order: "asc",
             domain: [],
           },
@@ -748,7 +746,7 @@ describe("Migrations", () => {
           model: "partner",
           rows: [],
           sortedColumn: {
-            measure: "probability:sum", // correct
+            measure: "probability:sum",
             order: "asc",
             domain: [],
           },
@@ -996,7 +994,6 @@ test("complete import, then export", () => {
   };
   const model = new Model(modelData);
   expect(model).toExport(modelData);
-  // We test here a that two import with the same data give the same result.
   const model2 = new Model(modelData);
   expect(model2.exportData()).toEqual(modelData);
 });
@@ -1130,7 +1127,6 @@ test("Week start is automatically added during migration", () => {
 
 test("Can import spreadsheet with only version", () => {
   new Model({ version: 1 });
-  // We expect the model to be loaded without traceback
   expect(true).toBeTruthy();
 });
 

@@ -72,7 +72,6 @@ export function interactiveSortSelection(
   zone: Zone,
   sortDirection: SortDirection
 ) {
-  //several columns => bypass the contiguity check
   let multiColumns: boolean = zone.right > zone.left;
   if (env.model.getters.doesIntersectMerge(sheetId, zone)) {
     multiColumns = false;

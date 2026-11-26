@@ -45,9 +45,6 @@ export interface ClientMovedMessage extends AbstractMessage {
   client: ClientWithPosition;
 }
 
-/**
- * Send a snapshot of the spreadsheet to the collaborative server
- */
 interface SnapshotMessage extends AbstractMessage {
   type: "SNAPSHOT";
   data: WorkbookData;
@@ -55,10 +52,6 @@ interface SnapshotMessage extends AbstractMessage {
   nextRevisionId: UID;
 }
 
-/**
- * Notify all clients that the server has a new snapshot of the
- * spreadsheet and that the previous history may be lost.
- */
 export interface SnapshotCreatedMessage extends AbstractMessage {
   type: "SNAPSHOT_CREATED";
   serverRevisionId: UID;
@@ -79,32 +72,9 @@ export type StateUpdateMessage = Extract<CollaborationMessage, { nextRevisionId:
 
 export type NewMessageCallback<T = any> = (message: T) => void;
 
-/**
- * The transport service allows to communicate between multiple clients.
- * A client can send any message to others.
- * The service will handle all networking details internally.
- */
 export interface TransportService<T = any> {
-  /**
-   * Send a message to all clients
-   */
   sendMessage: (message: T) => Promise<void>;
-  /**
-   * Register a callback function which will be called each time
-   * a new message is received.
-   * The new message is given to the callback.
-   *
-   * ```js
-   * transportService.onNewMessage(id, (message) => {
-   *   // ... handle the new message
-   * })
-   * ```
-   * The `id` is used to unregister this callback when the session is closed.
-   */
   onNewMessage: (id: UID, callback: NewMessageCallback<T>) => void;
 
-  /**
-   * Unregister a callback linked to the given id
-   */
   leave: (id: UID) => void;
 }

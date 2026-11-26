@@ -16,7 +16,7 @@ interface Props {
 
 export const CHECKBOX_WIDTH = 14;
 
-css/* scss */ `
+css `
   label.o-checkbox {
     input {
       appearance: none;

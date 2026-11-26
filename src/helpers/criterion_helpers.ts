@@ -31,7 +31,6 @@ function toCriterionDateNumber(dateValue: Exclude<DateCriterionValue, "exactDate
       return Math.floor(jsDateToNumber(today));
     }
     case "lastYear":
-      // Handle leap year case
       if (today.getMonth() === 1 && today.getDate() === 29) {
         today.setDate(28);
         today.setFullYear(today.getFullYear() - 1);
@@ -43,7 +42,6 @@ function toCriterionDateNumber(dateValue: Exclude<DateCriterionValue, "exactDate
   }
 }
 
-/** Get all the dates values of a criterion converted to numbers, converting date values such as "today" to actual dates  */
 export function getDateNumberCriterionValues(
   criterion: EvaluatedDateCriterion,
   locale: Locale

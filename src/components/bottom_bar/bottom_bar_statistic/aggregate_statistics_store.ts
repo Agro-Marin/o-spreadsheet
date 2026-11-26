@@ -115,7 +115,7 @@ export class AggregateStatisticsStore extends SpreadsheetStore {
       for (let col = zone.left; col <= (zone.right ?? widthMax); col++) {
         for (let row = zone.top; row <= (zone.bottom ?? heightMax); row++) {
           if (getters.isRowHidden(sheetId, row) || getters.isColHidden(sheetId, col)) {
-            continue; // Skip hidden cells
+            continue;
           }
 
           const evaluatedCell = getters.getEvaluatedCell({ sheetId, col, row });
@@ -133,11 +133,6 @@ export class AggregateStatisticsStore extends SpreadsheetStore {
       return cells.filter((c) => types.includes(c.type));
     });
     for (const fn of selectionStatisticFunctions) {
-      // We don't want to display statistical information when there is no interest:
-      // We set the statistical result to undefined if the data handled by the selection
-      // does not match the data handled by the function.
-      // Ex: if there are only texts in the selection, we prefer that the SUM result
-      // be displayed as undefined rather than 0.
       let fnResult: Lazy<number> | undefined = undefined;
       const evaluatedCells = getCells(fn.types.sort().join(","));
       if (evaluatedCells.length) {

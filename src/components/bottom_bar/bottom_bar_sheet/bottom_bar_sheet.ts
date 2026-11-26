@@ -15,7 +15,7 @@ import { ColorPicker } from "../../color_picker/color_picker";
 import { css, cssPropertiesToCss } from "../../helpers/css";
 import { getBoundingRectAsPOJO } from "../../helpers/dom_helpers";
 
-css/* scss */ `
+css `
   .o-sheet {
     padding: 0 15px;
     padding-right: 10px;

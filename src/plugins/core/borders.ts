@@ -32,20 +32,11 @@ import { CorePlugin } from "../core_plugin";
 interface BordersPluginState {
   readonly borders: Record<UID, ((Border | undefined)[] | undefined)[] | undefined>;
 }
-/**
- * Formatting plugin.
- *
- * This plugin manages all things related to a cell look:
- * - borders
- */
 export class BordersPlugin extends CorePlugin<BordersPluginState> implements BordersPluginState {
   static getters = ["getCellBorder", "getBordersColors"] as const;
 
   public readonly borders: BordersPluginState["borders"] = {};
 
-  // ---------------------------------------------------------------------------
-  // Command Handling
-  // ---------------------------------------------------------------------------
 
   allowDispatch(cmd: CoreCommand) {
     switch (cmd.type) {
@@ -66,8 +57,6 @@ export class BordersPlugin extends CorePlugin<BordersPluginState> implements Bor
       case "DUPLICATE_SHEET":
         const borders = this.borders[cmd.sheetId];
         if (borders) {
-          // borders is a sparse 2D array.
-          // map and slice preserve empty values and do not set `undefined` instead
           const bordersCopy = borders
             .slice()
             .map((col) => col?.slice().map((border) => deepCopy(border)));
@@ -134,12 +123,7 @@ export class BordersPlugin extends CorePlugin<BordersPluginState> implements Bor
     }
   }
 
-  /**
-   * Move borders according to the inserted columns.
-   * Ensure borders continuity.
-   */
   private handleAddColumns(cmd: AddColumnsRowsCommand) {
-    // The new columns have already been inserted in the sheet at this point.
     let colLeftOfInsertion: HeaderIndex;
     let colRightOfInsertion: HeaderIndex;
     if (cmd.position === "before") {
@@ -154,12 +138,7 @@ export class BordersPlugin extends CorePlugin<BordersPluginState> implements Bor
     this.ensureColumnBorderContinuity(cmd.sheetId, colLeftOfInsertion, colRightOfInsertion);
   }
 
-  /**
-   * Move borders according to the inserted rows.
-   * Ensure borders continuity.
-   */
   private handleAddRows(cmd: AddColumnsRowsCommand) {
-    // The new rows have already been inserted at this point.
     let rowAboveInsertion: HeaderIndex;
     let rowBelowInsertion: HeaderIndex;
     if (cmd.position === "before") {
@@ -174,9 +153,6 @@ export class BordersPlugin extends CorePlugin<BordersPluginState> implements Bor
     this.ensureRowBorderContinuity(cmd.sheetId, rowAboveInsertion, rowBelowInsertion);
   }
 
-  // ---------------------------------------------------------------------------
-  // Getters
-  // ---------------------------------------------------------------------------
 
   getCellBorder({ sheetId, col, row }: CellPosition): Border | null {
     const border = this.borders[sheetId]?.[col]?.[row];
@@ -203,15 +179,7 @@ export class BordersPlugin extends CorePlugin<BordersPluginState> implements Bor
     return colors;
   }
 
-  // ---------------------------------------------------------------------------
-  // Private
-  // ---------------------------------------------------------------------------
 
-  /**
-   * Ensure border continuity between two columns.
-   * If the two columns have the same borders (at each row respectively),
-   * the same borders are applied to each cell in between.
-   */
   private ensureColumnBorderContinuity(
     sheetId: UID,
     leftColumn: HeaderIndex,
@@ -230,11 +198,6 @@ export class BordersPlugin extends CorePlugin<BordersPluginState> implements Bor
     }
   }
 
-  /**
-   * Ensure border continuity between two rows.
-   * If the two rows have the same borders (at each column respectively),
-   * the same borders are applied to each cell in between.
-   */
   private ensureRowBorderContinuity(sheetId: UID, topRow: HeaderIndex, bottomRow: HeaderIndex) {
     const targetRows = range(topRow + 1, bottomRow);
     for (let col: HeaderIndex = 0; col < this.getters.getNumberCols(sheetId); col++) {
@@ -249,10 +212,6 @@ export class BordersPlugin extends CorePlugin<BordersPluginState> implements Bor
     }
   }
 
-  /**
-   * From two borders, return a new border with sides defined in both borders.
-   * i.e. the intersection of two borders.
-   */
   private getCommonSides(border1: Border, border2: Border): Border {
     const commonBorder = {};
     for (const side of ["top", "bottom", "left", "right"]) {
@@ -263,9 +222,6 @@ export class BordersPlugin extends CorePlugin<BordersPluginState> implements Bor
     return commonBorder;
   }
 
-  /**
-   * Get all the columns which contains at least a border
-   */
   private getColumnsWithBorders(sheetId: UID): HeaderIndex[] {
     const sheetBorders = this.borders[sheetId];
     if (!sheetBorders) {
@@ -274,9 +230,6 @@ export class BordersPlugin extends CorePlugin<BordersPluginState> implements Bor
     return Object.keys(sheetBorders).map((index) => parseInt(index, 10));
   }
 
-  /**
-   * Get all the rows which contains at least a border
-   */
   private getRowsWithBorders(sheetId: UID): number[] {
     const sheetBorders = this.borders[sheetId]?.filter(isDefined);
     if (!sheetBorders) {
@@ -291,9 +244,6 @@ export class BordersPlugin extends CorePlugin<BordersPluginState> implements Bor
     return Array.from(rowsWithBorders);
   }
 
-  /**
-   * Get the range of all the rows in the sheet
-   */
   private getRowsRange(sheetId: UID): HeaderIndex[] {
     const sheetBorders = this.borders[sheetId];
     if (!sheetBorders) {
@@ -315,7 +265,7 @@ export class BordersPlugin extends CorePlugin<BordersPluginState> implements Bor
     }
     this.getColumnsWithBorders(sheetId)
       .filter((col) => col >= start)
-      .sort((a, b) => (delta < 0 ? a - b : b - a)) // start by the end when moving up
+      .sort((a, b) => (delta < 0 ? a - b : b - a))
       .forEach((col) => {
         this.moveBordersOfColumn(sheetId, col, delta);
       });
@@ -339,23 +289,12 @@ export class BordersPlugin extends CorePlugin<BordersPluginState> implements Bor
     }
     this.getRowsWithBorders(sheetId)
       .filter((row) => row >= start)
-      .sort((a, b) => (delta < 0 ? a - b : b - a)) // start by the end when moving up
+      .sort((a, b) => (delta < 0 ? a - b : b - a))
       .forEach((row) => {
         this.moveBordersOfRow(sheetId, row, delta);
       });
   }
 
-  /**
-   * Moves the borders (left if `vertical` or top if `horizontal` depending on
-   * `borderDirection`) of all cells in an entire row `delta` rows to the right
-   * (`delta` > 0) or to the left (`delta` < 0).
-   * Note that as the left of a cell is the right of the cell-1, if the left is
-   * moved the right is also moved. However, if `horizontal`, the bottom border
-   * is not moved.
-   * It does it by replacing the target border by the moved border. If the
-   * argument `destructive` is given false, the target border is preserved if
-   * the moved border is empty
-   */
   private moveBordersOfRow(
     sheetId: UID,
     row: HeaderIndex,
@@ -380,17 +319,6 @@ export class BordersPlugin extends CorePlugin<BordersPluginState> implements Bor
     });
   }
 
-  /**
-   * Moves the borders (left if `vertical` or top if `horizontal` depending on
-   * `borderDirection`) of all cells in an entire column `delta` columns below
-   * (`delta` > 0) or above (`delta` < 0).
-   * Note that as the top of a cell is the bottom of the cell-1, if the top is
-   * moved the bottom is also moved. However, if `vertical`, the right border
-   * is not moved.
-   * It does it by replacing the target border by the moved border. If the
-   * argument `destructive` is given false, the target border is preserved if
-   * the moved border is empty
-   */
   private moveBordersOfColumn(
     sheetId: UID,
     col: HeaderIndex,
@@ -417,10 +345,6 @@ export class BordersPlugin extends CorePlugin<BordersPluginState> implements Bor
     });
   }
 
-  /**
-   * Set the borders of a cell.
-   * It overrides the current border if override === true.
-   */
   private setBorder(
     sheetId: UID,
     col: HeaderIndex,
@@ -472,9 +396,6 @@ export class BordersPlugin extends CorePlugin<BordersPluginState> implements Bor
     }
   }
 
-  /**
-   * Remove the borders of a zone
-   */
   private clearBorders(sheetId: UID, zones: Zone[], eraseBoundaries = false) {
     const maxCol = this.getters.getNumberCols(sheetId) - 1;
     const maxRow = this.getters.getNumberRows(sheetId) - 1;
@@ -503,9 +424,6 @@ export class BordersPlugin extends CorePlugin<BordersPluginState> implements Bor
     }
   }
 
-  /**
-   * Remove the borders inside of a zone
-   */
   private clearInsideBorders(sheetId: UID, zones: Zone[]) {
     for (const zone of zones) {
       for (let row = zone.top; row <= zone.bottom; row++) {
@@ -516,9 +434,6 @@ export class BordersPlugin extends CorePlugin<BordersPluginState> implements Bor
     }
   }
 
-  /**
-   * Add a border to the existing one to a cell
-   */
   private addBorder(sheetId: UID, col: HeaderIndex, row: HeaderIndex, border: Border) {
     this.setBorder(sheetId, col, row, {
       ...this.getCellBorder({ sheetId, col, row }),
@@ -526,10 +441,6 @@ export class BordersPlugin extends CorePlugin<BordersPluginState> implements Bor
     });
   }
 
-  /**
-   * Set the borders of a zone by computing the borders to add from the given
-   * command
-   */
   private setBorders(
     sheetId: UID,
     zones: Zone[],
@@ -599,9 +510,6 @@ export class BordersPlugin extends CorePlugin<BordersPluginState> implements Bor
     }
   }
 
-  /**
-   * Compute the borders to add to the given zone merged.
-   */
   private addBordersToMerge(sheetId: UID, zone: Zone) {
     const { left, right, top, bottom } = zone;
     const bordersTopLeft = this.getCellBorder({ sheetId, col: left, row: top });
@@ -635,12 +543,8 @@ export class BordersPlugin extends CorePlugin<BordersPluginState> implements Bor
     return CommandResult.Success;
   }
 
-  // ---------------------------------------------------------------------------
-  // Import/Export
-  // ---------------------------------------------------------------------------
 
   import(data: WorkbookData) {
-    // Borders
     if (Object.keys(data.borders || {}).length) {
       for (const sheet of data.sheets) {
         for (const [position, borderId] of iterateItemIdsPositions(sheet.id, sheet.borders)) {
@@ -650,7 +554,6 @@ export class BordersPlugin extends CorePlugin<BordersPluginState> implements Bor
         }
       }
     }
-    // Merges
     for (const sheetData of data.sheets) {
       if (sheetData.merges) {
         for (const merge of sheetData.merges) {

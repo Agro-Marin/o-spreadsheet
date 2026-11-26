@@ -1,38 +1,27 @@
-/**
- * This is not suitable for production use!
- * This is only a simplified implementation for demonstration purposes.
- */
 const formData = require("express-form-data");
 const express = require("express");
 const cors = require("cors");
 const fs = require("fs");
-const path = require("path"); // magic
+const path = require("path");
 const expressWS = require("express-ws")(express());
 const app = expressWS.app;
 
-//add middleware
 app.use(cors());
 app.use(express.json());
-// parse data with connect-multiparty.
-app.use(formData.parse(/* options */));
-// delete from the request all empty files (size === 0)
+app.use(formData.parse( ));
 app.use(formData.format());
-// change the file objects to fs.ReadStream
 app.use(formData.stream());
-// union the body and the files
 app.use(formData.union());
 
 let messages = [];
 let serverRevisionId = "START_REVISION";
 const imagesDirectory = "./logs/images";
 
-// Creating the log file for this specific session
 if (!fs.existsSync("./logs/")) {
   fs.mkdirSync("./logs/");
 }
 const logFile = fs.createWriteStream(`./logs/log-${Date.now()}`);
 
-// restoring the messages of the previous sessions
 const currentSessionFile = "./logs/session.json";
 if (fs.existsSync(currentSessionFile)) {
   messages = JSON.parse(fs.readFileSync(currentSessionFile));
@@ -42,7 +31,6 @@ if (fs.existsSync(currentSessionFile)) {
   log(`loaded ${messages.length} messages from ${currentSessionFile}`);
 }
 
-// save the messages before exiting gracefully
 [`SIGINT`, `SIGUSR1`, `SIGUSR2`, `SIGTERM`].forEach((eventType) => {
   process.on(eventType, (code) => {
     log(`writing ${messages.length} messages to ${currentSessionFile}`);
@@ -51,7 +39,6 @@ if (fs.existsSync(currentSessionFile)) {
   });
 });
 
-// setup the socket connection for the clients to connect
 
 const aWss = expressWS.getWss("/");
 expressWS.getWss().on("connection", (ws) => {
@@ -105,16 +92,13 @@ app.post("/upload-image", function (req, res) {
     const readStream = formeData["image"];
     const inputFileName = path.basename(readStream.path);
 
-    // We use the number of files in the images folder to determined the next file name.
     fs.readdir(imagesDirectory, (err, files) => {
       if (err) {
         log(err);
       } else {
         const file_name = files.length.toString() + inputFileName;
         const output = imagesDirectory + "/" + file_name;
-        // This opens up the writeable stream to `output`
         const writeStream = fs.createWriteStream(output);
-        // This pipes the POST data to the file
         writeStream.on("finish", () => {
           res.send("../" + output);
         });

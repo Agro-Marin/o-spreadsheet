@@ -277,7 +277,7 @@ describe("Table side panel", () => {
     });
 
     expect(fixture.querySelector<HTMLInputElement>(".o-selection input")!.value).toBe("A1");
-    expect(fixture.querySelector(".o-selection-input button")).toBeNull(); // check that the selection input didn't start editing
+    expect(fixture.querySelector(".o-selection-input button")).toBeNull();
 
     await click(checkbox);
     expect(checkbox.checked).toBe(false);

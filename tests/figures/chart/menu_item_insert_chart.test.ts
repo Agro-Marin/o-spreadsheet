@@ -191,7 +191,7 @@ describe("Insert chart menu item", () => {
       y: 10.5,
     };
     payload.col = 2;
-    payload.row = 14; // Position at the center of the viewport
+    payload.row = 14;
     expect(dispatchSpy).toHaveBeenCalledWith("CREATE_CHART", payload);
     const figureUI = model.getters.getVisibleFigures()[0];
     expect({ x: figureUI.x, y: figureUI.y }).toStrictEqual({
@@ -214,7 +214,7 @@ describe("Insert chart menu item", () => {
       y: 10.5,
     };
     payload.col = 2;
-    payload.row = 14; // Position at the center of the viewport
+    payload.row = 14;
     expect(dispatchSpy).toHaveBeenCalledWith("CREATE_CHART", payload);
     const figureUI = model.getters.getVisibleFigures()[0];
     expect({ x: figureUI.x, y: figureUI.y }).toStrictEqual({
@@ -269,7 +269,7 @@ describe("Insert chart menu item", () => {
       y: 14.75,
     };
     payload.col = 1;
-    payload.row = 3; // Position inside frozen pane
+    payload.row = 3;
     expect(dispatchSpy).toHaveBeenCalledWith("CREATE_CHART", payload);
     const figureUI = model.getters.getVisibleFigures()[0];
     expect({ x: figureUI.x, y: figureUI.y }).toStrictEqual({
@@ -295,7 +295,7 @@ describe("Insert chart menu item", () => {
       y: 10.5,
     };
     payload.col = 4;
-    payload.row = 18; // Position at the center of the viewport
+    payload.row = 18;
     expect(dispatchSpy).toHaveBeenCalledWith("CREATE_CHART", payload);
     const figureUI = model.getters.getVisibleFigures()[0];
     expect({ x: figureUI.x, y: figureUI.y }).toStrictEqual({
@@ -323,7 +323,7 @@ describe("Insert chart menu item", () => {
       y: 10.5,
     };
     payload.col = 4;
-    payload.row = 18; // Position at the center of the viewport
+    payload.row = 18;
     expect(dispatchSpy).toHaveBeenCalledWith("CREATE_CHART", payload);
     const figureUI = model.getters.getVisibleFigures()[0];
     expect({ x: figureUI.x, y: figureUI.y }).toStrictEqual({
@@ -351,11 +351,11 @@ describe("Insert chart menu item", () => {
       y: 10.5,
     };
     payload.col = 2;
-    payload.row = 18; // Position at the center of the viewport
+    payload.row = 18;
     expect(dispatchSpy).toHaveBeenCalledWith("CREATE_CHART", payload);
     const figureUI = model.getters.getVisibleFigures()[0];
     expect({ x: figureUI.x, y: figureUI.y }).toStrictEqual({
-      x: (width - figureUI.width) / 2, // figure is inside left frozen pane
+      x: (width - figureUI.width) / 2,
       y: 4 * DEFAULT_CELL_HEIGHT + (height - figureUI.height) / 2,
     });
   });
@@ -380,11 +380,11 @@ describe("Insert chart menu item", () => {
       y: 10.5,
     };
     payload.col = 2;
-    payload.row = 18; // Position at the center of the viewport
+    payload.row = 18;
     expect(dispatchSpy).toHaveBeenCalledWith("CREATE_CHART", payload);
     const figureUI = model.getters.getVisibleFigures()[0];
     expect({ x: figureUI.x, y: figureUI.y }).toStrictEqual({
-      x: (width - figureUI.width) / 2, // figure is inside left frozen pane
+      x: (width - figureUI.width) / 2,
       y: 4 * DEFAULT_CELL_HEIGHT + (height - figureUI.height) / 2,
     });
   });
@@ -431,10 +431,6 @@ describe("Smart chart type detection", () => {
     env = makeTestEnv({ model });
   });
 
-  /**
-   * Create a dataset according to the given pattern. The pattern is a list of column types, with possible modifiers
-   * (eg. ["text_with_header", "number_repeated", "empty", "date"]) would create a dataset of 4 columns.
-   */
   function createDatasetFromDescription(description: DatasetDescriptor) {
     for (let col = 0; col < description.length; col++) {
       const colDescription = description[col];
@@ -479,7 +475,7 @@ describe("Smart chart type detection", () => {
   test.each<[DatasetDescriptor, Partial<ChartDefinition>]>([
     [["percentage"], { type: "pie" }],
     [["number"], { type: "bar" }],
-    [["text"], { type: "pie", labelRange: "A1:A6", aggregated: true }], // categorical pie chart, the data range is also the label range
+    [["text"], { type: "pie", labelRange: "A1:A6", aggregated: true }],
     [["date"], { type: "line" }],
     [["percentage_with_header"], { type: "pie", dataSetsHaveTitle: true }],
     [["date_with_header"], { type: "line", dataSetsHaveTitle: true }],
@@ -554,7 +550,6 @@ describe("Smart chart type detection", () => {
     [["text", "percentage", "percentage"], { type: "pie" }],
     [["number", "percentage", "percentage", "percentage"], { type: "pie" }],
     [["date", "number", "number"], { type: "line" }],
-    // Any other combination should give a bar chart with correct datasets
     [["text", "number", "percentage"], { type: "bar" }],
     [["text", "number", "date"], { type: "bar" }],
     [["text", "number", "number"], { type: "bar" }],

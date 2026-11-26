@@ -66,16 +66,8 @@ class MiniEditor {
     revertOperation: this.revert,
     buildEmpty: (id) => ({ position: -1, value: "" }),
     buildTransformation: {
-      /**
-       * Build a transformation function to transform any command as if the execution of
-       * a previous `command` was omitted.
-       */
       without: (command) => (commandToTransform) =>
         this.undoTransformation(commandToTransform as Command, command as Command),
-      /**
-       * Build a transformation function to transform any command as if a new `command` was
-       * executed before.
-       */
       with: (command) => (commandToTransform) =>
         this.redoTransformation(commandToTransform as Command, command as Command),
     },
@@ -105,7 +97,7 @@ class MiniEditor {
       position: position - 1,
     };
     this.revisionIds.add(commandId);
-    this.apply(command); // checkout ?
+    this.apply(command);
     this.history.append(commandId, command);
   }
 

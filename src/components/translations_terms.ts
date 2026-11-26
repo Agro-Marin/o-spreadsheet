@@ -52,13 +52,10 @@ export const ChartTerms: {
   AggregatedChart: _t("Aggregate"),
   Errors: {
     Unexpected: _t("The chart definition is invalid for an unknown reason"),
-    // BASIC CHART ERRORS (LINE | BAR | PIE)
     [CommandResult.InvalidDataSet]: _t("The dataset is invalid"),
     [CommandResult.InvalidLabelRange]: _t("Labels are invalid"),
-    // SCORECARD CHART ERRORS
     [CommandResult.InvalidScorecardKeyValue]: _t("The key value is invalid"),
     [CommandResult.InvalidScorecardBaseline]: _t("The baseline value is invalid"),
-    // GAUGE CHART ERRORS
     [CommandResult.InvalidGaugeDataRange]: _t("The data range is invalid"),
     [CommandResult.EmptyGaugeRangeMin]: _t("A minimum range limit value is needed"),
     [CommandResult.GaugeRangeMinNaN]: _t("The minimum range limit value must be a number"),
@@ -115,7 +112,6 @@ export const RemoveDuplicateTerms = {
     [CommandResult.MoreThanOneRangeSelected]: _t("Please select only one range of cells"),
     [CommandResult.EmptyTarget]: _t("Please select a range of cells containing values."),
     [CommandResult.NoColumnsProvided]: _t("Please select at latest one column to analyze."),
-    //TODO: Remove it when accept to copy and paste merge cells
     [CommandResult.WillRemoveExistingMerge]: _t(
       "Cannot perform this action on merged cells. Unmerge the cells and try again."
     ),

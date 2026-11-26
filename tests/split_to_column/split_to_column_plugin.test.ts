@@ -240,7 +240,6 @@ describe("Split text into columns", () => {
     ["hello\nthere", "\n"],
     ["hello;there", ";"],
 
-    // Priority : \n > ; > , > space > .
     ["hello;,\n .there", "\n"],
     ["hello;, .there", ";"],
     ["hello, .there", ","],

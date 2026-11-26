@@ -56,7 +56,7 @@ export function createDrawing(
     }
   }
 
-  const xml = escapeXml/*xml*/ `
+  const xml = escapeXml `
     <xdr:wsDr ${formatAttributes(namespaces)}>
       ${joinXmlNodes(figuresNodes)}
     </xdr:wsDr>
@@ -64,9 +64,6 @@ export function createDrawing(
   return parseXML(xml);
 }
 
-/**
- *  Returns the coordinates of topLeft (from) and BottomRight (to) of the chart in English Metric Units (EMU)
- */
 function convertFigureData(
   figure: FigureData<ExcelChartDefinition | Image>,
   sheet: SheetData
@@ -98,9 +95,6 @@ function convertFigureData(
   };
 }
 
-/** Returns figure coordinates in EMU for a specific header dimension
- *  See https://docs.microsoft.com/en-us/windows/win32/vml/msdn-online-vml-units#other-units-of-measurement
- */
 function figureCoordinates(
   headers: HeaderData[],
   anchor: HeaderIndex,
@@ -129,7 +123,6 @@ function createChartDrawing(
   chartRelId: string,
   construct: XLSXStructure
 ): XMLString {
-  // position
   const { from, to } = convertFigureData(figure, sheet);
   const chartId = convertChartId(figure.id, construct);
   const cNvPrAttrs: XMLAttributes = [
@@ -137,7 +130,7 @@ function createChartDrawing(
     ["name", `Chart ${chartId}`],
     ["title", "Chart"],
   ];
-  return escapeXml/*xml*/ `
+  return escapeXml `
     <xdr:twoCellAnchor>
       <xdr:from>
         <xdr:col>${from.col}</xdr:col>
@@ -176,7 +169,6 @@ function createImageDrawing(
   sheet: SheetData,
   imageRelId: string
 ): XMLString {
-  // position
   const { from, to } = convertFigureData(figure, sheet);
   const imageId = convertImageId(figure.id);
   const cNvPrAttrs: XMLAttributes = [
@@ -187,7 +179,7 @@ function createImageDrawing(
   const cx = convertDotValueToEMU(figure.width);
   const cy = convertDotValueToEMU(figure.height);
 
-  return escapeXml/*xml*/ `
+  return escapeXml `
     <xdr:twoCellAnchor editAs="oneCell">
       <xdr:from>
         <xdr:col>${from.col}</xdr:col>

@@ -19,7 +19,7 @@ interface Props {
   singleBox?: boolean;
 }
 
-css/* scss */ `
+css `
   .o-validation {
     border-radius: 4px;
     border-width: 0 0 0 3px;

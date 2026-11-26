@@ -47,10 +47,7 @@ interface Props {
   dropdownMaxHeight: Pixel;
 }
 
-// -----------------------------------------------------------------------------
-// TopBar
-// -----------------------------------------------------------------------------
-css/* scss */ `
+css `
   .o-topbar-divider {
     border-right: 1px solid ${SEPARATOR_COLOR};
     width: 0;
@@ -200,14 +197,9 @@ export class TopBar extends Component<Props, SpreadsheetChildEnv> {
     const { x: toolsX } = this.toolbarRef.el!.getBoundingClientRect();
     const { x } = this.toolBarContainerRef.el!.getBoundingClientRect();
 
-    // Compute the with of the button that will toggle the hidden tools
     this.moreToolsContainerRef.el?.classList.remove("d-none");
     const moreToolsWidth = this.moreToolsButtonRef.el?.getBoundingClientRect().width || 0;
 
-    // The actual width in which we can place our tools so that they are visible.
-    // Every tool container passed that width will be hidden.
-    // We remove 16px to the width to account for a scrollbar that might appear.
-    // Otherwise, we could end up in a loop of computation
     const usableWidth = Math.round(this.spreadsheetRect.width) - moreToolsWidth - (toolsX - x) - 16;
 
     const toolElements = document.querySelectorAll(".tool-container");
@@ -240,11 +232,6 @@ export class TopBar extends Component<Props, SpreadsheetChildEnv> {
   }
 
   onExternalClick(ev: MouseEvent) {
-    // TODO : manage click events better. We need this piece of code
-    // otherwise the event opening the menu would close it on the same frame.
-    // And we cannot stop the event propagation because it's used in an
-    // external listener of the MenuPopover component to close the context menu when
-    // clicking on the top bar
     if (this.openedEl === ev.target) {
       return;
     }

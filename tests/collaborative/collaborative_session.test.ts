@@ -38,7 +38,7 @@ describe("Collaborative session", () => {
     const spy = jest.spyOn(transport, "sendMessage");
 
     session.move({ sheetId: "sheetId", col: 1, row: 2 });
-    expect(spy).not.toHaveBeenCalled(); // Wait for debounce
+    expect(spy).not.toHaveBeenCalled();
 
     jest.advanceTimersByTime(DEBOUNCE_TIME + 100);
     expect(spy).toHaveBeenCalledWith({
@@ -93,12 +93,10 @@ describe("Collaborative session", () => {
         client: { id: "alice", name: "Alice" },
       }
     );
-    setCellContent(model, "A1", "hello"); // send a revision
+    setCellContent(model, "A1", "hello");
     const spy = jest.spyOn(transport, "sendMessage");
     transport.concurrent(() => {
-      // send another revision
       setCellContent(model, "A2", "world");
-      // and leave before receiving the acknowledgement
       model.leaveSession();
     });
     await nextTick();
@@ -314,8 +312,6 @@ describe("Collaborative session", () => {
 
   test.each(messages)("Receiving a bad revision id should trigger", (message) => {
     const spy = jest.spyOn(session, "trigger");
-    // simulate a revision not in sync with the server
-    // e.g. the session missed a revision or received a revision from the past
     transport["serverRevisionId"] = message.serverRevisionId;
     transport.sendMessage(message);
     expect(spy).toHaveBeenNthCalledWith(1, "unexpected-revision-id");

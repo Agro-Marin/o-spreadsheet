@@ -49,20 +49,6 @@ const transformations: {
   { match: isRangeDependant, fn: transformRangesDependentCommand },
 ];
 
-/**
- * Get the result of applying the operation transformations on the given command
- * to transform based on the executed command.
- * Let's see a small example:
- * Given
- *  - command A: set the content of C1 to "Hello"
- *  - command B: add a column after A
- *
- * If command B has been executed locally and not transmitted (yet) to
- * other clients, and command A arrives from an other client to be executed locally.
- * Command A is no longer valid and no longer reflects the user intention.
- * It needs to be transformed knowing that command B is already executed.
- * transform(A, B) => set the content of D1 to "Hello"
- */
 export function transform(
   toTransform: CoreCommand,
   executed: CoreCommand
@@ -89,10 +75,6 @@ function adaptTransform(toTransform: CoreCommand, executed: CoreCommand): CoreCo
   return toTransform;
 }
 
-/**
- * Get the result of applying the operation transformations on all the given
- * commands to transform for each executed commands.
- */
 export function transformAll(
   toTransform: readonly CoreCommand[],
   executed: readonly CoreCommand[]
@@ -100,9 +82,6 @@ export function transformAll(
   let transformedCommands = [...toTransform];
   const possibleTransformations = new Set(otRegistry.getKeys());
   for (const executedCommand of executed) {
-    // If the executed command is not in the registry, we skip it
-    // because we know there won't be any transformation impacting the
-    // commands to transform.
     if (
       possibleTransformations.has(executedCommand.type) ||
       rangeAdapterRegistry.contains(executedCommand.type)
@@ -119,9 +98,6 @@ export function transformAll(
   return transformedCommands;
 }
 
-/**
- * Apply all generic transformation based on the characteristic of the given commands.
- */
 function genericTransform(cmd: CoreCommand, executed: CoreCommand): CoreCommand | undefined {
   for (const { match, fn } of transformations) {
     if (match(cmd)) {
@@ -239,10 +215,6 @@ function transformHeaders(
   return { ...toTransform, elements: result };
 }
 
-/**
- * Transform a PositionDependentCommand. It could be impacted by a grid command
- * (Add/remove cols/rows) and a merge
- */
 function transformPosition(
   toTransform: Extract<CoreCommand, PositionDependentCommand>,
   executed: CoreCommand
@@ -260,10 +232,6 @@ function transformPosition(
   return "SKIP_TRANSFORMATION";
 }
 
-/**
- * Transform a PositionDependentCommand after a grid shape modification. This
- * transformation consists of updating the position.
- */
 function transformPositionWithGrid(
   toTransform: Extract<CoreCommand, PositionDependentCommand>,
   executed: AddColumnsRowsCommand | RemoveColumnsRowsCommand
@@ -289,10 +257,6 @@ function transformPositionWithGrid(
   return { ...toTransform, [field]: base };
 }
 
-/**
- * Transform a PositionDependentCommand after a merge. This transformation
- * consists of checking that the position is not inside the merged zones
- */
 function transformPositionWithMerge(
   toTransform: Extract<CoreCommand, PositionDependentCommand>,
   executed: AddMergeCommand

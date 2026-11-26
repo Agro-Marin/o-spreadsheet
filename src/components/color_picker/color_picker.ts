@@ -39,7 +39,7 @@ const INNER_GRADIENT_HEIGHT = CONTENT_WIDTH - 30 - 2 * ITEM_BORDER_WIDTH;
 
 const CONTAINER_WIDTH = CONTENT_WIDTH + 2 * PICKER_PADDING;
 
-css/* scss */ `
+css `
   .o-color-picker {
     padding: ${PICKER_PADDING}px 0;
     /* FIXME: this is useless, overiden by the popover container */
@@ -308,7 +308,6 @@ export class ColorPicker extends Component<ColorPickerProps, SpreadsheetChildEnv
   }
 
   private setCustomHue(x: Pixel) {
-    // needs to be capped such that h is in [0°, 359°]
     const h = Math.round(clip((360 * x) / INNER_GRADIENT_WIDTH, 0, 359));
     this.updateColor({ h });
   }
@@ -367,7 +366,6 @@ export class ColorPicker extends Component<ColorPickerProps, SpreadsheetChildEnv
   }
 
   setHexColor(ev: InputEvent) {
-    // only support HEX code input
     const val = (ev.target as HTMLInputElement).value.replace("##", "#").slice(0, 7);
     this.state.customHexColor = val;
     if (!isColorValid(val)) {

@@ -3,7 +3,7 @@ import { AutoCompleteProposal } from "../../../registries/auto_completes";
 import { css, cssPropertiesToCss } from "../../helpers/css";
 import { HtmlContent } from "../composer/composer";
 
-css/* scss */ `
+css `
   .o-autocomplete-dropdown {
     pointer-events: auto;
     cursor: pointer;

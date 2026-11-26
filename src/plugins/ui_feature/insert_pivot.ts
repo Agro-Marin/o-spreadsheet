@@ -190,7 +190,7 @@ export class InsertPivotPlugin extends UIPlugin {
     row: HeaderIndex,
     table: SpreadsheetPivotTable
   ) {
-    const colLimit = table.getNumberOfDataColumns() + 1; // +1 for the Top-Left
+    const colLimit = table.getNumberOfDataColumns() + 1;
     const numberCols = this.getters.getNumberCols(sheetId);
     const deltaCol = numberCols - col;
     if (deltaCol < colLimit) {

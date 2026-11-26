@@ -7,7 +7,7 @@ import { css } from "../helpers/css";
 const ERROR_TOOLTIP_MAX_HEIGHT = 80;
 const ERROR_TOOLTIP_WIDTH = 180;
 
-css/* scss */ `
+css `
   .o-error-tooltip {
     font-size: 13px;
     background-color: white;

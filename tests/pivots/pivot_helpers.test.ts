@@ -35,7 +35,6 @@ describe("toNormalizedPivotValue", () => {
         name: "field_name",
         granularity: "day",
       };
-      // day
       expect(toNormalizedPivotValue(dimension, "1/11/2020")).toBe(43841);
       expect(toNormalizedPivotValue(dimension, "01/11/2020")).toBe(43841);
       expect(toNormalizedPivotValue(dimension, "11/2020")).toBe(44136);
@@ -44,7 +43,6 @@ describe("toNormalizedPivotValue", () => {
       expect(toNormalizedPivotValue(dimension, "false")).toBe(false);
       expect(toNormalizedPivotValue(dimension, false)).toBe(false);
 
-      // year
       dimension.granularity = "year";
       expect(toNormalizedPivotValue(dimension, "2020")).toBe(2020);
       expect(toNormalizedPivotValue(dimension, 2020)).toBe(2020);
@@ -135,8 +133,8 @@ describe("toNormalizedPivotValue", () => {
       name: "field_name",
     };
     expect(toNormalizedPivotValue(dimension, "2020")).toBe(2020);
-    expect(toNormalizedPivotValue(dimension, "01/11/2020")).toBe(43841); // a date is actually a number in a spreadsheet
-    expect(toNormalizedPivotValue(dimension, "11/2020")).toBe(44136); // 1st of november 2020
+    expect(toNormalizedPivotValue(dimension, "01/11/2020")).toBe(43841);
+    expect(toNormalizedPivotValue(dimension, "11/2020")).toBe(44136);
     expect(toNormalizedPivotValue(dimension, "1")).toBe(1);
     expect(toNormalizedPivotValue(dimension, 1)).toBe(1);
     expect(toNormalizedPivotValue(dimension, "false")).toBe(false);
@@ -196,9 +194,7 @@ describe("ToFunctionValue", () => {
 
   test.each(["date", "datetime"])("Format values of %s fields", (type: string) => {
     const dimension = { type, granularity: "day" };
-    // day
     expect(toFunctionPivotValue("1/11/2020", dimension)).toBe("DATE(2020,1,11)");
-    // year
     dimension.granularity = "year";
     expect(toFunctionPivotValue("2020", dimension)).toBe("2020");
 
@@ -245,31 +241,24 @@ test("isSortedColumnValid", () => {
 
   const pivotId = model.getters.getPivotIds()[0];
 
-  // Total column
   const sortedColumn: PivotSortedColumn = { measure: "Price:sum", order: "asc", domain: [] };
   expect(isSortedColumnValid(sortedColumn, model.getters.getPivot(pivotId))).toBe(true);
 
-  // Valid column
   sortedColumn.domain = [{ field: "Date:year", value: 2020, type: "char" }];
   expect(isSortedColumnValid(sortedColumn, model.getters.getPivot(pivotId))).toBe(true);
 
-  // Invalid column value
   sortedColumn.domain = [{ field: "Customer", value: "Random Person", type: "char" }];
   expect(isSortedColumnValid(sortedColumn, model.getters.getPivot(pivotId))).toBe(false);
 
-  // Invalid column field
   sortedColumn.domain = [{ field: "Random Field", value: "Alice", type: "char" }];
   expect(isSortedColumnValid(sortedColumn, model.getters.getPivot(pivotId))).toBe(false);
 
-  // Invalid column granularity
   sortedColumn.domain = [{ field: "Date:quarter", value: 2020, type: "char" }];
   expect(isSortedColumnValid(sortedColumn, model.getters.getPivot(pivotId))).toBe(false);
 
-  // Row dimension as sorted column
   sortedColumn.domain = [{ field: "Customer", value: "Alice", type: "char" }];
   expect(isSortedColumnValid(sortedColumn, model.getters.getPivot(pivotId))).toBe(false);
 
-  // Invalid measure
   sortedColumn.measure = "Random Measure";
   sortedColumn.domain = [];
   expect(isSortedColumnValid(sortedColumn, model.getters.getPivot(pivotId))).toBe(false);
@@ -300,23 +289,18 @@ test("isDomainInPivot", () => {
   const pivotId = model.getters.getPivotIds()[0];
   const pivot = model.getters.getPivot(pivotId);
 
-  // Valid row domain
   let domain: PivotDomain = [{ field: "Date:year", value: 2020, type: "datetime" }];
   expect(isDomainIsInPivot(pivot, domain)).toBe(true);
 
-  // Valid column domain
   domain = [{ field: "Customer", value: "Alice", type: "char" }];
   expect(isDomainIsInPivot(pivot, domain)).toBe(true);
 
-  // Domain with invalid value
   domain = [{ field: "Customer", value: "Random Person", type: "char" }];
   expect(isDomainIsInPivot(pivot, domain)).toBe(false);
 
-  // Domain with invalid field
   domain = [{ field: "Random Field", value: "Alice", type: "char" }];
   expect(isDomainIsInPivot(pivot, domain)).toBe(false);
 
-  // Domain of collapsed column
   domain = [
     { field: "Date:year", value: 2020, type: "datetime" },
     { field: "Date:month_number", value: 1, type: "datetime" },

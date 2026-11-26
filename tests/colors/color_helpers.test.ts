@@ -236,7 +236,6 @@ describe("getColorScale", () => {
     expect(colorScale(0)).toBeSameColorAs("#00000080");
     expect(colorScale(1)).toBeSameColorAs("#00004080");
     expect(colorScale(2)).toBeSameColorAs("#00008080");
-    // the alpha always matches the one of the upper threshold
     expect(colorScale(2 + 1e-9)).toBeSameColorAs("#000080FF");
     expect(colorScale(3)).toBeSameColorAs("#0000C0FF");
     expect(colorScale(4)).toBeSameColorAs("#0000FFFF");

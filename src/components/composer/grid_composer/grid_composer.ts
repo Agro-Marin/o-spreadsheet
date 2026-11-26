@@ -25,7 +25,7 @@ import { ComposerFocusStore, ComposerInterface } from "../composer_focus_store";
 const COMPOSER_BORDER_WIDTH = 3 * 0.4 * window.devicePixelRatio || 1;
 const GRID_CELL_REFERENCE_TOP_OFFSET = 28;
 
-css/* scss */ `
+css `
   div.o-grid-composer {
     z-index: ${ComponentsImportance.GridComposer};
     position: absolute;
@@ -53,10 +53,6 @@ interface Props {
   onInputContextMenu: (event: MouseEvent) => void;
 }
 
-/**
- * This component is a composer which positions itself on the grid at the anchor cell.
- * It also applies the style of the cell to the composer input.
- */
 export class GridComposer extends Component<Props, SpreadsheetChildEnv> {
   static template = "o-spreadsheet-GridComposer";
   static props = {
@@ -132,7 +128,6 @@ export class GridComposer extends Component<Props, SpreadsheetChildEnv> {
 
   get composerProps(): CellComposerProps {
     const { width, height } = this.env.model.getters.getSheetViewDimensionWithHeaders();
-    // Remove the wrapper border width
     const maxHeight = this.props.gridDims.height - this.rect.y - 2 * COMPOSER_BORDER_WIDTH;
     return {
       rect: { ...this.rect },
@@ -161,27 +156,23 @@ export class GridComposer extends Component<Props, SpreadsheetChildEnv> {
 
   get containerStyle(): string {
     if (this.composerStore.editionMode === "inactive" || this.env.isMobile()) {
-      return `z-index: -1000; opacity: 0;`; // opacity 0 for safari on ios
+      return `z-index: -1000; opacity: 0;`;
     }
     const _isFormula = isFormula(this.composerStore.currentContent);
     const cell = this.env.model.getters.getActiveCell();
     const position = this.env.model.getters.getActivePosition();
     const style = this.env.model.getters.getCellComputedStyle(position);
 
-    // position style
     const { x: left, y: top, width, height } = this.rect;
 
-    // color style
     const background = (!_isFormula && style.fillColor) || "#ffffff";
     const color = (!_isFormula && style.textColor) || "#000000";
 
-    // font style
     const fontSize = (!_isFormula && style.fontSize) || 10;
     const fontWeight = !_isFormula && style.bold ? "bold" : undefined;
     const fontStyle = !_isFormula && style.italic ? "italic" : "normal";
     const textDecoration = !_isFormula ? getTextDecoration(style) : "none";
 
-    // align style
     let textAlign = "left";
 
     if (!_isFormula) {
@@ -191,12 +182,6 @@ export class GridComposer extends Component<Props, SpreadsheetChildEnv> {
     const maxHeight = this.props.gridDims.height - this.rect.y;
     const maxWidth = this.props.gridDims.width - this.rect.x;
 
-    /**
-     * min-size is on the container, not the composer element, because we want to have the same size as the cell by default,
-     * including all the paddings/margins of the composer
-     *
-     * The +-1 are there to include cell borders in the composer sizing/positioning
-     */
     const minHeight = Math.min(height + 1, maxHeight);
     const minWidth = Math.min(width + 1, maxWidth);
     return cssPropertiesToCss({

@@ -31,8 +31,6 @@ export function getCategoryAxisTickLabels(model: Model, chartId: UID) {
   const runtime = model.getters.getChartRuntime(chartId) as any;
   const labels = runtime.chartJsConfig.data.labels;
   const fakeChart = {
-    // Category axis callback's tick internal value is the index of the label. We use getLabelForValue to get the actual label
-    // https://www.chartjs.org/docs/latest/axes/labelling.html#creating-custom-tick-formats
     getLabelForValue: (index: number) => labels[index],
   };
 

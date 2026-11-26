@@ -36,9 +36,6 @@ export class MergeClipboardHandler extends AbstractCellClipboardHandler<
     return { merges, sheetId };
   }
 
-  /**
-   * Paste the clipboard content in the given target
-   */
   paste(target: ClipboardPasteTarget, content: ClipboardContent, options: ClipboardOptions) {
     if (options.isCutOperation) {
       const copiedMerges = content.merges.flat().filter(isDefined);

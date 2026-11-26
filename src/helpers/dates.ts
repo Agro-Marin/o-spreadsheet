@@ -1,15 +1,7 @@
-// -----------------------------------------------------------------------------
-// Date Type
-// -----------------------------------------------------------------------------
 
 import { CellValue, Format, Locale } from "../types";
 import { isDefined, whiteSpaceCharacters } from "./misc";
 
-/**
- * All Spreadsheet dates are internally stored as an object with two values:
- * - value (number), which represent the number of day till 30/12/1899
- * - format (string), which keep the information on how the date was defined
- */
 export interface InternalDate {
   readonly value: number;
   readonly format: Format;
@@ -25,12 +17,6 @@ interface DateParts {
   type: DateFormatType;
 }
 
-/**
- * A DateTime object that can be used to manipulate spreadsheet dates.
- * Conceptually, a spreadsheet date is simply a number with a date format,
- * and it is timezone-agnostic.
- * This DateTime object consistently uses UTC time to represent a naive date and time.
- */
 export class DateTime {
   private jsDate: Date;
   constructor(year: number, month: number, day: number, hours = 0, minutes = 0, seconds = 0) {
@@ -142,13 +128,10 @@ type ReadonlyDateTime = Readonly<
   Omit<DateTime, "setSeconds" | "setMinutes" | "setHours" | "setDate" | "setMonth" | "setFullYear">
 >;
 
-// -----------------------------------------------------------------------------
-// Parsing
-// -----------------------------------------------------------------------------
 
 export const INITIAL_1900_DAY = new DateTime(1899, 11, 30);
 export const MS_PER_DAY = 24 * 60 * 60 * 1000;
-const CURRENT_MILLENIAL = 2000; // note: don't forget to update this in 2999
+const CURRENT_MILLENIAL = 2000;
 const CURRENT_YEAR = DateTime.now().getFullYear();
 const CURRENT_MONTH = DateTime.now().getMonth();
 const INITIAL_JS_DAY = DateTime.fromTimestamp(0);
@@ -166,7 +149,6 @@ const dateRegexp = new RegExp(
 
 export const timeRegexp = /((\d+(:\d+)?(:\d+)?\s*(AM|PM))|(\d+:\d+(:\d+)?))$/;
 
-/** Convert a value number representing a date, or return undefined if it isn't possible */
 export function valueToDateNumber(value: CellValue, locale: Locale): number | undefined {
   switch (typeof value) {
     case "number":
@@ -243,15 +225,6 @@ function _parseDateTime(str: string, locale: Locale): InternalDate | null {
   return date || time;
 }
 
-/**
- * Returns the parts (day/month/year) of a date string corresponding to the given locale.
- *
- * - A string "xxxx-xx-xx" will be parsed as "y-m-d" no matter the locale.
- * - A string "xx-xx-xxxx" will be parsed as "m-d-y" for mdy locale, and "d-m-y" for ymd and dmy locales.
- * - A string "xx-xx-xx" will be "y-m-d" for ymd locale, "d-m-y" for dmy locale, "m-d-y" for mdy locale.
- * - A string "xxxx-xx" will be parsed as "y-m" no matter the locale.
- * - A string "xx-xx" will be parsed as "m-d" for mdy and ymd locales, and "d-m" for dmy locale.
- */
 function getDateParts(dateString: string, locale: Locale): DateParts | null {
   const match = dateString.match(dateRegexp);
   if (!match) {
@@ -271,7 +244,6 @@ function getDateParts(dateString: string, locale: Locale): DateParts | null {
   const localeDateType = getLocaleDateFormatType(locale);
   if (!part3) {
     if (part2.length > 2) {
-      // e.g. 11/2023
       return { month: part1, year: part2, day: undefined, dateString, type: localeDateType };
     }
     if (localeDateType === "dmy") {
@@ -321,14 +293,12 @@ function parseDate(parts: DateParts, separator: string): InternalDate | null {
     return null;
   }
 
-  // month + 1: months are 0-indexed in JS
   const leadingZero =
     (monthStr?.length === 2 && month + 1 < 10) || (dayStr?.length === 2 && day < 10);
   const fullYear = yearStr?.length !== 2;
 
   const jsDate = new DateTime(year, month, day);
   if (jsDate.getMonth() !== month || jsDate.getDate() !== day) {
-    // invalid date
     return null;
   }
   const delta = jsDate.getTime() - INITIAL_1900_DAY.getTime();
@@ -449,9 +419,6 @@ function parseTime(str: string): InternalDate | null {
   return null;
 }
 
-// -----------------------------------------------------------------------------
-// Conversion
-// -----------------------------------------------------------------------------
 
 export function numberToJsDate(value: number): DateTime {
   const truncValue = Math.trunc(value);
@@ -479,7 +446,6 @@ export function jsDateToNumber(date: DateTime): number {
   return delta / MS_PER_DAY;
 }
 
-/** Return the number of days in the current month of the given date */
 export function getDaysInMonth(date: DateTime): number {
   return new DateTime(date.getFullYear(), date.getMonth() + 1, 0).getDate();
 }
@@ -506,7 +472,6 @@ export function addMonthsToDate(date: DateTime, months: number, keepEndOfMonth: 
   if (keepEndOfMonth && dStart === getDaysInMonth(date)) {
     jsDate.setDate(getDaysInMonth(jsDate));
   } else if (dStart > getDaysInMonth(jsDate)) {
-    // 31/03 minus one month should be 28/02, not 31/02
     jsDate.setDate(getDaysInMonth(jsDate));
   } else {
     jsDate.setDate(dStart);
@@ -535,8 +500,8 @@ export function getYearFrac(startDate: number, endDate: number, _dayCountConvent
   const jsEndDate = numberToJsDate(endDate);
   let dayStart = jsStartDate.getDate();
   let dayEnd = jsEndDate.getDate();
-  const monthStart = jsStartDate.getMonth(); // january is 0
-  const monthEnd = jsEndDate.getMonth(); // january is 0
+  const monthStart = jsStartDate.getMonth();
+  const monthEnd = jsEndDate.getMonth();
   const yearStart = jsStartDate.getFullYear();
   const yearEnd = jsEndDate.getFullYear();
 
@@ -544,7 +509,6 @@ export function getYearFrac(startDate: number, endDate: number, _dayCountConvent
   let yearsEnd = 0;
 
   switch (_dayCountConvention) {
-    // 30/360 US convention --------------------------------------------------
     case 0:
       if (dayStart === 31) {
         dayStart = 30;
@@ -552,10 +516,8 @@ export function getYearFrac(startDate: number, endDate: number, _dayCountConvent
       if (dayStart === 30 && dayEnd === 31) {
         dayEnd = 30;
       }
-      // If jsStartDate is the last day of February
       if (monthStart === 1 && dayStart === (isLeapYear(yearStart) ? 29 : 28)) {
         dayStart = 30;
-        // If jsEndDate is the last day of February
         if (monthEnd === 1 && dayEnd === (isLeapYear(yearEnd) ? 29 : 28)) {
           dayEnd = 30;
         }
@@ -564,7 +526,6 @@ export function getYearFrac(startDate: number, endDate: number, _dayCountConvent
       yearsEnd = yearEnd + (monthEnd * 30 + dayEnd) / 360;
       break;
 
-    // actual/actual convention ----------------------------------------------
     case 1:
       let daysInYear = 365;
 
@@ -574,18 +535,12 @@ export function getYearFrac(startDate: number, endDate: number, _dayCountConvent
       const isSameMonth = monthStart === monthEnd;
       const isDayEndBigger = dayStart < dayEnd;
 
-      // |-----|  <-- one Year
-      // 'A' is start date
-      // 'B' is end date
 
       if (
         (!isSameYear && !isOneDeltaYear) ||
         (!isSameYear && isMonthEndBigger) ||
         (!isSameYear && isSameMonth && isDayEndBigger)
       ) {
-        // |---A-|-----|-B---|  <-- !isSameYear && !isOneDeltaYear
-        // |---A-|----B|-----|  <-- !isSameYear && isMonthEndBigger
-        // |---A-|---B-|-----|  <-- !isSameYear && isSameMonth && isDayEndBigger
 
         let countYears = 0;
         let countDaysInYears = 0;
@@ -595,24 +550,15 @@ export function getYearFrac(startDate: number, endDate: number, _dayCountConvent
         }
         daysInYear = countDaysInYears / countYears;
       } else if (!isSameYear) {
-        // |-AF--|B----|-----|
         if (isLeapYear(yearStart) && monthStart < 2) {
           daysInYear = 366;
         }
 
-        // |--A--|FB---|-----|
         if (isLeapYear(yearEnd) && (monthEnd > 1 || (monthEnd === 1 && dayEnd === 29))) {
           daysInYear = 366;
         }
       } else {
-        // remaining cases:
-        //
-        // |-F-AB|-----|-----|
-        // |AB-F-|-----|-----|
-        // |A-F-B|-----|-----|
 
-        // if February 29 occurs between date1 (exclusive) and date2 (inclusive)
-        // daysInYear --> 366
 
         if (isLeapYear(yearStart)) {
           daysInYear = 366;
@@ -623,19 +569,16 @@ export function getYearFrac(startDate: number, endDate: number, _dayCountConvent
       yearsEnd = endDate / daysInYear;
       break;
 
-    // actual/360 convention -------------------------------------------------
     case 2:
       yearsStart = startDate / 360;
       yearsEnd = endDate / 360;
       break;
 
-    // actual/365 convention -------------------------------------------------
     case 3:
       yearsStart = startDate / 365;
       yearsEnd = endDate / 365;
       break;
 
-    // 30/360 European convention --------------------------------------------
     case 4:
       if (dayStart === 31) {
         dayStart = 30;
@@ -703,22 +646,18 @@ export function isDateBetween(date: number, startDate: number, endDate: number) 
   return date >= startDate && date <= endDate;
 }
 
-/** Check if the first date is strictly before the second date */
 export function isDateStrictlyBefore(date: number, dateBefore: number) {
   return Math.trunc(date) < Math.trunc(dateBefore);
 }
 
-/** Check if the first date is before or equal to the second date */
 export function isDateBefore(date: number, dateBefore: number) {
   return Math.trunc(date) <= Math.trunc(dateBefore);
 }
 
-/** Check if the first date is strictly after the second date */
 export function isDateStrictlyAfter(date: number, dateAfter: number) {
   return Math.trunc(date) > Math.trunc(dateAfter);
 }
 
-/** Check if the first date is after or equal to the second date */
 export function isDateAfter(date: number, dateAfter: number) {
   return Math.trunc(date) >= Math.trunc(dateAfter);
 }

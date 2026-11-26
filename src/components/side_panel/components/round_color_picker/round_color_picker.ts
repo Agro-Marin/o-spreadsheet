@@ -18,7 +18,7 @@ interface Props {
   disableNoColor?: boolean;
 }
 
-css/* scss */ `
+css `
   .o-round-color-picker-button {
     width: 20px;
     height: 20px;

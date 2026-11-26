@@ -21,7 +21,6 @@ import {
 import { flattenHighlightRange } from "../test_helpers/helpers";
 import { makeStore } from "../test_helpers/stores";
 
-/** returns the highlighted zone by the selection input component */
 function highlightedZones(container: DependencyContainer) {
   return container
     .get(HighlightStore)
@@ -605,10 +604,10 @@ describe("selection input plugin", () => {
 
   test("no duplicate range ids when creating and deleting ranges frequently", () => {
     const { store } = makeStore(SelectionInputStore, ["B1:B5", "C1:C5"]);
-    store.addEmptyRange(); // id: 3
-    store.addEmptyRange(); // id: 4
+    store.addEmptyRange();
+    store.addEmptyRange();
     store.removeRange(idOfRange(store, 2));
-    store.addEmptyRange(); // id: 5
+    store.addEmptyRange();
     const selectionInput = store.selectionInputs;
     expect(selectionInput.length).toEqual(4);
     expect(selectionInput.map((input) => input.id)).toStrictEqual([1, 2, 4, 5]);

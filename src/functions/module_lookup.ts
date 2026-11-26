@@ -50,9 +50,6 @@ const IS_SORTED_OPTIONS = [
   { value: true, label: _t("Approximate match (default)") },
   { value: false, label: _t("Exact match") },
 ];
-// -----------------------------------------------------------------------------
-// ADDRESS
-// -----------------------------------------------------------------------------
 
 export const ADDRESS = {
   description: _t("Returns a cell reference as a string. "),
@@ -122,9 +119,6 @@ export const ADDRESS = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// COLUMN
-// -----------------------------------------------------------------------------
 
 export const COLUMN = {
   description: _t("Column number of a specified cell."),
@@ -151,7 +145,7 @@ export const COLUMN = {
       return new EvaluationError(_t("The range is out of bounds."));
     }
     if (cellReference[0][0].value === CellErrorType.InvalidReference) {
-      return cellReference[0][0]; // return the same error
+      return cellReference[0][0];
     }
     const left = this.getters.getRangeFromSheetXC(
       this.getters.getActiveSheetId(),
@@ -165,9 +159,6 @@ export const COLUMN = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// COLUMNS
-// -----------------------------------------------------------------------------
 
 export const COLUMNS = {
   description: _t("Number of columns in a specified array or range."),
@@ -185,9 +176,6 @@ export const COLUMNS = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// HLOOKUP
-// -----------------------------------------------------------------------------
 
 export const HLOOKUP = {
   description: _t("Horizontal lookup"),
@@ -250,9 +238,6 @@ export const HLOOKUP = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// INDEX
-// -----------------------------------------------------------------------------
 export const INDEX: AddFunctionDescription = {
   description: _t("Returns the content of a cell, specified by row and column offset."),
   args: [
@@ -296,9 +281,6 @@ export const INDEX: AddFunctionDescription = {
   isExported: true,
 };
 
-// -----------------------------------------------------------------------------
-// INDIRECT
-// -----------------------------------------------------------------------------
 export const INDIRECT: AddFunctionDescription = {
   description: _t("Returns the content of a cell, specified by a string."),
   args: [
@@ -326,9 +308,6 @@ export const INDIRECT: AddFunctionDescription = {
     const sheetId = this.__originSheetId;
     const originPosition = this.__originCellPosition;
     if (originPosition) {
-      // The following line is used to reset the dependencies of the cell, to avoid
-      // keeping dependencies from previous evaluation of the INDIRECT formula (i.e.
-      // in case the reference has been changed).
       this.updateDependencies?.(originPosition);
     }
 
@@ -354,9 +333,6 @@ export const INDIRECT: AddFunctionDescription = {
   isExported: true,
 };
 
-// -----------------------------------------------------------------------------
-// LOOKUP
-// -----------------------------------------------------------------------------
 
 export const LOOKUP = {
   description: _t("Look up a value."),
@@ -440,9 +416,6 @@ export const LOOKUP = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// MATCH
-// -----------------------------------------------------------------------------
 const DEFAULT_SEARCH_TYPE = 1;
 export const MATCH = {
   description: _t("Position of item in range that matches value."),
@@ -516,9 +489,6 @@ export const MATCH = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// ROW
-// -----------------------------------------------------------------------------
 
 export const ROW = {
   description: _t("Row number of a specified cell."),
@@ -545,7 +515,7 @@ export const ROW = {
       return new EvaluationError(_t("The range is out of bounds."));
     }
     if (cellReference[0][0].value === CellErrorType.InvalidReference) {
-      return cellReference[0][0]; // return the same error
+      return cellReference[0][0];
     }
     const top = this.getters.getRangeFromSheetXC(
       this.getters.getActiveSheetId(),
@@ -559,9 +529,6 @@ export const ROW = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// ROWS
-// -----------------------------------------------------------------------------
 
 export const ROWS = {
   description: _t("Number of rows in a specified array or range."),
@@ -579,9 +546,6 @@ export const ROWS = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// VLOOKUP
-// -----------------------------------------------------------------------------
 
 export const VLOOKUP = {
   description: _t("Vertical lookup."),
@@ -653,9 +617,6 @@ export const VLOOKUP = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// XLOOKUP
-// -----------------------------------------------------------------------------
 
 const MATCH_MODE: { [mode: number]: LinearSearchMode } = {
   "0": "strict",
@@ -783,11 +744,7 @@ export const XLOOKUP = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-//--------------------------------------------------------------------------
-// Pivot functions
-//--------------------------------------------------------------------------
 
-// PIVOT.VALUE
 
 export const PIVOT_VALUE = {
   description: _t("Get the value from a pivot."),
@@ -839,7 +796,6 @@ export const PIVOT_VALUE = {
   },
 } satisfies AddFunctionDescription;
 
-// PIVOT.HEADER
 
 export const PIVOT_HEADER = {
   description: _t("Get the header of a pivot."),
@@ -987,9 +943,6 @@ export const PIVOT = {
   },
 } satisfies AddFunctionDescription;
 
-//--------------------------------------------------------------------------
-// OFFSET
-//--------------------------------------------------------------------------
 
 export const OFFSET = {
   description: _t(

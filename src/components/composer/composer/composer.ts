@@ -48,7 +48,7 @@ export type HtmlContent = {
   classes?: string[];
 };
 
-css/* scss */ `
+css `
   .o-composer-container {
     .o-composer {
       overflow-y: auto;
@@ -206,7 +206,6 @@ export class Composer extends Component<CellComposerProps, SpreadsheetChildEnv> 
   private debouncedHover = debounce(
     (tokenIndex: number | undefined, composerContent: string, hoveredRect?: Rect) => {
       const selection = this.contentHelper.getCurrentSelection();
-      // If the composer content changed since the hover event was triggered, the tokenIndex might not be valid
       const currentContent = this.props.composerStore.currentContent;
       if (selection.start !== selection.end || currentContent !== composerContent) {
         return;
@@ -239,17 +238,14 @@ export class Composer extends Component<CellComposerProps, SpreadsheetChildEnv> 
       if (cellY > remainingHeight) {
         const availableSpaceAbove = cellY;
         assistantStyle["max-height"] = `${availableSpaceAbove - CLOSE_ICON_RADIUS}px`;
-        // render top
-        // We compensate 2 px of margin on the assistant style + 1px for design reasons
         assistantStyle.top = `-3px`;
         assistantStyle.transform = `translate(0, -100%)`;
       }
       if (cellX + ASSISTANT_WIDTH > this.props.delimitation.width) {
-        // render left
         assistantStyle.right = `0px`;
       }
     } else {
-      assistantStyle["max-height"] = `${this.spreadsheetRect.height - composerRect.bottom - 1}px`; // -1: margin
+      assistantStyle["max-height"] = `${this.spreadsheetRect.height - composerRect.bottom - 1}px`;
       if (
         composerRect.left + ASSISTANT_WIDTH + SCROLLBAR_WIDTH + CLOSE_ICON_RADIUS >
         this.spreadsheetRect.width
@@ -278,7 +274,6 @@ export class Composer extends Component<CellComposerProps, SpreadsheetChildEnv> 
     });
   }
 
-  // we can't allow input events to be triggered while we remove and add back the content of the composer in processContent
   shouldProcessInputEvents: boolean = false;
   tokens: EnrichedToken[] = [];
 
@@ -339,9 +334,6 @@ export class Composer extends Component<CellComposerProps, SpreadsheetChildEnv> 
     );
   }
 
-  // ---------------------------------------------------------------------------
-  // Handlers
-  // ---------------------------------------------------------------------------
 
   private processArrowKeys(ev: KeyboardEvent) {
     const tokenAtCursor = this.props.composerStore.tokenAtCursor;
@@ -356,7 +348,6 @@ export class Composer extends Component<CellComposerProps, SpreadsheetChildEnv> 
     ) {
       this.functionDescriptionState.showDescription = false;
       this.props.composerStore.hideHelp();
-      // Prevent the default content editable behavior which moves the cursor
       ev.preventDefault();
       ev.stopPropagation();
       updateSelectionWithArrowKeys(ev, this.env.model.selection);
@@ -371,14 +362,11 @@ export class Composer extends Component<CellComposerProps, SpreadsheetChildEnv> 
       this.props.composerStore.stopEdition();
       return;
     }
-    // All arrow keys are processed: up and down should move autocomplete, left
-    // and right should move the cursor.
     ev.stopPropagation();
     this.handleArrowKeysForAutocomplete(ev);
   }
 
   private handleArrowKeysForAutocomplete(ev: KeyboardEvent) {
-    // only for arrow up and down
     if (
       ["ArrowUp", "ArrowDown"].includes(ev.key) &&
       this.props.composerStore.isAutoCompleteDisplayed
@@ -450,15 +438,11 @@ export class Composer extends Component<CellComposerProps, SpreadsheetChildEnv> 
       locale.decimalSeparator +
       currentContent.slice(selection.end);
 
-    // Update composer even by hand rather than dispatching an InputEvent because untrusted inputs
-    // events aren't handled natively by contentEditable
     this.props.composerStore.setCurrentContent(content, {
       start: selection.start + 1,
       end: selection.start + 1,
     });
 
-    // We need to do the process content here in case there is no render between the keyDown and the
-    // keyUp event
     this.processContent();
   }
 
@@ -489,19 +473,12 @@ export class Composer extends Component<CellComposerProps, SpreadsheetChildEnv> 
 
   onPaste(ev: ClipboardEvent) {
     if (this.props.composerStore.editionMode !== "inactive") {
-      // let the browser clipboard work
       ev.stopPropagation();
     } else {
-      // the user meant to paste in the sheet, not open the composer with the pasted content
-      // While we're not editing, we still have the focus and should therefore prevent
-      // the native "paste" to occur.
       ev.preventDefault();
     }
   }
 
-  /*
-   * Triggered automatically by the content-editable between the keydown and key up
-   * */
   onInput(ev: InputEvent) {
     if (!this.shouldProcessInputEvents) {
       return;
@@ -566,17 +543,8 @@ export class Composer extends Component<CellComposerProps, SpreadsheetChildEnv> 
     this.props.composerStore.stopEdition();
   }
 
-  /**
-   * This is required to ensure the content helper selection is
-   * properly updated on "onclick" events. Depending on the browser,
-   * the callback onClick from the composer will be executed before
-   * the selection was updated in the dom, which means we capture an
-   * wrong selection which is then forced upon the content helper on
-   * processContent.
-   */
   onMousedown(ev: MouseEvent) {
     if (ev.button > 0) {
-      // not main button, probably a context menu
       return;
     }
 
@@ -664,7 +632,6 @@ export class Composer extends Component<CellComposerProps, SpreadsheetChildEnv> 
   }
 
   onWheel(event: WheelEvent) {
-    // detect if scrollbar is available
     if (
       this.composerRef.el &&
       this.composerRef.el.scrollHeight > this.composerRef.el.clientHeight
@@ -673,9 +640,6 @@ export class Composer extends Component<CellComposerProps, SpreadsheetChildEnv> 
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // Private
-  // ---------------------------------------------------------------------------
 
   private processContent() {
     if (this.compositionActive) {
@@ -690,7 +654,6 @@ export class Composer extends Component<CellComposerProps, SpreadsheetChildEnv> 
 
     if (content.length !== 0 && content.length[0] !== 0) {
       if (this.props.focus !== "inactive") {
-        // Put the cursor back where it was before the rendering
         const { start, end } = this.props.composerStore.composerSelection;
         this.contentHelper.selectRange(start, end);
       }
@@ -699,9 +662,6 @@ export class Composer extends Component<CellComposerProps, SpreadsheetChildEnv> 
     this.shouldProcessInputEvents = true;
   }
 
-  /**
-   * Get the HTML content corresponding to the current composer token, divided by lines.
-   */
   private getContentLines(): HtmlContent[][] {
     const value = this.props.composerStore.currentContent;
     const isValidFormula = isFormula(value);
@@ -758,8 +718,6 @@ export class Composer extends Component<CellComposerProps, SpreadsheetChildEnv> 
   }
 
   private onTokenHover(tokenIndex: number | undefined, hoveredRect?: Rect) {
-    // We want to debounce the hover event to avoid flickering, but we also don't want to keep delaying the debounce timer
-    // if the user keeps moving its mouse over the same token.
     if (this.lastHoveredTokenIndex !== tokenIndex) {
       this.lastHoveredTokenIndex = tokenIndex;
       const composerContent = this.props.composerStore.currentContent;
@@ -767,10 +725,6 @@ export class Composer extends Component<CellComposerProps, SpreadsheetChildEnv> 
     }
   }
 
-  /**
-   * Split an array of HTMLContents into lines. Each NEWLINE character encountered will create a new
-   * line. Contents can be split into multiple parts if they contain multiple NEWLINE characters.
-   */
   private splitHtmlContentIntoLines(contents: HtmlContent[]): HtmlContent[][] {
     const contentSplitInLines: HtmlContent[][] = [];
     let currentLine: HtmlContent[] = [];
@@ -780,7 +734,7 @@ export class Composer extends Component<CellComposerProps, SpreadsheetChildEnv> 
         const lines = content.value.split(NEWLINE);
         const lastLine = lines.pop()!;
         for (const line of lines) {
-          currentLine.push({ color: content.color, value: line }); // don't copy class, only last line should keep it
+          currentLine.push({ color: content.color, value: line });
           contentSplitInLines.push(currentLine);
           currentLine = [];
         }
@@ -793,7 +747,6 @@ export class Composer extends Component<CellComposerProps, SpreadsheetChildEnv> 
       contentSplitInLines.push(currentLine);
     }
 
-    // Remove useless empty contents
     const filteredLines: HtmlContent[][] = [];
     for (const line of contentSplitInLines) {
       if (line.every(this.isContentEmpty)) {
@@ -810,11 +763,6 @@ export class Composer extends Component<CellComposerProps, SpreadsheetChildEnv> 
     return !(content.value || content.classes?.length);
   }
 
-  /**
-   * Compute the state of the composer from the tokenAtCursor.
-   * If the token is a function or symbol (that isn't a cell/range reference) we have to initialize
-   * the autocomplete engine otherwise we initialize the formula assistant.
-   */
   private processTokenAtCursor(): void {
     const composerStore = this.props.composerStore;
     this.functionDescriptionState.showDescription = false;
@@ -829,7 +777,6 @@ export class Composer extends Component<CellComposerProps, SpreadsheetChildEnv> 
         parentFunction in functions &&
         token.type !== "UNKNOWN"
       ) {
-        // initialize Formula Assistant
         const description = functions[parentFunction];
         const argPosition = tokenContext.argPosition;
         const nbrArgSupplied = tokenContext.args.length;
@@ -851,14 +798,6 @@ export class Composer extends Component<CellComposerProps, SpreadsheetChildEnv> 
     }
   }
 
-  /**
-   * Compute the arguments to focus depending on the current value position.
-   *
-   * Normally, 'argTargeting' is used to compute the argument to focus, but in the composer,
-   * we don't yet know how many arguments the user will supply.
-   *
-   * This function computes all the possible arguments to focus for different numbers of arguments supplied.
-   */
   private getArgsToFocus(
     isParenthesisClosed: boolean,
     description: FunctionDescription,
@@ -867,8 +806,6 @@ export class Composer extends Component<CellComposerProps, SpreadsheetChildEnv> 
   ): number[] {
     const { nbrArgRepeating, minArgRequired, nbrArgOptional, maxArgPossible } = description;
 
-    // When the parenthesis is closed, we consider the user is done with the function,
-    // so we know exactly the number of arguments supplied.
     if (isParenthesisClosed) {
       const focusedArg = argTargeting(
         description,
@@ -877,8 +814,6 @@ export class Composer extends Component<CellComposerProps, SpreadsheetChildEnv> 
       return focusedArg !== undefined ? [focusedArg] : [];
     }
 
-    // Otherwise, the user is still typing the formula, so we don't know yet how many arguments the user will supply.
-    // Consequently, we need to compute for all possible numbers of arguments supplied.
     const minArgsNumberPossibility = Math.max(nbrArgSupplied, minArgRequired);
     const maxArgsNumberPossibility = nbrArgRepeating
       ? minArgRequired +

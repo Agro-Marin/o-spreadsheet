@@ -65,9 +65,6 @@ const categories: Category[] = [
 
 const functionNameRegex = /^[A-Z0-9\_\.]+$/;
 
-//------------------------------------------------------------------------------
-// Function registry
-//------------------------------------------------------------------------------
 
 export class FunctionRegistry extends Registry<FunctionDescription> {
   mapping: {
@@ -114,14 +111,10 @@ for (const category of categories) {
   }
 }
 
-//------------------------------------------------------------------------------
-// CREATE COMPUTE FUNCTION
-//------------------------------------------------------------------------------
 
 function createComputeFunction(
   descr: FunctionDescription
 ): ComputeFunction<Matrix<FunctionResultObject> | FunctionResultObject> {
-  // Shared across vectorizedCompute→errorHandlingCompute within a single (synchronous) call.
   let currentArgDefinitions: ArgDefinition[] = [];
 
   function vectorizedCompute(
@@ -173,9 +166,6 @@ function createComputeFunction(
     for (let i = 0; i < args.length; i++) {
       const arg = args[i];
 
-      // Early exit if the argument is an error and the function does not accept errors
-      // We only check scalar arguments, not matrix arguments for performance reasons.
-      // Casting helpers are responsible for handling errors in matrix arguments.
       if (
         !currentArgDefinitions[i].acceptErrors &&
         !isMatrix(arg) &&
@@ -221,10 +211,6 @@ function createComputeFunction(
 }
 
 export function handleError(e: unknown, functionName: string): FunctionResultObject {
-  // the error could be an user error (instance of EvaluationError)
-  // or a javascript error (instance of Error)
-  // we don't want block the user with an implementation error
-  // so we fallback to a generic error
   if (hasStringValue(e) && isEvaluationError(e.value)) {
     if (hasStringMessage(e)) {
       replaceFunctionNamePlaceholder(e, functionName);
@@ -248,7 +234,6 @@ function replaceFunctionNamePlaceholder(
   functionResult: FunctionResultObject,
   functionName: string
 ) {
-  // for performance reasons: change in place and only if needed
   if (functionResult.message?.includes("[[FUNCTION_NAME]]")) {
     functionResult.message = functionResult.message.replace("[[FUNCTION_NAME]]", functionName);
   }
@@ -324,11 +309,6 @@ function createAutocompleteArgumentsProvider(formulaName: string, args: ArgDefin
   }
 }
 
-/**
- * Perform the autocomplete of the composer by inserting the value
- * at the cursor position, replacing the current token if necessary.
- * Must be bound to the autocomplete provider.
- */
 export function insertTokenAtArgStartingPosition(
   this: { composer: CellComposerStore },
   tokenAtCursor: EnrichedToken,
@@ -337,7 +317,6 @@ export function insertTokenAtArgStartingPosition(
   let start = tokenAtCursor.end;
   const end = tokenAtCursor.end;
   if (!["LEFT_PAREN", "ARG_SEPARATOR"].includes(tokenAtCursor.type)) {
-    // replace the whole token
     start = tokenAtCursor.start;
   }
   this.composer.stopComposerRangeSelection();

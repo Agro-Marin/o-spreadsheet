@@ -65,7 +65,7 @@ const constantsMocks = jest.requireMock("../../src/constants");
 jest.mock("../../src/constants", () => ({ ...jest.requireActual("../../src/constants") }));
 
 beforeEach(() => {
-  constantsMocks.DRAG_THRESHOLD = 0; // mock drag threshold to 0 for easier testing of snap
+  constantsMocks.DRAG_THRESHOLD = 0;
 });
 
 const cellHeight = DEFAULT_CELL_HEIGHT;
@@ -120,8 +120,7 @@ async function dragAnchor(anchor: string, dragX: number, dragY: number, mouseUp 
   await clickAndDrag(anchorSelectors[anchor], { x: dragX, y: dragY }, { x: 0, y: 0 }, mouseUp);
 }
 
-//Test Component required as we don't especially want/need to load an entire chart
-const TEMPLATE = xml/* xml */ `
+const TEMPLATE = xml `
   <div class="o-fig-text">
     <t t-esc='"coucou"'/>
   </div>
@@ -240,7 +239,6 @@ describe("figures", () => {
     await nextTick();
     const selectedFigure = model.getters.getSelectedFigureId();
     expect(selectedFigure).toBe("someuuid");
-    //down
     await keyDown({ key: "ArrowDown" });
     await keyDown({ key: "ArrowDown" });
     figure = model.getters.getFigure(sheetId, "someuuid");
@@ -250,7 +248,6 @@ describe("figures", () => {
       row: 0,
       offset: { x: 1, y: 3 },
     });
-    //right
     await keyDown({ key: "ArrowRight" });
     await keyDown({ key: "ArrowRight" });
     figure = model.getters.getFigure(sheetId, "someuuid");
@@ -260,7 +257,6 @@ describe("figures", () => {
       row: 0,
       offset: { x: 3, y: 3 },
     });
-    //left
     await keyDown({ key: "ArrowLeft" });
     figure = model.getters.getFigure(sheetId, "someuuid");
     expect(figure).toMatchObject({
@@ -269,7 +265,6 @@ describe("figures", () => {
       row: 0,
       offset: { x: 2, y: 3 },
     });
-    //up
     await keyDown({ key: "ArrowUp" });
     figure = model.getters.getFigure(sheetId, "someuuid");
     expect(figure).toMatchObject({
@@ -284,7 +279,6 @@ describe("figures", () => {
     const width = 100;
     const height = 100;
     const maxAnchor = model.getters.getMaxAnchorOffset(sheetId, height, width);
-    // place the figure just inside the bottom-right boundary
     createFigure(model, {
       id: "someuuid",
       col: maxAnchor.col,
@@ -301,7 +295,6 @@ describe("figures", () => {
     const selectedFigure = model.getters.getSelectedFigureId();
     expect(selectedFigure).toBe("someuuid");
 
-    // pushing further right/down clamps the figure to the last valid position
     await keyDown({ key: "ArrowRight" });
     await keyDown({ key: "ArrowRight" });
     await keyDown({ key: "ArrowDown" });
@@ -336,8 +329,8 @@ describe("figures", () => {
   });
 
   test("moving a figure with arrow keys skips hidden columns and rows", async () => {
-    hideColumns(model, ["B"]); // hide the column right after the figure's anchor
-    hideRows(model, [1]); // hide the row right after the figure's anchor
+    hideColumns(model, ["B"]);
+    hideRows(model, [1]);
     createFigure(model, {
       id: "someuuid",
       col: 0,
@@ -351,7 +344,6 @@ describe("figures", () => {
     await nextTick();
     const selectedFigure = model.getters.getSelectedFigureId();
     expect(selectedFigure).toBe("someuuid");
-    // crossing the cell boundary lands on the next visible column/row (C and row 3), not the hidden one
     await keyDown({ key: "ArrowRight" });
     await keyDown({ key: "ArrowRight" });
 
@@ -366,8 +358,8 @@ describe("figures", () => {
   });
 
   test("moving a figure backwards with arrow keys skips hidden columns and rows", async () => {
-    hideColumns(model, ["B"]); // hidden column between the figure's anchor and the target column
-    hideRows(model, [1]); // hidden row between the figure's anchor and the target row
+    hideColumns(model, ["B"]);
+    hideRows(model, [1]);
     createFigure(model, {
       id: "someuuid",
       col: 2,
@@ -381,7 +373,6 @@ describe("figures", () => {
     await nextTick();
     const selectedFigure = model.getters.getSelectedFigureId();
     expect(selectedFigure).toBe("someuuid");
-    // crossing the cell boundary lands on the previous visible column/row (A and row 1), not the hidden one
     await keyDown({ key: "ArrowLeft" });
     await keyDown({ key: "ArrowLeft" });
 
@@ -622,7 +613,7 @@ describe("figures", () => {
         await clickAndDrag(figureSelector, { x: 0, y: 3 * cellHeight }, undefined, true);
         expect(model.getters.getFigure(sheetId, id)).toMatchObject({
           col: 16,
-          row: 17, // initial position + drag offset + scroll offset
+          row: 17,
         });
       });
 
@@ -632,7 +623,7 @@ describe("figures", () => {
         await clickAndDrag(figureSelector, { x: 0, y: -3 * cellHeight }, undefined, true);
         expect(model.getters.getFigure(sheetId, id)).toMatchObject({
           col: 16,
-          row: 3, // initial position + drag offset - scroll offset
+          row: 3,
         });
       });
 
@@ -647,7 +638,7 @@ describe("figures", () => {
         await clickAndDrag(figureSelector, { x: 1, y: 0 }, undefined, true);
         expect(model.getters.getFigure(sheetId, id)).toMatchObject({
           col: 16,
-          row: 4, // initial position - scroll offset
+          row: 4,
         });
       });
 
@@ -656,7 +647,7 @@ describe("figures", () => {
         await nextTick();
         await clickAndDrag(figureSelector, { x: 3 * cellWidth, y: 0 }, undefined, true);
         expect(model.getters.getFigure(sheetId, id)).toMatchObject({
-          col: 17, // initial position + drag offset + scroll offset
+          col: 17,
           row: 16,
         });
       });
@@ -666,7 +657,7 @@ describe("figures", () => {
         await nextTick();
         await clickAndDrag(figureSelector, { x: -3 * cellWidth, y: 0 }, undefined, true);
         expect(model.getters.getFigure(sheetId, id)).toMatchObject({
-          col: 3, // initial position + drag offset - scroll offset
+          col: 3,
           row: 16,
         });
       });
@@ -681,7 +672,7 @@ describe("figures", () => {
         await nextTick();
         await clickAndDrag(figureSelector, { x: 0, y: 1 }, undefined, true);
         expect(model.getters.getFigure(sheetId, id)).toMatchObject({
-          col: 4, // initial position - scroll offset
+          col: 4,
           row: 16,
         });
       });
@@ -690,8 +681,8 @@ describe("figures", () => {
     test.each([
       [{ wheelCol: 0, wheelRow: 10 }],
       [{ wheelCol: 10, wheelRow: 0 }],
-      [{ wheelCol: 0, wheelRow: 50 }], // scroll out of original viewport
-      [{ wheelCol: 40, wheelRow: 0 }], // scroll out of original viewport
+      [{ wheelCol: 0, wheelRow: 50 }],
+      [{ wheelCol: 40, wheelRow: 0 }],
     ])(
       "Can scroll while dragging a figure",
       async ({ wheelCol, wheelRow }: { wheelCol: number; wheelRow: number }) => {
@@ -730,8 +721,8 @@ describe("figures", () => {
     test.each([
       [{ wheelCol: 0, wheelRow: 10 }],
       [{ wheelCol: 10, wheelRow: 0 }],
-      [{ wheelCol: 0, wheelRow: 50 }], // scroll out of original viewport
-      [{ wheelCol: 40, wheelRow: 0 }], // scroll out of original viewport
+      [{ wheelCol: 0, wheelRow: 50 }],
+      [{ wheelCol: 40, wheelRow: 0 }],
     ])(
       "Snap when scrolling while dragging a figure",
       async ({ wheelCol, wheelRow }: { wheelCol: number; wheelRow: number }) => {
@@ -975,22 +966,22 @@ describe("figures", () => {
       test(`figure menu position is correct when clicking on menu button for ${type}`, async () => {
         mockSpreadsheetRect = { top: 25, left: 25, height: 1000, width: 1000 };
         mockFigureMenuItemRect = { top: 500, left: 500 };
-        parent.render(true); // force a render to update `useAbsoluteBoundingRect` with new mocked values
+        parent.render(true);
         await nextTick();
         await simulateClick(".o-figure-menu-item");
         const menuPopover = fixture.querySelector<HTMLElement>(".o-popover")!;
-        expect(menuPopover.style.top).toBe(`${500 - 25}px`); // 25 : spreadsheet offset of the extendMockGetBoundingClientRect
+        expect(menuPopover.style.top).toBe(`${500 - 25}px`);
         expect(menuPopover.style.left).toBe(`${500 - 25}px`);
       });
 
       test(`figure menu position is correct when menu button position < MENU_WIDTH for ${type}`, async () => {
         mockSpreadsheetRect = { top: 25, left: 25, height: 1000, width: 1000 };
         mockFigureMenuItemRect = { top: 500, left: MENU_WIDTH - 50, width: 32 };
-        parent.render(true); // force a render to update `useAbsoluteBoundingRect` with new mocked values
+        parent.render(true);
         await nextTick();
         await simulateClick(".o-figure-menu-item");
         const MenuPopover = fixture.querySelector<HTMLElement>(".o-popover")!;
-        expect(MenuPopover.style.top).toBe(`${500 - 25}px`); // 25 : spreadsheet offset of the mockGetBoundingClientRect
+        expect(MenuPopover.style.top).toBe(`${500 - 25}px`);
         expect(MenuPopover.style.left).toBe(`${MENU_WIDTH - 50 - 25 + 32}px`);
       });
 
@@ -1064,16 +1055,16 @@ describe("figures", () => {
   });
 
   test("Figure container is properly computed based on the sheetView size", async () => {
-    createFigure(model, { id: "topLeft" }); // topLeft
-    createFigure(model, { id: "topRight", offset: { x: 4 * DEFAULT_CELL_WIDTH, y: 0 } }); // topRight
-    createFigure(model, { id: "bottomLeft", offset: { x: 0, y: 4 * DEFAULT_CELL_HEIGHT } }); // bottomLeft
+    createFigure(model, { id: "topLeft" });
+    createFigure(model, { id: "topRight", offset: { x: 4 * DEFAULT_CELL_WIDTH, y: 0 } });
+    createFigure(model, { id: "bottomLeft", offset: { x: 0, y: 4 * DEFAULT_CELL_HEIGHT } });
     createFigure(model, {
       id: "bottomRight",
       offset: {
         x: 4 * DEFAULT_CELL_WIDTH,
         y: 4 * DEFAULT_CELL_HEIGHT,
       },
-    }); // bottomRight
+    });
     freezeRows(model, 2);
     freezeColumns(model, 2);
     const { width, height } = model.getters.getSheetViewDimension();
@@ -1124,15 +1115,15 @@ describe("figures", () => {
   describe("Figure drag & drop snap", () => {
     describe("Move figure", () => {
       test.each([
-        [48, 50], // left border snaps with left border of other figure
-        [77, 75 - FIGURE_BORDER_WIDTH], // left border snaps with center of other figure
-        [102, 100 - FIGURE_BORDER_WIDTH], // left border snaps with right border of other figure
-        [38, 40 + FIGURE_BORDER_WIDTH], // center snaps with left border of other figure
-        [67, 65], // center snaps with center of other figure
-        [92, 90], // center snaps with right border of other figure
-        [31, 30 + FIGURE_BORDER_WIDTH], // right border snaps with left border of other figure
-        [57, 55], // right border snaps with center of other figure
-        [79, 80], // right border snaps with right border of other figure
+        [48, 50],
+        [77, 75 - FIGURE_BORDER_WIDTH],
+        [102, 100 - FIGURE_BORDER_WIDTH],
+        [38, 40 + FIGURE_BORDER_WIDTH],
+        [67, 65],
+        [92, 90],
+        [31, 30 + FIGURE_BORDER_WIDTH],
+        [57, 55],
+        [79, 80],
       ])(
         "Snap x with horizontal mouseMove %s when moving figure",
         async (mouseMove: Pixel, expectedResult: Pixel) => {
@@ -1166,15 +1157,15 @@ describe("figures", () => {
       );
 
       test.each([
-        [48, 50], // top border snaps with top border of other figure
-        [77, 75 - FIGURE_BORDER_WIDTH], // top border snaps with center of other figure
-        [102, 100 - FIGURE_BORDER_WIDTH], // top border snaps with bottom border of other figure
-        [38, 40 + FIGURE_BORDER_WIDTH], // center snaps with top border of other figure
-        [67, 65], // center snaps with center of other figure
-        [92, 90], // center snaps with bottom border of other figure
-        [31, 30 + FIGURE_BORDER_WIDTH], // bottom border snaps with top border of other figure
-        [57, 55], // bottom border snaps with center of other figure
-        [79, 80], // bottom border snaps with bottom border of other figure
+        [48, 50],
+        [77, 75 - FIGURE_BORDER_WIDTH],
+        [102, 100 - FIGURE_BORDER_WIDTH],
+        [38, 40 + FIGURE_BORDER_WIDTH],
+        [67, 65],
+        [92, 90],
+        [31, 30 + FIGURE_BORDER_WIDTH],
+        [57, 55],
+        [79, 80],
       ])(
         "Snap y with vertical mouseMove %s when moving figure",
         async (mouseMove: Pixel, expectedResult: Pixel) => {
@@ -1213,8 +1204,8 @@ describe("figures", () => {
         "Snap when resizing to the left with the %s anchor",
         (anchor: string) => {
           test.each([
-            [-48, { x: 150 - FIGURE_BORDER_WIDTH, width: 150 + FIGURE_BORDER_WIDTH }], // left border snaps with right border of other figure
-            [-151, { x: 50, width: 250 }], // left border snaps with left border of other figure
+            [-48, { x: 150 - FIGURE_BORDER_WIDTH, width: 150 + FIGURE_BORDER_WIDTH }],
+            [-151, { x: 50, width: 250 }],
           ])("snap with mouseMove %s", async (mouseMove: Pixel, expectedResult) => {
             createFigure(model, {
               id: "f1",
@@ -1253,8 +1244,8 @@ describe("figures", () => {
         "Snap when resizing to the right with the %s anchor",
         (anchor: string) => {
           test.each([
-            [47, { x: 50, width: 150 + FIGURE_BORDER_WIDTH }], // right border snaps with left border of other figure
-            [152, { x: 50, width: 250 }], // right border snaps with right border of other figure
+            [47, { x: 50, width: 150 + FIGURE_BORDER_WIDTH }],
+            [152, { x: 50, width: 250 }],
           ])("snap with mouseMove %s", async (mouseMove: Pixel, expectedResult) => {
             createFigure(model, {
               id: "f1",
@@ -1324,8 +1315,8 @@ describe("figures", () => {
         "Snap when resizing down with the %s anchor",
         (anchor: string) => {
           test.each([
-            [46, { y: 50, height: 150 + FIGURE_BORDER_WIDTH }], // bottom border snaps with top border of other figure
-            [154, { y: 50, height: 250 }], // bottom border snaps with bottom border of other figure
+            [46, { y: 50, height: 150 + FIGURE_BORDER_WIDTH }],
+            [154, { y: 50, height: 250 }],
           ])("snap with mouseMove %s", async (mouseMove: Pixel, expectedResult) => {
             createFigure(model, {
               id: "f1",
@@ -1434,8 +1425,8 @@ describe("figures", () => {
         "Snap when resizing up with the %s anchor",
         (anchor: string) => {
           test.each([
-            [-54, { y: 150 - FIGURE_BORDER_WIDTH, height: 150 + FIGURE_BORDER_WIDTH }], // top border snaps with bottom border of other figure
-            [-153, { y: 50, height: 250 }], // top border snaps with top border of other figure
+            [-54, { y: 150 - FIGURE_BORDER_WIDTH, height: 150 + FIGURE_BORDER_WIDTH }],
+            [-153, { y: 50, height: 250 }],
           ])("snap with mouseMove %s", async (mouseMove: Pixel, expectedResult) => {
             createFigure(model, {
               id: "f1",
@@ -1689,9 +1680,9 @@ describe("figures", () => {
 
     describe("Snap with freeze pane", () => {
       test.each([
-        { figHeight: 50, scrollY: 0 }, // Figure totally in frozen pane
-        { figHeight: 6 * cellHeight, scrollY: 0 }, // Figure half in frozen pane, no scroll
-        { figHeight: 6 * cellHeight, scrollY: 2 * cellHeight }, // Figure half in frozen pane, with scroll
+        { figHeight: 50, scrollY: 0 },
+        { figHeight: 6 * cellHeight, scrollY: 0 },
+        { figHeight: 6 * cellHeight, scrollY: 2 * cellHeight },
       ])("Can snap with figure in frozen row, %s ", async (params) => {
         freezeRows(model, 5);
         createFigure(model, {
@@ -1732,9 +1723,9 @@ describe("figures", () => {
       });
 
       test.each([
-        { figWidth: 50, scrollX: 0 }, // Figure totally in frozen pane
-        { figWidth: 6 * cellWidth, scrollX: 0 }, // Figure half in frozen pane, no scroll
-        { figWidth: 6 * cellWidth, scrollX: 2 * cellWidth }, // Figure half in frozen pane, with scroll
+        { figWidth: 50, scrollX: 0 },
+        { figWidth: 6 * cellWidth, scrollX: 0 },
+        { figWidth: 6 * cellWidth, scrollX: 2 * cellWidth },
       ])("Can snap with figure in frozen cols, %s ", async (params) => {
         freezeColumns(model, 5);
         createFigure(model, {

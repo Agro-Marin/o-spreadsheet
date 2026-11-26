@@ -16,7 +16,6 @@ export class ReadonlyTransportFilter implements TransportService<CollaborationMe
     ) {
       await this.transportService.sendMessage(message);
     }
-    // ignore all other messages
   }
 
   onNewMessage(id: UID, callback: NewMessageCallback<CollaborationMessage>) {

@@ -31,16 +31,10 @@ import {
 } from "./format_parser";
 import { FormatToken } from "./format_tokenizer";
 
-/**
- * Number of digits for the default number format. This number of digit make a number fit well in a cell
- * with default size and default font size.
- */
 const DEFAULT_FORMAT_NUMBER_OF_DIGITS = 11;
 
 const REPEATED_CHAR_PLACEHOLDER = "REPEATED_CHAR_PLACEHOLDER_";
 
-// TODO in the future : remove these constants MONTHS/DAYS, and use a library such as luxon to handle it
-// + possibly handle automatic translation of day/month
 export const MONTHS: Readonly<Record<number, string>> = {
   0: _t("January"),
   1: _t("February"),
@@ -84,9 +78,6 @@ export function formatOrHumanizeValue(
   }
 }
 
-/**
- * Formats a cell value with its format.
- */
 export function formatValue(
   value: CellValue,
   { format, locale, formatWidth }: LocaleFormat & { formatWidth?: FormatWidth }
@@ -138,7 +129,7 @@ export function formatValue(
         formatWidth
       );
       return isNegative ? "-" + formatted : formatted;
-    case "object": // case value === null
+    case "object":
       return "";
   }
 }
@@ -189,7 +180,7 @@ function repeatCharToFitWidth(formattedValue: string, formatWidth?: FormatWidth)
     const timesToRepeat = Math.floor(availableWidth / charWidth);
 
     const remainingWidth = availableWidth - timesToRepeat * charWidth;
-    const paddingChar = "\u2009"; // thin space
+    const paddingChar = "\u2009";
     const paddingWidth = formatWidth.measureText(paddingChar);
     const padding = paddingChar.repeat(Math.floor(remainingWidth / paddingWidth));
 
@@ -269,7 +260,6 @@ function applyIntegerFormat(
 
         indexInIntegerString--;
 
-        // Apply the rest of the integer digits at the first digit character
         if (firstDigitIndex === i) {
           while (indexInIntegerString >= 0) {
             appendDigitToFormattedValue(integerDigits[indexInIntegerString], "0");
@@ -324,20 +314,8 @@ function applyDecimalFormat(decimalDigits: string, internalFormat: NumberInterna
   return formattedDecimals;
 }
 
-/**
- * this is a cache that can contains number representation formats
- * from 0 (minimum) to 20 (maximum) digits after the decimal point
- */
 const numberRepresentation: Intl.NumberFormat[] = [];
 
-/** split a number into two strings that contain respectively:
- * - all digit stored in the integer part of the number
- * - all digit stored in the decimal part of the number
- *
- * The 'maxDecimal' parameter allows to indicate the number of digits to not
- * exceed in the decimal part, in which case digits are rounded.
- *
- **/
 function splitNumber(
   value: number,
   maxDecimals: number = MAX_DECIMAL_PLACES
@@ -391,9 +369,6 @@ function removeTrailingZeroes(numberString: string): string | undefined {
 
 const leadingZeroesRegexp = /^0+/;
 
-/**
- * Limit the size of the decimal part of a number to the given number of digits.
- */
 function limitDecimalDigits(
   decimalDigits: string,
   maxDecimals: number
@@ -404,8 +379,6 @@ function limitDecimalDigits(
   let integerDigits = "0";
   let resultDecimalDigits: string | undefined = decimalDigits;
 
-  // Note : we'd want to simply use number.toFixed() to handle the max digits & rounding,
-  // but it has very strange behaviour. Ex: 12.345.toFixed(2) => "12.35", but 1.345.toFixed(2) => "1.34"
   const slicedDecimalDigits = decimalDigits.slice(0, maxDecimals);
   const i = maxDecimals;
 
@@ -413,11 +386,9 @@ function limitDecimalDigits(
     return { integerDigits, decimalDigits: slicedDecimalDigits };
   }
 
-  // round up
   const leadingZeroes = slicedDecimalDigits.match(leadingZeroesRegexp)?.[0] || "";
   const slicedRoundedUp = (Number(slicedDecimalDigits) + 1).toString();
   const withoutLeadingZeroes = slicedDecimalDigits.slice(leadingZeroes.length);
-  // e.g. carry over from 99 to 100
   const carryOver = slicedRoundedUp.length > withoutLeadingZeroes.length;
   if (carryOver && !leadingZeroes) {
     integerDigits = "1";
@@ -431,11 +402,6 @@ function limitDecimalDigits(
   return { integerDigits, decimalDigits: resultDecimalDigits };
 }
 
-/**
- * Split numbers into decimal/integer digits using Intl.NumberFormat.
- * Supports numbers with a lot of digits that are transformed to scientific notation by
- * number.toString(), but is slow.
- */
 function splitNumberIntl(
   value: number,
   maxDecimals: number = MAX_DECIMAL_PLACES
@@ -453,15 +419,11 @@ function splitNumberIntl(
   return { integerDigits, decimalDigits };
 }
 
-/** Convert a number into a string, without scientific notation */
 export function numberToString(number: number, decimalSeparator: string): string {
   const { integerDigits, decimalDigits } = splitNumber(number, 20);
   return decimalDigits ? integerDigits + decimalSeparator + decimalDigits : integerDigits;
 }
 
-/**
- * Check if the given format is a time, date or date time format. Only check the first part of a multi-part format.
- */
 export const isDateTimeFormat = memoize(function isDateTimeFormat(format: Format) {
   if (!format) {
     return false;
@@ -511,7 +473,6 @@ function formatJSDatePart(jsDate: DateTime, tokenValue: string, isMeridian: bool
     case "ddd":
       return DAYS[jsDate.getDay()].slice(0, 3);
     case "dddd":
-      // force translation because somehow node 22 doesn't call LazyTranslatedString.toString() whe concatenating it to a string
       return DAYS[jsDate.getDay()].toString();
     case "m":
       return jsDate.getMonth() + 1;
@@ -545,7 +506,7 @@ function formatJSDatePart(jsDate: DateTime, tokenValue: string, isMeridian: bool
         hours = hours === 0 ? 12 : hours > 12 ? hours - 12 : hours;
       }
       return hours.toString().padStart(2, "0");
-    case "MM": // "MM" replaces "mm" for minutes during format parsing
+    case "MM":
       return jsDate.getMinutes().toString().padStart(2, "0");
     case "ss":
       return jsDate.getSeconds().toString().padStart(2, "0");
@@ -556,26 +517,11 @@ function formatJSDatePart(jsDate: DateTime, tokenValue: string, isMeridian: bool
   }
 }
 
-/**
- * Get a regex matching decimal number based on the locale's thousand separator
- *
- * eg. if the locale's thousand separator is a comma, this will return a regex /[0-9]+,[0-9]/
- */
 export const getDecimalNumberRegex = memoize(function getDecimalNumberRegex(locale: Locale) {
   return new RegExp(`[0-9]+${escapeRegExp(locale.decimalSeparator)}[0-9]`);
 });
 
-// -----------------------------------------------------------------------------
-// CREATE / MODIFY FORMAT
-// -----------------------------------------------------------------------------
 
-/**
- * Create a default format for a number.
- *
- * If possible this will try round the number to have less than DEFAULT_FORMAT_NUMBER_OF_DIGITS characters
- * in the number. This is obviously only possible for number with a big decimal part. For number with a lot
- * of digits in the integer part, keep the number as it is.
- */
 export function createDefaultFormat(value: number): Format {
   let { integerDigits, decimalDigits } = splitNumber(value);
   if (!decimalDigits) {
@@ -584,12 +530,10 @@ export function createDefaultFormat(value: number): Format {
 
   const digitsInIntegerPart = integerDigits.replace("-", "").length;
 
-  // If there's no space for at least the decimal separator + a decimal digit, don't display decimals
   if (digitsInIntegerPart + 2 > DEFAULT_FORMAT_NUMBER_OF_DIGITS) {
     return "0";
   }
 
-  // -1 for the decimal separator character
   const spaceForDecimalsDigits = DEFAULT_FORMAT_NUMBER_OF_DIGITS - digitsInIntegerPart - 1;
   ({ decimalDigits } = splitNumber(value, Math.min(spaceForDecimalsDigits, decimalDigits.length)));
   return decimalDigits ? "0." + "0".repeat(decimalDigits.length) : "0";
@@ -603,7 +547,6 @@ export function detectDateFormat(content: string, locale: Locale): Format | unde
   return internalDate.format;
 }
 
-/** use this function only if the content corresponds to a number (means that isNumber(content) return true */
 export function detectNumberFormat(content: string): Format | undefined {
   const digitBase = content.includes(".") ? "0.00" : "0";
   const matchedCurrencies = content.match(/[\$€]/);
@@ -771,10 +714,6 @@ function _createLargeNumberFormat<T extends InternalFormat>(
     return format;
   }
 
-  // Large number formatting drops decimal digit placeholders, but some formats
-  // keep literal suffixes in the decimal part (for example ")" for negative
-  // numbers or a trailing space for positive accounting numbers). Round first
-  // so those non-digit tokens are moved to the integer part and preserved.
   const roundedFormat = _roundFormat(format) as NumberInternalFormat & T;
   const postFixToken: FormatToken = { type: "STRING", value: postFix };
   let newIntegerPart = [...roundedFormat.integerPart];
@@ -820,7 +759,6 @@ export function changeDecimalPlaces(format: Format, step: number) {
     zero: multiPartFormat.zero ? _changeDecimalPlace(multiPartFormat.zero, step) : undefined,
     text: multiPartFormat.text,
   };
-  // Re-parse the format to make sure we don't break the number of digit limit
   return convertInternalFormatToFormat(
     parseFormat(convertInternalFormatToFormat(newInternalFormat))
   );

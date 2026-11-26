@@ -86,7 +86,6 @@ export const corePluginRegistry = new Registry<CorePluginConstructor>()
   .add("spreadsheet_pivot_core", SpreadsheetPivotCorePlugin)
   .add("tableStyle", TableStylePlugin);
 
-// Plugins which handle a specific feature, without handling any core commands
 export const featurePluginRegistry = new Registry<UIPluginConstructor>()
   .add("ui_sheet", SheetUIPlugin)
   .add("ui_options", UIOptionsPlugin)
@@ -108,7 +107,6 @@ export const featurePluginRegistry = new Registry<UIPluginConstructor>()
   .add("dynamic_translate", DynamicTranslate)
   .add("geo_features", GeoFeaturePlugin);
 
-// Plugins which have a state, but which should not be shared in collaborative
 export const statefulUIPluginRegistry = new Registry<UIPluginConstructor>()
   .add("selection", GridSelectionPlugin)
   .add("evaluation_filter", FilterEvaluationPlugin)
@@ -120,7 +118,6 @@ export const statefulUIPluginRegistry = new Registry<UIPluginConstructor>()
   .add("clipboard", ClipboardPlugin)
   .add("carousel_ui", CarouselUIPlugin);
 
-// Plugins which have a derived state from core data
 export const coreViewsPluginRegistry = new Registry<CoreViewPluginConstructor>()
   .add("evaluation", EvaluationPlugin)
   .add("evaluation_chart", EvaluationChartPlugin)

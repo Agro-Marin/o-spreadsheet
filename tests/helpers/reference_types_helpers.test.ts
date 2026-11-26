@@ -87,7 +87,6 @@ describe("loopThroughReferenceType", () => {
       expect(setXcToFixedReferenceType(ref, "colrow")).toBe("Sheet!$A$1");
     });
 
-    // ranges = [A1:C3, $A1:C3 ... A1:$C3 ... $A$1:$C$3]
     const ranges = ["A1", "$A1", "A$1", "$A$1"].flatMap((topLeft) =>
       ["C3", "$C3", "C$3", "$C$3"].map((bottomRight) => `${topLeft}:${bottomRight}`)
     );

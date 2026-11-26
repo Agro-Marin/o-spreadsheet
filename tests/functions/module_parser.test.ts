@@ -6,8 +6,8 @@ describe("CONVERT formula", () => {
     expect(evaluateCell("A1", { A1: "=CONVERT()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=CONVERT(1)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: '=CONVERT(1,"m")' })).toBe("#BAD_EXPR");
-    expect(evaluateCell("A1", { A1: '=CONVERT(1,,"m")' })).toBe("#ERROR"); // invalid unit
-    expect(evaluateCell("A1", { A1: '=CONVERT(1,"unknown","m")' })).toBe("#ERROR"); // invalid unit
+    expect(evaluateCell("A1", { A1: '=CONVERT(1,,"m")' })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: '=CONVERT(1,"unknown","m")' })).toBe("#ERROR");
   });
 
   test.each([

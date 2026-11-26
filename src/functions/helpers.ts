@@ -1,4 +1,3 @@
-// HELPERS
 import { DateTime, isDateTime, numberToJsDate, parseDateTime } from "../helpers/dates";
 import { memoize } from "../helpers/misc";
 import { isNumber, parseNumber } from "../helpers/numbers";
@@ -47,9 +46,6 @@ export function valueNotAvailable(searchKey: Maybe<FunctionResultObject>): Funct
   };
 }
 
-// -----------------------------------------------------------------------------
-// FORMAT FUNCTIONS
-// -----------------------------------------------------------------------------
 
 const expectNumberValueError = (value: string) =>
   _t(
@@ -173,9 +169,6 @@ export function toString(data: FunctionResultObject | CellValue | undefined): st
   }
 }
 
-/**
- * Only converts the decimal separator, ignore number format such as % or dates
- */
 export function toLocaleString(
   data: FunctionResultObject | CellValue | undefined,
   locale: Locale
@@ -193,15 +186,10 @@ export function toLocaleString(
   }
 }
 
-/**
- * Normalize range by setting all the string in the range to lowercase and replacing
- * accent letters with plain letters
- */
 export function normalizeRange<T>(range: T[]) {
   return range.map((item) => (typeof item === "string" ? normalizeString(item) : item));
 }
 
-/** Normalize string by setting it to lowercase and replacing accent letters with plain letters */
 const normalizeString = memoize(function normalizeString(str: string) {
   return str
     .toLowerCase()
@@ -268,9 +256,6 @@ export function toValue(data: FunctionResultObject | CellValue | undefined): Cel
   }
   return data;
 }
-// -----------------------------------------------------------------------------
-// VISIT FUNCTIONS
-// -----------------------------------------------------------------------------
 function visitArgs<T extends FunctionResultObject | CellValue>(
   args: (T | Matrix<T> | undefined)[],
   cellCb: (a: T) => void,
@@ -278,7 +263,6 @@ function visitArgs<T extends FunctionResultObject | CellValue>(
 ): void {
   for (const arg of args) {
     if (isMatrix(arg)) {
-      // arg is ref to a Cell/Range
       const lenRow = arg.length;
       const lenCol = arg[0].length;
       for (let y = 0; y < lenCol; y++) {
@@ -287,7 +271,6 @@ function visitArgs<T extends FunctionResultObject | CellValue>(
         }
       }
     } else {
-      // arg is set directly in the formula function
       dataCb(arg);
     }
   }
@@ -332,9 +315,6 @@ export function visitNumbers(
   );
 }
 
-// -----------------------------------------------------------------------------
-// REDUCE FUNCTIONS
-// -----------------------------------------------------------------------------
 
 function reduceArgs<T, M>(
   args: (T | Matrix<T>)[],
@@ -346,7 +326,6 @@ function reduceArgs<T, M>(
   let val = initialValue;
   for (const arg of args) {
     if (isMatrix(arg)) {
-      // arg is ref to a Cell/Range
       const numberOfCols = arg.length;
       const numberOfRows = arg[0].length;
 
@@ -364,7 +343,6 @@ function reduceArgs<T, M>(
         }
       }
     } else {
-      // arg is set directly in the formula function
       val = dataCb(val, arg);
     }
   }
@@ -434,13 +412,7 @@ export function reduceNumbersTextAs0(
   );
 }
 
-// -----------------------------------------------------------------------------
-// MATRIX FUNCTIONS
-// -----------------------------------------------------------------------------
 
-/**
- * Generate a matrix of size nColumns x nRows and apply a callback on each position
- */
 export function generateMatrix<T>(
   nColumns: number,
   nRows: number,
@@ -560,17 +532,14 @@ export function applyVectorization(
   }
 
   if (countVectorizedCol === 1 && countVectorizedRow === 1) {
-    // either this function is not vectorized or it ends up with a 1x1 dimension
     return formula(...args);
   }
 
-  // Reused across every vectorized cell to avoid allocating a new args array per call.
   const argsBuffer: Arg[] = new Array(args.length);
 
-  // Resolve each arg's access pattern once, outside the inner loop.
   type ArgGetter = (i: number, j: number) => Arg;
   const argGetters: ArgGetter[] = [];
-  const vectorizedIndices: number[] = []; // tracks which slots need updating each iteration.
+  const vectorizedIndices: number[] = [];
   for (let k = 0; k < args.length; k++) {
     const arg = args[k];
     switch (vectorArgsType?.[k]) {
@@ -596,8 +565,6 @@ export function applyVectorization(
   }
   const nbVectorized = vectorizedIndices.length;
 
-  // Specialize the call for common arities — argsBuffer.length is constant for the whole call,
-  // so dispatch once here rather than switching inside every cell iteration.
   type FormulaCall = () => Matrix<FunctionResultObject> | FunctionResultObject;
   let callFormula: FormulaCall;
   switch (argsBuffer.length) {
@@ -629,15 +596,6 @@ export function applyVectorization(
         argsBuffer[vectorizedIndices[k]] = argGetters[k](col, row);
       }
       const singleCellComputeResult = callFormula();
-      // In the case where the user tries to vectorize arguments of an array formula, we will get an
-      // array for every combination of the vectorized arguments, which will lead to a 3D matrix and
-      // we won't be able to return the values.
-      // In this case, we keep the first element of each spreading part, just as Excel does, and
-      // create an array with these parts.
-      // For exemple, we have MUNIT(x) that return an unitary matrix of x*x. If we use it with a
-      // range, like MUNIT(A1:A2), we will get two unitary matrices (one for the value in A1 and one
-      // for the value in A2). In this case, we will simply take the first value of each matrix and
-      // return the array [First value of MUNIT(A1), First value of MUNIT(A2)].
       column[row] = isMatrix(singleCellComputeResult)
         ? singleCellComputeResult[0][0]
         : singleCellComputeResult;
@@ -645,14 +603,7 @@ export function applyVectorization(
   }
   return result;
 }
-// -----------------------------------------------------------------------------
-// CONDITIONAL EXPLORE FUNCTIONS
-// -----------------------------------------------------------------------------
 
-/**
- * This function allows to visit arguments and stop the visit if necessary.
- * It is mainly used to bypass argument evaluation for functions like OR or AND.
- */
 function conditionalVisitArgs(
   args: Arg[],
   cellCb: (a: FunctionResultObject | undefined) => boolean,
@@ -660,7 +611,6 @@ function conditionalVisitArgs(
 ): void {
   for (const arg of args) {
     if (isMatrix(arg)) {
-      // arg is ref to a Cell/Range
       const lenRow = arg.length;
       const lenCol = arg[0].length;
       for (let y = 0; y < lenCol; y++) {
@@ -671,7 +621,6 @@ function conditionalVisitArgs(
         }
       }
     } else {
-      // arg is set directly in the formula function
       if (!dataCb(arg)) {
         return;
       }
@@ -704,9 +653,6 @@ export function conditionalVisitBoolean(args: Arg[], cb: (a: boolean) => boolean
   );
 }
 
-// -----------------------------------------------------------------------------
-// CRITERION FUNCTIONS
-// -----------------------------------------------------------------------------
 
 type Operator = ">" | ">=" | "<" | "<=" | "<>" | "=";
 interface Predicate {
@@ -743,14 +689,6 @@ function getPredicate(descr: string, locale: Locale): Predicate {
   return { operator, operand };
 }
 
-/**
- * Converts a search string containing wildcard characters to a regular expression.
- *
- * The function iterates over each character in the input string. If the character is a wildcard
- * character ("?" or "*") and is not preceded by a "~", it is replaced by the corresponding regular
- * expression.
- * If the character is a special regular expression character, it is escaped with "\\".
- */
 const wildcardToRegExp = memoize(function wildcardToRegExp(operand: string): RegExp {
   if (operand === "*") {
     return /.+/;
@@ -764,7 +702,6 @@ const wildcardToRegExp = memoize(function wildcardToRegExp(operand: string): Reg
       exp += ".*";
     } else {
       if (char === "*" || char === "?") {
-        //remove "~"
         exp = exp.slice(0, -1);
       }
       if (["^", ".", "[", "]", "$", "(", ")", "*", "+", "?", "|", "{", "}", "\\"].includes(char)) {
@@ -798,7 +735,6 @@ function evaluatePredicate(
     let result: boolean;
     if (typeof value === typeof operand) {
       if (value === "" && operand === "") {
-        // fast path to avoid regex evaluation
         result = true;
       } else if (typeof value === "string" && typeof operand === "string") {
         result = wildcardToRegExp(operand).test(value);
@@ -826,30 +762,6 @@ function evaluatePredicate(
   return false;
 }
 
-/**
- * Functions used especially for predicate evaluation on ranges.
- *
- * Take ranges with same dimensions and take predicates, one for each range.
- * For (i, j) coordinates, if all elements with coordinates (i, j) of each
- * range correspond to the associated predicate, then the function uses a callback
- * function with the parameters "i" and "j".
- *
- * Syntax:
- * visitMatchingRanges([range1, predicate1, range2, predicate2, ...], cb(i,j), likeSelection)
- *
- * - range1 (range): The range to check against predicate1.
- * - predicate1 (string): The pattern or test to apply to range1.
- * - range2: (range, repeatable) ranges to check.
- * - predicate2 (string, repeatable): Additional pattern or test to apply to range2.
- *
- * - cb(i: number, j: number) => void: the callback function.
- *
- * - isQuery (boolean) indicates if the comparison with a string should be done as a SQL-like query.
- * (Ex1 isQuery = true, predicate = "abc", element = "abcde": predicate match the element),
- * (Ex2 isQuery = false, predicate = "abc", element = "abcde": predicate not match the element).
- * (Ex3 isQuery = true, predicate = "abc", element = "abc": predicate match the element),
- * (Ex4 isQuery = false, predicate = "abc", element = "abc": predicate match the element).
- */
 export function visitMatchingRanges(
   args: Arg[],
   cb: (i: number, j: number) => void,
@@ -905,9 +817,6 @@ export function visitMatchingRanges(
   }
 }
 
-// -----------------------------------------------------------------------------
-// COMMON FUNCTIONS
-// -----------------------------------------------------------------------------
 
 /**
  * Perform a dichotomic search on an array and return the index of the nearest match.
@@ -964,7 +873,6 @@ export function dichotomicSearch<T>(
     currentVal = getValue(currentIndex);
     currentType = typeof currentVal;
 
-    // 1 - linear search to find value with the same type
     while (indexLeft < currentIndex && targetType !== currentType) {
       currentIndex--;
       currentVal = getValue(currentIndex);
@@ -975,7 +883,6 @@ export function dichotomicSearch<T>(
       continue;
     }
 
-    // 2 - check if value match
     if (mode === "strict" && currentVal === _target) {
       matchVal = currentVal;
       matchValIndex = currentIndex;
@@ -1000,7 +907,6 @@ export function dichotomicSearch<T>(
       }
     }
 
-    // 3 - give new indexes for the Binary search
     if (currentVal > _target || (mode === "strict" && currentVal === _target)) {
       indexRight = currentIndex - 1;
     } else {
@@ -1008,7 +914,6 @@ export function dichotomicSearch<T>(
     }
   }
 
-  // note that valMinIndex could be 0
   if (matchValIndex === undefined) {
     return -1;
   }
@@ -1057,7 +962,6 @@ export function linearSearch<T>(
     ? (data: T, i: number) => normalizeValue(getValueInData(data, numberOfValues - i - 1))
     : (data: T, i: number) => normalizeValue(getValueInData(data, i));
 
-  // first check if the target is in the cache
 
   const isNotWildcardTarget =
     mode !== "wildcard" ||
@@ -1068,7 +972,6 @@ export function linearSearch<T>(
     const searchMode = reverseSearch ? "reverseSearch" : "forwardSearch";
     let cache = lookupCaches[searchMode].get(data);
     if (cache === undefined) {
-      // build the cache for all the values
       cache = new Map<CellValue, number>();
       for (let i = 0; i < numberOfValues; i++) {
         const value = getValue(data, i) ?? null;
@@ -1089,7 +992,6 @@ export function linearSearch<T>(
     }
   }
 
-  // else perform the linear search
 
   const resultIndex = _linearSearch(data, _target, mode, numberOfValues, getValue);
   return reverseSearch && resultIndex !== -1 ? numberOfValues - resultIndex - 1 : resultIndex;
@@ -1161,10 +1063,6 @@ function _linearSearch<T>(
   return closestMatchIndex;
 }
 
-/**
- * Normalize a value.
- * If the cell value is a string, this will set it to lowercase and replacing accent letters with plain letters
- */
 function normalizeValue<T>(value: T): T | string {
   return typeof value === "string" ? normalizeString(value) : value;
 }
@@ -1190,14 +1088,7 @@ export function toMatrix<T>(data: T | Matrix<T> | undefined): Matrix<T> {
   return isMatrix(data) ? data : [[data]];
 }
 
-/**
- * Flatten an array of items, where each item can be a single value or a 2D array, and apply the
- * callback to each element.
- *
- * The 2D array are flattened row first.
- */
 export function flattenRowFirst<T, K>(items: Array<T | Matrix<T>>, callback: (val: T) => K): K[] {
-  /**/
   return reduceAny(
     items,
     (array: K[], val: T) => {

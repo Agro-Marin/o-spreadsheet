@@ -2709,7 +2709,6 @@ describe("conditional formats types", () => {
       sheetId,
     });
     setCellContent(model, "A1", "01/12/2012");
-    // Cf is 12 of January (commands should use canonical formatting), but cell is 1 of December (input in french locale)
     expect(getStyle(model, "A1")).toEqual({});
   });
 

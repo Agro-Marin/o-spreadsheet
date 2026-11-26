@@ -23,8 +23,6 @@ export class HeaderPositionsUIPlugin extends UIPlugin {
         }
         break;
       case "UPDATE_CELL":
-        // Either the content, format or style can impact the header sizes of a sheet
-        // As such, every command can have a potential effect on the viewport
         this.headerPositions = {};
         this.isDirty = true;
         break;
@@ -60,8 +58,6 @@ export class HeaderPositionsUIPlugin extends UIPlugin {
 
   finalize() {
     for (const sheetId of this.getters.getSheetIds()) {
-      // sheets can be created without this plugin being aware of it
-      // in concurrent situations.
       if (this.isDirty || !this.headerPositions[sheetId]) {
         this.headerPositions[sheetId] = this.computeHeaderPositionsOfSheet(sheetId);
       }
@@ -69,9 +65,6 @@ export class HeaderPositionsUIPlugin extends UIPlugin {
     this.isDirty = false;
   }
 
-  /**
-   * Returns the size, start and end coordinates of a column on an unfolded sheet
-   */
   getColDimensions(sheetId: UID, col: HeaderIndex): HeaderDimensions {
     const start = this.headerPositions[sheetId]["COL"][col];
     const size = this.getters.getColSize(sheetId, col);
@@ -83,9 +76,6 @@ export class HeaderPositionsUIPlugin extends UIPlugin {
     };
   }
 
-  /**
-   * Returns the size, start and end coordinates of a row an unfolded sheet
-   */
   getRowDimensions(sheetId: UID, row: HeaderIndex): HeaderDimensions {
     const start = this.headerPositions[sheetId]["ROW"][row];
     const size = this.getters.getRowSize(sheetId, row);
@@ -97,13 +87,6 @@ export class HeaderPositionsUIPlugin extends UIPlugin {
     };
   }
 
-  /**
-   * Returns the offset of a header (determined by the dimension) at the given index
-   * based on the referenceIndex given. If start === 0, this method will return
-   * the start attribute of the header.
-   *
-   * i.e. The size from A to B is the distance between A.start and B.end
-   */
   getColRowOffset(
     dimension: Dimension,
     referenceIndex: HeaderIndex,
@@ -125,7 +108,6 @@ export class HeaderPositionsUIPlugin extends UIPlugin {
   private computePositions(sheetId: UID, dimension: Dimension): Record<HeaderIndex, Pixel> {
     const positions: Record<HeaderIndex, Pixel> = {};
     let offset = 0;
-    // loop on number of headers +1 so the position of (last header + 1) is the end of the sheet
     for (let i = 0; i < this.getters.getNumberHeaders(sheetId, dimension) + 1; i++) {
       positions[i] = offset;
       if (this.getters.isHeaderHidden(sheetId, dimension, i)) {

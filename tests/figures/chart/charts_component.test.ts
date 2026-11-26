@@ -170,7 +170,7 @@ describe("charts", () => {
     };
     jest.useFakeTimers();
     model = new Model(data, { external: { geoJsonService: mockGeoJsonService } });
-    jest.advanceTimersByTime(DEBOUNCE_TIME + 10); // wait for the debounce of session.move
+    jest.advanceTimersByTime(DEBOUNCE_TIME + 10);
     jest.useRealTimers();
   });
 
@@ -1071,7 +1071,7 @@ describe("charts", () => {
     const sheetId = model.getters.getActiveSheetId();
     await mountChartSidePanel("chartId1");
     expect(fixture.querySelector(".o-chart")).toBeTruthy();
-    model.dispatch("DELETE_FIGURE", { figureId: "figureId2", sheetId }); // could be deleted by another user
+    model.dispatch("DELETE_FIGURE", { figureId: "figureId2", sheetId });
     await nextTick();
     expect(fixture.querySelector(".o-chart")).toBeTruthy();
   });
@@ -1139,7 +1139,7 @@ describe("charts", () => {
     expect(highlightStore.highlights.length).toBe(1);
 
     await openChartDesignSidePanel(model, env, fixture, chartId);
-    await nextTick(); // the check is done in a `useEffect`, we need to wait for the next render
+    await nextTick();
 
     expect(".o-selection-ok").toHaveCount(0);
     expect(highlightStore.highlights.length).toBe(0);
@@ -1158,7 +1158,7 @@ describe("charts", () => {
     expect(".o-selection-ok").toHaveCount(2);
 
     await openChartDesignSidePanel(model, env, fixture, chartId);
-    await nextTick(); // the check is done in a `useEffect`, we need to wait for the next render
+    await nextTick();
 
     expect(".o-selection-ok").toHaveCount(0);
   });
@@ -1222,7 +1222,7 @@ describe("charts", () => {
     const remove = document.querySelectorAll(".o-data-series .o-remove-selection")[1];
     await simulateClick(remove);
     expect((model.getters.getChartDefinition(chartId) as BarChartDefinition).dataSets).toEqual([
-      { dataRange: "B1:B4", yAxisId: "y", backgroundColor: "#4EA7F2" }, // The color is added to keep colors consistent
+      { dataRange: "B1:B4", yAxisId: "y", backgroundColor: "#4EA7F2" },
     ]);
   });
 
@@ -1287,7 +1287,7 @@ describe("charts", () => {
     });
     const definition = model.getters.getChartDefinition(chartId) as BarChartDefinition;
     const colorsGenerator = getChartColorsGenerator(definition, 2);
-    colorsGenerator.next(); // Skip the first color as it should be removed
+    colorsGenerator.next();
     const secondColor = colorsGenerator.next();
 
     await mountChartSidePanel();
@@ -1484,14 +1484,12 @@ describe("charts", () => {
       createTestChart("scorecard");
       await mountChartSidePanel();
 
-      // empty dataset/key value
       await simulateClick(".o-data-series input");
       await setInputValueAndTrigger(".o-data-series input", "");
       await simulateClick(".o-data-series .o-selection-ok");
       expect(document.querySelector(".o-data-series input")?.classList).toContain("o-invalid");
       expect(document.querySelector(".o-data-labels input")?.classList).not.toContain("o-invalid");
 
-      // invalid labels/baseline
       await simulateClick(".o-data-labels input");
       setInputValueAndTrigger(".o-data-labels input", "Invalid Label Range");
       await simulateClick(".o-data-labels .o-selection-ok");
@@ -1577,7 +1575,6 @@ describe("charts", () => {
       await mountChartSidePanel();
       await openChartDesignSidePanel(model, env, fixture, chartId);
 
-      // Change color of "up" value of baseline
       const colorpickerUpButton = fixture.querySelectorAll(
         ".o-chart-baseline-color .o-round-color-picker-button"
       )[0];
@@ -1601,7 +1598,6 @@ describe("charts", () => {
         },
       });
 
-      // Change color of "down" value of baseline
       const colorpickerDownButton = fixture.querySelectorAll(
         ".o-chart-baseline-color .o-round-color-picker-button"
       )[1];
@@ -2002,13 +1998,12 @@ describe("charts", () => {
       await mountChartSidePanel("chart1");
       await click(fixture, "input[name='cumulative']");
       expect(model.getters.getChartDefinition("chart1")["cumulative"]).toBe(true);
-      await changeChartType("bar"); // save chart1 context creation the side panel store
+      await changeChartType("bar");
 
       const figure2id = model.getters.getFigureIdFromChartId("chart2")!;
       model.dispatch("SELECT_FIGURE", { figureId: figure2id });
       await nextTick();
       await changeChartType("line");
-      // check that chart2 cumulative option is the line chart default (undefined) and not the chart1 value
       expect(model.getters.getChartDefinition("chart2")["cumulative"]).toBe(undefined);
     });
 
@@ -2510,8 +2505,8 @@ test("ChartJS charts extensions are loaded when mounting a spreadsheet, are only
   expect(window.Chart.registry.plugins["items"].map((i) => i.id)).toMatchObject([
     "chartShowValuesPlugin",
     "waterfallLinesPlugin",
-    "funnel", // Funnel controller
-    "funnel", // Funnel element
+    "funnel",
+    "funnel",
     "sunburstLabelsPlugin",
     "sunburstHoverPlugin",
     "zoomWindowPlugin",

@@ -7,7 +7,7 @@ import { css } from "../../helpers/css";
 import { useSpreadsheetRect } from "../../helpers/position_hook";
 import { SidePanelComponentProps } from "./side_panel_store";
 
-css/* scss */ `
+css `
   .o-sidePanel {
     display: flex;
     flex-direction: column;

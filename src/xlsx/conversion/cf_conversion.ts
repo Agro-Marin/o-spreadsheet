@@ -51,7 +51,6 @@ export function convertConditionalFormats(
       case "top10":
       case "uniqueValues":
       case "timePeriod":
-        // Not supported
         continue;
       case "dataBar":
         const dataBar = convertDataBar(cfId++, cf);
@@ -178,16 +177,6 @@ function convertColorScale(
   };
 }
 
-/**
- * Convert Icons Sets.
- *
- * In the Xlsx extension of OpenXml, the IconSets can either be simply an IconSet, or a list of Icons
- *  (ie. their respective IconSet and their id in this set).
- *
- * In the case of a list of icons :
- *  - The order of the icons is lower => middle => upper
- *  - The their ids are :  0 : bad, 1 : neutral, 2 : good
- */
 function convertIconSet(
   id: number,
   xlsxCf: XLSXConditionalFormat,
@@ -203,7 +192,6 @@ function convertIconSet(
     return undefined;
   }
 
-  // We don't support icon sets with more than 3 icons, so take the extrema and the middle.
   if (cfVos.length > 3) {
     cfVos = [cfVos[0], cfVos[Math.floor(cfVos.length / 2)], cfVos[cfVos.length - 1]];
   }
@@ -211,7 +199,6 @@ function convertIconSet(
     cfIcons = [cfIcons[0], cfIcons[Math.floor(cfIcons.length / 2)], cfIcons[cfIcons.length - 1]];
   }
 
-  // In xlsx, the thresholds are NOT in the first cfVo, but on the second and third
   const thresholds: IconThreshold[] = [];
   for (let i = 1; i <= 2; i++) {
     const type = CF_THRESHOLD_CONVERSION_MAP[cfVos[i].type];
@@ -240,7 +227,6 @@ function convertIconSet(
     icons = { upper: icons.lower, middle: icons.middle, lower: icons.upper };
   }
 
-  // We don't support empty icons in an IconSet, put a dot icon instead
   for (const key of Object.keys(icons)) {
     if (!icons[key]) {
       warningManager.generateNotSupportedWarning(WarningTypes.CfIconSetEmptyIconNotSupported);
@@ -270,11 +256,6 @@ function convertIconSet(
   };
 }
 
-/**
- * Convert an icon from a XLSX.
- *
- * The indexes are : 0 : bad, 1 : neutral, 2 : good
- */
 function convertIcons(xlsxIconSet: ExcelIconSet, index: number): string {
   const iconSet = ICON_SET_CONVERSION_MAP[xlsxIconSet];
   if (!iconSet) {
@@ -288,9 +269,6 @@ function convertIcons(xlsxIconSet: ExcelIconSet, index: number): string {
     : ICON_SETS[iconSet].good;
 }
 
-// ---------------------------------------------------------------------------
-// Warnings
-// ---------------------------------------------------------------------------
 
 function addCfConversionWarnings(
   cf: XLSXConditionalFormat,

@@ -57,8 +57,6 @@ export class ClientFocusStore extends SpreadsheetStore {
     if (this.clientFocusTimeout[clientId]) {
       clearTimeout(this.clientFocusTimeout[clientId]);
     }
-    // This call to unfocus client isn't proxyfied and doesn't trigger a render.
-    // The focus will visually disappear when the next render is triggered
     this.clientFocusTimeout[clientId] = setTimeout(() => this.unfocusClient(clientId), 3000);
   }
 

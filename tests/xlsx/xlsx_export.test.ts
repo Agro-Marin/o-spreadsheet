@@ -315,7 +315,6 @@ const allExportableFormulasData = {
         A167: '=DATEDIF("2002/01/01","2002/01/02","D")',
         A168: "=RANDARRAY(2, 2)",
 
-        // DATA
         G1: "Name",
         H1: "Age",
         I1: "Hours Played",
@@ -409,8 +408,8 @@ const allNonExportableFormulasData = {
         A19: "=JOIN(1,2,3)",
         A20: "=MULTIPLY(42,0)",
         A21: '=FORMAT.LARGE.NUMBER(1000, "k")',
-        A22: "=SUM(A3:3)", // should be adapted to SUM(A3:Z3)
-        A23: "=SUM(A3:A)", // should be adapted to SUM(A3:A100)
+        A22: "=SUM(A3:3)",
+        A23: "=SUM(A3:A)",
         A24: "2",
       },
     },
@@ -420,21 +419,15 @@ const allNonExportableFormulasData = {
 describe("Test XLSX export", () => {
   describe("Formula Helper : adaptFormulaToExcel", () => {
     test("simple functions", () => {
-      // simple
       expect(adaptFormulaToExcel("=SUM(1,2)")).toEqual("SUM(1,2)");
-      // date as argument
       expect(adaptFormulaToExcel('=DAY("02/04/2020")')).toEqual('DAY("2020-02-04")');
-      // non-retrocompatible on Excel
       expect(adaptFormulaToExcel("=ACOT(2)")).toEqual("_xlfn.ACOT(2)");
     });
     test("composite functions", () => {
-      // simple
       expect(adaptFormulaToExcel("=SUM(PRODUCT(2,3),2)")).toEqual("SUM(PRODUCT(2,3),2)");
-      // date as argument
       expect(adaptFormulaToExcel('=DAY(EDATE("4/5/2020",-2))')).toEqual(
         'DAY(EDATE("2020-04-05",-2))'
       );
-      // // non-retrocompatible on Excel
       expect(adaptFormulaToExcel("=ROUND(ACOT(2),5)")).toEqual("ROUND(_xlfn.ACOT(2),5)");
     });
 
@@ -1098,7 +1091,7 @@ describe("Test XLSX export", () => {
       const stringsFile = xlsx.files.find((file) => file.path === "xl/sharedStrings.xml");
       const sheetXml = parseXML(new XMLString((sheetFile as XLSXExportXMLFile)?.content));
       const sharedStringsXml = parseXML(new XMLString((stringsFile as XLSXExportXMLFile)?.content));
-      expect(sheetXml.querySelector("c[r='A1'] v")?.textContent?.trim()).toBe("0"); // 1st string = index 0
+      expect(sheetXml.querySelector("c[r='A1'] v")?.textContent?.trim()).toBe("0");
       expect(sharedStringsXml.querySelectorAll("si t")[0].textContent?.trim()).toBe(
         "=THISISBAD())))"
       );
@@ -1110,7 +1103,6 @@ describe("Test XLSX export", () => {
       sheets: [
         {
           name: "Sheet1",
-          // Need a sheet big enough to contain the chart completely.
           colNumber: 25,
           rowNumber: 25,
           rows: {},
@@ -1522,7 +1514,7 @@ describe("Test XLSX export", () => {
       createChart(
         model,
         {
-          dataSets: [{ dataRange: "Sheet1!A1" }], // only the title cell, no data
+          dataSets: [{ dataRange: "Sheet1!A1" }],
           type: "pie",
           dataSetsHaveTitle: true,
         },
@@ -1766,7 +1758,7 @@ describe("Test XLSX export", () => {
       const A4 = sheetXML.querySelector("worksheet row c[r='A4']");
       expect(A4?.getAttribute("t")).toEqual("s"); // A4 was exported as a string
       const tableCol2 = xml.querySelector("tableColumn[id='2']");
-      expect(tableCol2?.getAttribute("totalsRowFunction")).toEqual("custom"); // Column with B4 has a custom total row function
+      expect(tableCol2?.getAttribute("totalsRowFunction")).toEqual("custom");
 
       expect(tableFile).toMatchSnapshot();
     });
@@ -1779,7 +1771,6 @@ describe("Test XLSX export", () => {
       setCellContent(model, "A4", '=CONCAT("Bon", "jour")');
       updateFilter(model, "A1", ["Konnichiwa"]);
       const exported = getExportedExcelData(model);
-      // Filtered values are the values that are displayed in xlsx, not the values that are hidden
       expect(exported.sheets[0].tables[0].filters[0].displayedValues).toEqual(["Hello", "Bonjour"]);
       expect(exported.sheets[0].rows[2].isHidden).toBeTruthy();
     });
@@ -1980,7 +1971,7 @@ describe("XML parser", () => {
   });
 
   test("error in the middle", () => {
-    const xmlString = escapeXml/*xml*/ `<root>
+    const xmlString = escapeXml `<root>
         <hello>1</hello>
         <hello>2</hello>
         <hello>3</WRONG_TAG>
@@ -1999,7 +1990,7 @@ describe("XML parser", () => {
   });
 
   test("error at the end", () => {
-    const xmlString = escapeXml/*xml*/ `<root>
+    const xmlString = escapeXml `<root>
         <hello>1</hello>
         <hello>2</hello>
         <hello>3</hello>

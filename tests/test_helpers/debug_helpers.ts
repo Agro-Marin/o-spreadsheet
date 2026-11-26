@@ -65,17 +65,11 @@ export function getDebugInfo(tree: Tree) {
   return allStrings.join("\n");
 }
 
-/**
- * Display the branches of the revisions of the given model
- */
 export function printDebugModel(model: Model) {
   // @ts-ignore
   console.log(getDebugInfo(model["session"]["revisions"]["tree"]));
 }
 
-/**
- * Display the result of a PIVOT formula (the spill one)
- */
 export function printPivot(model: Model, xc: string) {
   const sheetId = model.getters.getActiveSheetId();
   const position = toCellPosition(sheetId, xc);

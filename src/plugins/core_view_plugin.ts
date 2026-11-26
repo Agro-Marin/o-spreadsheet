@@ -24,10 +24,6 @@ export interface CoreViewPluginConstructor {
   getters: readonly string[];
 }
 
-/**
- * Core view plugins handle any data derived from core date (i.e. evaluation).
- * They cannot impact the model data (i.e. cannot dispatch commands).
- */
 export class CoreViewPlugin<State = any> extends BasePlugin<State, Command> {
   protected getters: Getters;
   constructor({ getters, stateObserver }: CoreViewPluginConfig) {

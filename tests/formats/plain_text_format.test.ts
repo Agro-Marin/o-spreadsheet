@@ -18,7 +18,7 @@ describe("Plain text format", () => {
     ["TRUE", true, "TRUE"],
     ["false", false, "FALSE"],
     ["12/20/2015", 42358, "42358"],
-    ["20/20/2015", "20/20/2015", "20/20/2015"], // invalid date
+    ["20/20/2015", "20/20/2015", "20/20/2015"],
     ["=SUM(3, 5)", 8, "8"],
     ["=DATE(2022, 06, 30)", 44742, "44742"],
   ])(
@@ -71,13 +71,12 @@ describe("Plain text format", () => {
     expect(getEvaluatedCell(model, "A1").value).toBe("30/05/2015");
 
     setCellContent(model, "A2", "=A1+1");
-    expect(getEvaluatedCell(model, "A2").value).toBe("42155"); // Not pretty, but same behavior as Excel
+    expect(getEvaluatedCell(model, "A2").value).toBe("42155");
 
     updateLocale(model, DEFAULT_LOCALE);
     expect(getCell(model, "A1")?.content).toBe("30/05/2015");
     expect(getEvaluatedCell(model, "A1").value).toBe("30/05/2015");
 
-    // Kind of a wrong behavior, but it's an edge case that would be difficult to fix
     expect(getEvaluatedCell(model, "A2").value).toBe("#ERROR");
   });
 

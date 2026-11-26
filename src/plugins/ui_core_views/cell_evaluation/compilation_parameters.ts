@@ -22,12 +22,6 @@ export type CompilationParameters = {
 };
 const functionMap = functionRegistry.mapping;
 
-/**
- * Return all functions necessary to properly evaluate a formula:
- * - a refFn function to read any reference, cell or range of a normalized formula
- * - a range function to convert any reference to a proper value array
- * - an evaluation context
- */
 export function buildCompilationParameters(
   context: ModelConfig["custom"],
   getters: Getters,
@@ -74,25 +68,15 @@ class CompilationParametersBuilder {
     if (rangeError) {
       return rangeError;
     }
-    // the compiler guarantees only single cell ranges reach this part of the code
     const position = { sheetId: range.sheetId, col: range.zone.left, row: range.zone.top };
     if (isMeta) {
-      this.computeCell(position); // ensure the cell is computed if the function using the meta parameter uses the value
-      // Use zoneToXc of zone instead of getRangeString to avoid sending unbounded ranges
+      this.computeCell(position);
       const sheetName = this.getters.getSheetName(range.sheetId);
       return { value: getFullReference(sheetName, zoneToXc(range.zone)) };
     }
     return this.computeCell(position);
   }
 
-  /**
-   * Return the values of the cell(s) used in reference, but always in the format of a range even
-   * if a single cell is referenced. It is a list of col values. This is useful for the formulas that describe parameters as
-   * range<number> etc.
-   *
-   * Note that each col is possibly sparse: it only contain the values of cells
-   * that are actually present in the grid.
-   */
   private range(range: Range, isMeta: boolean): Matrix<FunctionResultObject> {
     const rangeError = this.getRangeError(range);
     if (rangeError) {
@@ -101,8 +85,6 @@ class CompilationParametersBuilder {
     const sheetId = range.sheetId;
     const zone = range.zone;
 
-    // Performance issue: Avoid fetching data on positions that are out of the spreadsheet
-    // e.g. A1:ZZZ9999 in a sheet with 10 cols and 10 rows should ignore everything past J10 and return a 10x10 array
     const sheetZone = this.getters.getSheetZone(sheetId);
     const _zone = intersection(zone, sheetZone);
     if (!_zone) {
@@ -119,7 +101,6 @@ class CompilationParametersBuilder {
     const matrix: Matrix<FunctionResultObject> = new Array(width);
     const sheetName = this.getters.getSheetName(range.sheetId);
 
-    // Performance issue: nested loop is faster than a map here
     for (let col = _zone.left; col <= _zone.right; col++) {
       const colIndex = col - _zone.left;
       matrix[colIndex] = new Array(height);

@@ -25,19 +25,11 @@ export async function simulateClick(
   const pointerDownEv = triggerMouseEvent(selector, "pointerdown", x, y, extra);
   if (target !== document.activeElement) {
     const oldActiveEl = document.activeElement;
-    // Only trigger blur if  the pointerdown event was not prevented
     if (!pointerDownEv.defaultPrevented) {
       (document.activeElement as HTMLElement | null)?.dispatchEvent(
         new FocusEvent("blur", { relatedTarget: getFocusableParent(target) })
       );
     }
-    /** Dispatching a crafted FocusEvent does not actually focus the target.
-     * JSDom pretty much requires us to rely on Element.focus()
-     * Because of the problematic behavior addressed in 71a9c8c2,
-     * we have to check a posteriori if the target has been properly focused
-     * and if not, dispatch a FocusEvent with the relatedTarget to ensure a proper
-     * fallback behaviour.
-     */
     if (target instanceof HTMLElement) {
       target.focus();
     }
@@ -76,7 +68,6 @@ export function getTarget(target: DOMTarget): Element | Document | Window {
     throw new Error("Target is null");
   }
   if (typeof target === "string") {
-    // TODO: use `findElement` instead, and fix tests w/ multiple matched elements
     const els = document.querySelectorAll(target);
     if (els.length === 0) {
       throw new Error(`No element found (selector: ${target})`);
@@ -126,11 +117,6 @@ export async function pointerUp(target: DOMTarget) {
   await nextTick();
 }
 
-/**
- * Simulate hovering a cell for a given amount of time.
- * Don't forget to use `jest.useFakeTimers();` when using
- * this helper.
- */
 export async function hoverCell(model: Model, xc: string, delay: number) {
   const zone = toZone(xc);
   let { x, y } = model.getters.getVisibleRect(zone);
@@ -224,8 +210,6 @@ export function triggerMouseEvent(
     extra = { button: -1, ...extra };
   }
   const ev = new MouseEvent(type, {
-    // this is only correct if we assume the target is positioned
-    // at the very top left corner of the screen
     clientX: offsetX,
     clientY: offsetY,
     bubbles: true,
@@ -242,7 +226,7 @@ export function triggerWheelEvent(
   selector: string | EventTarget,
   extra: WheelEventInit = {
     bubbles: true,
-    deltaMode: WheelEvent.DOM_DELTA_PIXEL, // = 0
+    deltaMode: WheelEvent.DOM_DELTA_PIXEL,
     deltaX: 0,
     deltaY: 0,
   }
@@ -298,13 +282,6 @@ export function setCheckboxValueAndTrigger(
   checkbox.dispatchEvent(new Event(eventType));
 }
 
-/** In the past, both keyDown and keyUp were awaiting two `nextTick` instead of one.
- * The reason is believed to be a hack trying to address some indeterministic errors in our tests, in vain.
- * Those indeterminisms were properly fixed afterwards which meant we could theoretically get rid of the
- * superfluous `nextTick`.
- *
- * This comment is meant to leave a trace of this change in case some issues were to arise again.
- */
 export async function keyDown(eventArgs: KeyboardEventInit): Promise<void> {
   triggerKeyboardEvent(document.activeElement!, "keydown", eventArgs);
   return await nextTick();
@@ -414,13 +391,6 @@ export function getTextNodes(el: Element): Text[] {
   return [...iterateChildren(el)].filter((node) => node.nodeType === Node.TEXT_NODE) as Text[];
 }
 
-/**
- * The Touch API is defined in typescript ^3.7.7 and implemented in most major browsers, but isn't implemented in JSDOM.
- * This implementation is used in test to easily trigger TouchEvents.
- * (TouchEvent is supported by almost all major browsers.)
- *
- * https://developer.mozilla.org/en-US/docs/Web/API/Touch
- */
 export class Touch {
   readonly altitudeAngle: number;
   readonly azimuthAngle: number;
@@ -481,7 +451,6 @@ export function triggerTouchEvent(
   target.dispatchEvent(ev);
 }
 
-/** Get the value of an HTML input or select Element */
 export function getHTMLInputValue(target: DOMTarget): string {
   const input = getTarget(target) as HTMLInputElement;
   return input.value;

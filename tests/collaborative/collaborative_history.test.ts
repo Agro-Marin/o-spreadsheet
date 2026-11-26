@@ -307,8 +307,8 @@ describe("Collaborative local history", () => {
     addRows(alice, "after", 11, 1);
     network.concurrent(() => {
       undo(alice);
-      setCellContent(charlie, "A1", "Hello"); // This command is not transformed
-      setCellContent(charlie, "A13", "Hello"); // This command is transformed (and destroyed)
+      setCellContent(charlie, "A1", "Hello");
+      setCellContent(charlie, "A13", "Hello");
     });
     expect(all).toHaveSynchronizedValue((user) => getCellContent(user, "A1"), "Hello");
     expect(all).toHaveSynchronizedValue((user) => getCell(user, "A12"), undefined);
@@ -734,7 +734,7 @@ describe("Collaborative local history", () => {
     });
     expect(network.snapshot).not.toEqual(bobData);
     expect(getCellContent(alice, "A2")).toBeFalsy();
-    setCellContent(alice, "A2", "Hi"); // can still dispatch
+    setCellContent(alice, "A2", "Hi");
     expect(all).toHaveSynchronizedValue((user) => getCellContent(user, "A2"), "Hi");
   });
 
@@ -745,7 +745,7 @@ describe("Collaborative local history", () => {
       undo(alice);
     });
     expect(getCellContent(alice, "A1")).toBe("hello");
-    setCellContent(alice, "A2", "Hi"); // can still dispatch
+    setCellContent(alice, "A2", "Hi");
     expect(all).toHaveSynchronizedValue((user) => getCellContent(user, "A2"), "Hi");
   });
 
@@ -965,7 +965,6 @@ describe("Collaborative local history", () => {
       },
     };
 
-    // intercept Alice's messages to give them as initial messages to Bob
     const messages: StateUpdateMessage[] = [];
     network.onNewMessage("dd", (message) => messages.push(message));
 
@@ -975,7 +974,6 @@ describe("Collaborative local history", () => {
     });
     removePivot(alice, "1");
 
-    // Bob joins the spreadsheet later
     const configBob = {
       transportService: network,
       client: { id: "bob", name: "Bob" },
@@ -986,25 +984,6 @@ describe("Collaborative local history", () => {
   });
 
   test("Concurrently undo a command on which another is based", () => {
-    /**
-     * This test is a bit tricky. Let's begin with the use case:
-     * 1) A command is created by Alice
-     * 2) Concurrently, Alice undo her command, and Bob do a command that is
-     * valid with the command of Alice, but not anymore without. (Ex: insert
-     * a cell in a sheet that was created by Alice. If the command of Alice
-     * is removed (aka undo-ed), the sheet does not exist anymore).
-     * 3) Alice redo her command.
-     *
-     * At this point, the command of Bob would be valid as the sheet is here.
-     * But, when Bob try to send his command, the command is empty (have been
-     * transformed with the inverse of CREATE_SHEET). So, if he sends his
-     * command, Alice will not be able to insert his command in all of her
-     * branches, because obviously it's not possible to retrieve the
-     * SET_CELL_CONTENT from an empty command.
-     *
-     * To solve this, the behavior is to rebase the command (and all the following)
-     * if the *local* command is empty.
-     */
     createSheet(alice, { sheetId: "sheet2" });
     network.concurrent(() => {
       undo(alice);
@@ -1025,15 +1004,11 @@ describe("Collaborative local history", () => {
     network.concurrent(() => {
       undo(charlie);
 
-      // DELETE_SHEET is initially accepted (there's 2 sheets) but later
-      // rejected because there's only one sheet left when DUPLICATE_SHEET is undone
       deleteSheet(bob, "Sheet1");
     });
     network.concurrent(() => {
       undo(bob);
 
-      // ADD_COLUMNS_ROWS no longer makes sense because the sheet has been finally deleted
-      // and the transformation drops the command
       alice.dispatch("ADD_COLUMNS_ROWS", {
         position: "after",
         dimension: "ROW",
@@ -1071,8 +1046,6 @@ describe("Collaborative local history", () => {
     undo(alice);
     network.concurrent(() => {
       addColumns(bob, "before", "B", 2);
-      // Charlie's command should be transformed with Bob's command when Alice redo
-      // her command
       addColumns(charlie, "before", "E", 1);
     });
     expect([alice, bob, charlie]).toHaveSynchronizedValue(
@@ -1172,8 +1145,6 @@ describe("Collaborative local history", () => {
     freezeColumns(alice, 1, firstSheetId);
     setCellContent(alice, "A1", "hello");
     unfreezeColumns(charlie, firstSheetId);
-    // charlies's active sheet is "sheet2" but "sheet2" does not exists when
-    // "UNFREEZE_COLUMNS" is replayed.
     createSheet(charlie, { sheetId: "sheet2", activate: true });
     undo(alice);
     expect(all).toHaveSynchronizedValue((user) => user.getters.getPaneDivisions(firstSheetId), {
@@ -1216,8 +1187,6 @@ describe("Collaborative local history", () => {
     deleteSheet(bob, "Sheet2");
     network.concurrent(() => {
       undo(bob);
-      // this create sheet is rejected because it has a duplicated
-      // sheet name
       createSheet(alice, { name, position: 1, sheetId: "Sheet2bis" });
     });
     expect([alice, bob, charlie]).toHaveSynchronizedExportedData();

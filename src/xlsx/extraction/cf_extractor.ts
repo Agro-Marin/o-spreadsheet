@@ -36,14 +36,12 @@ export class XlsxCfExtractor extends XlsxBaseExtractor {
       { parent: this.rootFile.file.xml, query: "worksheet > conditionalFormatting" },
       (cfElement): XLSXConditionalFormat => {
         return {
-          // sqref = ranges on which the cf applies, separated by spaces
           sqref: this.extractAttr(cfElement, "sqref", { required: true }).asString().split(" "),
           pivot: this.extractAttr(cfElement, "pivot")?.asBool(),
           cfRules: this.extractCFRules(cfElement, this.theme),
         };
       }
     );
-    // XLSX extension to OpenXml
     cfs.push(
       ...this.mapOnElements(
         { parent: this.rootFile.file.xml, query: "extLst x14:conditionalFormatting" },
@@ -132,7 +130,6 @@ export class XlsxCfExtractor extends XlsxBaseExtractor {
     }
     return {
       color: this.extractColor(dataBarElement.querySelector("color"), theme, "EFF7FF"),
-      // TODO ATM, we only support color for dataBar, not the minimum and maximum fill percentage
       cfvos: this.extractCFVos(dataBarElement),
     };
   }

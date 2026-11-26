@@ -30,7 +30,7 @@ import { CellPopoverStore } from "../popover";
 import { HoveredTableStore } from "../tables/hovered_table_store";
 import { HoveredIconStore } from "./hovered_icon_store";
 
-css/* scss */ `
+css `
   .o-paint-format-cursor {
     cursor: url("data:image/svg+xml,${encodeURIComponent(CURSOR_SVG)}"), auto;
   }
@@ -227,7 +227,6 @@ export class GridOverlay extends Component<Props, SpreadsheetChildEnv> {
 
   onPointerDown(ev: PointerEvent) {
     if (ev.button > 0 || this.env.isMobile()) {
-      // not main button, probably a context menu
       return;
     }
     this.onCellClicked(ev);
@@ -235,7 +234,6 @@ export class GridOverlay extends Component<Props, SpreadsheetChildEnv> {
 
   onClick(ev: MouseEvent) {
     if (ev.button > 0 || !this.env.isMobile()) {
-      // not main button, probably a context menu
       return;
     }
     this.onCellClicked(ev);
@@ -267,7 +265,6 @@ export class GridOverlay extends Component<Props, SpreadsheetChildEnv> {
       this.cellPopovers.isOpen &&
       deepEquals(openedPopover, this.cellPopovers.persistentCellPopover)
     ) {
-      // Only close the popover if props.click/icon.click didn't open a new one
       this.cellPopovers.close();
       return;
     }

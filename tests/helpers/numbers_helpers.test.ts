@@ -27,22 +27,22 @@ describe("isNumber", () => {
     expect(isNumber("3E+14", locale)).toBe(true);
     expect(isNumber("3E-0", locale)).toBe(true);
     expect(isNumber("3E-42", locale)).toBe(true);
-    expect(isNumber("3    %", locale)).toBe(true); // doesn't work on google sheet
-    expect(isNumber("3e10%", locale)).toBe(true); // works on google sheet and Excel online
-    expect(isNumber("3e10 %", locale)).toBe(true); // works on google sheet and Excel online
-    expect(isNumber("123$", locale)).toBe(true); // doesn't work on Excel online
-    expect(isNumber("123 $", locale)).toBe(true); // doesn't work on Excel online
-    expect(isNumber("$123", locale)).toBe(true); // doesn't work ond Excel online
-    expect(isNumber("$ 123", locale)).toBe(true); // doesn't work ond Excel online
-    expect(isNumber("-123 $", locale)).toBe(true); // doesn't work on Excel online
-    expect(isNumber("-$ 123", locale)).toBe(true); // doesn't work on Excel online
-    expect(isNumber("$ - 123", locale)).toBe(true); // doesn't work on Excel online
-    expect(isNumber("- 3E10 $", locale)).toBe(true); // doesn't work on Excel online
-    expect(isNumber("€ 123", locale)).toBe(true); // doesn't work on Excel online
-    expect(isNumber("- € 123", locale)).toBe(true); // doesn't work on Excel online
-    expect(isNumber("€  - 123", locale)).toBe(true); // doesn't work on Excel online
-    expect(isNumber(" 123 €", locale)).toBe(true); // doesn't work on Excel online
-    expect(isNumber("-€ 12,123.123E02", locale)).toBe(true); // doesn't work on Excel online
+    expect(isNumber("3    %", locale)).toBe(true);
+    expect(isNumber("3e10%", locale)).toBe(true);
+    expect(isNumber("3e10 %", locale)).toBe(true);
+    expect(isNumber("123$", locale)).toBe(true);
+    expect(isNumber("123 $", locale)).toBe(true);
+    expect(isNumber("$123", locale)).toBe(true);
+    expect(isNumber("$ 123", locale)).toBe(true);
+    expect(isNumber("-123 $", locale)).toBe(true);
+    expect(isNumber("-$ 123", locale)).toBe(true);
+    expect(isNumber("$ - 123", locale)).toBe(true);
+    expect(isNumber("- 3E10 $", locale)).toBe(true);
+    expect(isNumber("€ 123", locale)).toBe(true);
+    expect(isNumber("- € 123", locale)).toBe(true);
+    expect(isNumber("€  - 123", locale)).toBe(true);
+    expect(isNumber(" 123 €", locale)).toBe(true);
+    expect(isNumber("-€ 12,123.123E02", locale)).toBe(true);
   });
 
   test("isNumber with localized numbers", () => {
@@ -56,7 +56,7 @@ describe("isNumber", () => {
     expect(isNumber("1,5 %", FR_LOCALE)).toBe(true);
     expect(isNumber("-3,3%", FR_LOCALE)).toBe(true);
     expect(isNumber("1,2e4", FR_LOCALE)).toBe(true);
-    expect(isNumber("-€ 12 123,123E02", FR_LOCALE)).toBe(true); // doesn't work on Excel online
+    expect(isNumber("-€ 12 123,123E02", FR_LOCALE)).toBe(true);
 
     expect(isNumber("1.1", FR_LOCALE)).toBe(false);
     expect(isNumber("1234567,123,123", FR_LOCALE)).toBe(false);

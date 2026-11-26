@@ -1,8 +1,3 @@
-/**
- * The only aim of this file is to make ts-jest happy, as it does not support
- * Object.groupBy and Map.groupBy at the current version (29.1.2)
- *  This is a workaround to make it work.
- */
 
 interface ObjectConstructor {
   /**

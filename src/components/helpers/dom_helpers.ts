@@ -5,10 +5,6 @@ const macRegex = /Mac/i;
 
 const MODIFIER_KEYS = ["Shift", "Control", "Alt", "Meta"];
 
-/**
- * Return true if the event was triggered from
- * a child element.
- */
 export function isChildEvent(parent: HTMLElement | null | undefined, ev: Event): boolean {
   if (!parent) {
     return false;
@@ -42,9 +38,6 @@ export function getBoundingRectAsPOJO(el: Element): Rect {
   };
 }
 
-/**
- * Iterate over all the children of `el` in the dom tree starting at `el`, depth first.
- */
 export function* iterateChildren(el: Node): Generator<Node> {
   yield el;
   if (el.hasChildNodes()) {
@@ -81,23 +74,6 @@ function getStartAndEndSelection(el: HTMLElement) {
   };
 }
 
-/**
- * Computes the text 'index' inside this.el based on the currently selected node and its offset.
- * The selected node is either a Text node or an Element node.
- *
- * case 1 -Text node:
- * the offset is the number of characters from the start of the node. We have to add this offset to the
- * content length of all previous nodes.
- *
- * case 2 - Element node:
- * the offset is the number of child nodes before the selected node. We have to add the content length of
- * all the nodes prior to the selected node as well as the content of the child node before the offset.
- *
- * See the MDN documentation for more details.
- * https://developer.mozilla.org/en-US/docs/Web/API/Range/startOffset
- * https://developer.mozilla.org/en-US/docs/Web/API/Range/endOffset
- *
- */
 function findSelectionIndex(el: HTMLElement, nodeToFind: Node, nodeOffset: number): number {
   let usedCharacters = 0;
 
@@ -110,10 +86,9 @@ function findSelectionIndex(el: HTMLElement, nodeToFind: Node, nodeOffset: numbe
         usedCharacters += current.value.textContent.length;
       }
     }
-    // One new paragraph = one new line character, except for the first paragraph
     if (
       current.value.nodeName === "P" ||
-      (current.value.nodeName === "DIV" && current.value !== el) // On paste, the HTML may contain <div> instead of <p>
+      (current.value.nodeName === "DIV" && current.value !== el)
     ) {
       if (isFirstParagraph) {
         isFirstParagraph = false;
@@ -124,11 +99,6 @@ function findSelectionIndex(el: HTMLElement, nodeToFind: Node, nodeOffset: numbe
     current = it.next();
   }
   if (current.value !== nodeToFind) {
-    /** This situation can happen if the code is called while the selection is not currently on the element.
-     * In this case, we return 0 because we don't know the size of the text before the selection.
-     *
-     * A known occurrence is triggered since the introduction of commit d4663158 (PR #2038).
-     */
     return 0;
   } else {
     if (!current.value.hasChildNodes()) {
@@ -137,8 +107,6 @@ function findSelectionIndex(el: HTMLElement, nodeToFind: Node, nodeOffset: numbe
       const children = [...current.value.childNodes].slice(0, nodeOffset);
       usedCharacters += children.reduce((acc: number, child: Node, index: number) => {
         if (child.textContent !== null) {
-          // need to account for paragraph nodes that implicitly add a new line
-          // except for the last paragraph
           let chars = child.textContent.length;
           if (child.nodeName === "P" && index !== children.length - 1) {
             chars++;
@@ -237,14 +205,10 @@ export function downloadFile(dataUrl: string, fileName: string) {
   document.body.removeChild(a);
 }
 
-/**
- * Detects if the current browser is Firefox
- */
 export function isBrowserFirefox() {
   return /Firefox/i.test(navigator.userAgent);
 }
 
-// Mobile detection
 function maxTouchPoints() {
   return navigator.maxTouchPoints || 1;
 }

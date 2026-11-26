@@ -13,11 +13,6 @@ import {
 } from "../../types/pivot";
 import { isDateOrDatetimeField } from "./pivot_helpers";
 
-/**
- * Represent a pivot runtime definition. A pivot runtime definition is a pivot
- * definition that has been enriched to include the display name of its attributes
- * (measures, columns, rows).
- */
 export class PivotRuntimeDefinition {
   readonly measures: PivotMeasure[];
   readonly columns: PivotDimension[];
@@ -77,30 +72,13 @@ export class PivotRuntimeDefinition {
     }
 
     return {
-      /**
-       * Get the id of the measure, as it is stored in the pivot formula
-       */
       id: measure.id,
-      /**
-       * Display name of the measure
-       * e.g. "__count" -> "Count", "amount_total" -> "Total Amount"
-       */
       get displayName() {
         return measure.userDefinedName ?? field?.string ?? measure.fieldName;
       },
       userDefinedName: measure.userDefinedName,
-      /**
-       * Get the name of the field of the measure
-       */
       fieldName,
-      /**
-       * Get the aggregator of the measure
-       */
       aggregator,
-      /**
-       * Get the type of the measure field
-       * e.g. "stage_id" -> "many2one", "create_date:month" -> "date"
-       */
       type: fieldName === "__count" ? "integer" : field?.type ?? "integer",
       isValid,
       isHidden: measure.isHidden,
@@ -116,34 +94,14 @@ export class PivotRuntimeDefinition {
     const granularity = field && isDateOrDatetimeField(field) ? dimension.granularity : undefined;
 
     return {
-      /**
-       * Get the display name of the dimension
-       * e.g. "stage_id" -> "Stage", "create_date:month" -> "Create Date"
-       */
       displayName: field?.string ?? dimension.fieldName,
 
-      /**
-       * Get the name of the dimension, as it is stored in the pivot formula
-       * e.g. "stage_id", "create_date:month"
-       */
       nameWithGranularity: dimension.fieldName + (granularity ? `:${granularity}` : ""),
 
-      /**
-       * Get the name of the field of the dimension
-       * e.g. "stage_id" -> "stage_id", "create_date:month" -> "create_date"
-       */
       fieldName: dimension.fieldName,
 
-      /**
-       * Get the aggregate operator of the dimension
-       * e.g. "stage_id" -> undefined, "create_date:month" -> "month"
-       */
       granularity,
 
-      /**
-       * Get the type of the field of the dimension
-       * e.g. "stage_id" -> "many2one", "create_date:month" -> "date"
-       */
       type: field?.isCustomField ? "custom" : type,
 
       order: dimension.order,

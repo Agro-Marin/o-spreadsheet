@@ -215,10 +215,6 @@ export class GenericChartConfigPanel extends Component<Props, SpreadsheetChildEn
     this.datasetOrientation = datasetOrientation;
   }
 
-  /**
-   * Change the local dataSeriesRanges. The model should be updated when the
-   * button "confirm" is clicked
-   */
   onDataSeriesRangesChanged(ranges: string[]) {
     this.dataSets = ranges.map((dataRange, i) => ({
       ...this.dataSets?.[i],
@@ -280,7 +276,7 @@ export class GenericChartConfigPanel extends Component<Props, SpreadsheetChildEn
     for (const dataSet of this.dataSets) {
       const range = dataSet.dataRange;
       if (!this.env.model.getters.isRangeValid(range)) {
-        postProcessedRanges.push(dataSet); // ignore invalid range
+        postProcessedRanges.push(dataSet);
         continue;
       }
 
@@ -356,10 +352,6 @@ export class GenericChartConfigPanel extends Component<Props, SpreadsheetChildEn
     return this.dataSets;
   }
 
-  /**
-   * Change the local labelRange. The model should be updated when the
-   * button "confirm" is clicked
-   */
   onLabelRangeChanged(ranges: string[]) {
     this.labelRange = ranges[0];
     this.state.labelsDispatchResult = this.props.canUpdateChart(this.props.chartId, {

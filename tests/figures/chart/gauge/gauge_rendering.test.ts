@@ -52,10 +52,6 @@ describe("Gauge rendering config", () => {
     expect(config.width).toEqual(testChartRect.width);
   });
 
-  /* In the following test, textPosition.y is expected to be NaN as the vertical position of the
-     title is computed according to the title height, and fontBoundingBoxAscent and
-     fontBoundingBoxDescent are not implemented by js-dom so not available here.
-  */
   test("Chart title", () => {
     expect(getRenderingConfig(testRuntime).title).toEqual({
       label: testRuntime.title.text,
@@ -73,8 +69,8 @@ describe("Gauge rendering config", () => {
     expect(config.minLabel).toEqual({
       label: "0",
       textPosition: {
-        x: config.gauge.rect.x + config.gauge.arcWidth / 2, // in the middle of the left gauge arc
-        y: config.gauge.rect.y + config.gauge.rect.height + GAUGE_LABELS_FONT_SIZE, // below the gauge
+        x: config.gauge.rect.x + config.gauge.arcWidth / 2,
+        y: config.gauge.rect.y + config.gauge.rect.height + GAUGE_LABELS_FONT_SIZE,
       },
       fontSize: GAUGE_LABELS_FONT_SIZE,
       color: chartMutedFontColor(testRuntime.background),
@@ -86,8 +82,8 @@ describe("Gauge rendering config", () => {
     expect(config.maxLabel).toEqual({
       label: "100",
       textPosition: {
-        x: config.gauge.rect.x + config.gauge.rect.width - config.gauge.arcWidth / 2, // in the middle of the right gauge arc
-        y: config.gauge.rect.y + config.gauge.rect.height + GAUGE_LABELS_FONT_SIZE, // below the gauge
+        x: config.gauge.rect.x + config.gauge.rect.width - config.gauge.arcWidth / 2,
+        y: config.gauge.rect.y + config.gauge.rect.height + GAUGE_LABELS_FONT_SIZE,
       },
       fontSize: GAUGE_LABELS_FONT_SIZE,
       color: chartMutedFontColor(testRuntime.background),
@@ -257,7 +253,6 @@ describe("Gauge chart component animation", () => {
 
     expect(gaugeAnimationSpy).toHaveBeenCalledTimes(1);
 
-    // Scroll the figure out of the viewport and back in
     model.dispatch("SET_VIEWPORT_OFFSET", { offsetX: 0, offsetY: 500 });
     await nextTick();
     expect(".o-figure").toHaveCount(0);
@@ -277,12 +272,10 @@ describe("Gauge chart component animation", () => {
 
     expect(gaugeAnimationSpy).toHaveBeenCalledTimes(1);
 
-    // Dispatch a command that doesn't change the chart data
     setCellContent(model, "A50", "6");
     await nextTick();
     expect(gaugeAnimationSpy).toHaveBeenCalledTimes(1);
 
-    // Change the chart data
     setCellContent(model, "A1", "6");
     await nextTick();
     expect(gaugeAnimationSpy).toHaveBeenCalledTimes(2);

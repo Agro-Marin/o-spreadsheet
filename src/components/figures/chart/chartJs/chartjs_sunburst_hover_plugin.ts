@@ -13,10 +13,6 @@ declare module "chart.js" {
   }
 }
 
-/**
- * When a chart element is hovered (active), this plugin also activates all of its child elements and
- * lightens the color of the other elements.
- */
 export const sunburstHoverPlugin: Plugin = {
   id: "sunburstHoverPlugin",
   afterEvent(chart, args, options: ChartSunburstHoverPluginOptions) {

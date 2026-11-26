@@ -15,7 +15,7 @@ interface Props {
   measure: PivotCoreMeasure;
 }
 
-css/* scss */ `
+css `
   .o-sidePanel {
     .o-pivot-measure-display-field,
     .o-pivot-measure-display-value {

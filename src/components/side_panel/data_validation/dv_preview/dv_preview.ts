@@ -5,7 +5,7 @@ import { DataValidationRule, Highlight, SpreadsheetChildEnv } from "../../../../
 import { css } from "../../../helpers";
 import { useHighlightsOnHover } from "../../../helpers/highlight_hook";
 
-css/* scss */ `
+css `
   .o-sidePanel {
     .o-dv-preview {
       height: 70px;

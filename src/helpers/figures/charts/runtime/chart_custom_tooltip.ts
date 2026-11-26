@@ -1,13 +1,7 @@
 import { App, Component, blockDom } from "@odoo/owl";
 import { _t } from "../../../../translation";
 
-/**
- * Custom tooltip for the charts. Mostly copied from Odoo's custom tooltip, with some slight changes to make it work
- * with o-spreadsheet chart data and CSS.
- *
- * https://github.com/odoo/odoo/blob/18.0/addons/web/static/src/views/graph/graph_renderer.xml
- */
-const templates = /* xml */ `
+const templates =  `
 <templates>
   <t t-name="o-spreadsheet-CustomTooltip">
     <div

@@ -95,12 +95,6 @@ export const AGGREGATORS_FN: Record<string, AggregatorFN | undefined> = {
   }),
 };
 
-/**
- * Given an object of form {"1": {...}, "2": {...}, ...} get the maximum ID used
- * in this object
- * If the object has no keys, return 0
- *
- */
 export function getMaxObjectId(o: object) {
   const keys = Object.keys(o);
   if (!keys.length) {
@@ -128,10 +122,6 @@ export const ALL_PERIODS = {
 
 const DATE_FIELDS = ["date", "datetime"];
 
-/**
- * Parse a dimension string into a pivot dimension definition.
- * e.g "create_date:month" => { name: "create_date", granularity: "month" }
- */
 export function parseDimension(dimension: string): PivotCoreDimension {
   const [fieldName, granularity] = dimension.split(":");
   if (granularity) {
@@ -165,11 +155,6 @@ export function generatePivotArgs(
   return args;
 }
 
-/**
- * Check if the fields in the domain part of
- * a pivot function are valid according to the pivot definition.
- * e.g. =PIVOT.VALUE(1,"revenue","country_id",...,"create_date:month",...,"source_id",...)
- */
 export function areDomainArgsFieldsValid(dimensions: string[], definition: PivotRuntimeDefinition) {
   let argIndex = 0;
   let definitionIndex = 0;
@@ -202,11 +187,6 @@ export function createPivotFormula(formulaId: string, cell: PivotTableCell) {
   return "";
 }
 
-/**
- * Parses the value defining a pivot group in a PIVOT formula
- * e.g. given the following formula PIVOT.VALUE("1", "stage_id", "42", "status", "won"),
- * the two group values are "42" and "won".
- */
 export function toNormalizedPivotValue(
   dimension: Pick<PivotDimension, "type" | "displayName" | "granularity">,
   groupValue: Maybe<CellValue | FunctionResultObject>
@@ -237,7 +217,6 @@ export function toNormalizedPivotValue(
       })
     );
   }
-  // represents a field which is not set (=False server side)
   if (groupValueString.toLowerCase() === "false") {
     return false;
   }
@@ -389,10 +368,6 @@ export function removePivotGroupsContainingValues(
   );
 }
 
-/**
- * Adds a new dimension to the pivot definition before a specified base dimension.
- * If the new dimension already exists, it does nothing.
- */
 export function addDimensionToPivotDefinition(
   definition: PivotCoreDefinition,
   baseDimension: string,
@@ -431,10 +406,6 @@ export function getCustomFieldWithParentField(
   );
 }
 
-/**
- * Collapse a hierarchical display name by keeping only the first and last parts.
- * Example: "Sales > Europe > France" → "Sales > … > France"
- */
 export function collapseHierarchicalDisplayName(
   displayName: string,
   splitter: string = ">"

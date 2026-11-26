@@ -17,7 +17,7 @@ interface Props {
   direction: "horizontal" | "vertical";
 }
 
-css/* scss */ `
+css `
   .o-radio {
     input {
       appearance: none;

@@ -13,7 +13,6 @@ export class PieHoleSize extends Component<Props, SpreadsheetChildEnv> {
   static components = { Section };
   static props = { onValueChange: Function, value: Number };
 
-  // Very short debounce to prevent up/down arrow on number input to spam the onChange
   debouncedOnChange = debounce(this.onChange.bind(this), 100);
 
   onChange(value: string) {

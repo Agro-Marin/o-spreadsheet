@@ -71,8 +71,6 @@ describe("Sunburst chart chart", () => {
   });
 
   test("Labels and datasets are swapped from the creation context", () => {
-    // In SunburstChart, the labels are the values (numbers) and the datasets are the categories (strings). This is the inverse
-    // of the usual chart structure.
     const context: Required<ChartCreationContext> = {
       ...GENERAL_CHART_CREATION_CONTEXT,
       range: [{ dataRange: "Sheet1!B1:B4" }, { dataRange: "Sheet1!C1:C4" }],
@@ -123,7 +121,7 @@ describe("Sunburst chart chart", () => {
       options: { cutout: "25%" },
     });
     expect(config.data.datasets).toHaveLength(1);
-    expect(config.data.datasets[0].parsing).toEqual({ key: "value" }); // read value from "value" key in data objects
+    expect(config.data.datasets[0].parsing).toEqual({ key: "value" });
     expect(config.data.datasets[0].data).toMatchObject([
       { value: 50, label: "Group1", groups: ["Group1"] },
       { value: 30, label: "Group2", groups: ["Group2"] },
@@ -187,21 +185,21 @@ describe("Sunburst chart chart", () => {
       { value: 80, label: "June", groups: ["Q2", "June"] },
       { value: 70, label: "May", groups: ["Q2", "May"] },
       { value: 60, label: "April", groups: ["Q2", "April"] },
-      { value: 200, label: GHOST_SUNBURST_VALUE }, // Q3 placeholder
+      { value: 200, label: GHOST_SUNBURST_VALUE },
       { value: 120, label: "March", groups: ["Q1", "March"] },
       { value: 20, label: "February", groups: ["Q1", "February"] },
       { value: 10, label: "January", groups: ["Q1", "January"] },
     ]);
     expect(config.data.datasets[0].data).toMatchObject([
-      { value: 80, label: GHOST_SUNBURST_VALUE }, // June placeholder
-      { value: 70, label: GHOST_SUNBURST_VALUE }, // May placeholder
-      { value: 60, label: GHOST_SUNBURST_VALUE }, // April placeholder
-      { value: 200, label: GHOST_SUNBURST_VALUE }, // Q3 placeholder
+      { value: 80, label: GHOST_SUNBURST_VALUE },
+      { value: 70, label: GHOST_SUNBURST_VALUE },
+      { value: 60, label: GHOST_SUNBURST_VALUE },
+      { value: 200, label: GHOST_SUNBURST_VALUE },
       { value: 50, label: "W3", groups: ["Q1", "March", "W3"] },
       { value: 40, label: "W2", groups: ["Q1", "March", "W2"] },
       { value: 30, label: "W1", groups: ["Q1", "March", "W1"] },
-      { value: 20, label: GHOST_SUNBURST_VALUE }, // February placeholder
-      { value: 10, label: GHOST_SUNBURST_VALUE }, // January placeholder
+      { value: 20, label: GHOST_SUNBURST_VALUE },
+      { value: 10, label: GHOST_SUNBURST_VALUE },
     ]);
   });
 
@@ -245,10 +243,10 @@ describe("Sunburst chart chart", () => {
   test("Invalid points are ignored", () => {
     // prettier-ignore
     const grid = {
-      A1: "",    B1: "RandomMonth", C1: "W1", D1: "10", // No root group
-      A2:  "Q1", B2: "January",     C2: "W1",  D2: "NotANumber", // Invalid value
-      A5:  "Q2", B5: "",            C5: "W2",  D5: "20", // Week is defined but bit the month
-      A6:  "Q3",   B6: "September", C6: "W1",  D6: "30", // Valid
+      A1: "",    B1: "RandomMonth", C1: "W1", D1: "10",
+      A2:  "Q1", B2: "January",     C2: "W1",  D2: "NotANumber",
+      A5:  "Q2", B5: "",            C5: "W2",  D5: "20",
+      A6:  "Q3",   B6: "September", C6: "W1",  D6: "30",
     };
     setGrid(model, grid);
     const chartId = createSunburstChart(model, {

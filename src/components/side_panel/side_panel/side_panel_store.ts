@@ -117,7 +117,6 @@ export class SidePanelStore extends SpreadsheetStore {
       return;
     }
 
-    // Try to open secondary panel if main panel is pinned
     const nonCollapsedPanelSize = this.mainPanel.isCollapsed
       ? DEFAULT_SIDE_PANEL_SIZE
       : this.mainPanel.size;
@@ -152,7 +151,6 @@ export class SidePanelStore extends SpreadsheetStore {
       }
     };
 
-    // Close the current panel if the target panel is already open
     const isMainPanel = this.mainPanelKey === state.key;
     const isSecondaryPanel = this.secondaryPanelKey === state.key;
     if (isMainPanel && this.secondaryPanel) {
@@ -232,7 +230,6 @@ export class SidePanelStore extends SpreadsheetStore {
 
     if (size > this.availableWidth - otherPanelSize) {
       if (panel === "mainPanel" && this.secondaryPanel) {
-        // reduce the secondary panel size to fit the main panel
         this.secondaryPanel.size = Math.max(this.availableWidth - size, DEFAULT_SIDE_PANEL_SIZE);
         otherPanelSize = this.secondaryPanel.size;
       }

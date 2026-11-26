@@ -41,9 +41,6 @@ import { DIRECTION } from "../../src/types/index";
 let autoFill: AutofillPlugin;
 let model: Model;
 
-/**
- * Autofill from a zone to a cell
- */
 function autofill(from: string, to: string) {
   setSelection(model, [from]);
   model.dispatch("AUTOFILL_SELECT", toCartesian(to));
@@ -56,18 +53,12 @@ function autofillTooltip(from: string, to: string): string | undefined {
   return model.getters.getAutofillTooltip()?.props.content;
 }
 
-/**
- * Retrieve the direction from a zone to a cell
- */
 function getDirection(from: string, xc: string): DIRECTION {
   setSelection(model, [from]);
   const { col, row } = toCartesian(xc);
   return autoFill["getDirection"](col, row);
 }
 
-/**
- * Select a zone to autofill
- */
 function select(from: string, xc: string) {
   setSelection(model, [from]);
   model.dispatch("AUTOFILL_SELECT", toCartesian(xc));
@@ -349,7 +340,6 @@ describe("Autofill", () => {
         setCellContent(model, "A2", "3/2/2001");
         setCellContent(model, "A3", "4/3/2001");
         autofill("A1:A3", "A6");
-        // Note: differs from Excel but consistent with other cases
         expect(getCellText(model, "A4")).toBe("5/4/2001");
         expect(getCellText(model, "A5")).toBe("6/5/2001");
         expect(getCellText(model, "A6")).toBe("7/6/2001");
@@ -700,18 +690,18 @@ describe("Autofill", () => {
 
   test("Autofill functions", () => {
     setCellContent(model, "A1", "=B1");
-    autofill("A1", "A3"); // DOWN
+    autofill("A1", "A3");
     expect(getCellText(model, "A2")).toBe("=B2");
     expect(getCellText(model, "A3")).toBe("=B3");
     setCellContent(model, "A1", "=A2");
-    autofill("A1", "C1"); // RIGHT
+    autofill("A1", "C1");
     expect(getCellText(model, "B1")).toBe("=B2");
     expect(getCellText(model, "C1")).toBe("=C2");
     setCellContent(model, "B2", "=C3");
-    autofill("B2", "A2"); // LEFT
+    autofill("B2", "A2");
     expect(getCellText(model, "A2")).toBe("=B3");
     expect(getCellText(model, "B2")).toBe("=C3");
-    autofill("B2", "B1"); // UP
+    autofill("B2", "B1");
     expect(getCellText(model, "B1")).toBe("=C2");
   });
 
@@ -823,7 +813,7 @@ describe("Autofill", () => {
       args: [],
       compute: function (): null[][] {
         return [
-          [null, null, null], // return 2 col, 3 row matrix
+          [null, null, null],
           [null, null, null],
         ];
       },
@@ -849,7 +839,6 @@ describe("Autofill", () => {
   });
 
   test("Auto-autofill stops at non empty cell", () => {
-    // On standard range
     setCellContent(model, "A1", "1");
     setCellContent(model, "A2", "2");
     setCellContent(model, "A3", "3");
@@ -860,7 +849,6 @@ describe("Autofill", () => {
     expect(getCell(model, "B2")?.content).toBe("=A2");
     expect(getCell(model, "B3")?.content).toBe("Text not overwritten");
 
-    // On a table
     createTable(model, "C1:C3");
     setCellContent(model, "C1", "=D1");
     setCellContent(model, "C3", "Text not overwritten");
@@ -989,6 +977,6 @@ describe("Autofill", () => {
     setCellContent(model, "A1", "FALSE");
     setCellContent(model, "A2", "FALSE");
     setFormat(model, "A1:A2", "0.00%");
-    autofill("A1", "A2"); // A1 and A2 are exactly the same
+    autofill("A1", "A2");
   });
 });

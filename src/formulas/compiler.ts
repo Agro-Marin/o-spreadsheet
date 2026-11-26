@@ -12,7 +12,6 @@ import { rangeTokenize } from "./range_tokenizer";
 const functions = functionRegistry.content;
 
 export const OPERATOR_MAP = {
-  // export for test
   "=": "EQ",
   "+": "ADD",
   "-": "MINUS",
@@ -28,7 +27,6 @@ export const OPERATOR_MAP = {
 };
 
 export const UNARY_OPERATOR_MAP = {
-  // export for test
   "-": "UMINUS",
   "+": "UPLUS",
   "%": "UNARY.PERCENT",
@@ -44,15 +42,9 @@ type InternalCompiledFormula = CompiledFormula & {
   symbols: string[];
 };
 
-// this cache contains all compiled function code, grouped by "structure". For
-// example, "=2*sum(A1:A4)" and "=2*sum(B1:B4)" are compiled into the same
-// structural function.
 // It is only exported for testing purposes
 export const functionCache: { [key: string]: FormulaToExecute } = {};
 
-// -----------------------------------------------------------------------------
-// COMPILER
-// -----------------------------------------------------------------------------
 
 export function compile(formula: string): CompiledFormula {
   const tokens = rangeTokenize(formula);
@@ -97,9 +89,9 @@ function compileTokensOrThrow(tokens: Token[]): CompiledFormula {
     code.append(compiledAST);
     code.append(`return ${compiledAST.returnExpression};`);
     const baseFunction = new Function(
-      "deps", // the dependencies in the current formula
-      "ref", // a function to access a certain dependency at a given index
-      "range", // same as above, but guarantee that the result is in the form of a range
+      "deps",
+      "ref",
+      "range",
       "getSymbolValue",
       "ctx",
       code.toString()
@@ -108,14 +100,6 @@ function compileTokensOrThrow(tokens: Token[]): CompiledFormula {
     // @ts-ignore
     functionCache[cacheKey] = baseFunction;
 
-    /**
-     * This function compile the function arguments. It is mostly straightforward,
-     * except that there is a non trivial transformation in one situation:
-     *
-     * If a function argument is asking for a range, and get a cell, we transform
-     * the cell value into a range. This allow the grid model to differentiate
-     * between a cell value and a non cell value.
-     */
     function compileFunctionArgs(ast: ASTFuncall): FunctionCode[] {
       const { args } = ast;
       const functionName = ast.value.toUpperCase();
@@ -136,7 +120,6 @@ function compileTokensOrThrow(tokens: Token[]): CompiledFormula {
         const currentArg = args[i];
         const argTypes = argDefinition.type || [];
 
-        // detect when an argument need to be evaluated as a meta argument
         const isMeta = argTypes.includes("META") || argTypes.includes("RANGE<META>");
         const hasRange = argTypes.some((t) => isRangeType(t));
 
@@ -146,18 +129,6 @@ function compileTokensOrThrow(tokens: Token[]): CompiledFormula {
       return compiledArgs;
     }
 
-    /**
-     * This function compiles all the information extracted by the parser into an
-     * executable code for the evaluation of the cells content. It uses a cache to
-     * not reevaluate identical code structures.
-     *
-     * The function is sensitive to parameter “isMeta”. This
-     * parameter may vary when compiling function arguments:
-     * isMeta: In some cases the function arguments expects information on the
-     * cell/range other than the associated value(s). For example the COLUMN
-     * function needs to receive as argument the coordinates of a cell rather
-     * than its value. For this we have meta arguments.
-     */
     function compileAST(ast: AST, isMeta = false, hasRange = false): FunctionCode {
       const code = new FunctionCodeBuilder(scope);
       if (ast.type !== "REFERENCE" && !(ast.type === "BIN_OPERATION" && ast.value === ":")) {
@@ -223,15 +194,6 @@ function compileTokensOrThrow(tokens: Token[]): CompiledFormula {
   return compiledFormula;
 }
 
-/**
- * Compute a cache key for the formula.
- * References, numbers and strings are replaced with placeholders because
- * the compiled formula does not depend on their actual value.
- * Both `=A1+1+"2"` and `=A2+2+"3"` are compiled to the exact same function.
- * Spaces are also ignored to compute the cache key.
- *
- * A formula `=A1+A2+SUM(2, 2, "2")` have the cache key `=|C|+|C|+SUM(|N|,|N|,|S|)`
- */
 function compilationCacheKey(tokens: Token[]): string {
   let cacheKey = "";
   for (const token of tokens) {
@@ -251,7 +213,6 @@ function compilationCacheKey(tokens: Token[]): string {
         }
         break;
       case "SPACE":
-        // ignore spaces
         break;
       default:
         cacheKey += token.value;
@@ -261,9 +222,6 @@ function compilationCacheKey(tokens: Token[]): string {
   return cacheKey;
 }
 
-/**
- * Return formula arguments which are references, strings and numbers.
- */
 function formulaArguments(tokens: Token[]) {
   const literalValues: LiteralValues = {
     numbers: [],
@@ -287,7 +245,6 @@ function formulaArguments(tokens: Token[]) {
         break;
       }
       case "SYMBOL": {
-        // function name symbols are also included here
         symbols.push(unquote(token.value, "'"));
       }
     }
@@ -299,9 +256,6 @@ function formulaArguments(tokens: Token[]) {
   };
 }
 
-/**
- * Check if arguments are supplied in the correct quantities
- */
 function assertEnoughArgs(ast: ASTFuncall) {
   const nbrArgSupplied = ast.args.length;
   const functionName = ast.value.toUpperCase();

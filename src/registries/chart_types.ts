@@ -54,17 +54,8 @@ import { WaterfallChartDefinition } from "../types/chart/waterfall_chart";
 import { Validator } from "../types/validator";
 import { Registry } from "./registry";
 
-//------------------------------------------------------------------------------
-// Chart Registry
-//------------------------------------------------------------------------------
 
-/**
- * Instantiate a chart object based on a definition
- */
 export interface ChartBuilder {
-  /**
-   * Check if this factory should be used
-   */
   match: (type: ChartType) => boolean;
   createChart: (definition: ChartDefinition, sheetId: UID, getters: CoreGetters) => AbstractChart;
   getChartRuntime: (chart: AbstractChart, getters: Getters) => ChartRuntime;
@@ -82,10 +73,6 @@ export interface ChartBuilder {
   dataSeriesLimit?: number;
 }
 
-/**
- * This registry is intended to map a cell content (raw string) to
- * an instance of a cell.
- */
 export const chartRegistry = new Registry<ChartBuilder>();
 chartRegistry.add("bar", {
   match: (type) => type === "bar",
@@ -260,15 +247,10 @@ export const chartCategories = {
 };
 
 export interface ChartSubtypeProperties {
-  /** Type shown in the chart side panel */
   chartSubtype: string;
-  /** Translated name of the displayType */
   displayName: string;
-  /** Type of the chart in the model */
   chartType: ChartType;
-  /** Match the chart type with a chart display type. Optional if chartType === displayType  */
   matcher?: (definition: ChartDefinition) => boolean;
-  /** Additional definition options to create a chart of type displayType */
   subtypeDefinition?: Partial<ChartDefinition>;
   category: ChartUICategory;
   preview: string;

@@ -448,7 +448,7 @@ describe("Side Panel", () => {
         Body: Body,
         computeState: () => ({
           isOpen: true,
-          key: "CUSTOM_PANEL", // This is the key of the first panel opened
+          key: "CUSTOM_PANEL",
         }),
       });
 

@@ -310,7 +310,7 @@ describe("pivot contextual formatting", () => {
       ],
     });
 
-    setContextualFormat(model, "B5", "[$$]#,##0.00"); // only on the first measure
+    setContextualFormat(model, "B5", "[$$]#,##0.00");
     // prettier-ignore
     expect(getEvaluatedGrid(model, "A3:C5")).toEqual([
       ["Pivot",      "Total",   ""],
@@ -318,7 +318,7 @@ describe("pivot contextual formatting", () => {
       ["Total",      "$10.00",  "10"],
     ]);
 
-    setContextualFormat(model, "B5:C5", "[$€]#,##0.00"); // on both measures
+    setContextualFormat(model, "B5:C5", "[$€]#,##0.00");
     // prettier-ignore
     expect(getEvaluatedGrid(model, "A3:C5")).toEqual([
       ["Pivot",      "Total",   ""],
@@ -545,7 +545,6 @@ describe("formatting values (when change decimal)", () => {
   test("Change decimal format on a range does nothing if there isn't 'number' type", () => {
     const model = new Model();
 
-    // give values ​​with different formats
 
     setCellContent(model, "A2", "Hey Jude");
     setFormat(model, "A2", "0.00%");
@@ -558,12 +557,10 @@ describe("formatting values (when change decimal)", () => {
     setCellContent(model, "C1", "LEBLEBI");
     expect(getCellContent(model, "C1")).toBe("LEBLEBI");
 
-    // select A1, then expand selection to A1:C3
     selectCell(model, "A1");
 
     setAnchorCorner(model, "C3");
 
-    // increase decimalFormat on the selection
 
     setDecimal(model, "A1:C3", 1);
 
@@ -758,7 +755,7 @@ describe("Autoresize", () => {
     expect(model.getters.getRowSize(sheetId, 0)).toBe(DEFAULT_CELL_HEIGHT);
     model.dispatch("AUTORESIZE_ROWS", { sheetId, rows: [0] });
     const numberOfLines = 2;
-    const lineHeight = 13; // default font size in px
+    const lineHeight = 13;
     const expectedHeight =
       numberOfLines * (lineHeight + MIN_CELL_TEXT_MARGIN) -
       MIN_CELL_TEXT_MARGIN +

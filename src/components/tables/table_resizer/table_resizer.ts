@@ -7,7 +7,7 @@ import { useHighlights } from "../../helpers/highlight_hook";
 const SIZE = 3;
 const COLOR = "#777";
 
-css/* scss */ `
+css `
   .o-table-resizer {
     width: ${SIZE * 2}px;
     height: ${SIZE * 2}px;

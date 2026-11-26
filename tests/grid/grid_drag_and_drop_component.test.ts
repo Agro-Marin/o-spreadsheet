@@ -18,7 +18,6 @@ import {
 import { edgeScrollDelay, triggerMouseEvent } from "../test_helpers/dom_helper";
 import { mountComponent, nextTick } from "../test_helpers/helpers";
 
-// As we test an isolated component, grid and gridOverlay won't exist
 jest.mock("../../src/components/helpers/dom_helpers", () => {
   return {
     ...jest.requireActual("../../src/components/helpers/dom_helpers"),
@@ -30,8 +29,7 @@ let model: Model;
 let sheetId: UID;
 let app: App;
 
-//Test Component required
-const TEMPLATE = xml/* xml */ `
+const TEMPLATE = xml `
   <div class="o-fake-grid" t-on-pointerdown="onMouseDown">
     coucou
   </div>
@@ -396,7 +394,6 @@ test("Drag&drop is stopped when the calling component is unmounted", async () =>
   const { x: offsetCorrectionX } = model.getters.getMainViewportCoordinates();
   const x = offsetCorrectionX + DEFAULT_CELL_WIDTH;
 
-  // move to col 1
   triggerMouseEvent(".o-fake-grid", "pointerdown", x, 0);
   triggerMouseEvent("body", "pointermove", x + DEFAULT_CELL_WIDTH / 2, 0);
   let advanceTimer = edgeScrollDelay(offsetCorrectionX + DEFAULT_CELL_WIDTH / 2, 1);
@@ -406,9 +403,7 @@ test("Drag&drop is stopped when the calling component is unmounted", async () =>
   expect(mouseUpFn).toHaveBeenCalledTimes(1);
 
   const spyRemoveEventListener = jest.spyOn(window, "removeEventListener");
-  // move to col 2
   triggerMouseEvent(".o-fake-grid", "pointerdown", x, 0);
-  // force unmount
   app.destroy();
   triggerMouseEvent("body", "pointermove", x + DEFAULT_CELL_WIDTH * 1.5, 0);
   advanceTimer = edgeScrollDelay(offsetCorrectionX + DEFAULT_CELL_WIDTH * 1.5, 1);

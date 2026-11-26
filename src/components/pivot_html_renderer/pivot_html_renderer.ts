@@ -42,7 +42,7 @@ interface State {
   showMissingValuesOnly: boolean;
 }
 
-css/* scss */ `
+css `
   .o_pivot_html_renderer {
     width: 100%;
     border-collapse: collapse;
@@ -118,20 +118,7 @@ export class PivotHTMLRenderer extends Component<Props, SpreadsheetChildEnv> {
     return this.env.model.getters.getPivotPresenceTracker(this.props.pivotId);
   }
 
-  // ---------------------------------------------------------------------
-  // Missing values building
-  // ---------------------------------------------------------------------
 
-  /**
-   * Retrieve the data to display in the Pivot Table
-   * In the case when showMissingValuesOnly is false, the returned value
-   * is the complete data
-   * In the case when showMissingValuesOnly is true, the returned value is
-   * the data which contains only missing values in the rows and cols. In
-   * the rows, we also return the parent rows of rows which contains missing
-   * values, to give context to the user.
-   *
-   */
   getTableData(): TableData {
     if (!this.state.showMissingValuesOnly) {
       return this.data;
@@ -144,14 +131,6 @@ export class PivotHTMLRenderer extends Component<Props, SpreadsheetChildEnv> {
     return { columns, rows, values };
   }
 
-  /**
-   * Retrieve the parents of the given row
-   * ex:
-   *  Australia
-   *    January
-   *    February
-   * The parent of "January" is "Australia"
-   */
   private addRecursiveRow(index: number): number[] {
     const rows = this.pivot.getExpandedTableStructure().rows;
     const row = [...rows[index].values];
@@ -162,21 +141,7 @@ export class PivotHTMLRenderer extends Component<Props, SpreadsheetChildEnv> {
     const parentRowIndex = rows.findIndex((r) => JSON.stringify(r.values) === JSON.stringify(row));
     return [index].concat(this.addRecursiveRow(parentRowIndex));
   }
-  /**
-   * Create the columns to be used, based on the indexes of the columns in
-   * which a missing value is present
-   *
-   */
   private buildColumnsMissing(indexes: number[]): PivotDialogColumn[][] {
-    // columnsMap explode the columns in an array of array of the same
-    // size with the index of each column, repeated 'span' times.
-    // ex:
-    //  | A     | B |
-    //  | 1 | 2 | 3 |
-    // => [
-    //      [0, 0, 1]
-    //      [0, 1, 2]
-    //    ]
     const columnsMap: number[][] = [];
     for (const column of this.data.columns) {
       const columnMap: number[] = [];
@@ -187,7 +152,6 @@ export class PivotHTMLRenderer extends Component<Props, SpreadsheetChildEnv> {
       }
       columnsMap.push(columnMap);
     }
-    // Remove the columns that are not present in indexes
     for (let i = columnsMap[columnsMap.length - 1].length; i >= 0; i--) {
       if (!indexes.includes(i)) {
         for (const columnMap of columnsMap) {
@@ -195,7 +159,6 @@ export class PivotHTMLRenderer extends Component<Props, SpreadsheetChildEnv> {
         }
       }
     }
-    // Build the columns
     const columns: PivotDialogColumn[][] = [];
     for (const mapIndex in columnsMap) {
       const column: PivotDialogColumn[] = [];
@@ -219,17 +182,9 @@ export class PivotHTMLRenderer extends Component<Props, SpreadsheetChildEnv> {
     }
     return columns;
   }
-  /**
-   * Create the rows to be used, based on the indexes of the rows in
-   * which a missing value is present.
-   */
   private buildRowsMissing(indexes: number[]): PivotDialogRow[] {
     return indexes.map((index) => this.data.rows[index]);
   }
-  /**
-   * Create the value to be used, based on the indexes of the columns and
-   * rows in which a missing value is present.
-   */
   private buildValuesMissing(colIndexes: number[], rowIndexes: number[]): PivotDialogValue[][] {
     const values: PivotDialogValue[][] = colIndexes.map(() => []);
     for (const row of rowIndexes) {
@@ -277,9 +232,6 @@ export class PivotHTMLRenderer extends Component<Props, SpreadsheetChildEnv> {
     return Array.from(rowIndexes).sort((a, b) => a - b);
   }
 
-  // ---------------------------------------------------------------------
-  // Data table creation
-  // ---------------------------------------------------------------------
 
   _buildColHeaders(id: UID, table: SpreadsheetPivotTable): PivotDialogColumn[][] {
     const headers: PivotDialogColumn[][] = [];

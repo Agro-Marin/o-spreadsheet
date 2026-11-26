@@ -75,7 +75,7 @@ function drawBorders(
         ctx.strokeStyle = borders.right.color;
         ctx.beginPath();
         ctx.moveTo(col * colWidth + colWidth, row * rowHeight);
-        ctx.lineTo(col * colWidth + colWidth, row * rowHeight + rowHeight + 1); // +1 to draw on the bottom-right pixel of the table
+        ctx.lineTo(col * colWidth + colWidth, row * rowHeight + rowHeight + 1);
         ctx.stroke();
       }
     }

@@ -23,8 +23,6 @@ export function getChartTitle(
       style: chartTitle.italic ? "italic" : "normal",
     },
     padding: {
-      // Disable title top/left/right padding to use the chart padding instead.
-      // The legend already has a top padding, so bottom padding is useless for the title there.
       bottom: definition.legendPosition === "top" ? 0 : CHART_PADDING,
     },
   };

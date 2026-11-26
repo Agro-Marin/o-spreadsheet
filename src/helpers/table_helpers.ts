@@ -20,7 +20,6 @@ const TABLE_ELEMENTS_BY_PRIORITY: TableElement[] = [
   "totalRow",
 ];
 
-/** Return the content zone of the table, ie. the table zone without the headers */
 export function getTableContentZone(tableZone: Zone, tableConfig: TableConfig): Zone | undefined {
   const numberOfHeaders = tableConfig.numberOfHeaders;
   const contentZone = { ...tableZone, top: tableZone.top + numberOfHeaders };
@@ -86,7 +85,6 @@ function getAllTableBorders(
     for (const zone of zones) {
       for (let col = zone.left; col <= zone.right; col++) {
         for (let row = zone.top; row <= zone.bottom; row++) {
-          // Special case: we don't want borders inside the headers rows
           const noInsideBorder =
             tableElement === "wholeTable" && row <= tableConfig.numberOfHeaders - 1;
           if (row === zone.top && styleBorder?.top) {
@@ -116,11 +114,6 @@ function getAllTableBorders(
   return borders;
 }
 
-/**
- * Set the border description for a given border direction (top, bottom, left, right) in the computedBorders array.
- * Also set the corresponding borders of adjacent cells (eg. if the border is set on the top of a cell, the bottom
- * border of the cell above is set).
- */
 function setBorderDescr(
   computedBorders: Border[][],
   dir: "top" | "bottom" | "left" | "right",

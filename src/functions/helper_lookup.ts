@@ -4,9 +4,6 @@ import { EvalContext, FunctionResultObject, Getters, Maybe, Range, UID } from ".
 import { CircularDependencyError, EvaluationError, InvalidReferenceError } from "../types/errors";
 import { PivotCoreMeasure } from "../types/pivot";
 
-/**
- * Get the pivot ID from the formula pivot ID.
- */
 export function getPivotId(pivotFormulaId: string, getters: Getters) {
   const pivotId = getters.getPivotId(pivotFormulaId);
   if (!pivotId) {
@@ -40,7 +37,6 @@ export function addPivotDependencies(
   pivotId: UID,
   forMeasures: PivotCoreMeasure[]
 ) {
-  //TODO This function can be very costly when used with PIVOT.VALUE and PIVOT.HEADER
   const dependencies: Range[] = [];
   const coreDefinition = evalContext.getters.getPivotCoreDefinition(pivotId);
 
@@ -68,9 +64,6 @@ export function addPivotDependencies(
   }
   const originPosition = evalContext.__originCellPosition;
   if (originPosition && dependencies.length) {
-    // The following line is used to reset the dependencies of the cell, to avoid
-    // keeping dependencies from previous evaluation of the PIVOT formula (i.e.
-    // in case the reference has been changed).
     evalContext.updateDependencies?.(originPosition);
     evalContext.addDependencies?.(originPosition, dependencies);
   }

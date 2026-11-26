@@ -35,10 +35,6 @@ interface LineAttributes {
   style?: LineStyle;
 }
 
-/**
- * Each axis present inside a graph needs to be identified by an unsigned integer
- * The value does not matter, it can be hardcoded.
- */
 const catAxId = 17781237;
 const secondaryCatAxId = 17781238;
 const valAxId = 88853993;
@@ -59,12 +55,11 @@ export function createChart(
     backgroundColor: chart.data.backgroundColor,
     line: { color: "000000" },
   });
-  // <manualLayout/> to manually position the chart in the figure container
   let title = escapeXml``;
   if (chart.data.title?.text) {
     const titleColor = toXlsxHexColor(chartMutedFontColor(chart.data.backgroundColor));
     const fontSize = chart.data.title.fontSize ?? CHART_TITLE_FONT_SIZE;
-    title = escapeXml/*xml*/ `
+    title = escapeXml `
       <c:title>
         ${insertText(chart.data.title.text, titleColor, fontSize, chart.data.title)}
         <c:overlay val="0" />
@@ -72,7 +67,6 @@ export function createChart(
     `;
   }
 
-  // switch on chart type
   let plot = escapeXml``;
   switch (chart.data.type) {
     case "bar":
@@ -112,7 +106,7 @@ export function createChart(
       break;
   }
   const fontColor = chart.data.fontColor;
-  const xml = escapeXml/*xml*/ `
+  const xml = escapeXml `
     <c:chartSpace ${formatAttributes(namespaces)}>
       <c:roundedCorners val="0" />
       <!-- <manualLayout/> to manually position the chart in the figure container -->
@@ -134,7 +128,7 @@ export function createChart(
 }
 
 function shapeProperty(params: { backgroundColor?: string; line?: LineAttributes }): XMLString {
-  return escapeXml/*xml*/ `
+  return escapeXml `
     <c:spPr>
       ${params.backgroundColor ? solidFill(params.backgroundColor) : ""}
       ${params.line ? lineAttributes(params.line) : ""}
@@ -143,7 +137,7 @@ function shapeProperty(params: { backgroundColor?: string; line?: LineAttributes
 }
 
 function solidFill(color: XlsxHexColor): XMLString {
-  return escapeXml/*xml*/ `
+  return escapeXml `
     <a:solidFill>
       <a:srgbClr val="${color}"/>
     </a:solidFill>
@@ -155,8 +149,8 @@ function lineAttributes(params: LineAttributes): XMLString {
   if (params.width) {
     attrs.push(["w", convertDotValueToEMU(params.width)]);
   }
-  const lineStyle = params.style ? escapeXml/*xml*/ `<a:prstDash val="${params.style}"/>` : "";
-  return escapeXml/*xml*/ `
+  const lineStyle = params.style ? escapeXml `<a:prstDash val="${params.style}"/>` : "";
+  return escapeXml `
     <a:ln ${formatAttributes(attrs)}>
       ${solidFill(params.color)}
       ${lineStyle}
@@ -175,7 +169,7 @@ function insertText(
     ["i", style.italic ? "1" : "0"],
     ["sz", fontsize * 100],
   ];
-  return escapeXml/*xml*/ `
+  return escapeXml `
     <c:tx>
       <c:rich>
         <a:bodyPr />
@@ -208,7 +202,7 @@ function insertTextProperties(
     ["i", italic ? "1" : "0"],
     ["sz", fontsize * 100],
   ];
-  return escapeXml/*xml*/ `
+  return escapeXml `
     <c:txPr>
       <a:bodyPr/>
       <a:lstStyle/>
@@ -229,30 +223,30 @@ function extractTrendline(
   dataSetColor: XlsxHexColor
 ): XMLString {
   if (!trend) {
-    return escapeXml/*xml*/ ``;
+    return escapeXml ``;
   }
   const { type, order, window } = trend;
   const trendLineNodes: XMLString[] = [];
   switch (type) {
     case "poly":
       if (order && order > 1) {
-        trendLineNodes.push(escapeXml/*xml*/ `<c:trendlineType val="poly" />`);
-        trendLineNodes.push(escapeXml/*xml*/ `<c:order val="${order}" />`);
+        trendLineNodes.push(escapeXml `<c:trendlineType val="poly" />`);
+        trendLineNodes.push(escapeXml `<c:order val="${order}" />`);
       } else {
-        trendLineNodes.push(escapeXml/*xml*/ `<c:trendlineType val="linear" />`);
+        trendLineNodes.push(escapeXml `<c:trendlineType val="linear" />`);
       }
       break;
     case "movingAvg":
-      trendLineNodes.push(escapeXml/*xml*/ `<c:trendlineType val="movingAvg" />`);
+      trendLineNodes.push(escapeXml `<c:trendlineType val="movingAvg" />`);
       if (window) {
-        trendLineNodes.push(escapeXml/*xml*/ `<c:period val="${window}" />`);
+        trendLineNodes.push(escapeXml `<c:period val="${window}" />`);
       }
       break;
     default:
-      trendLineNodes.push(escapeXml/*xml*/ `<c:trendlineType val="${type}" />`);
+      trendLineNodes.push(escapeXml `<c:trendlineType val="${type}" />`);
       break;
   }
-  return escapeXml/*xml*/ `
+  return escapeXml `
     <c:trendline>
       ${extractTrendlineCommonAttributes(trend, dataSetColor)}
       ${joinXmlNodes(trendLineNodes)}
@@ -265,12 +259,12 @@ function extractTrendlineCommonAttributes(
   dataSetColor: XlsxHexColor
 ): XMLString {
   if (!trend) {
-    return escapeXml/*xml*/ ``;
+    return escapeXml ``;
   }
   const attrs: XMLAttributes = [
     ["val", trend.color ? toXlsxHexColor(trend.color).slice(-6) : getTrendlineColor(dataSetColor)],
   ];
-  return escapeXml/*xml*/ `
+  return escapeXml `
     <c:spPr>
       <a:ln w="19050" cap="rnd">
           <a:solidFill>
@@ -291,30 +285,24 @@ function getTrendlineColor(dataSetColor: XlsxHexColor): XlsxHexColor {
 
 function extractDataSetLabel(label: ExcelChartDataset["label"]): XMLString {
   if (!label) {
-    return escapeXml/*xml*/ ``;
+    return escapeXml ``;
   }
   if ("text" in label && label.text) {
-    return escapeXml/*xml*/ `
+    return escapeXml `
       <c:tx><c:v>${label.text!}</c:v></c:tx>
     `;
   }
   if ("reference" in label && label.reference) {
-    return escapeXml/*xml*/ `
+    return escapeXml `
       <c:tx>
       ${stringRef(label.reference)}
       </c:tx>
     `;
   }
-  return escapeXml/*xml*/ ``;
+  return escapeXml ``;
 }
 
 function addBarChart(chart: ExcelChartDefinition): XMLString {
-  // gapWitdh and overlap that define the space between clusters (in %) and the overlap between datasets (from -100: completely scattered to 100, completely overlapped)
-  // see gapWidth : https://c-rex.net/projects/samples/ooxml/e1/Part4/OOXML_P4_DOCX_gapWidth_topic_ID0EFVEQB.html#topic_ID0EFVEQB
-  // see overlap : https://c-rex.net/projects/samples/ooxml/e1/Part4/OOXML_P4_DOCX_overlap_topic_ID0ELYQQB.html#topic_ID0ELYQQB
-  //
-  // overlap and gapWitdh seems to be by default at -20 and 20 in chart.js.
-  // See https://www.chartjs.org/docs/latest/charts/bar.html and https://www.chartjs.org/docs/latest/charts/bar.html#barpercentage-vs-categorypercentage
   const chartDirection = chart.horizontal ? "bar" : "col";
   const dataSetsColors = chart.dataSets.map((ds) => ds.backgroundColor ?? "");
   const colors = new ColorGenerator(chart.dataSets.length, dataSetsColors);
@@ -327,7 +315,7 @@ function addBarChart(chart: ExcelChartDefinition): XMLString {
       line: { color },
     });
 
-    const dataSetNode = escapeXml/*xml*/ `
+    const dataSetNode = escapeXml `
       <c:ser>
         <c:idx val="${dsIndex}"/>
         <c:order val="${dsIndex}"/>
@@ -335,7 +323,7 @@ function addBarChart(chart: ExcelChartDefinition): XMLString {
         ${extractDataSetLabel(dataset.label)}
         ${dataShapeProperty}
         ${
-          chart.labelRange ? escapeXml/*xml*/ `<c:cat>${stringRef(chart.labelRange!)}</c:cat>` : ""
+          chart.labelRange ? escapeXml `<c:cat>${stringRef(chart.labelRange!)}</c:cat>` : ""
         } <!-- x-coordinate values -->
         <c:val> <!-- x-coordinate values -->
           ${numberRef(dataset.range)}
@@ -351,10 +339,10 @@ function addBarChart(chart: ExcelChartDefinition): XMLString {
 
   const grouping = chart.stacked ? "stacked" : "clustered";
   const overlap = chart.stacked ? 100 : -20;
-  return escapeXml/*xml*/ `
+  return escapeXml `
   ${
     leftDataSetsNodes.length
-      ? escapeXml/*xml*/ `
+      ? escapeXml `
         <c:barChart>
           <c:barDir val="${chartDirection}"/>
           <c:grouping val="${grouping}"/>
@@ -400,7 +388,7 @@ function addBarChart(chart: ExcelChartDefinition): XMLString {
   }
   ${
     rightDataSetsNodes.length
-      ? escapeXml/*xml*/ `
+      ? escapeXml `
         <c:barChart>
           <c:barDir val="col"/>
           <c:grouping val="${grouping}"/>
@@ -435,19 +423,13 @@ function addBarChart(chart: ExcelChartDefinition): XMLString {
 }
 
 function addComboChart(chart: ExcelChartDefinition): XMLString {
-  // gapWitdh and overlap that define the space between clusters (in %) and the overlap between datasets (from -100: completely scattered to 100, completely overlapped)
-  // see gapWidth : https://c-rex.net/projects/samples/ooxml/e1/Part4/OOXML_P4_DOCX_gapWidth_topic_ID0EFVEQB.html#topic_ID0EFVEQB
-  // see overlap : https://c-rex.net/projects/samples/ooxml/e1/Part4/OOXML_P4_DOCX_overlap_topic_ID0ELYQQB.html#topic_ID0ELYQQB
-  //
-  // overlap and gapWitdh seems to be by default at -20 and 20 in chart.js.
-  // See https://www.chartjs.org/docs/latest/charts/bar.html and https://www.chartjs.org/docs/latest/charts/bar.html#barpercentage-vs-categorypercentage
   const dataSets = chart.dataSets;
   const dataSetsColors = dataSets.map((ds) => ds.backgroundColor ?? "");
   const colors = new ColorGenerator(dataSets.length, dataSetsColors);
   let dataSet = dataSets[0];
   const firstColor = toXlsxHexColor(colors.next());
   const useRightAxisForBarSerie = dataSet.rightYAxis ?? false;
-  const barDataSetNode: XMLString = escapeXml/*xml*/ `
+  const barDataSetNode: XMLString = escapeXml `
     <c:ser>
       <c:idx val="0"/>
       <c:order val="0"/>
@@ -457,7 +439,7 @@ function addComboChart(chart: ExcelChartDefinition): XMLString {
         backgroundColor: firstColor,
         line: { color: firstColor },
       })}
-      ${chart.labelRange ? escapeXml/*xml*/ `<c:cat>${stringRef(chart.labelRange)}</c:cat>` : ""}
+      ${chart.labelRange ? escapeXml `<c:cat>${stringRef(chart.labelRange)}</c:cat>` : ""}
       <!-- x-coordinate values -->
       <c:val>
         ${numberRef(dataSet.range)}
@@ -474,7 +456,7 @@ function addComboChart(chart: ExcelChartDefinition): XMLString {
       line: { color },
     });
 
-    const dataSetNode = escapeXml/*xml*/ `
+    const dataSetNode = escapeXml `
       <c:ser>
         <c:idx val="${dsIndex}"/>
         <c:order val="${dsIndex}"/>
@@ -502,7 +484,7 @@ function addComboChart(chart: ExcelChartDefinition): XMLString {
   }
 
   const overlap = chart.stacked ? 100 : -20;
-  return escapeXml/*xml*/ `
+  return escapeXml `
     <c:barChart>
       <c:barDir val="col"/>
       <c:grouping val="clustered"/>
@@ -516,7 +498,7 @@ function addComboChart(chart: ExcelChartDefinition): XMLString {
     </c:barChart>
     ${
       leftDataSetsNodes.length
-        ? escapeXml/*xml*/ `
+        ? escapeXml `
         <c:lineChart>
           <c:grouping val="standard"/>
           <!-- each data marker in the series does not have a different color -->
@@ -530,7 +512,7 @@ function addComboChart(chart: ExcelChartDefinition): XMLString {
     }
     ${
       rightDataSetsNodes.length
-        ? escapeXml/*xml*/ `
+        ? escapeXml `
         <c:lineChart>
           <c:grouping val="standard"/>
           <!-- each data marker in the series does not have a different color -->
@@ -544,7 +526,7 @@ function addComboChart(chart: ExcelChartDefinition): XMLString {
     }
     ${
       !useRightAxisForBarSerie || leftDataSetsNodes.length
-        ? escapeXml/*xml*/ `
+        ? escapeXml `
         ${addAx("b", "c:catAx", catAxId, valAxId, chart.axesDesign?.x?.title, chart.fontColor, 0)}
         ${addAx("l", "c:valAx", valAxId, catAxId, chart.axesDesign?.y?.title, chart.fontColor)}
       `
@@ -552,7 +534,7 @@ function addComboChart(chart: ExcelChartDefinition): XMLString {
     }
     ${
       useRightAxisForBarSerie || rightDataSetsNodes.length
-        ? escapeXml/*xml*/ `
+        ? escapeXml `
         ${addAx(
           "b",
           "c:catAx",
@@ -588,7 +570,7 @@ function addPyramidChart(chart: ExcelChartDefinition): XMLString {
   const labelRangeEl = chart.labelRange
     ? escapeXml`<c:cat>${stringRef(chart.labelRange)}</c:cat>`
     : "";
-  const leftBarDataSetNode: XMLString = escapeXml/*xml*/ `
+  const leftBarDataSetNode: XMLString = escapeXml `
   <c:ser>
     <c:idx val="0"/>
     <c:order val="0"/>
@@ -605,7 +587,7 @@ function addPyramidChart(chart: ExcelChartDefinition): XMLString {
     </c:val>
   </c:ser>
 `;
-  const rightBarDataSetNode: XMLString = escapeXml/*xml*/ `
+  const rightBarDataSetNode: XMLString = escapeXml `
   <c:ser>
     <c:idx val="1"/>
     <c:order val="1"/>
@@ -615,14 +597,14 @@ function addPyramidChart(chart: ExcelChartDefinition): XMLString {
       backgroundColor: secondColor,
       line: { color: secondColor },
     })}
-    ${chart.labelRange ? escapeXml/*xml*/ `<c:cat>${stringRef(chart.labelRange)}</c:cat>` : ""}
+    ${chart.labelRange ? escapeXml `<c:cat>${stringRef(chart.labelRange)}</c:cat>` : ""}
     <!-- x-coordinate values -->
     <c:val>
       ${numberRef(rightDataSet.range)}
     </c:val>
   </c:ser>
 `;
-  return escapeXml/*xml*/ `
+  return escapeXml `
     <c:barChart>
       <c:barDir val="bar"/>
       <c:grouping val="clustered"/>
@@ -721,7 +703,7 @@ function addLineChart(chart: ExcelChartDefinition): XMLString {
       },
     });
 
-    const dataSetNode = escapeXml/*xml*/ `
+    const dataSetNode = escapeXml `
       <c:ser>
         <c:idx val="${dsIndex}"/>
         <c:order val="${dsIndex}"/>
@@ -751,10 +733,10 @@ function addLineChart(chart: ExcelChartDefinition): XMLString {
 
   const grouping = chart.stacked ? "stacked" : "standard";
 
-  return escapeXml/*xml*/ `
+  return escapeXml `
     ${
       leftDataSetsNodes.length
-        ? escapeXml/*xml*/ `
+        ? escapeXml `
         <c:lineChart>
           <c:grouping val="${grouping}"/>
           <!-- each data marker in the series does not have a different color -->
@@ -770,7 +752,7 @@ function addLineChart(chart: ExcelChartDefinition): XMLString {
     }
     ${
       rightDataSetsNodes.length
-        ? escapeXml/*xml*/ `
+        ? escapeXml `
         <c:lineChart>
           <c:grouping val="${grouping}"/>
           <!-- each data marker in the series does not have a different color -->
@@ -809,7 +791,7 @@ function addScatterChart(chart: ExcelChartDefinition): XMLString {
   const rightDataSetsNodes: XMLString[] = [];
   for (const [dsIndex, dataset] of Object.entries(chart.dataSets)) {
     const color = toXlsxHexColor(colors.next());
-    const dataSetNode = escapeXml/*xml*/ `
+    const dataSetNode = escapeXml `
       <c:ser>
         <c:idx val="${dsIndex}"/>
         <c:order val="${dsIndex}"/>
@@ -830,7 +812,7 @@ function addScatterChart(chart: ExcelChartDefinition): XMLString {
         ${extractDataSetLabel(dataset.label)}
         ${
           chart.labelRange
-            ? escapeXml/*xml*/ `<c:xVal> <!-- x-coordinate values -->
+            ? escapeXml `<c:xVal> <!-- x-coordinate values -->
               ${numberRef(chart.labelRange)}
             </c:xVal>`
             : ""
@@ -846,10 +828,10 @@ function addScatterChart(chart: ExcelChartDefinition): XMLString {
       leftDataSetsNodes.push(dataSetNode);
     }
   }
-  return escapeXml/*xml*/ `
+  return escapeXml `
   ${
     leftDataSetsNodes.length
-      ? escapeXml/*xml*/ `
+      ? escapeXml `
       <c:scatterChart>
         <!-- each data marker in the series does not have a different color -->
         <c:varyColors val="0"/>
@@ -865,7 +847,7 @@ function addScatterChart(chart: ExcelChartDefinition): XMLString {
   }
   ${
     rightDataSetsNodes.length
-      ? escapeXml/*xml*/ `
+      ? escapeXml `
       <c:scatterChart>
         <!-- each data marker in the series does not have a different color -->
         <c:varyColors val="0"/>
@@ -910,7 +892,7 @@ function addRadarChart(chart: ExcelChartDefinition): XMLString {
       },
     });
 
-    const dataSetNode = escapeXml/*xml*/ `
+    const dataSetNode = escapeXml `
       <c:ser>
         <c:idx val="${dsIndex}"/>
         <c:order val="${dsIndex}"/>
@@ -933,8 +915,8 @@ function addRadarChart(chart: ExcelChartDefinition): XMLString {
     dataSetsNodes.push(dataSetNode);
   }
 
-  return escapeXml/*xml*/ `
-    ${escapeXml/*xml*/ `
+  return escapeXml `
+    ${escapeXml `
         <c:radarChart>
         <c:radarStyle val="marker"/>
           <c:varyColors val="0"/>
@@ -961,7 +943,6 @@ function addDoughnutChart(
 
   const dataSetsNodes: XMLString[] = [];
   for (const [dsIndex, dataset] of Object.entries(chart.dataSets).reverse()) {
-    //dataset slice labels
     const dsSize = getRangeSize(dataset.range, chartSheetIndex, data);
     const dataPoints: XMLString[] = [];
     for (const index of range(0, dsSize)) {
@@ -969,7 +950,7 @@ function addDoughnutChart(
         backgroundColor: doughnutColors[index],
         line: { color: "FFFFFF", width: 1.5 },
       });
-      dataPoints.push(escapeXml/*xml*/ `
+      dataPoints.push(escapeXml `
         <c:dPt>
           <c:idx val="${index}"/>
           ${pointShapeProperty}
@@ -977,7 +958,7 @@ function addDoughnutChart(
       `);
     }
 
-    dataSetsNodes.push(escapeXml/*xml*/ `
+    dataSetsNodes.push(escapeXml `
       <c:ser>
         <c:idx val="${dsIndex}"/>
         <c:order val="${dsIndex}"/>
@@ -991,7 +972,7 @@ function addDoughnutChart(
       </c:ser>
     `);
   }
-  return escapeXml/*xml*/ `
+  return escapeXml `
     <c:doughnutChart>
       <c:varyColors val="1" />
       <c:holeSize val="${
@@ -1004,7 +985,7 @@ function addDoughnutChart(
 }
 
 function insertDataLabels({ showLeaderLines } = { showLeaderLines: false }): XMLString {
-  return escapeXml/*xml*/ `
+  return escapeXml `
     <dLbls>
       <c:showLegendKey val="0"/>
       <c:showVal val="0"/>
@@ -1032,15 +1013,13 @@ function addAx(
   majorUnit?: number,
   format: "General" | "#0;#0" = "General"
 ): XMLString {
-  // Each Axis present inside a graph needs to be identified by an unsigned integer in order to be referenced by its crossAxis.
-  // I.e. x-axis, will reference y-axis and vice-versa.
   const color = title?.color ? toXlsxHexColor(title.color) : defaultFontColor;
   const fontSize = title?.fontSize ?? CHART_AXIS_TITLE_FONT_SIZE;
   const crossBetweenEl = axisName === "c:valAx" ? escapeXml`<c:crossBetween val="between" />` : "";
   const maxValueEl = maxValue ? escapeXml`<c:max val="${maxValue}" />` : "";
   const minValueEl = maxValue ? escapeXml`<c:min val="${-maxValue}" />` : "";
   const majorUnitEl = majorUnit ? escapeXml`<c:majorUnit val="${majorUnit}" />` : "";
-  return escapeXml/*xml*/ `
+  return escapeXml `
     <${axisName}>
       <c:axId val="${axId}"/>
       <c:crossAx val="${crossAxId}"/> <!-- reference to the other axe of the chart -->
@@ -1070,7 +1049,7 @@ function addAx(
 }
 
 function addLegend(position: ElementPosition, fontColor: XlsxHexColor): XMLString {
-  return escapeXml/*xml*/ `
+  return escapeXml `
     <c:legend>
       <c:legendPos val="${position}"/>
       <c:overlay val="0"/>
@@ -1080,7 +1059,7 @@ function addLegend(position: ElementPosition, fontColor: XlsxHexColor): XMLStrin
 }
 
 function insertMajorGridLines(color: string = "B7B7B7"): XMLString {
-  return escapeXml/*xml*/ `
+  return escapeXml `
     <c:majorGridlines>
       ${shapeProperty({ line: { color } })}
     </c:majorGridlines>
@@ -1088,7 +1067,7 @@ function insertMajorGridLines(color: string = "B7B7B7"): XMLString {
 }
 
 function stringRef(reference: string): XMLString {
-  return escapeXml/*xml*/ `
+  return escapeXml `
     <c:strRef>
       <c:f>${reference}</c:f>
     </c:strRef>
@@ -1096,7 +1075,7 @@ function stringRef(reference: string): XMLString {
 }
 
 function numberRef(reference: string): XMLString {
-  return escapeXml/*xml*/ `
+  return escapeXml `
     <c:numRef>
       <c:f>${reference}</c:f>
       <c:numCache />

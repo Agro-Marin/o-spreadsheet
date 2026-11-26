@@ -8,7 +8,7 @@ import { ColorPickerWidget } from "../../../../color_picker/color_picker_widget"
 import { FontSizeEditor } from "../../../../font_size_editor/font_size_editor";
 import { css } from "../../../../helpers";
 
-css/* scss */ `
+css `
   .o-chart-title-designer {
     .o-hoverable-button {
       height: 30px;
@@ -91,12 +91,6 @@ export class TextStyler extends Component<Props, SpreadsheetChildEnv> {
     this.openedEl = isOpen ? null : (ev.target as HTMLElement);
   }
 
-  /**
-   * TODO: This is clearly not a goot way to handle external click, but
-   * we currently have no other way to do it ... Should be done in
-   * another task to handle the fact we want only one menu opened at a
-   * time with something like a menuStore ?
-   */
   onExternalClick(ev: MouseEvent) {
     if (this.openedEl === ev.target) {
       return;

@@ -13,11 +13,8 @@ import {
 import { Pixel, SpreadsheetChildEnv } from "../../types";
 import { css, cssPropertiesToCss } from "../helpers/css";
 
-//------------------------------------------------------------------------------
-// Context Menu Component
-//------------------------------------------------------------------------------
 
-css/* scss */ `
+css `
   .o-menu {
     background-color: white;
     user-select: none;

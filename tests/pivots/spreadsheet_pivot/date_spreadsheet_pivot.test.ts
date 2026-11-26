@@ -41,7 +41,7 @@ describe("Date Spreadsheet Pivot", () => {
     expect(createDate(MONTH_NUMBER_DIMENSION, d05_april_2024, DEFAULT_LOCALE)).toBe(4);
     expect(createDate(ISO_WEEK_NUMBER_DIMENSION, d05_april_2024, DEFAULT_LOCALE)).toBe(14);
     expect(createDate(DAY_OF_MONTH_DIMENSION, d05_april_2024, DEFAULT_LOCALE)).toBe(5);
-    expect(createDate(DAY_OF_WEEK_DIMENSION, d05_april_2024, DEFAULT_LOCALE)).toBe(6); // Friday
+    expect(createDate(DAY_OF_WEEK_DIMENSION, d05_april_2024, DEFAULT_LOCALE)).toBe(6);
     expect(createDate(DAY_DIMENSION, d05_april_2024, DEFAULT_LOCALE)).toBe(d05_april_2024);
     expect(createDate(HOUR_NUMBER_DIMENSION, d05_april_2024, DEFAULT_LOCALE)).toBe(0);
     expect(createDate(MINUTE_NUMBER_DIMENSION, d05_april_2024, DEFAULT_LOCALE)).toBe(0);
@@ -53,7 +53,7 @@ describe("Date Spreadsheet Pivot", () => {
     expect(createDate(MONTH_NUMBER_DIMENSION, d04_may_2024, DEFAULT_LOCALE)).toBe(5);
     expect(createDate(ISO_WEEK_NUMBER_DIMENSION, d04_may_2024, DEFAULT_LOCALE)).toBe(18);
     expect(createDate(DAY_OF_MONTH_DIMENSION, d04_may_2024, DEFAULT_LOCALE)).toBe(4);
-    expect(createDate(DAY_OF_WEEK_DIMENSION, d04_may_2024, DEFAULT_LOCALE)).toBe(7); // Saturday
+    expect(createDate(DAY_OF_WEEK_DIMENSION, d04_may_2024, DEFAULT_LOCALE)).toBe(7);
     expect(createDate(DAY_DIMENSION, d04_may_2024, DEFAULT_LOCALE)).toBe(d04_may_2024);
     expect(createDate(HOUR_NUMBER_DIMENSION, d04_may_2024, DEFAULT_LOCALE)).toBe(0);
     expect(createDate(MINUTE_NUMBER_DIMENSION, d04_may_2024, DEFAULT_LOCALE)).toBe(0);
@@ -65,7 +65,7 @@ describe("Date Spreadsheet Pivot", () => {
     expect(createDate(MONTH_NUMBER_DIMENSION, d01_january_2019, DEFAULT_LOCALE)).toBe(1);
     expect(createDate(ISO_WEEK_NUMBER_DIMENSION, d01_january_2019, DEFAULT_LOCALE)).toBe(1);
     expect(createDate(DAY_OF_MONTH_DIMENSION, d01_january_2019, DEFAULT_LOCALE)).toBe(1);
-    expect(createDate(DAY_OF_WEEK_DIMENSION, d01_january_2019, DEFAULT_LOCALE)).toBe(3); // Tuesday
+    expect(createDate(DAY_OF_WEEK_DIMENSION, d01_january_2019, DEFAULT_LOCALE)).toBe(3);
     expect(createDate(DAY_DIMENSION, d01_january_2019, DEFAULT_LOCALE)).toBe(d01_january_2019);
     expect(createDate(HOUR_NUMBER_DIMENSION, d01_january_2019, DEFAULT_LOCALE)).toBe(0);
     expect(createDate(MINUTE_NUMBER_DIMENSION, d01_january_2019, DEFAULT_LOCALE)).toBe(0);
@@ -82,7 +82,7 @@ describe("Date Spreadsheet Pivot", () => {
       14
     );
     expect(createDate(DAY_OF_MONTH_DIMENSION, d05_april_2024_3h_7m_12s, DEFAULT_LOCALE)).toBe(5);
-    expect(createDate(DAY_OF_WEEK_DIMENSION, d05_april_2024_3h_7m_12s, DEFAULT_LOCALE)).toBe(6); // Friday
+    expect(createDate(DAY_OF_WEEK_DIMENSION, d05_april_2024_3h_7m_12s, DEFAULT_LOCALE)).toBe(6);
     expect(createDate(DAY_DIMENSION, d05_april_2024_3h_7m_12s, DEFAULT_LOCALE)).toBe(45_387);
     expect(createDate(HOUR_NUMBER_DIMENSION, d05_april_2024_3h_7m_12s, DEFAULT_LOCALE)).toBe(3);
     expect(createDate(MINUTE_NUMBER_DIMENSION, d05_april_2024_3h_7m_12s, DEFAULT_LOCALE)).toBe(7);
@@ -110,7 +110,6 @@ describe("Date Spreadsheet Pivot", () => {
   });
 
   test.each([
-    // [weekStart, [Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday]]
     [1, [7, 1, 2, 3, 4, 5, 6]],
     [2, [6, 7, 1, 2, 3, 4, 5]],
     [3, [5, 6, 7, 1, 2, 3, 4]],
@@ -120,13 +119,13 @@ describe("Date Spreadsheet Pivot", () => {
     [7, [1, 2, 3, 4, 5, 6, 7]],
   ])("Day of week with week start", (weekStart: number, expected: number[]) => {
     resetMapValueDimensionDate();
-    const d31_march_2024 = 45_382; // Sunday
-    const d01_april_2024 = 45_383; // Monday
-    const d02_april_2024 = 45_384; // Tuesday
-    const d03_april_2024 = 45_385; // Wednesday
-    const d04_april_2024 = 45_386; // Thursday
-    const d05_april_2024 = 45_387; // Friday
-    const d06_april_2024 = 45_388; // Saturday
+    const d31_march_2024 = 45_382;
+    const d01_april_2024 = 45_383;
+    const d02_april_2024 = 45_384;
+    const d03_april_2024 = 45_385;
+    const d04_april_2024 = 45_386;
+    const d05_april_2024 = 45_387;
+    const d06_april_2024 = 45_388;
 
     const locale = { ...DEFAULT_LOCALE, weekStart };
     expect(createDate(DAY_OF_WEEK_DIMENSION, d31_march_2024, locale)).toBe(expected[0]);
@@ -145,13 +144,13 @@ describe("Date Spreadsheet Pivot", () => {
       return pivotTimeAdapter("day_of_week").toValueAndFormat(normalizedValue, locale).value;
     }
 
-    const d31_march_2024 = 45_382; // Sunday
-    const d01_april_2024 = 45_383; // Monday
-    const d02_april_2024 = 45_384; // Tuesday
-    const d03_april_2024 = 45_385; // Wednesday
-    const d04_april_2024 = 45_386; // Thursday
-    const d05_april_2024 = 45_387; // Friday
-    const d06_april_2024 = 45_388; // Saturday
+    const d31_march_2024 = 45_382;
+    const d01_april_2024 = 45_383;
+    const d02_april_2024 = 45_384;
+    const d03_april_2024 = 45_385;
+    const d04_april_2024 = 45_386;
+    const d05_april_2024 = 45_387;
+    const d06_april_2024 = 45_388;
 
     const locale = { ...DEFAULT_LOCALE, weekStart };
     expect(getValue(d31_march_2024, locale)).toBe("Sunday");

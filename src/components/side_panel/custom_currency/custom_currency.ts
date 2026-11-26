@@ -13,7 +13,7 @@ import { CustomCurrencyTerms } from "../../translations_terms";
 import { Checkbox } from "../components/checkbox/checkbox";
 import { Section } from "../components/section/section";
 
-css/* scss */ `
+css `
   .o-custom-currency {
     .o-format-proposals {
       color: black;
@@ -176,9 +176,6 @@ export class CustomCurrencyPanel extends Component<Props, SpreadsheetChildEnv> {
     });
   }
 
-  // ---------------------------------------------------------------------------
-  // Private
-  // ---------------------------------------------------------------------------
 
   private initAvailableCurrencies() {
     this.state.selectedCurrencyIndex = 0;

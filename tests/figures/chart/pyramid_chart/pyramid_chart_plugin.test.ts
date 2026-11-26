@@ -83,7 +83,6 @@ describe("population pyramid chart", () => {
       );
       const runtime = model.getters.getChartRuntime("id") as any;
       const options = runtime.chartJsConfig.options;
-      // Second dataset is converted to negative values for chartJS display, but it should be invisible to the user
       expect(options.scales.x.ticks.callback(-10)).toBe("10€");
 
       const tooltipTestItem = {

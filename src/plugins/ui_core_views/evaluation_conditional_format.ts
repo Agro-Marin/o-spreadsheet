@@ -39,14 +39,10 @@ export class EvaluationConditionalFormatPlugin extends CoreViewPlugin {
     "getConditionalDataBar",
   ] as const;
   private isStale: boolean = true;
-  // stores the computed styles in the format of computedStyles.sheetName[col][row] = Style
   private computedStyles: { [sheet: string]: Lazy<ComputedStyles> } = {};
   private computedIcons: { [sheet: string]: Lazy<ComputedIcons> } = {};
   private computedDataBars: { [sheet: string]: Lazy<ComputedDataBars> } = {};
 
-  // ---------------------------------------------------------------------------
-  // Command Handling
-  // ---------------------------------------------------------------------------
 
   handle(cmd: CoreViewCommand) {
     if (
@@ -69,9 +65,6 @@ export class EvaluationConditionalFormatPlugin extends CoreViewPlugin {
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // Getters
-  // ---------------------------------------------------------------------------
 
   getCellConditionalFormatStyle(position: CellPosition): Style | undefined {
     const { sheetId, col, row } = position;
@@ -89,20 +82,7 @@ export class EvaluationConditionalFormatPlugin extends CoreViewPlugin {
     return dataBars && dataBars[col]?.[row];
   }
 
-  // ---------------------------------------------------------------------------
-  // Private
-  // ---------------------------------------------------------------------------
 
-  /**
-   * Compute the styles according to the conditional formatting.
-   * This computation must happen after the cell values are computed if they change
-   *
-   * This result of the computation will be in the state.cell[XC].conditionalStyle and will be the union of all the style
-   * properties of the rules applied (in order).
-   * So if a cell has multiple conditional formatting applied to it, and each affect a different value of the style,
-   * the resulting style will have the combination of all those values.
-   * If multiple conditional formatting use the same style value, they will be applied in order so that the last applied wins
-   */
   private getComputedStyles(sheetId: UID): ComputedStyles {
     const computedStyle: ComputedStyles = {};
     for (const cf of this.getters.getConditionalFormats(sheetId).reverse()) {
@@ -137,7 +117,6 @@ export class EvaluationConditionalFormatPlugin extends CoreViewPlugin {
                   if (!computedStyle[col]) {
                     computedStyle[col] = [];
                   }
-                  // we must combine all the properties of all the CF rules applied to the given cell
                   computedStyle[col][row] = Object.assign(
                     computedStyle[col]?.[row] || {},
                     cf.rule.style
@@ -211,7 +190,6 @@ export class EvaluationConditionalFormatPlugin extends CoreViewPlugin {
     }
   }
 
-  /** Compute the CF icons for the given range and CF rule, and apply in in the given computedIcons object */
   private applyIcon(
     sheetId: UID,
     range: string,
@@ -294,7 +272,6 @@ export class EvaluationConditionalFormatPlugin extends CoreViewPlugin {
       .map((cell) => cell.value);
     const max = largeMax(allValues);
     if (max <= 0) {
-      // no need to apply the data bar if all values are negative or 0
       return;
     }
     const color = rule.color;
@@ -311,7 +288,6 @@ export class EvaluationConditionalFormatPlugin extends CoreViewPlugin {
           cell.type !== CellValueType.number ||
           cell.value <= 0
         ) {
-          // values negatives or 0 are ignored
           continue;
         }
         if (!computedDataBars[col]) {
@@ -325,7 +301,6 @@ export class EvaluationConditionalFormatPlugin extends CoreViewPlugin {
     }
   }
 
-  /** Compute the color scale for the given range and CF rule, and apply in in the given computedStyle object */
   private applyColorScale(
     sheetId: UID,
     range: string,

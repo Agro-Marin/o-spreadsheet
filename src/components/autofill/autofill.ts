@@ -5,11 +5,8 @@ import { HeaderIndex, SpreadsheetChildEnv } from "../../types";
 import { css, cssPropertiesToCss } from "../helpers/css";
 import { useDragAndDropBeyondTheViewport } from "../helpers/drag_and_drop_grid_hook";
 
-// -----------------------------------------------------------------------------
-// Autofill
-// -----------------------------------------------------------------------------
 
-css/* scss */ `
+css `
   .o-autofill {
     position: absolute;
     height: ${AUTOFILL_EDGE_LENGTH}px;
@@ -142,7 +139,7 @@ class TooltipComponent extends Component<Props> {
   static props = {
     content: String,
   };
-  static template = xml/* xml */ `
+  static template = xml `
     <div t-esc="props.content"/>
   `;
 }

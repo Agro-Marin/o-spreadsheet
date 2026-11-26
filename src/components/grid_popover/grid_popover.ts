@@ -35,7 +35,6 @@ export class GridPopover extends Component<Props, SpreadsheetChildEnv> {
     const anchorRect = popover.anchorRect;
     return {
       ...popover,
-      // transform from the "canvas coordinate system" to the "body coordinate system"
       anchorRect: {
         ...anchorRect,
         x: anchorRect.x + this.props.gridRect.x,

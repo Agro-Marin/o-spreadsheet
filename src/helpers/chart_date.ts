@@ -2,9 +2,6 @@ import type { TimeScaleOptions } from "chart.js";
 import { largeMax, largeMin, parseDateTime } from ".";
 import { Alias, DeepPartial, Format, Locale } from "../types";
 
-// -----------------------------------------------------------------------------
-// File for helpers needed to use time axis in ChartJS
-// -----------------------------------------------------------------------------
 
 type LuxonFormat = string & Alias;
 type TimeUnit = "year" | "month" | "day" | "hour" | "minute" | "second";
@@ -39,13 +36,9 @@ const Milliseconds = {
   },
 };
 
-/**
- * Regex to test if a format string is a date format that can be translated into a luxon time format
- */
 export const timeFormatLuxonCompatible =
   /^((d|dd|m|mm|yyyy|yy|hh|h|ss|a)(-|:|\s|\/))*(d|dd|m|mm|yyyy|yy|hh|h|ss|a)$/i;
 
-/** Get the time options for the XAxis of ChartJS */
 export function getChartTimeOptions(
   labels: string[],
   labelFormat: Format,
@@ -67,13 +60,7 @@ export function getChartTimeOptions(
   };
 }
 
-/**
- * Convert the given date format into a format that moment.js understands.
- *
- * https://github.com/moment/luxon/blob/master/docs/formatting.md#table-of-tokens
- */
 function convertDateFormatForLuxon(format: Format): LuxonFormat {
-  // "m" before "h" === month, "m" after "h" === minute
   const indexH = format.indexOf("h");
   if (indexH >= 0) {
     format = format.slice(0, indexH).replace(/m/g, "M") + format.slice(indexH);
@@ -81,7 +68,6 @@ function convertDateFormatForLuxon(format: Format): LuxonFormat {
     format = format.replace(/m/g, "M");
   }
 
-  // If we have an "a", we should display hours as AM/PM (h), otherwise display 24 hours format (H)
   if (!format.includes("a")) {
     format = format.replace(/h/g, "H");
   }
@@ -89,7 +75,6 @@ function convertDateFormatForLuxon(format: Format): LuxonFormat {
   return format;
 }
 
-/** Get the minimum time unit that the format is able to display */
 function getFormatMinDisplayUnit(format: LuxonFormat): TimeUnit {
   if (format.includes("s")) {
     return "second";
@@ -105,17 +90,6 @@ function getFormatMinDisplayUnit(format: LuxonFormat): TimeUnit {
   return "year";
 }
 
-/**
- * Returns the best time unit that should be used for the X axis of a chart in order to display all
- * the labels correctly.
- *
- * There is two conditions :
- *  - the format of the labels should be able to display the unit. For example if the format is "DD/MM/YYYY"
- *    it makes no sense to try to use minutes in the X axis
- *  - we want the "best fit" unit. For example if the labels span a period of several days, we want to use days
- *    as a unit, but if they span 200 days, we'd like to use months instead
- *
- */
 function getBestTimeUnitForScale(
   labels: string[],
   format: LuxonFormat,

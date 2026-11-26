@@ -57,7 +57,7 @@ interface SelectionInputTestConfig {
 }
 
 class Parent extends Component<any> {
-  static template = xml/* xml */ `
+  static template = xml `
     <SelectionInput
       ranges="initialRanges || []"
       hasSingleRange="hasSingleRange"
@@ -96,7 +96,7 @@ class Parent extends Component<any> {
 }
 
 class MultiParent extends Component<any> {
-  static template = xml/* xml */ `
+  static template = xml `
     <div>
       <div class="input-1">
         <SelectionInput ranges="[]"/>
@@ -168,7 +168,6 @@ describe("Selection Input", () => {
     await setInputValueAndTrigger(range1, "A1:A4");
     const range2 = document.querySelectorAll(".o-selection-input input")[2];
     await setInputValueAndTrigger(range2, "C1:C4");
-    // We have 3 selection inputs, the second one is empty
     const removeEmptyRangeQuery = document.querySelectorAll(".o-remove-selection")[1];
     await simulateClick(removeEmptyRangeQuery);
     expect(document.querySelectorAll(".o-selection-input input")).toHaveLength(2);
@@ -273,10 +272,6 @@ describe("Selection Input", () => {
   });
 
   test("update of colors are taken into account", async () => {
-    // This test aims to check if the colors are updated when the colors function is updated.
-    // This kind of update can comes when removing a range from the selectionInput for the
-    // data series of a chart, as the color of the removed range won't be passed anymore to
-    // the colors function in the chart's side panel's props.
     const colors = ["#FF0000", "#00FF00"];
     const { parent, env } = await createSelectionInput({
       initialRanges: ["A1", "B1"],
@@ -374,10 +369,10 @@ describe("Selection Input", () => {
 
   test("can focus a range", async () => {
     await createSelectionInput();
-    await simulateClick(".o-add-selection"); // last input is now focused
+    await simulateClick(".o-add-selection");
     expect(fixture.querySelectorAll("input")[0].classList).not.toContain("o-focused");
     expect(fixture.querySelectorAll("input")[1].classList).toContain("o-focused");
-    await simulateClick("input"); // focus the first input
+    await simulateClick("input");
     expect(fixture.querySelectorAll("input")[0].classList).toContain("o-focused");
     expect(fixture.querySelectorAll("input")[1].classList).not.toContain("o-focused");
   });

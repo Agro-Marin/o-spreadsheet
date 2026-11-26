@@ -31,9 +31,6 @@ import { PivotCoreDefinition, PivotTableData } from "./pivot";
 import { RangeData } from "./range";
 import { CoreTableType, DataFilterValue, TableConfig, TableStyleTemplateName } from "./table";
 
-// -----------------------------------------------------------------------------
-// Grid commands
-// -----------------------------------------------------------------------------
 
 /**
  * There are two kinds of commands: CoreCommands and LocalCommands
@@ -219,14 +216,12 @@ export const readonlyAllowedCommands = new Set<CommandTypes>([
 ]);
 
 export const coreTypes = new Set<CoreCommandTypes>([
-  /** CELLS */
   "UPDATE_CELL",
   "UPDATE_CELL_POSITION",
   "CLEAR_CELL",
   "CLEAR_CELLS",
   "DELETE_CONTENT",
 
-  /** GRID SHAPE */
   "ADD_COLUMNS_ROWS",
   "REMOVE_COLUMNS_ROWS",
   "RESIZE_COLUMNS_ROWS",
@@ -239,11 +234,9 @@ export const coreTypes = new Set<CoreCommandTypes>([
   "FREEZE_ROWS",
   "UNFREEZE_COLUMNS_ROWS",
 
-  /** MERGE */
   "ADD_MERGE",
   "REMOVE_MERGE",
 
-  /** SHEETS MANIPULATION */
   "CREATE_SHEET",
   "DELETE_SHEET",
   "DUPLICATE_SHEET",
@@ -253,44 +246,36 @@ export const coreTypes = new Set<CoreCommandTypes>([
   "HIDE_SHEET",
   "SHOW_SHEET",
 
-  /** RANGES MANIPULATION */
   "MOVE_RANGES",
 
-  /** CONDITIONAL FORMAT */
   "ADD_CONDITIONAL_FORMAT",
   "REMOVE_CONDITIONAL_FORMAT",
   "CHANGE_CONDITIONAL_FORMAT_PRIORITY",
 
-  /** FIGURES */
   "CREATE_FIGURE",
   "DELETE_FIGURE",
   "UPDATE_FIGURE",
   "CREATE_CAROUSEL",
   "UPDATE_CAROUSEL",
 
-  /** FORMATTING */
   "SET_FORMATTING",
   "CLEAR_FORMATTING",
   "SET_BORDER",
   "SET_ZONE_BORDERS",
   "SET_BORDERS_ON_TARGET",
 
-  /** CHART */
   "CREATE_CHART",
   "UPDATE_CHART",
   "DELETE_CHART",
 
-  /** FILTERS */
   "CREATE_TABLE",
   "REMOVE_TABLE",
   "UPDATE_TABLE",
   "CREATE_TABLE_STYLE",
   "REMOVE_TABLE_STYLE",
 
-  /** IMAGE */
   "CREATE_IMAGE",
 
-  /** HEADER GROUP */
   "GROUP_HEADERS",
   "UNGROUP_HEADERS",
   "UNFOLD_HEADER_GROUP",
@@ -300,14 +285,11 @@ export const coreTypes = new Set<CoreCommandTypes>([
   "UNFOLD_HEADER_GROUPS_IN_ZONE",
   "FOLD_HEADER_GROUPS_IN_ZONE",
 
-  /** DATA VALIDATION */
   "ADD_DATA_VALIDATION_RULE",
   "REMOVE_DATA_VALIDATION_RULE",
 
-  /** MISC */
   "UPDATE_LOCALE",
 
-  /** PIVOT */
   "ADD_PIVOT",
   "UPDATE_PIVOT",
   "INSERT_PIVOT",
@@ -325,11 +307,7 @@ export function canExecuteInReadonly(cmd: Command): boolean {
 }
 
 //#region Core Commands
-// ------------------------------------------------
 
-//------------------------------------------------------------------------------
-// Cells
-//------------------------------------------------------------------------------
 export interface UpdateCellCommand extends PositionDependentCommand {
   type: "UPDATE_CELL";
   content?: string;
@@ -337,17 +315,11 @@ export interface UpdateCellCommand extends PositionDependentCommand {
   format?: Format;
 }
 
-/**
- * Move a cell to a given position or clear the position.
- */
 export interface UpdateCellPositionCommand extends PositionDependentCommand {
   type: "UPDATE_CELL_POSITION";
   cellId?: UID;
 }
 
-//------------------------------------------------------------------------------
-// Grid Shape
-//------------------------------------------------------------------------------
 
 export interface AddColumnsRowsCommand extends SheetDependentCommand, SheetEditingCommand {
   type: "ADD_COLUMNS_ROWS";
@@ -385,21 +357,13 @@ export interface UnhideColumnsRowsCommand extends HeadersDependentCommand {
   elements: HeaderIndex[];
 }
 
-/**
- * Freeze a given number of columns on top of the sheet
- */
 export interface FreezeColumnsCommand extends SheetDependentCommand {
   type: "FREEZE_COLUMNS";
-  /** number of columns frozen */
   quantity: number;
 }
 
-/**
- * Freeze a given number of rows on top of the sheet
- */
 export interface FreezeRowsCommand extends SheetDependentCommand {
   type: "FREEZE_ROWS";
-  /** number of frozen rows */
   quantity: number;
 }
 export interface UnfreezeColumnsRowsCommand {
@@ -421,9 +385,6 @@ export interface SetGridLinesVisibilityCommand extends SheetDependentCommand {
   areGridLinesVisible: boolean;
 }
 
-//------------------------------------------------------------------------------
-// Merge
-//------------------------------------------------------------------------------
 
 export interface AddMergeCommand extends TargetDependentCommand {
   type: "ADD_MERGE";
@@ -434,9 +395,6 @@ export interface RemoveMergeCommand extends TargetDependentCommand {
   type: "REMOVE_MERGE";
 }
 
-//------------------------------------------------------------------------------
-// Sheets Manipulation
-//------------------------------------------------------------------------------
 
 export interface CreateSheetCommand extends SheetDependentCommand {
   type: "CREATE_SHEET";
@@ -480,15 +438,7 @@ export interface ShowSheetCommand extends SheetDependentCommand {
   type: "SHOW_SHEET";
 }
 
-//------------------------------------------------------------------------------
-// Ranges Manipulation
-//------------------------------------------------------------------------------
 
-/**
- * Command created in order to apply a translational movement for all references
- * to cells/ranges within a specific zone.
- * Command particularly useful during CUT / PATE.
- */
 export interface MoveRangeCommand
   extends PositionDependentCommand,
     TargetDependentCommand,
@@ -497,14 +447,7 @@ export interface MoveRangeCommand
   targetSheetId: string;
 }
 
-//------------------------------------------------------------------------------
-// Conditional Format
-//------------------------------------------------------------------------------
 
-/**
- * todo: use id instead of a list. this is not safe to serialize and send to
- * another user
- */
 export interface AddConditionalFormatCommand extends SheetDependentCommand, RangesDependentCommand {
   type: "ADD_CONDITIONAL_FORMAT";
   cf: Omit<ConditionalFormat, "ranges">;
@@ -521,9 +464,6 @@ export interface MoveConditionalFormatCommand extends SheetDependentCommand {
   delta: number;
 }
 
-//------------------------------------------------------------------------------
-// Figures
-//------------------------------------------------------------------------------
 
 export interface CreateFigureCommand extends BaseFigureCommand {
   type: "CREATE_FIGURE";
@@ -549,9 +489,6 @@ interface BaseFigureCommand extends PositionDependentCommand {
   size: FigureSize;
 }
 
-//------------------------------------------------------------------------------
-// Chart
-//------------------------------------------------------------------------------
 
 export interface CreateChartCommand {
   type: "CREATE_CHART";
@@ -611,18 +548,12 @@ export interface PopOutChartFromCarouselCommand extends SheetDependentCommand {
   chartId: UID;
 }
 
-//------------------------------------------------------------------------------
-// Image
-//------------------------------------------------------------------------------
 
 export interface CreateImageOverCommand extends BaseFigureCommand {
   type: "CREATE_IMAGE";
   definition: Image;
 }
 
-//------------------------------------------------------------------------------
-// Filters
-//------------------------------------------------------------------------------
 
 export interface CreateTableCommand extends RangesDependentCommand {
   type: "CREATE_TABLE";
@@ -655,9 +586,7 @@ export interface ResizeTableCommand {
 export interface AutofillTableCommand extends PositionDependentCommand {
   type: "AUTOFILL_TABLE_COLUMN";
 
-  /** The row to start the autofill in. If undefined, it will autofill from the top of the table column */
   autofillRowStart?: number;
-  /** The row to end the autofill in. If undefined, it will autofill to the bottom of the table column */
   autofillRowEnd?: number;
 }
 
@@ -719,9 +648,6 @@ export interface UpdateLocaleCommand {
   locale: Locale;
 }
 
-// ------------------------------------------------
-// PIVOT
-// ------------------------------------------------
 export interface AddPivotCommand {
   type: "ADD_PIVOT";
   pivotId: UID;
@@ -755,13 +681,9 @@ export interface DuplicatePivotCommand {
   type: "DUPLICATE_PIVOT";
   pivotId: UID;
   newPivotId: string;
-  // an early version of the command did not include the duplicatedPivotName
   duplicatedPivotName?: string;
 }
 
-// ------------------------------------------------
-// DATA CLEANUP
-// ------------------------------------------------
 
 export interface RemoveDuplicatesCommand {
   type: "REMOVE_DUPLICATES";
@@ -834,7 +756,6 @@ export interface RemoveDataValidationCommand extends SheetDependentCommand {
 //#endregion
 
 //#region Local Commands
-// ------------------------------------------------
 export interface CopyCommand {
   type: "COPY";
 }
@@ -1010,16 +931,10 @@ export interface SetViewportOffsetCommand {
   offsetY: Pixel;
 }
 
-/**
- * Shift the viewport down by the viewport height
- */
 export interface MoveViewportDownCommand {
   type: "SHIFT_VIEWPORT_DOWN";
 }
 
-/**
- * Shift the viewport up by the viewport height
- */
 export interface MoveViewportUpCommand {
   type: "SHIFT_VIEWPORT_UP";
 }
@@ -1030,10 +945,6 @@ export interface MoveViewportToCellCommand {
   row: HeaderIndex;
 }
 
-/**
- * Sum data according to the selected zone(s) in the appropriated
- * cells.
- */
 export interface SumSelectionCommand {
   type: "SUM_SELECTION";
 }
@@ -1119,18 +1030,13 @@ export interface ToggleCheckboxCommand extends TargetDependentCommand {
 }
 
 export type CoreCommand =
-  // /** History */
-  // | SelectiveUndoCommand
-  // | SelectiveRedoCommand
 
-  /** CELLS */
   | UpdateCellCommand
   | UpdateCellPositionCommand
   | ClearCellCommand
   | ClearCellsCommand
   | DeleteContentCommand
 
-  /** GRID SHAPE */
   | AddColumnsRowsCommand
   | RemoveColumnsRowsCommand
   | ResizeColumnsRowsCommand
@@ -1143,11 +1049,9 @@ export type CoreCommand =
   | UnfreezeColumnsCommand
   | UnfreezeRowsCommand
 
-  /** MERGE */
   | AddMergeCommand
   | RemoveMergeCommand
 
-  /** SHEETS MANIPULATION */
   | CreateSheetCommand
   | DeleteSheetCommand
   | DuplicateSheetCommand
@@ -1157,44 +1061,36 @@ export type CoreCommand =
   | HideSheetCommand
   | ShowSheetCommand
 
-  /** RANGES MANIPULATION */
   | MoveRangeCommand
 
-  /** CONDITIONAL FORMAT */
   | AddConditionalFormatCommand
   | RemoveConditionalFormatCommand
   | MoveConditionalFormatCommand
 
-  /** FIGURES */
   | CreateFigureCommand
   | DeleteFigureCommand
   | UpdateFigureCommand
   | CreateCarouselCommand
   | UpdateCarouselCommand
 
-  /** FORMATTING */
   | SetFormattingCommand
   | ClearFormattingCommand
   | SetZoneBordersCommand
   | SetBorderCommand
   | SetBorderTargetCommand
 
-  /** CHART */
   | CreateChartCommand
   | UpdateChartCommand
   | DeleteChartCommand
 
-  /** IMAGE */
   | CreateImageOverCommand
 
-  /** FILTERS */
   | CreateTableCommand
   | RemoveTableCommand
   | UpdateTableCommand
   | CreateTableStyleCommand
   | RemoveTableStyleCommand
 
-  /** HEADER GROUP */
   | GroupHeadersCommand
   | UnGroupHeadersCommand
   | UnfoldHeaderGroupCommand
@@ -1204,14 +1100,11 @@ export type CoreCommand =
   | UnfoldHeaderGroupsInZoneCommand
   | FoldHeaderGroupsInZoneCommand
 
-  /** DATA VALIDATION */
   | AddDataValidationCommand
   | RemoveDataValidationCommand
 
-  /** MISC */
   | UpdateLocaleCommand
 
-  /** PIVOT */
   | AddPivotCommand
   | UpdatePivotCommand
   | InsertPivotCommand
@@ -1283,11 +1176,6 @@ export type LocalCommand =
 
 export type Command = CoreCommand | LocalCommand;
 
-/**
- * Holds the result of a command dispatch.
- * The command may have been successfully dispatched or cancelled
- * for one or more reasons.
- */
 export class DispatchResult {
   public readonly reasons: CancelledReason[];
 
@@ -1301,9 +1189,6 @@ export class DispatchResult {
     );
   }
 
-  /**
-   * Static helper which returns a successful DispatchResult
-   */
   static get Success() {
     return SUCCESS;
   }
@@ -1312,10 +1197,6 @@ export class DispatchResult {
     return this.reasons.length === 0;
   }
 
-  /**
-   * Check if the dispatch has been cancelled because of
-   * the given reason.
-   */
   isCancelledBecause(reason: CancelledReason): boolean {
     return this.reasons.includes(reason);
   }

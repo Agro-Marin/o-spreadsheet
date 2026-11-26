@@ -16,7 +16,7 @@ interface Props {
   disableFormulas?: boolean;
 }
 
-css/* scss */ `
+css `
   .o-dv-input {
     &.o-invalid {
       background-color: #ffdddd;
@@ -62,7 +62,7 @@ export class CriterionInput extends Component<Props, SpreadsheetChildEnv> {
   }
 
   state = useState({
-    shouldDisplayError: !!this.props.value, // Don't display error if user inputted nothing yet
+    shouldDisplayError: !!this.props.value,
   });
 
   get placeholder(): string {

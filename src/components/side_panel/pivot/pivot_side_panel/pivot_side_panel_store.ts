@@ -189,7 +189,6 @@ export class PivotSidePanelStore extends SpreadsheetStore {
       ...this.draft,
       ...definitionUpdate,
     };
-    // clean to make sure we only keep the core properties
     const cleanedDefinition: PivotCoreDefinition = {
       ...definition,
       columns: definition.columns.map((col) => ({
@@ -249,8 +248,6 @@ export class PivotSidePanelStore extends SpreadsheetStore {
         const pivotFormulaId = pivotFunction?.args[0]?.value;
         if (pivotFunction && updatedPivotFormulaId === pivotFormulaId.toString()) {
           if (pivotFunction.functionName === "PIVOT") {
-            // if we have at least one dynamic pivot visible inserted the viewport
-            // we return false
             return false;
           } else {
             staticPivotCount++;
@@ -258,8 +255,6 @@ export class PivotSidePanelStore extends SpreadsheetStore {
         }
       }
     }
-    // we return true if there are only static pivots visible inserted the viewport,
-    // otherwise false
     return staticPivotCount > 0;
   }
 
@@ -309,10 +304,6 @@ export class PivotSidePanelStore extends SpreadsheetStore {
     return granularitiesPerFields;
   }
 
-  /**
-   * Check if we want to keep the sorted column when updating the pivot definition. We should remove it if either
-   * the measure is not in the new definition or the columns have changed.
-   */
   private shouldKeepSortedColumn(newDefinition: PivotCoreDefinition) {
     const { sortedColumn } = newDefinition;
     if (!sortedColumn) {

@@ -45,7 +45,6 @@ async function typeInComposer(text: string, fromScratch: boolean = true) {
 
 beforeEach(async () => {
   ({ fixture, parent } = await mountComposerWrapper());
-  // start composition
   parent.startComposition();
   await nextTick();
   composerEl = fixture.querySelector("div.o-composer")!;
@@ -335,9 +334,6 @@ describe("formula assistant", () => {
       });
 
       test("argument description is translated", async () => {
-        // set the translation method after creating the argument.
-        // This is what actually happens because translations are
-        // loaded after the function definition
         setTranslationMethod((str, ...values) => {
           if (str === "f1 Arg2 def") {
             return "translated description";

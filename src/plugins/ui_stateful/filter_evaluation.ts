@@ -95,8 +95,6 @@ export class FilterEvaluationPlugin extends UIPlugin {
       case "DUPLICATE_SHEET":
         this.filterValues[cmd.sheetIdTo] = deepCopy(this.filterValues[cmd.sheetId]);
         break;
-      // If we don't handle DELETE_SHEET, on one hand we will have some residual data, on the other hand we keep the data
-      // on DELETE_SHEET followed by undo
     }
   }
 
@@ -178,7 +176,6 @@ export class FilterEvaluationPlugin extends UIPlugin {
 
     const hiddenRows = new Set<number>();
     for (const filter of filters) {
-      // Disable filters whose header are hidden
       const filterValue = this.filterValues[sheetId]?.[filter.id];
       const filteredZone = filter.filteredRange?.zone;
       if (
@@ -273,7 +270,6 @@ export class FilterEvaluationPlugin extends UIPlugin {
             });
           }
 
-          // In xlsx, column header should ALWAYS be a string and should be unique in the table
           const headerString = this.getters.getEvaluatedCell(position).formattedValue;
           const headerName = this.getUniqueColNameForExcel(i, headerString, headerNames);
           headerNames.push(headerName);
@@ -286,10 +282,6 @@ export class FilterEvaluationPlugin extends UIPlugin {
     }
   }
 
-  /**
-   * Get an unique column name for the column at colIndex. If the column name is already in the array of used column names,
-   * concatenate a number to the name until we find a new unique name (eg. "ColName" => "ColName1" => "ColName2" ...)
-   */
   private getUniqueColNameForExcel(
     colIndex: number,
     colName: string | undefined,

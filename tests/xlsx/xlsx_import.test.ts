@@ -90,10 +90,6 @@ describe("Import xlsx data", () => {
 
   test("Can import col size", () => {
     const testSheet = getWorkbookSheet("jestSheet", convertedData)!;
-    // Columns size in excel are dumb.
-    // In the Excel UI it says  "size 13.57, 100 px", then it saves size = 14.28 in the xml...
-    // And if I dare to open and save the xlsx with Excel in another language the size changes...
-    // I'll just test if the size is approximately right
     expect(testSheet.cols[lettersToNumber("F")].size).toBeBetween(80, 120);
   });
 
@@ -108,7 +104,6 @@ describe("Import xlsx data", () => {
   });
 
   test("Can import external reference", () => {
-    // External references are cells that have references to another xlsx file
     const testSheet = getWorkbookSheet("jestSheet", convertedData)!;
     expect(testSheet.cells["H2"]).toEqual('="referenced string"');
   });
@@ -194,7 +189,7 @@ describe("Import xlsx data", () => {
   });
 
   test.each([
-    [undefined, "F19"], // overflow is the default, no style is needed
+    [undefined, "F19"],
     ["wrap", "F20"],
   ])("Can import wrapping mode %s", (wrapType, cellXc) => {
     const testSheet = getWorkbookSheet("jestStyles", convertedData)!;
@@ -295,7 +290,6 @@ describe("Import xlsx data", () => {
       case "uniqueValues":
       case "duplicateValues":
       case "dataBar":
-        // Unsupported CF types
         expect(cf).toBeUndefined();
         return;
       case "containsText":
@@ -336,13 +330,12 @@ describe("Import xlsx data", () => {
   });
 
   test.each([
-    ["A2"], // number
-    ["F2"], // time
-    ["G2"], // textLength
+    ["A2"],
+    ["F2"],
+    ["G2"],
   ])("Cannot import unsupported data validation rule types %s", (cellXc) => {
     const testSheet = getWorkbookSheet("jestDataValidations", convertedData)!;
     const dvRule = getDataValidationBeginningAt(cellXc, testSheet);
-    // Unsupported data validation rule
     expect(dvRule).toBeUndefined();
   });
 
@@ -385,7 +378,6 @@ describe("Import xlsx data", () => {
     const testSheet = getWorkbookSheet("jestDataValidations", convertedData)!;
     const notEqualDVRule = getDataValidationBeginningAt("E2", testSheet);
     const dateIsAfterDVRule = getDataValidationBeginningAt("H2", testSheet);
-    // Unsupported 'notEqual' for date data validation
     expect(notEqualDVRule).toBeUndefined();
     expect(dateIsAfterDVRule).toMatchObject({
       criterion: {
@@ -584,7 +576,6 @@ describe("Import xlsx data", () => {
       case "NoIcons":
       case "2Icons":
       case "1Icons":
-        // Empty icons should have been replaced by dots icons
         expect(cf.rule).toMatchObject({
           icons: {
             upper: ICON_SETS.dots.good,
@@ -594,7 +585,6 @@ describe("Import xlsx data", () => {
         });
         break;
       case "ShowOnlyIcon":
-        // ShowOnlyIcon boolean is ignored and it give a standard CF rule
         expect(cf.rule).toMatchObject({
           icons: {
             upper: ICON_SETS.arrows.good,
@@ -618,7 +608,6 @@ describe("Import xlsx data", () => {
   });
 
   describe("table styles", () => {
-    /** Test tables for styles are 2x2 tables located at the right of the cell describing them */
     let tableTestSheet: SheetData;
     beforeAll(() => {
       tableTestSheet = getWorkbookSheet("jestTable", convertedData)!;
@@ -685,49 +674,38 @@ describe("Import xlsx data", () => {
   });
 
   test("Can convert table formula inside a table", () => {
-    // Test table coordinates are in A1
     const testSheet = getWorkbookSheet("jestTable", convertedData)!;
 
     // Formula =[@Rank]+[@Age] => transformed to Col E + Col D
     expect(testSheet.cells["F4"]).toEqual("=E4+D4");
     expect(testSheet.cells["F5"]).toEqual("=E5+D5");
 
-    // Formula =Sum([Rank]) => transformed to Sum(Col E)
     expect(testSheet.cells["G4"]).toEqual("=SUM(E4:E5)");
     expect(testSheet.cells["G5"]).toEqual("=SUM(E4:E5)");
 
-    // Formula =Sum(TableName[[#All];[Rank]]) => transformed to Sum(Col E) (including totals & headers)
     expect(testSheet.cells["H4"]).toEqual("=SUM(E3:E6)");
     expect(testSheet.cells["H5"]).toEqual("=SUM(E3:E6)");
 
-    // Formula =TableName[[#Total];[Rank]] => transformed to bottom of Col E
     expect(testSheet.cells["I4"]).toEqual("=E6");
     expect(testSheet.cells["I5"]).toEqual("=E6");
 
-    // Formula =TableName[[#Headers];[Rank]] => transformed to header of Col E
     expect(testSheet.cells["J4"]).toEqual("=E3");
     expect(testSheet.cells["J5"]).toEqual("=E3");
   });
 
   test("Can convert table formula outside of a table", () => {
     const testSheet = getWorkbookSheet("jestTable", convertedData)!;
-    // Formula = SUM(Table3[#All]) => transformed to SUM of whole table
     expect(testSheet.cells["F9"]).toEqual("=SUM(C3:J6)");
 
-    // Formula =SUM(Table2[Col2]) => Table2 is on another sheet (jestMiscTest)
     expect(testSheet.cells["G9"]).toEqual("=SUM(jestMiscTest!B8:B12)");
 
-    // Formula =SUM(Table3[[#Totals],[Age]:[Rank]]) => Total row, from column Age to Rank
     expect(testSheet.cells["H9"]).toEqual("=SUM(D6:E6)");
 
-    // Formula =SUM(Table3[[Age]:[Rank]]) => All row data, from column Age to Rank
     expect(testSheet.cells["I9"]).toEqual("=SUM(D4:E5)");
 
-    // Formula =SUM(Table3[[#Data];[Rank];[#Totals]]) => Data & Total rows, column Rank
     expect(testSheet.cells["J9"]).toEqual("=SUM(E4:E6)");
   });
 
-  // We just import pivots as a Table
   test("can import pivots", () => {
     const testSheet = getWorkbookSheet("jestPivot", convertedData)!;
     const table = testSheet.tables[0];
@@ -753,12 +731,9 @@ describe("Import xlsx data", () => {
     ["radar chart", "C58:G71"],
   ])("Can import figures ", (chartTitle, figureZone) => {
     const testSheet = getWorkbookSheet("jestCharts", convertedData)!;
-    // Cells in the 1st column of the sheet contains jsons with expected figure data
     const figZone = toZone(figureZone);
     const figure = testSheet.figures.find((figure) => figure.data.title.text === chartTitle)!;
 
-    // Don't test exact positions, because excel does some esoteric magic for units and sizes (+our conversion is wonky, hello hardcoded DPI)
-    // We'll only test that the figure corners are located in the correct cells
     expect(figure).toMatchObject({
       col: figZone.left,
       row: figZone.top,

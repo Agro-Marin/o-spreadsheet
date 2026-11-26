@@ -2,65 +2,20 @@ import { Color, SpreadsheetChildEnv } from "../types";
 
 export type MenuItemOrSeparator = Action | "separator";
 
-/*
- * An Action represent a menu item for the menus of the top bar
- * and the context menu in the grid. It can also represent a button
- * used in the toolbar to trigger an action too.
- */
 export interface ActionSpec {
-  /**
-   * String or a function to compute the name
-   */
   name: string | ((env: SpreadsheetChildEnv) => string);
   description?: string | ((env: SpreadsheetChildEnv) => string);
-  /**
-   * which represents its position inside the
-   * menus (the lower sequence it has, the upper it is in the menu)
-   */
   sequence?: number;
-  /**
-   * used for example to add child
-   */
   id?: string;
-  /**
-   * Can be defined to compute the visibility of the item
-   */
   isVisible?: (env: SpreadsheetChildEnv) => boolean;
-  /**
-   * Can be defined to compute if the user can click on the action
-   */
   isEnabled?: (env: SpreadsheetChildEnv) => boolean;
-  /**
-   * Can be defined to compute if the action is active
-   */
   isActive?: (env: SpreadsheetChildEnv) => boolean;
-  /**
-   * Can be defined to display an icon
-   */
   icon?: string | ((env: SpreadsheetChildEnv) => string);
   iconColor?: Color;
-  /**
-   * Can be defined to display another icon on the right of the item.
-   */
   secondaryIcon?: string | ((env: SpreadsheetChildEnv) => string);
-  /**
-   * is the action allowed when running spreadsheet in readonly mode
-   */
   isReadonlyAllowed?: boolean;
-  /**
-   * Execute the action. The action can return a result.
-   * The result will be carried by a `menu-clicked` event to the menu parent component.
-   */
   execute?: (env: SpreadsheetChildEnv, isMiddleClick?: boolean) => unknown;
-  /**
-   * subitems associated to this item
-   * NB: an action without an execute function or children is not displayed !
-   */
   children?: ActionChildren;
-  /**
-   * whether it should add a separator below the item in menus
-   * NB: a separator defined on the last item is not displayed !
-   */
   separator?: boolean;
   textColor?: Color;
   onStartHover?: (env: SpreadsheetChildEnv) => void;
@@ -152,8 +107,8 @@ export function getMenuItemsAndSeparators(
     }
     if (
       menuItem.separator &&
-      i !== actions.length - 1 && // no separator at the end
-      menuItemsAndSeparators[menuItemsAndSeparators.length - 1] !== "separator" // no double separator
+      i !== actions.length - 1 &&
+      menuItemsAndSeparators[menuItemsAndSeparators.length - 1] !== "separator"
     ) {
       menuItemsAndSeparators.push("separator");
     }

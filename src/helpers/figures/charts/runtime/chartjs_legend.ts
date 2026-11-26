@@ -105,7 +105,6 @@ export function getScatterChartLegend(
     ...getLegendDisplayOptions(definition, args),
     ...getCustomLegendLabels(chartFontColor(definition.background), {
       pointStyle: "circle",
-      // the stroke is the border around the circle, so increasing its size with the chart's color reduce the size of the circle
       strokeStyle: definition.background || "#ffffff",
       lineWidth: 8,
     }),
@@ -172,7 +171,7 @@ export function getWaterfallChartLegend(
           : true;
       },
     },
-    onClick: () => {}, // Disables click interaction with the waterfall chart legend items
+    onClick: () => {},
   };
 }
 
@@ -224,12 +223,6 @@ export function getSunburstChartLegend(
   };
 }
 
-/* Callback used to make the legend interactive
- * These are used to make the user able to hide/show a data series by
- * clicking on the corresponding label in the legend. The onHover and
- * onLeave callbacks are used to show a pointer when hovering an item
- * of the legend so that the user knows it is clickable.
- */
 export const INTERACTIVE_LEGEND_CONFIG = {
   onHover: (event) => {
     const target = event.native?.target;

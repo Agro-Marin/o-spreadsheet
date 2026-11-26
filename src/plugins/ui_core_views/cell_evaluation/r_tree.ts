@@ -78,16 +78,8 @@ import { UID, Zone } from "../../../types";
  * @see https://github.com/mourner/rbush
  */
 export class SpreadsheetRTree<T> {
-  /**
-   * One 2D R-tree per sheet
-   */
   private rTrees: Record<UID, RBush<RTreeItem<T>>> = {};
 
-  /**
-   * Bulk-inserts the given items into the tree. Bulk insertion is usually ~2-3 times
-   * faster than inserting items one by one. After bulk loading (bulk insertion into
-   * an empty tree), subsequent query performance is also ~20-30% better.
-   */
   constructor(items: RTreeItem[] = []) {
     const rangesPerSheet = {};
     for (const item of items) {
@@ -99,7 +91,7 @@ export class SpreadsheetRTree<T> {
     }
     for (const sheetId in rangesPerSheet) {
       this.rTrees[sheetId] = new ZoneRBush();
-      this.rTrees[sheetId].load(rangesPerSheet[sheetId]); // bulk-insert
+      this.rTrees[sheetId].load(rangesPerSheet[sheetId]);
     }
   }
 
@@ -143,9 +135,6 @@ export class SpreadsheetRTree<T> {
   }
 }
 
-/**
- * RBush extension to use zones as bounding boxes
- */
 class ZoneRBush<T> extends RBush<RTreeItem<T>> {
   toBBox({ boundingBox }: RTreeItem) {
     const zone = boundingBox.zone;
@@ -164,17 +153,8 @@ class ZoneRBush<T> extends RBush<RTreeItem<T>> {
   }
 }
 
-/**
- * Data associated with a range to be indexed in a R-tree
- */
 export interface RTreeItem<T = unknown> {
-  /**
-   * A bounding box to locate the item in the space
-   */
   boundingBox: RTreeBoundingBox;
-  /**
-   * Any arbitrary data associated with the bounding box
-   */
   data: T;
 }
 

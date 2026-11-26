@@ -169,13 +169,11 @@ describe("simple selection", () => {
     const model = new Model({ sheets: [{ colNumber: 10, rowNumber: 10, merges: ["C1:D2"] }] });
     selectCell(model, "B1");
 
-    // move to the right, inside the merge
     resizeAnchorZone(model, "right");
 
     expect(model.getters.getSelectedZones()[0]).toEqual({ top: 0, right: 3, left: 1, bottom: 1 });
     expect(getSelectionAnchorCellXc(model)).toBe("B1");
 
-    // move to the left, outside the merge
     resizeAnchorZone(model, "left");
     expect(model.getters.getSelectedZones()[0]).toEqual({ top: 0, right: 1, left: 1, bottom: 1 });
     expect(getSelectionAnchorCellXc(model)).toBe("B1");
@@ -196,16 +194,13 @@ describe("simple selection", () => {
   });
   test("update selection in some different directions", () => {
     const model = new Model({ sheets: [{ colNumber: 10, rowNumber: 10, merges: ["B2:C3"] }] });
-    // move sell to B4
     selectCell(model, "B4");
     expect(getSelectionAnchorCellXc(model)).toBe("B4");
 
-    // move up, inside the merge
     resizeAnchorZone(model, "up");
 
     expect(model.getters.getSelectedZones()[0]).toEqual({ top: 1, right: 2, left: 1, bottom: 3 });
 
-    // move to the left, outside the merge
     resizeAnchorZone(model, "left");
     expect(model.getters.getSelectedZones()[0]).toEqual({ top: 1, right: 2, left: 0, bottom: 3 });
   });
@@ -214,11 +209,9 @@ describe("simple selection", () => {
     const model = new Model({
       sheets: [{ colNumber: 10, rowNumber: 10, merges: ["B2:B3", "C2:D2"] }],
     });
-    // move sell to B4
     selectCell(model, "B3");
     expect(getSelectionAnchorCellXc(model)).toBe("B3");
 
-    // select right cell C3
     setAnchorCorner(model, "C3");
     expect(model.getters.getSelectedZone()).toEqual(toZone("B2:D3"));
   });
@@ -515,7 +508,6 @@ describe("multiple selections", () => {
     expect(selection.zones.length).toBe(1);
     expect(selection.anchor.cell).toEqual(toCartesian("C3"));
 
-    // create new range
     addCellToSelection(model, "F3");
     selection = model.getters.getSelection();
     expect(selection.zones).toHaveLength(2);
@@ -574,7 +566,6 @@ describe("multiple sheets", () => {
     createSheet(model, { sheetId: "42", activate: true });
     selectCell(model, "C4");
     activateSheet(model, sheetId);
-    // any action that can be undone
     createSheet(model, { sheetId: "test to undo" });
     undo(model);
     expect(model.getters.getSheetPosition(sheetId)).toEqual({ sheetId, ...toCartesian("B2") });
@@ -648,9 +639,9 @@ describe("Alter selection starting from hidden cells", () => {
   );
 
   test.each([
-    [["A"], "A1", "A1"], // won't move
+    [["A"], "A1", "A1"],
     [["A"], "A1:B1", "A1:B2"],
-    [["A", "B"], "A1:B1", "A1:B1"], //won't move
+    [["A", "B"], "A1:B1", "A1:B1"],
     [["A", "C"], "A1:C1", "A1:C2"],
   ])(
     "Alter selection vertically from hidden col needs at least one visible selected cell",
@@ -687,9 +678,9 @@ describe("Alter selection starting from hidden cells", () => {
   );
 
   test.each([
-    [[0], "A1", "A1"], // won't move
+    [[0], "A1", "A1"],
     [[0], "A1:A2", "A1:B2"],
-    [[0, 1], "A1:A2", "A1:A2"], // won't move
+    [[0, 1], "A1:A2", "A1:A2"],
     [[0, 2], "A1:A3", "A1:B3"],
   ])("Alter selection horizontally from hidden col", (hiddenRows, startPosition, endPosition) => {
     const model = new Model();
@@ -1229,22 +1220,18 @@ describe("move elements(s)", () => {
     });
     moveColumns(model, "C", ["A"], "after");
 
-    // A -> C
     expect(getCellText(model, "C1", "Sheet1")).toBe("A Col");
     expect(getCellText(model, "C2", "Sheet1")).toBe("1");
     expect(getCellText(model, "C3", "Sheet1")).toBe("=C2");
     expect(getCellText(model, "C4", "Sheet1")).toBe("=C2+C3");
 
-    // B -> A
     expect(getCellText(model, "A1", "Sheet1")).toBe("B Col");
     expect(getCellText(model, "A2", "Sheet1")).toBe("");
     expect(getCellText(model, "A4", "Sheet1")).toBe("=C2+C3");
 
-    // C -> B
     expect(getCellText(model, "B1", "Sheet1")).toBe("C Col");
     expect(getCellText(model, "B4", "Sheet1")).toBe("2");
 
-    // D -> D
     expect(getCellText(model, "D4", "Sheet1")).toBe("=C2+C3");
   });
 
@@ -1272,21 +1259,17 @@ describe("move elements(s)", () => {
     });
     moveRows(model, 2, [0], "after");
 
-    //  1 -> 3
     expect(getCellText(model, "A3", "Sheet1")).toBe("R1");
     expect(getCellText(model, "B3", "Sheet1")).toBe("1");
     expect(getCellText(model, "C3", "Sheet1")).toBe("=B3");
     expect(getCellText(model, "D3", "Sheet1")).toBe("=B3+C3");
 
-    // 2 -> 1
     expect(getCellText(model, "A1", "Sheet1")).toBe("R2");
     expect(getCellText(model, "D1", "Sheet1")).toBe("=B1+C1");
 
-    // 3 -> 2
     expect(getCellText(model, "A2", "Sheet1")).toBe("R3");
     expect(getCellText(model, "D2", "Sheet1")).toBe("=B2+C2");
 
-    // 4 -> 4
     expect(getCellText(model, "A4", "Sheet1")).toBe("R4");
     expect(getCellText(model, "B4", "Sheet1")).toBe("=B3+C3");
     expect(getCellText(model, "C4", "Sheet1")).toBe("=B1+C1");
@@ -1407,8 +1390,8 @@ describe("Selection loop (ctrl + a)", () => {
 describe("Multiple selection updates after insertion and deletion", () => {
   test("after inserting column before", () => {
     const model = new Model({ sheets: [{ colNumber: 20, rowNumber: 10 }] });
-    selectColumn(model, 4, "overrideSelection"); // select E
-    selectColumn(model, 9, "newAnchor"); // select J
+    selectColumn(model, 4, "overrideSelection");
+    selectColumn(model, 9, "newAnchor");
     let selection = model.getters.getSelection();
     expect(selection.zones).toEqual([
       { left: 4, right: 4, top: 0, bottom: 9 },
@@ -1427,8 +1410,8 @@ describe("Multiple selection updates after insertion and deletion", () => {
 
   test("after inserting column between", () => {
     const model = new Model({ sheets: [{ colNumber: 20, rowNumber: 10 }] });
-    selectColumn(model, 4, "overrideSelection"); // select E
-    selectColumn(model, 9, "newAnchor"); // select J
+    selectColumn(model, 4, "overrideSelection");
+    selectColumn(model, 9, "newAnchor");
     let selection = model.getters.getSelection();
     expect(selection.zones).toEqual([
       { left: 4, right: 4, top: 0, bottom: 9 },
@@ -1447,8 +1430,8 @@ describe("Multiple selection updates after insertion and deletion", () => {
 
   test("after inserting column after", () => {
     const model = new Model({ sheets: [{ colNumber: 20, rowNumber: 10 }] });
-    selectColumn(model, 4, "overrideSelection"); // select E
-    selectColumn(model, 9, "newAnchor"); // select J
+    selectColumn(model, 4, "overrideSelection");
+    selectColumn(model, 9, "newAnchor");
     let selection = model.getters.getSelection();
     expect(selection.zones).toEqual([
       { left: 4, right: 4, top: 0, bottom: 9 },
@@ -1467,8 +1450,8 @@ describe("Multiple selection updates after insertion and deletion", () => {
 
   test("after inserting row before", () => {
     const model = new Model({ sheets: [{ colNumber: 10, rowNumber: 20 }] });
-    selectRow(model, 4, "overrideSelection"); // select 5
-    selectRow(model, 9, "newAnchor"); // select 10
+    selectRow(model, 4, "overrideSelection");
+    selectRow(model, 9, "newAnchor");
     let selection = model.getters.getSelection();
     expect(selection.zones).toEqual([
       { left: 0, right: 9, top: 4, bottom: 4 },
@@ -1487,8 +1470,8 @@ describe("Multiple selection updates after insertion and deletion", () => {
 
   test("after inserting row between", () => {
     const model = new Model({ sheets: [{ colNumber: 10, rowNumber: 20 }] });
-    selectRow(model, 4, "overrideSelection"); // select 5
-    selectRow(model, 9, "newAnchor"); // select 10
+    selectRow(model, 4, "overrideSelection");
+    selectRow(model, 9, "newAnchor");
     let selection = model.getters.getSelection();
     expect(selection.zones).toEqual([
       { left: 0, right: 9, top: 4, bottom: 4 },
@@ -1507,8 +1490,8 @@ describe("Multiple selection updates after insertion and deletion", () => {
 
   test("after inserting rows after", () => {
     const model = new Model({ sheets: [{ colNumber: 10, rowNumber: 20 }] });
-    selectRow(model, 4, "overrideSelection"); // select 5
-    selectRow(model, 9, "newAnchor"); // select 10
+    selectRow(model, 4, "overrideSelection");
+    selectRow(model, 9, "newAnchor");
     let selection = model.getters.getSelection();
     expect(selection.zones).toEqual([
       { left: 0, right: 9, top: 4, bottom: 4 },
@@ -1527,8 +1510,8 @@ describe("Multiple selection updates after insertion and deletion", () => {
 
   test("after deleting column before", () => {
     const model = new Model({ sheets: [{ colNumber: 20, rowNumber: 10 }] });
-    selectColumn(model, 4, "overrideSelection"); // select E
-    selectColumn(model, 9, "newAnchor"); // select J
+    selectColumn(model, 4, "overrideSelection");
+    selectColumn(model, 9, "newAnchor");
     let selection = model.getters.getSelection();
     expect(selection.zones).toEqual([
       { left: 4, right: 4, top: 0, bottom: 9 },
@@ -1547,8 +1530,8 @@ describe("Multiple selection updates after insertion and deletion", () => {
 
   test("after deleting column between", () => {
     const model = new Model({ sheets: [{ colNumber: 20, rowNumber: 10 }] });
-    selectColumn(model, 4, "overrideSelection"); // select E
-    selectColumn(model, 9, "newAnchor"); // select J
+    selectColumn(model, 4, "overrideSelection");
+    selectColumn(model, 9, "newAnchor");
     let selection = model.getters.getSelection();
     expect(selection.zones).toEqual([
       { left: 4, right: 4, top: 0, bottom: 9 },
@@ -1567,8 +1550,8 @@ describe("Multiple selection updates after insertion and deletion", () => {
 
   test("after deleting column after", () => {
     const model = new Model({ sheets: [{ colNumber: 20, rowNumber: 10 }] });
-    selectColumn(model, 4, "overrideSelection"); // select E
-    selectColumn(model, 9, "newAnchor"); // select J
+    selectColumn(model, 4, "overrideSelection");
+    selectColumn(model, 9, "newAnchor");
     let selection = model.getters.getSelection();
     expect(selection.zones).toEqual([
       { left: 4, right: 4, top: 0, bottom: 9 },
@@ -1587,8 +1570,8 @@ describe("Multiple selection updates after insertion and deletion", () => {
 
   test("after deleting row before", () => {
     const model = new Model({ sheets: [{ colNumber: 10, rowNumber: 20 }] });
-    selectRow(model, 4, "overrideSelection"); // select 5
-    selectRow(model, 9, "newAnchor"); // select 10
+    selectRow(model, 4, "overrideSelection");
+    selectRow(model, 9, "newAnchor");
     let selection = model.getters.getSelection();
     expect(selection.zones).toEqual([
       { left: 0, right: 9, top: 4, bottom: 4 },
@@ -1607,8 +1590,8 @@ describe("Multiple selection updates after insertion and deletion", () => {
 
   test("after deleting row between", () => {
     const model = new Model({ sheets: [{ colNumber: 10, rowNumber: 20 }] });
-    selectRow(model, 4, "overrideSelection"); // select 5
-    selectRow(model, 9, "newAnchor"); // select 10
+    selectRow(model, 4, "overrideSelection");
+    selectRow(model, 9, "newAnchor");
     let selection = model.getters.getSelection();
     expect(selection.zones).toEqual([
       { left: 0, right: 9, top: 4, bottom: 4 },
@@ -1627,8 +1610,8 @@ describe("Multiple selection updates after insertion and deletion", () => {
 
   test("after deleting row after", () => {
     const model = new Model({ sheets: [{ colNumber: 10, rowNumber: 20 }] });
-    selectRow(model, 4, "overrideSelection"); // select 5
-    selectRow(model, 9, "newAnchor"); // select 10
+    selectRow(model, 4, "overrideSelection");
+    selectRow(model, 9, "newAnchor");
     let selection = model.getters.getSelection();
     expect(selection.zones).toEqual([
       { left: 0, right: 9, top: 4, bottom: 4 },

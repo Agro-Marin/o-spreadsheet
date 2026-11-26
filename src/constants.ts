@@ -2,7 +2,6 @@ import { BorderDescr, ChartStyle, Color, Currency, Style } from "./types";
 
 export const CANVAS_SHIFT = 0.5;
 
-// Colors
 export const HIGHLIGHT_COLOR = "#017E84";
 export const BACKGROUND_GRAY_COLOR = "#f5f5f5";
 export const BACKGROUND_HEADER_COLOR = "#F8F9FA";
@@ -74,7 +73,6 @@ export const SCORECARD_CHART_TITLE_FONT_SIZE = 14;
 
 export const PIVOT_TOKEN_COLOR = "#F28C28";
 
-// Color picker defaults as upper case HEX to match `toHex`helper
 export const COLOR_PICKER_DEFAULTS: Color[] = [
   "#000000",
   "#434343",
@@ -158,7 +156,6 @@ export const COLOR_PICKER_DEFAULTS: Color[] = [
   "#4C1130",
 ];
 
-// Dimensions
 export const MIN_ROW_HEIGHT = 10;
 export const MIN_COL_WIDTH = 5;
 export const HEADER_HEIGHT = 26;
@@ -186,11 +183,8 @@ export const FILTER_ICON_EDGE_LENGTH = 17;
 export const FOOTER_HEIGHT = 2 * DEFAULT_CELL_HEIGHT;
 export const DATA_VALIDATION_CHIP_MARGIN = 5;
 
-// 768px is a common breakpoint for small screens
-// Typically inside Odoo, it is the threshold for switching to mobile view
 export const MOBILE_WIDTH_BREAKPOINT = 768;
 
-// Menus
 export const MENU_WIDTH = 250;
 export const MENU_VERTICAL_PADDING = 6;
 export const DESKTOP_MENU_ITEM_HEIGHT = 26;
@@ -201,7 +195,6 @@ export const MENU_SEPARATOR_BORDER_WIDTH = 1;
 export const MENU_SEPARATOR_PADDING = 5;
 export const MENU_SEPARATOR_HEIGHT = MENU_SEPARATOR_BORDER_WIDTH + 2 * MENU_SEPARATOR_PADDING;
 
-// Style
 export const DEFAULT_STYLE = {
   align: "left",
   verticalAlign: "bottom",
@@ -220,30 +213,24 @@ export const DEFAULT_NUMBER_STYLE = { ...DEFAULT_STYLE, align: "right" } satisfi
 export const DEFAULT_VERTICAL_ALIGN = DEFAULT_STYLE.verticalAlign;
 export const DEFAULT_WRAPPING_MODE = DEFAULT_STYLE.wrapping;
 
-// Fonts
 export const DEFAULT_FONT_WEIGHT = "400";
 export const DEFAULT_FONT_SIZE = DEFAULT_STYLE.fontSize;
 export const HEADER_FONT_SIZE = 11;
 export const DEFAULT_FONT = "'Roboto', arial, 'Liberation Sans'";
 
-// Borders
 export const DEFAULT_BORDER_DESC: BorderDescr = { style: "thin", color: "#000000" };
 export const DEFAULT_FILTER_BORDER_DESC: BorderDescr = { style: "thin", color: FILTERS_COLOR };
 
-// Max Number of history steps kept in memory
 export const MAX_HISTORY_STEPS = 99;
 
-// Id of the first revision
 export const DEFAULT_REVISION_ID = "START_REVISION";
 
-// Figure
 export const DEFAULT_FIGURE_HEIGHT = 335;
 export const DEFAULT_FIGURE_WIDTH = 536;
 export const FIGURE_BORDER_WIDTH = 1;
 export const ACTIVE_BORDER_WIDTH = 2;
 export const MIN_FIG_SIZE = 80;
 
-// Chart
 export const MAX_CHAR_LABEL = 20;
 export const FIGURE_ID_SPLITTER = "??";
 
@@ -261,19 +248,15 @@ export const LINE_FILL_TRANSPARENCY = 0.4;
 export const LINE_DATA_POINT_RADIUS = 3;
 export const DEFAULT_WINDOW_SIZE = 2;
 
-// session
 export const DEBOUNCE_TIME = 200;
 export const MESSAGE_VERSION = 1;
 
-// Sheets
 export const FORBIDDEN_SHEETNAME_CHARS = ["'", "*", "?", "/", "\\", "[", "]"] as const;
 export const FORBIDDEN_SHEETNAME_CHARS_IN_EXCEL_REGEX = /'|\*|\?|\/|\\|\[|\]/;
 
-// Cells
 export const FORMULA_REF_IDENTIFIER = "|";
 export const LOADING = "Loading...";
 
-// Components
 export enum ComponentsImportance {
   Grid = 0,
   Highlight = 5,
@@ -304,7 +287,6 @@ export const MAXIMAL_FREEZABLE_RATIO = 0.85;
 export const NEWLINE = "\n";
 export const FONT_SIZES: number[] = [6, 7, 8, 9, 10, 11, 12, 14, 18, 24, 36];
 
-// Pivot
 export const PIVOT_TABLE_CONFIG = {
   hasFilters: false,
   totalRow: false,
@@ -349,4 +331,4 @@ export const tokenColors = {
   ORPHAN_RIGHT_PAREN: "#ff0000",
 } as const;
 
-export const DRAG_THRESHOLD = 5; // in pixels, to avoid unwanted drag when clicking
+export const DRAG_THRESHOLD = 5;

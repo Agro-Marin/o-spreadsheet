@@ -10,9 +10,6 @@ interface Timeout {
   schedule: (callback: () => void, delay: number) => void;
 }
 
-/**
- * Repeatedly calls a callback function with a time delay between calls.
- */
 export function useInterval(callback: () => void, delay: number): IntervalTimer {
   let intervalId: number | undefined;
   const { setInterval, clearInterval } = window;
@@ -45,9 +42,6 @@ export function useInterval(callback: () => void, delay: number): IntervalTimer 
   };
 }
 
-/**
- * Calls a callback function with a time delay
- */
 export function useTimeOut(): Timeout {
   let timeOutId: NodeJS.Timeout | undefined;
   function clear() {

@@ -1,12 +1,3 @@
-/**
- * An AutofillModifier describe the possible operations to apply to the
- * content of a cell when we autofill this cell.
- *
- * It could be:
- *  - Increment: increment the content by a given step
- *  - Copy: simply copy the content
- *  - Formula: update the formula, with the same behavior than paste
- */
 
 import { Getters } from ".";
 import { Cell } from "./cells";
@@ -23,7 +14,7 @@ export interface AlphanumericIncrementModifier {
   increment: number;
   current: number;
   prefix: string;
-  numberPostfixLength: number; // the length of the number post fix string, e.g. "0001" is four but "1" is one
+  numberPostfixLength: number;
 }
 
 export interface DateIncrementModifier {

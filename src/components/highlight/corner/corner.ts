@@ -5,7 +5,7 @@ import { css, cssPropertiesToCss } from "../../helpers/css";
 
 const MOBILE_HANDLER_WIDTH = 40;
 
-css/* scss */ `
+css `
   .o-corner {
     position: absolute;
   }
@@ -70,7 +70,6 @@ export class Corner extends Component<Props, SpreadsheetChildEnv> {
       bottom: this.dirY === -1 ? z.top : z.bottom,
     });
 
-    // Don't show if not visible in the viewport
     if (rect.width * rect.height === 0) {
       return `display: none !important;`;
     }

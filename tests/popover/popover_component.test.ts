@@ -20,7 +20,7 @@ interface MountPopoverArgs extends Partial<PopoverProps> {
 
 async function mountTestPopover(args: MountPopoverArgs) {
   class Parent extends Component<any, any> {
-    static template = xml/* xml */ `
+    static template = xml `
         <div class="o-spreadsheet">
           <Popover t-props="popoverProps">
             <div style="height:${args.childHeight}px;width:${args.childWidth}px;"/>
@@ -392,7 +392,6 @@ describe("Popover positioning", () => {
 
     popoverContentBox = { x: 0, y: 0, width: 100, height: 100 };
     window.resizers.resize();
-    // top moves because the content changes, but the bottom stays the same, even if there is now space below the anchor rect
     expect(popover.style.top).toEqual(`700px`);
   });
 });

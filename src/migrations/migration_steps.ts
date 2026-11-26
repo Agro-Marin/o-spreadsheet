@@ -17,7 +17,6 @@ export const migrationStepRegistry = new Registry<MigrationStep>();
 
 migrationStepRegistry
   .add("0.1", {
-    // add the `activeSheet` field on data
     migrate(data: any): any {
       if (data.sheets && data.sheets[0]) {
         data.activeSheet = data.sheets[0].name;
@@ -26,7 +25,6 @@ migrationStepRegistry
     },
   })
   .add("0.2", {
-    // add an id field in each sheet
     migrate(data: any): any {
       if (data.sheets && data.sheets.length) {
         for (const sheet of data.sheets) {
@@ -37,7 +35,6 @@ migrationStepRegistry
     },
   })
   .add("0.3", {
-    // activeSheet is now an id, not the name of a sheet
     migrate(data: any): any {
       if (data.sheets && data.activeSheet) {
         const activeSheet = data.sheets.find((s) => s.name === data.activeSheet);
@@ -47,7 +44,6 @@ migrationStepRegistry
     },
   })
   .add("0.4", {
-    // add figures object in each sheets
     migrate(data: any): any {
       for (const sheet of data.sheets || []) {
         sheet.figures = sheet.figures || [];
@@ -56,7 +52,6 @@ migrationStepRegistry
     },
   })
   .add("0.5", {
-    // normalize the content of the cell if it is a formula to avoid parsing all the formula that vary only by the cells they use
     migrate(data: any): any {
       for (const sheet of data.sheets || []) {
         for (const xc in sheet.cells || []) {
@@ -70,7 +65,6 @@ migrationStepRegistry
     },
   })
   .add("0.6", {
-    // transform chart data structure
     migrate(data: any): any {
       for (const sheet of data.sheets || []) {
         for (const f in sheet.figures || []) {
@@ -94,7 +88,6 @@ migrationStepRegistry
     },
   })
   .add("0.7", {
-    // remove single quotes in sheet names
     migrate(data: any): any {
       const namesTaken: string[] = [];
       for (const sheet of data.sheets || []) {
@@ -113,7 +106,6 @@ migrationStepRegistry
           if (str === undefined) {
             return str;
           }
-          // replaceAll is only available in next Typescript version
           let newString: string = str.replace(oldName, newName);
           let currentString: string = str;
           while (currentString !== newString) {
@@ -122,14 +114,12 @@ migrationStepRegistry
           }
           return currentString;
         };
-        //cells
         for (const xc in sheet.cells) {
           const cell = sheet.cells[xc];
           if (cell.formula) {
             cell.formula.dependencies = cell.formula.dependencies.map(replaceName);
           }
         }
-        //charts
         for (const figure of sheet.figures || []) {
           if (figure.tag === "chart") {
             const dataSets = figure.data.dataSets.map(replaceName);
@@ -137,7 +127,6 @@ migrationStepRegistry
             figure.data = { ...figure.data, dataSets, labelRange };
           }
         }
-        //ConditionalFormats
         for (const cf of sheet.conditionalFormats || []) {
           cf.ranges = cf.ranges.map(replaceName);
           for (const thresholdName of [
@@ -157,7 +146,6 @@ migrationStepRegistry
     },
   })
   .add("0.8", {
-    // transform chart data structure with design attributes
     migrate(data: any): any {
       for (const sheet of data.sheets || []) {
         for (const chart of sheet.figures || []) {
@@ -191,7 +179,6 @@ migrationStepRegistry
     },
   })
   .add("0.10", {
-    // normalize the formats of the cells
     migrate(data: any): any {
       const formats: { [formatId: number]: Format } = {};
       for (const sheet of data.sheets || []) {
@@ -207,7 +194,6 @@ migrationStepRegistry
     },
   })
   .add("15.4", {
-    // Add isVisible to sheets
     migrate(data: any): any {
       for (const sheet of data.sheets || []) {
         sheet.isVisible = true;
@@ -216,13 +202,11 @@ migrationStepRegistry
     },
   })
   .add("15.4.1", {
-    // Fix data filter duplication
     migrate(data: any): any {
       return fixOverlappingFilters(data);
     },
   })
   .add("16.3", {
-    // Change Border description structure
     migrate(data: any): any {
       for (const borderId in data.borders) {
         const border = data.borders[borderId];
@@ -239,7 +223,6 @@ migrationStepRegistry
     },
   })
   .add("16.4", {
-    // Add locale to spreadsheet settings
     migrate(data: any): any {
       if (!data.settings) {
         data.settings = {};
@@ -251,13 +234,11 @@ migrationStepRegistry
     },
   })
   .add("16.4.1", {
-    // Fix datafilter duplication (post saas-17.1)
     migrate(data: any): any {
       return fixOverlappingFilters(data);
     },
   })
   .add("17.2", {
-    // Rename filterTable to tables
     migrate(data: any): any {
       for (const sheetData of data.sheets || []) {
         sheetData.tables = sheetData.tables || sheetData.filterTables || [];
@@ -267,7 +248,6 @@ migrationStepRegistry
     },
   })
   .add("17.3", {
-    // Add pivots
     migrate(data: any): any {
       if (!data.pivots) {
         data.pivots = {};
@@ -279,7 +259,6 @@ migrationStepRegistry
     },
   })
   .add("17.4", {
-    // transform chart data structure (2)
     migrate(data: any): any {
       for (const sheet of data.sheets || []) {
         for (const f in sheet.figures || []) {
@@ -301,15 +280,11 @@ migrationStepRegistry
     },
   })
   .add("18.0", {
-    // Empty migration to allow external modules to add their own migration steps
-    // before this version
     migrate(data: any): any {
       return data;
     },
   })
   .add("18.0.1", {
-    // Change measures and dimensions `name` to `fieldName`
-    // Add id to measures
     migrate(data: any): any {
       interface PivotCoreMeasureV17 {
         name: string;
@@ -322,7 +297,7 @@ migrationStepRegistry
       }
       for (const pivot of Object.values(data.pivots || {}) as any) {
         pivot.measures = pivot.measures.map((measure: PivotCoreMeasureV17) => ({
-          id: measure.name, //Do not set name + aggregator, to support old formulas
+          id: measure.name,
           fieldName: measure.name,
           aggregator: measure.aggregator,
         }));
@@ -341,18 +316,16 @@ migrationStepRegistry
     },
   })
   .add("18.0.2", {
-    // "Add weekStart to locale",
     migrate(data: any): any {
       const locale = data.settings?.locale;
       if (locale) {
         const code = locale.code;
-        locale.weekStart = WEEK_START[code] || 1; // Default to Monday;
+        locale.weekStart = WEEK_START[code] || 1;
       }
       return data;
     },
   })
   .add("18.0.3", {
-    // group style and format into zones,
     migrate(data: any): any {
       for (const sheet of data.sheets || []) {
         sheet.styles = {};
@@ -371,7 +344,6 @@ migrationStepRegistry
     },
   })
   .add("18.0.4", {
-    // "Add operator in gauge inflection points",
     migrate(data: WorkbookData): any {
       for (const sheet of data.sheets || []) {
         for (const figure of sheet.figures || []) {
@@ -391,7 +363,6 @@ migrationStepRegistry
     },
   })
   .add("18.1", {
-    // "tables are no longer inserted with filters by default",
     migrate(data: WorkbookData): any {
       for (const sheet of data.sheets || []) {
         for (const table of sheet.tables || []) {
@@ -404,7 +375,6 @@ migrationStepRegistry
     },
   })
   .add("18.1.1", {
-    // Flatten cell content: { content: "value" } -> "value"
     migrate(data: WorkbookData): any {
       for (const sheet of data.sheets || []) {
         for (const xc in sheet.cells) {
@@ -418,7 +388,6 @@ migrationStepRegistry
     },
   })
   .add("18.2", {
-    // Empty migration to allow odoo migrate pivot custom sorting.
     migrate(data: WorkbookData): any {
       return data;
     },
@@ -441,7 +410,6 @@ migrationStepRegistry
     },
   })
   .add("18.3.1", {
-    // Ensure fixed position, anchor and offset for existing figures based on current position
     migrate(data: WorkbookData): any {
       for (const sheet of data.sheets || []) {
         for (const figure of sheet.figures || []) {
@@ -457,7 +425,6 @@ migrationStepRegistry
     },
   })
   .add("18.4.1", {
-    // Rename conditional format operators
     migrate(data: WorkbookData): any {
       const dvConversionMap = {
         textContains: "containsText",
@@ -555,7 +522,6 @@ function fixOverlappingFilters(data: any): any {
     const knownDataFilterZones: Zone[] = [];
     for (const filterTable of sheet.filterTables || []) {
       const zone = toZone(filterTable.range);
-      // See commit message of https://github.com/odoo/o-spreadsheet/pull/3632 of more details
       const intersectZoneIndex = knownDataFilterZones.findIndex((knownZone) =>
         overlap(knownZone, zone)
       );

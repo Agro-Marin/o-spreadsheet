@@ -399,7 +399,6 @@ describe("automatic sum", () => {
     ["A2:D2", { target: "D2", formula: "=SUM(A2:C2)" }],
     ["A2:E2", { target: "E2", formula: "=SUM(A2:D2)" }],
   ])("horizontal partly empty zone: selection=%s", (selection, expected) => {
-    // first row is full
     setCellContent(model, "C1", "4");
     setCellContent(model, "D1", "4");
     setCellContent(model, "E1", "4");

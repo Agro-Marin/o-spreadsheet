@@ -7,15 +7,6 @@ import { startDnd } from "./drag_and_drop";
 
 export type DnDDirection = "all" | "vertical" | "horizontal";
 
-/**
- * Function to be used during a pointerdown event, this function allows to
- * perform actions related to the pointermove and pointerup events and adjusts the viewport
- * when the new position related to the pointermove event is outside of it.
- * Among inputs are two callback functions. First intended for actions performed during
- * the pointermove event, it receives as parameters the current position of the pointermove
- * (occurrence of the current column and the current row). Second intended for actions
- * performed during the pointerup event.
- */
 export function useDragAndDropBeyondTheViewport(env: SpreadsheetChildEnv) {
   let timeOutId: any = null;
   let currentEv: PointerEvent;

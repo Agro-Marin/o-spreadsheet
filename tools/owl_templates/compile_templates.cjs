@@ -27,17 +27,15 @@ function importOwl() {
   return require("@odoo/owl");
 }
 
-// Taken from OWL repo
-// https://github.com/odoo/owl/blob/398df543feb0349ec5c7b38824c6a51d00ab6a45/tools/compile_xml.js#L54
 const a = "·-_,:;";
 const p = new RegExp(a.split("").join("|"), "g");
 function slugify(str) {
   return str
-    .replace(/\//g, "") // remove /
-    .replace(/\./g, "_") // Replace . with _
-    .replace(p, (c) => "_") // Replace special characters
-    .replace(/&/g, "_and_") // Replace & with ‘and’
-    .replace(/[^\w\-]+/g, ""); // Remove all non-word characters
+    .replace(/\//g, "")
+    .replace(/\./g, "_")
+    .replace(p, (c) => "_")
+    .replace(/&/g, "_and_")
+    .replace(/[^\w\-]+/g, "");
 }
 
 function compileTemplates() {

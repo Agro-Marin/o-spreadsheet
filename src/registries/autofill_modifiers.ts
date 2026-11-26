@@ -15,10 +15,6 @@ import {
 import { AlphanumericIncrementModifier, DateIncrementModifier } from "./../types/autofill";
 import { Registry } from "./registry";
 
-/**
- * An AutofillModifierImplementation is used to describe how to handle a
- * AutofillModifier.
- */
 
 export const autofillModifiersRegistry = new Registry<AutofillModifierImplementation>();
 

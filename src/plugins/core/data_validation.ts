@@ -245,7 +245,7 @@ export class DataValidationPlugin
     rules = deepCopy(rules);
     for (const rule of rules) {
       if (rule.id === editingRuleId) {
-        continue; // Skip the rule being edited to preserve its place in the list
+        continue;
       }
       rule.ranges = this.getters.recomputeRanges(rule.ranges, ranges);
     }

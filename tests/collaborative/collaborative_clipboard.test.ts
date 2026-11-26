@@ -142,19 +142,19 @@ describe("Collaborative range manipulation", () => {
     );
     expect([alice, bob, charlie]).toHaveSynchronizedValue(
       (user) => getCell(user, "B2")?.content,
-      "FALSE" // A2 was empty, which is falsy
+      "FALSE"
     );
     expect([alice, bob, charlie]).toHaveSynchronizedValue(
       (user) => getCell(user, "B3")?.content,
-      "FALSE" // text is not a boolean -> falsy
+      "FALSE"
     );
     expect([alice, bob, charlie]).toHaveSynchronizedValue(
       (user) => getCell(user, "B4")?.content,
-      "=TRANSPOSE(B1)" // is truthy
+      "=TRANSPOSE(B1)"
     );
     expect([alice, bob, charlie]).toHaveSynchronizedValue(
       (user) => getCell(user, "B5")?.content,
-      "FALSE" // text is not a boolean -> falsy
+      "FALSE"
     );
     expect([alice, bob, charlie]).toHaveSynchronizedValue(
       (user) => getCell(user, "B6")?.content,
@@ -162,7 +162,7 @@ describe("Collaborative range manipulation", () => {
     );
     expect([alice, bob, charlie]).toHaveSynchronizedValue(
       (user) => getCell(user, "B7")?.content,
-      "FALSE" // a number which does not represent a boolean is falsy
+      "FALSE"
     );
   });
 });

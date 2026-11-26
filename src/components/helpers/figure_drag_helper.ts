@@ -68,7 +68,6 @@ export function dragFigureForResize(
     }
   }
 
-  // Adjusts figure dimensions to ensure it remains within header boundaries and viewport during resizing.
   if (x + scrollX <= 0) {
     width = width + x + scrollX;
     x = -scrollX;

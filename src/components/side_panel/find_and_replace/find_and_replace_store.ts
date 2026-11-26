@@ -45,8 +45,6 @@ export class FindAndReplaceStore extends SpreadsheetStore implements HighlightPr
 
   private notificationStore = this.get(NotificationStore);
 
-  // fixme: why do we make selectedMatchIndex on top of a selected
-  // property in the matches?
   selectedMatchIndex: number | null = null;
   toSearch: string = "";
   toReplace: string = "";
@@ -179,14 +177,7 @@ export class FindAndReplaceStore extends SpreadsheetStore implements HighlightPr
     return this.specificRangeMatches.length;
   }
 
-  // ---------------------------------------------------------------------------
-  // Search
-  // ---------------------------------------------------------------------------
 
-  /**
-   * Will update the current searchOptions and accordingly update the regex.
-   * It will then search for matches using the regex and store them.
-   */
   private _updateSearch(toSearch: string, searchOptions: SearchOptions) {
     this.searchOptions = searchOptions;
     if (toSearch !== this.toSearch) {
@@ -198,9 +189,6 @@ export class FindAndReplaceStore extends SpreadsheetStore implements HighlightPr
     this.refreshSearch({ jumpToMatchSheet: true, updateSelection: true });
   }
 
-  /**
-   * refresh the matches according to the current search options
-   */
   private refreshSearch(options: RefreshSearchOptions) {
     this.findMatches();
     if (this.selectedMatchPosition) {
@@ -243,9 +231,6 @@ export class FindAndReplaceStore extends SpreadsheetStore implements HighlightPr
     }
   }
 
-  /**
-   * Find matches using the current regex
-   */
   private findMatches() {
     const matches: CellPosition[] = [];
     if (this.toSearch) {
@@ -254,7 +239,6 @@ export class FindAndReplaceStore extends SpreadsheetStore implements HighlightPr
       }
     }
 
-    // set results
     this.allSheetsMatches = matches;
     this.activeSheetMatches = matches.filter(
       (match) => match.sheetId === this.getters.getActiveSheetId()
@@ -291,14 +275,6 @@ export class FindAndReplaceStore extends SpreadsheetStore implements HighlightPr
     return matches;
   }
 
-  /**
-   * Changes the selected search cell. Given a direction it will
-   * Change the selection to the previous, current or nextCell,
-   * if it exists otherwise it will set the selectedMatchIndex to null.
-   * It will also reset the index to 0 if the search has changed.
-   * It is also used to keep coherence between the selected searchMatch
-   * and selectedMatchIndex.
-   */
   private selectNextCell(indexChange: Direction, options: RefreshSearchOptions) {
     const matches = this.searchMatches;
     if (!matches.length) {
@@ -309,7 +285,6 @@ export class FindAndReplaceStore extends SpreadsheetStore implements HighlightPr
     let nextIndex: number;
     if (this.selectedMatchIndex === null) {
       let nextMatchIndex = -1;
-      // if search is not available in current sheet will select in next sheet
       for (const sheetId of this.getSheetsInSearchOrder()) {
         nextMatchIndex = matches.findIndex((match) => match.sheetId === sheetId);
         if (nextMatchIndex !== -1) {
@@ -320,31 +295,24 @@ export class FindAndReplaceStore extends SpreadsheetStore implements HighlightPr
     } else {
       nextIndex = this.selectedMatchIndex + indexChange;
     }
-    // loop index value inside the array (index -1 => last index)
     nextIndex = (nextIndex + matches.length) % matches.length;
     this.selectedMatchIndex = nextIndex;
     this.selectedMatchPosition = matches[this.selectedMatchIndex];
     const selectedMatch = matches[nextIndex];
 
-    // Switch to the sheet where the match is located
     if (options.jumpToMatchSheet && this.getters.getActiveSheetId() !== selectedMatch.sheetId) {
       this.model.dispatch("ACTIVATE_SHEET", {
         sheetIdFrom: this.getters.getActiveSheetId(),
         sheetIdTo: selectedMatch.sheetId,
       });
-      // We do not want to reset the selection at finalize in this case
       this.isSearchDirty = false;
     }
-    // we want grid selection to capture the selection stream
     this.model.selection.getBackToDefault();
     if (options.updateSelection) {
       this.model.selection.selectCell(selectedMatch.col, selectedMatch.row);
     }
   }
 
-  /**
-   * Replace the value of the currently selected match
-   */
   replace() {
     if (this.selectedMatchIndex === null) {
       return;
@@ -357,9 +325,6 @@ export class FindAndReplaceStore extends SpreadsheetStore implements HighlightPr
       searchOptions: this.searchOptions,
     });
   }
-  /**
-   * Apply the replace function to all the matches one time.
-   */
   replaceAll() {
     this.model.dispatch("REPLACE_SEARCH", {
       searchString: this.toSearch,
@@ -369,9 +334,6 @@ export class FindAndReplaceStore extends SpreadsheetStore implements HighlightPr
     });
   }
 
-  /**
-   * Show a warning message based on the number of matches replaced and irreplaceable.
-   */
   private showReplaceWarningMessage(totalMatches: number, irreplaceableMatches: number): void {
     const replaceableMatches = totalMatches - irreplaceableMatches;
 
@@ -426,9 +388,6 @@ export class FindAndReplaceStore extends SpreadsheetStore implements HighlightPr
     return this.getters.getCellText(position, { showFormula: this.searchOptions.searchFormulas });
   }
 
-  // ---------------------------------------------------------------------------
-  // Grid rendering
-  // ---------------------------------------------------------------------------
 
   get highlights(): Highlight[] {
     const highlights: Highlight[] = [];
@@ -436,7 +395,7 @@ export class FindAndReplaceStore extends SpreadsheetStore implements HighlightPr
 
     for (const [index, match] of this.searchMatches.entries()) {
       if (match.sheetId !== sheetId) {
-        continue; // Skip drawing matches from other sheets
+        continue;
       }
 
       const zone = positionToZone(match);

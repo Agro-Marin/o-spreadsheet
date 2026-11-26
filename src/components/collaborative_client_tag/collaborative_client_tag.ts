@@ -11,7 +11,7 @@ interface ClientTagProps {
   row: HeaderIndex;
 }
 
-css/* scss */ `
+css `
   .o-client-tag {
     position: absolute;
     border-top-left-radius: 4px;

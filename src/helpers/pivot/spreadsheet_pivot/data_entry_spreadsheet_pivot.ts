@@ -15,9 +15,6 @@ export type FieldValue = Pick<EvaluatedCell, "type" | "format" | "value" | "form
 export type DataEntry = Record<FieldName, FieldValue | undefined>;
 export type DataEntries = DataEntry[];
 
-/**
- * This function converts a list of data entry into a spreadsheet pivot table.
- */
 export function dataEntriesToSpreadsheetPivotTable(
   dataEntries: DataEntries,
   definition: SpreadsheetPivotRuntimeDefinition,
@@ -29,7 +26,6 @@ export function dataEntriesToSpreadsheetPivotTable(
   const cols = columnsTreeToColumns(columnsTree, definition);
 
   const rows = dataEntriesToRows(dataEntries, 0, definition.rows, [], []);
-  // Add the total row
   rows.push({
     fields: [],
     values: [],
@@ -47,14 +43,7 @@ export function dataEntriesToSpreadsheetPivotTable(
   return new SpreadsheetPivotTable(cols, rows, measureIds, fieldsType, collapsedDomains);
 }
 
-// -----------------------------------------------------------------------------
-// ROWS
-// -----------------------------------------------------------------------------
 
-/**
- * Create the rows from the data entries. This function is called recursively
- * for each level of rows dimensions.
- */
 function dataEntriesToRows(
   dataEntries: DataEntries,
   index: number,
@@ -86,13 +75,7 @@ function dataEntriesToRows(
   return pivotTableRows;
 }
 
-// -----------------------------------------------------------------------------
-// COLUMNS
-// -----------------------------------------------------------------------------
 
-/**
- * Create the columns tree from data entries.
- */
 function dataEntriesToColumnsTree(
   dataEntries: DataEntries,
   columns: PivotDimension[],
@@ -115,11 +98,6 @@ function dataEntriesToColumnsTree(
     };
   });
 }
-/**
- * Compute the width of each node in the column tree.
- * The width of a node is the sum of the width of its children.
- * For leaf nodes, the width is the number of measures.
- */
 function computeWidthOfColumnsNodes(tree: DimensionTree, measureCount: number) {
   for (const key in tree) {
     const node = tree[key];
@@ -132,9 +110,6 @@ function computeWidthOfColumnsNodes(tree: DimensionTree, measureCount: number) {
   }
 }
 
-/**
- * Convert the columns tree to the columns
- */
 function columnsTreeToColumns(
   mainTree: DimensionTree,
   definition: SpreadsheetPivotRuntimeDefinition
@@ -165,7 +140,6 @@ function columnsTreeToColumns(
   generateTreeHeaders(mainTree, 0, []);
   const hasColGroupBys = columnNames.length > 0;
 
-  // 2) generate measures row
   const measureRow: PivotTableColumn[] = [];
 
   if (hasColGroupBys) {
@@ -181,7 +155,6 @@ function columnsTreeToColumns(
       });
     });
   }
-  // Add the totals of the measures
   measures.forEach((measure) => {
     const measureCell = {
       fields: ["measure"],
@@ -192,9 +165,8 @@ function columnsTreeToColumns(
     measureRow.push(measureCell);
   });
   headers.push(measureRow);
-  // 3) Add the total cell
   if (headers.length === 1) {
-    headers.unshift([]); // Will add the total there
+    headers.unshift([]);
   }
   headers[headers.length - 2].push({
     fields: [],
@@ -206,20 +178,11 @@ function columnsTreeToColumns(
   return headers;
 }
 
-// -----------------------------------------------------------------------------
-// HELPERS
-// -----------------------------------------------------------------------------
 
-/**
- * Group the dataEntries based on the given dimension
- */
 export function groupPivotDataEntriesBy(dataEntries: DataEntries, dimension: PivotDimension) {
   return Object.groupBy(dataEntries, keySelector(dimension));
 }
 
-/**
- * Function used to identify the key that should be used to group dataEntries
- */
 function keySelector(dimension: PivotDimension): (item: DataEntry, index: number) => string {
   const name = dimension.nameWithGranularity;
   return (item) => {
@@ -227,9 +190,6 @@ function keySelector(dimension: PivotDimension): (item: DataEntry, index: number
   };
 }
 
-/**
- * Order the keys of the given data entries, based on the given dimension
- */
 export function orderDataEntriesKeys(
   groups: Partial<Record<string, DataEntries>>,
   dimension: PivotDimension
@@ -251,10 +211,6 @@ export function orderDataEntriesKeys(
   });
 }
 
-/**
- * Function used to compare two values, based on the type of the given dimension.
- * Used to order two values
- */
 function compareDimensionValues(dimension: PivotDimension, a: string, b: string): number {
   if (a === "null") {
     return dimension.order === "asc" ? 1 : -1;

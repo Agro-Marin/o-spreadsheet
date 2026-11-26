@@ -29,29 +29,15 @@ import { Revision } from "./revisions";
 export class ClientDisconnectedError extends Error {}
 
 export class Session extends EventBus<CollaborativeEvent> {
-  /**
-   * Positions of the others client.
-   */
   private clients: Record<ClientId, Client | undefined> = {};
   private clientId: ClientId = "local";
 
-  /**
-   * Id of the server revision
-   */
   private debouncedMove: Session["move"];
   private pendingMessages: StateUpdateMessage[] = [];
 
-  /**
-   * Stored position of the client, if session.move is called while the client is not in a session.
-   * Will be used to send the position to the server when the client joins.
-   */
   private awaitingClientPosition: ClientPosition | undefined;
 
   private waitingAck: boolean = false;
-  /**
-   * Flag used to block all commands when an undo or redo is triggered, until
-   * it is accepted on the server
-   */
   private waitingUndoRedoAck: boolean = false;
   private isReplayingInitialRevisions = false;
 
@@ -92,10 +78,6 @@ export class Session extends EventBus<CollaborativeEvent> {
     return !this.waitingUndoRedoAck;
   }
 
-  /**
-   * Add a new revision to the collaborative session.
-   * It will be transmitted to all other connected clients.
-   */
   save(rootCommand: Command, commands: CoreCommand[], changes: HistoryChange[]) {
     if (!commands.length || !changes.length || !this.canApplyOptimisticUpdate()) {
       return;
@@ -109,8 +91,6 @@ export class Session extends EventBus<CollaborativeEvent> {
       Date.now()
     );
     this.revisions.append(revision.id, revision);
-    // REQUEST_REDO just repeats the last operation, the
-    // last operation is still the same and should not change.
     if (rootCommand.type !== "REQUEST_REDO") {
       this.lastLocalOperation = revision;
     }
@@ -147,9 +127,6 @@ export class Session extends EventBus<CollaborativeEvent> {
     });
   }
 
-  /**
-   * Notify that the position of the client has changed
-   */
   move(position: ClientPosition) {
     this.debouncedMove(position);
   }
@@ -183,9 +160,6 @@ export class Session extends EventBus<CollaborativeEvent> {
     console.debug("Replayed", numberOfCommands, "commands in", performance.now() - start, "ms");
   }
 
-  /**
-   * Notify the server that the user client left the collaborative session
-   */
   async leave(data?: Lazy<WorkbookData>) {
     if (
       data &&
@@ -204,9 +178,6 @@ export class Session extends EventBus<CollaborativeEvent> {
     });
   }
 
-  /**
-   * Send a snapshot of the spreadsheet to the collaboration server
-   */
   async snapshot(data: WorkbookData) {
     if (this.pendingMessages.length !== 0) {
       return;
@@ -245,15 +216,11 @@ export class Session extends EventBus<CollaborativeEvent> {
     return this.pendingMessages.length === 0;
   }
 
-  /**
-   * Get the last local revision
-   * */
   getLastLocalNonEmptyRevision(): Revision | undefined {
     return this.lastLocalOperation;
   }
 
   private _move(position: ClientPosition) {
-    // this method could be called before the client joins the session, or after he left (because of the debounce)
     if (!this.clients[this.clientId]) {
       this.awaitingClientPosition = position;
       return;
@@ -280,10 +247,6 @@ export class Session extends EventBus<CollaborativeEvent> {
     });
   }
 
-  /**
-   * Handles messages received from other clients in the collaborative
-   * session.
-   */
   private onMessageReceived(message: CollaborationMessage) {
     if (this.isAlreadyProcessed(message)) {
       return;
@@ -373,10 +336,6 @@ export class Session extends EventBus<CollaborativeEvent> {
     }
   }
 
-  /**
-   * Register the new client and send your
-   * own position back.
-   */
   private onClientJoined(message: ClientJoinedMessage) {
     if (message.client.id !== this.clientId) {
       this.clients[message.client.id] = message.client;
@@ -409,13 +368,9 @@ export class Session extends EventBus<CollaborativeEvent> {
   }
 
   private async sendToTransport(message: CollaborationMessage) {
-    // wrap in an async function to ensure it returns a promise
     return this.transportService.sendMessage(message);
   }
 
-  /**
-   * Send the next pending message
-   */
   private sendPendingMessage() {
     let message = this.pendingMessages[0];
     if (!message) {
@@ -424,10 +379,6 @@ export class Session extends EventBus<CollaborativeEvent> {
     if (message.type === "REMOTE_REVISION") {
       let revision = this.revisions.get(message.nextRevisionId);
       if (revision.commands.length === 0) {
-        /**
-         * The command is empty, we have to rebase all the next local revisions
-         * to avoid issues with undo/redo
-         */
         this.revisions.rebase(revision.id);
         revision = this.revisions.get(message.nextRevisionId);
       }
@@ -479,13 +430,6 @@ export class Session extends EventBus<CollaborativeEvent> {
           (message): message is RemoteRevisionMessage => message.type === "REMOTE_REVISION"
         );
         if (firstPendingRevisionId !== -1) {
-          /**
-           * Some revisions undergo transformations that may cause issues with
-           * undo/redo if the transformation is destructive (we don't get back
-           * the original command by transforming it with the inverse).
-           * To prevent these problems, we must rebase all subsequent local
-           * revisions.
-           */
           this.revisions.rebase(this.pendingMessages[firstPendingRevisionId].nextRevisionId);
         }
         this.serverRevisionId = message.nextRevisionId;

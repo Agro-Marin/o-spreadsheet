@@ -48,9 +48,6 @@ export function buildRevisionLog(args: {
   });
 }
 
-/**
- * Revert changes from the given revisions
- */
 function revertChanges(revisions: readonly Revision[]) {
   for (const revision of revisions.slice().reverse()) {
     for (let i = revision.changes.length - 1; i >= 0; i--) {
@@ -60,9 +57,6 @@ function revertChanges(revisions: readonly Revision[]) {
   }
 }
 
-/**
- * Apply the changes of the given HistoryChange to the state
- */
 function applyChange(change: HistoryChange) {
   const target = change.target;
   const key = change.key;

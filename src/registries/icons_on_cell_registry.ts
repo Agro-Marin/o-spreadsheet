@@ -40,9 +40,6 @@ export interface GridIcon {
 
 type ImageSvgCallback = (getters: Getters, position: CellPosition) => GridIcon | undefined;
 
-/**
- * Registry to draw icons on cells
- */
 export const iconsOnCellRegistry = new Registry<ImageSvgCallback>();
 
 iconsOnCellRegistry.add("data_validation_checkbox", (getters, position) => {
@@ -256,6 +253,6 @@ iconsOnCellRegistry.add("pivot_dashboard_sorting", (getters, position) => {
     margin: GRID_ICON_MARGIN,
     svg: sortDirection === "asc" ? getCaretUpSvg(cellStyle) : getCaretDownSvg(cellStyle),
     position,
-    onClick: undefined, // click is managed by ClickableCellSortIcon
+    onClick: undefined,
   };
 });

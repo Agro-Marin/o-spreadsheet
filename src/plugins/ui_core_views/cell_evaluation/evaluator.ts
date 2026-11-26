@@ -104,9 +104,6 @@ export class Evaluator {
   }
 
   updateDependencies(position: CellPosition) {
-    // removing dependencies is slow because it requires
-    // to traverse the entire r-tree.
-    // The data structure is optimized for searches the other way around
     this.formulaDependencies().removeAllDependencies(position);
     const dependencies = this.getDirectDependencies(position);
     this.formulaDependencies().addDependencies(position, dependencies);
@@ -115,7 +112,6 @@ export class Evaluator {
   private addDependencies(position: CellPosition, dependencies: Range[]) {
     this.formulaDependencies().addDependencies(position, dependencies);
     for (const range of dependencies) {
-      // ensure that all ranges are computed
       this.compilationParams.ensureRange(range, false);
     }
   }
@@ -137,7 +133,6 @@ export class Evaluator {
   }
 
   private updateCompilationParameters() {
-    // rebuild the compilation parameters (with a clean cache)
     this.compilationParams = buildCompilationParameters(
       this.context,
       this.getters,
@@ -181,11 +176,9 @@ export class Evaluator {
       const content = this.getters.getCell(position)?.content;
       const arrayFormulaPosition = this.getArrayFormulaSpreadingOn(position);
       if (arrayFormulaPosition !== undefined) {
-        // take into account new collisions.
         impactedRanges.addPosition(arrayFormulaPosition);
       }
       if (!content) {
-        // The previous content could have blocked some array formulas
         impactedRanges.addPosition(position);
       }
     }
@@ -276,10 +269,6 @@ export class Evaluator {
     }
   }
 
-  /**
-   * Return the position of formulas blocked by the given positions
-   * as well as all their dependencies.
-   */
   private getArrayFormulasBlockedBy(sheetId: UID, zone: Zone): RangeSet {
     const arrayFormulaPositions = new RangeSet();
     const arrayFormulas = this.spreadingRelations.searchFormulaPositionsSpreadingOn(sheetId, zone);
@@ -288,7 +277,6 @@ export class Evaluator {
       (position) => !this.blockedArrayFormulas.has(position)
     );
     if (spilledPositions.length) {
-      // ignore the formula spreading on the position. Keep only the blocked ones
       arrayFormulaPositions.deleteManyPositions(spilledPositions);
     }
     arrayFormulaPositions.addMany(this.getCellsDependingOn(arrayFormulaPositions));
@@ -345,7 +333,7 @@ export class Evaluator {
   private computeCell(position: CellPosition): EvaluatedCell {
     const evaluation = this.evaluatedCells.get(position);
     if (evaluation) {
-      return evaluation; // already computed
+      return evaluation;
     }
 
     if (!this.blockedArrayFormulas.has(position)) {
@@ -417,11 +405,9 @@ export class Evaluator {
     const nbColumns = formulaReturn.length;
     const nbRows = formulaReturn[0].length;
     if (nbRows === 0) {
-      // empty matrix
       return createEvaluatedCell({ value: 0 }, this.getters.getLocale(), cellData);
     }
     if (nbRows === 1 && nbColumns === 1) {
-      // single value matrix
       return createEvaluatedCell(
         nullValueToZeroValue(formulaReturn[0][0]),
         this.getters.getLocale(),
@@ -441,7 +427,6 @@ export class Evaluator {
     forEachSpreadPositionInMatrix(
       nbColumns,
       nbRows,
-      // thanks to the isMatrix check above, we know that formulaReturn is MatrixFunctionReturn
       this.spreadValues(formulaPosition, formulaReturn)
     );
     this.invalidatePositionsDependingOnSpread(formulaPosition.sheetId, resultZone);
@@ -453,7 +438,6 @@ export class Evaluator {
   }
 
   private invalidatePositionsDependingOnSpread(sheetId: UID, resultZone: Zone) {
-    // the result matrix is split in 2 zones to exclude the array formula position
     const invalidatedPositions = this.getCellsDependingOn(
       excludeTopLeft(resultZone).map((zone) => ({ sheetId, zone }))
     );
@@ -562,8 +546,6 @@ export class Evaluator {
         const resultPosition = { sheetId: position.sheetId, col, row };
         const content = this.getters.getCell(resultPosition)?.content;
         if (content) {
-          // there's no point at re-evaluating overlapping array formulas,
-          // there's still a collision
           continue;
         }
         this.evaluatedCells.delete(resultPosition);
@@ -574,10 +556,6 @@ export class Evaluator {
     this.nextRangesToUpdate.addMany(this.getArrayFormulasBlockedBy(sheetId, zone));
   }
 
-  /**
-   * Wraps a GetSymbolValue function to add cycle detection
-   * and error handling.
-   */
   private buildSafeGetSymbolValue(getContextualSymbolValue?: GetSymbolValue): GetSymbolValue {
     const getSymbolValue = (symbolName: string) => {
       if (this.symbolsBeingComputed.has(symbolName)) {
@@ -597,9 +575,6 @@ export class Evaluator {
     return getSymbolValue;
   }
 
-  // ----------------------------------------------------------
-  //                 COMMON FUNCTIONALITY
-  // ----------------------------------------------------------
 
   private getDirectDependencies(position: CellPosition): Range[] {
     const cell = this.getters.getCell(position);
@@ -629,16 +604,8 @@ function forEachSpreadPositionInMatrix(
   }
 }
 
-/**
- * This function replaces null payload values with 0.
- * This aids in the UI by ensuring that a cell with a
- * formula referencing an empty cell displays a value (0),
- * rather than appearing empty. This indicates that the
- * cell is the result of a non-empty content.
- */
 function nullValueToZeroValue(functionResult: FunctionResultObject): FunctionResultObject {
   if (functionResult.value === null || functionResult.value === undefined) {
-    // 'functionResult.value === undefined' is supposed to never happen, it's a safety net for javascript use
     return { ...functionResult, value: 0 };
   }
   return functionResult;

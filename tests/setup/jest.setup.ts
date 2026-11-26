@@ -1,9 +1,6 @@
-/**
- * This file will be run before each test file
- */
 import { App } from "@odoo/owl";
 import * as ChartHelpers from "chart.js";
-import Chart from "chart.js/auto"; /* Need to be imported before Path2D is mocked in window by canvas.mock.ts */
+import Chart from "chart.js/auto";
 import { HEADER_HEIGHT, HEADER_WIDTH, setDefaultSheetViewSize } from "../../src/constants";
 import "../../src/types/chart/chartjs_tree_map_type";
 import { getCompiledTemplates } from "../../tools/owl_templates/compile_templates.cjs";
@@ -90,7 +87,6 @@ beforeEach(() => {
       setTimeout(() => callback(blob), 0);
     });
 
-  // offsetParent should return the nearest positioned ancestor, or null if an ancestor has `display: none`
   jest
     .spyOn(HTMLElement.prototype, "offsetParent", "get")
     .mockImplementation(function (this: HTMLElement) {
@@ -111,7 +107,7 @@ beforeEach(() => {
         return null;
       }
 
-      return this.parentElement; // should be nearest positioned ancestor, but simplified for tests
+      return this.parentElement;
     });
 
   patchSessionMove();
@@ -127,11 +123,9 @@ beforeEach(() => {
       height: 1000 + HEADER_HEIGHT,
     }),
     "o-grid": () => ({ x: 0, y: 0, width: 1000 + HEADER_WIDTH, height: 1000 + HEADER_HEIGHT }),
-    // "o-grid-overlay": () => ({ x: HEADER_WIDTH, y: HEADER_HEIGHT, width: 1000 + HEADER_WIDTH, height: 1000 + HEADER_HEIGHT }),
   });
 });
 
-// afterAll(() => {resetMockGetBoundingClientRect()});
 
 afterEach(() => {
   window.resizers.removeAll();

@@ -11,7 +11,7 @@ import { Composer } from "../composer/composer";
 import { ComposerFocusStore, ComposerInterface } from "../composer_focus_store";
 import { StandaloneComposerStore } from "./standalone_composer_store";
 
-css/* scss */ `
+css `
   .o-spreadsheet {
     .o-standalone-composer {
       min-height: 24px;

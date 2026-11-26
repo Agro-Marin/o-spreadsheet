@@ -16,9 +16,6 @@ export class ImageFigure extends Component<Props, SpreadsheetChildEnv> {
   };
   static components = {};
 
-  // ---------------------------------------------------------------------------
-  // Getters
-  // ---------------------------------------------------------------------------
 
   get figureId(): UID {
     return this.props.figureUI.id;

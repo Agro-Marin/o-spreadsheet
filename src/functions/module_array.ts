@@ -16,9 +16,6 @@ import {
   transposeMatrix,
 } from "./helpers";
 
-// -----------------------------------------------------------------------------
-// ARRAY_CONSTRAIN
-// -----------------------------------------------------------------------------
 export const ARRAY_CONSTRAIN = {
   description: _t("Returns a result array constrained to a specific width and height."),
   args: [
@@ -54,9 +51,6 @@ export const ARRAY_CONSTRAIN = {
   isExported: false,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// CHOOSECOLS
-// -----------------------------------------------------------------------------
 export const CHOOSECOLS = {
   description: _t("Creates a new array from the selected columns in the existing range."),
   args: [
@@ -89,7 +83,7 @@ export const CHOOSECOLS = {
     const result: Matrix<FunctionResultObject> = Array(_columns.length);
     for (let col = 0; col < _columns.length; col++) {
       if (_columns[col] > 0) {
-        result[col] = _array[_columns[col] - 1]; // -1 because columns arguments are 1-indexed
+        result[col] = _array[_columns[col] - 1];
       } else {
         result[col] = _array[_array.length + _columns[col]];
       }
@@ -100,9 +94,6 @@ export const CHOOSECOLS = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// CHOOSEROWS
-// -----------------------------------------------------------------------------
 export const CHOOSEROWS = {
   description: _t("Creates a new array from the selected rows in the existing range."),
   args: [
@@ -132,7 +123,7 @@ export const CHOOSEROWS = {
 
     return generateMatrix(_nbColumns, _rows.length, (col, row) => {
       if (_rows[row] > 0) {
-        return _array[col][_rows[row] - 1]; // -1 because columns arguments are 1-indexed
+        return _array[col][_rows[row] - 1];
       }
       return _array[col][_array[col].length + _rows[row]];
     });
@@ -140,9 +131,6 @@ export const CHOOSEROWS = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// EXPAND
-// -----------------------------------------------------------------------------
 export const EXPAND = {
   description: _t("Expands or pads an array to specified row and column dimensions."),
   args: [
@@ -161,7 +149,7 @@ export const EXPAND = {
     arg: Arg,
     rows: Maybe<FunctionResultObject>,
     columns?: Maybe<FunctionResultObject>,
-    padWith: Maybe<FunctionResultObject> = { value: 0 } // TODO : Replace with #N/A errors once it's supported
+    padWith: Maybe<FunctionResultObject> = { value: 0 }
   ) {
     const _array = toMatrix(arg);
     const _nbRows = toInteger(rows?.value, this.locale);
@@ -193,9 +181,6 @@ export const EXPAND = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// FLATTEN
-// -----------------------------------------------------------------------------
 export const FLATTEN = {
   description: _t("Flattens all the values from one or more ranges into a single column."),
   args: [
@@ -208,9 +193,6 @@ export const FLATTEN = {
   isExported: false,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// FREQUENCY
-// -----------------------------------------------------------------------------
 export const FREQUENCY = {
   description: _t("Calculates the frequency distribution of a range."),
   args: [
@@ -268,9 +250,6 @@ export const FREQUENCY = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// HSTACK
-// -----------------------------------------------------------------------------
 export const HSTACK = {
   description: _t("Appends ranges horizontally and in sequence to return a larger array."),
   args: [
@@ -285,7 +264,6 @@ export const HSTACK = {
     for (const range of ranges) {
       const _range = toMatrix(range);
       for (let col = 0; col < _range.length; col++) {
-        //TODO: fill with #N/A for unavailable values instead of zeroes
         const array: FunctionResultObject[] = Array(nbRows).fill({ value: null });
         for (let row = 0; row < _range[col].length; row++) {
           array[row] = _range[col][row];
@@ -298,9 +276,6 @@ export const HSTACK = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// MDETERM
-// -----------------------------------------------------------------------------
 export const MDETERM = {
   description: _t("Returns the matrix determinant of a square matrix."),
   args: [
@@ -323,9 +298,6 @@ export const MDETERM = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// MINVERSE
-// -----------------------------------------------------------------------------
 export const MINVERSE = {
   description: _t("Returns the multiplicative inverse of a square matrix."),
   args: [
@@ -352,9 +324,6 @@ export const MINVERSE = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// MMULT
-// -----------------------------------------------------------------------------
 export const MMULT = {
   description: _t("Calculates the matrix product of two matrices."),
   args: [
@@ -393,9 +362,6 @@ export const MMULT = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// SUMPRODUCT
-// -----------------------------------------------------------------------------
 export const SUMPRODUCT = {
   description: _t(
     "Calculates the sum of the products of corresponding entries in equal-sized ranges."
@@ -437,15 +403,7 @@ export const SUMPRODUCT = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// SUMX2MY2
-// -----------------------------------------------------------------------------
 
-/**
- * Return the sum of the callback applied to each pair of values in the two arrays.
- *
- * Ignore the pairs X,Y where one of the value isn't a number. Throw an error if no pair of numbers is found.
- */
 function getSumXAndY(arrayX: Arg, arrayY: Arg, cb: (x: number, y: number) => number) {
   if (!areSameDimensions(arrayX, arrayY)) {
     return new EvaluationError(
@@ -502,9 +460,6 @@ export const SUMX2MY2 = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// SUMX2PY2
-// -----------------------------------------------------------------------------
 export const SUMX2PY2 = {
   description: _t("Calculates the sum of the sum of the squares of the values in two array."),
   args: [
@@ -527,9 +482,6 @@ export const SUMX2PY2 = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// SUMXMY2
-// -----------------------------------------------------------------------------
 export const SUMXMY2 = {
   description: _t("Calculates the sum of squares of the differences of values in two array."),
   args: [
@@ -552,9 +504,6 @@ export const SUMXMY2 = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// TOCOL
-// -----------------------------------------------------------------------------
 const TO_COL_ROW_DEFAULT_IGNORE = 0;
 const TO_COL_ROW_DEFAULT_SCAN = false;
 const TO_COL_ROW_ARGS = [
@@ -619,9 +568,6 @@ export const TOCOL = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// TOROW
-// -----------------------------------------------------------------------------
 export const TOROW = {
   description: _t("Transforms a range of cells into a single row."),
   args: TO_COL_ROW_ARGS,
@@ -646,9 +592,6 @@ export const TOROW = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// TRANSPOSE
-// -----------------------------------------------------------------------------
 export const TRANSPOSE = {
   description: _t("Transposes the rows and columns of a range."),
   args: [arg("range (any, range<any>)", _t("The range to be transposed."))],
@@ -662,9 +605,6 @@ export const TRANSPOSE = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// VSTACK
-// -----------------------------------------------------------------------------
 export const VSTACK = {
   description: _t("Appends ranges vertically and in sequence to return a larger array."),
   args: [
@@ -677,7 +617,7 @@ export const VSTACK = {
 
     const result: Matrix<FunctionResultObject> = Array(nbColumns)
       .fill([])
-      .map(() => Array(nbRows).fill({ value: 0 })); // TODO fill with #N/A
+      .map(() => Array(nbRows).fill({ value: 0 }));
 
     let currentRow = 0;
     for (const range of ranges) {
@@ -695,9 +635,6 @@ export const VSTACK = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// WRAPCOLS
-// -----------------------------------------------------------------------------
 export const WRAPCOLS = {
   description: _t(
     "Wraps the provided row or column of cells by columns after a specified number of elements to form a new array."
@@ -709,7 +646,7 @@ export const WRAPCOLS = {
       _t("The maximum number of cells for each column, rounded down to the nearest whole number.")
     ),
     arg(
-      "pad_with  (any, default=0)", // TODO : replace with #N/A
+      "pad_with  (any, default=0)",
       _t("The value with which to fill the extra cells in the range.")
     ),
   ],
@@ -736,9 +673,6 @@ export const WRAPCOLS = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// WRAPROWS
-// -----------------------------------------------------------------------------
 export const WRAPROWS = {
   description: _t(
     "Wraps the provided row or column of cells by rows after a specified number of elements to form a new array."
@@ -750,7 +684,7 @@ export const WRAPROWS = {
       _t("The maximum number of cells for each row, rounded down to the nearest whole number.")
     ),
     arg(
-      "pad_with  (any, default=0)", // TODO : replace with #N/A
+      "pad_with  (any, default=0)",
       _t("The value with which to fill the extra cells in the range.")
     ),
   ],

@@ -14,7 +14,7 @@ let fixture: HTMLElement;
 type Props = TextInput["props"];
 
 class TextInputContainer extends Component<Props, SpreadsheetChildEnv> {
-  static template = xml/* xml */ `
+  static template = xml `
     <div class="container">
       <TextInput t-props="props"/>
     </div>

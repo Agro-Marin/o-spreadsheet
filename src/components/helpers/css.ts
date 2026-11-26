@@ -1,24 +1,9 @@
-/**
- * This file is largely inspired by owl 1.
- * `css` tag has been removed from owl 2 without workaround to manage css.
- * So, the solution was to import the behavior of owl 1 directly in our
- * codebase, with one difference: the css is added to the sheet as soon as the
- * css tag is executed. In owl 1, the css was added as soon as a Component was
- * created for the first time.
- */
 
 import { CSSProperties, Style } from "../../types";
 
 const STYLESHEETS: { [id: string]: HTMLStyleElement } = {};
 let nextId: number = 0;
 
-/**
- * CSS tag helper for defining inline stylesheets.  With this, one can simply define
- * an inline stylesheet with just the following code:
- * ```js
- *     css`.component-a { color: red; }`;
- * ```
- */
 export function css(strings, ...args) {
   const name = `__sheet__${nextId++}`;
   const value = String.raw(strings, ...args);
@@ -97,9 +82,6 @@ export function getTextDecoration({
   return `${strikethrough ? "line-through" : ""} ${underline ? "underline" : ""}`;
 }
 
-/**
- * Convert the cell style to CSS properties.
- */
 export function cellStyleToCss(style: Style | undefined): CSSProperties {
   const attributes = cellTextStyleToCss(style);
   if (!style) {
@@ -113,9 +95,6 @@ export function cellStyleToCss(style: Style | undefined): CSSProperties {
   return attributes;
 }
 
-/**
- * Convert the cell text style to CSS properties.
- */
 export function cellTextStyleToCss(style: Style | undefined): CSSProperties {
   const attributes: Record<string, string> = {};
   if (!style) {
@@ -143,9 +122,6 @@ export function cellTextStyleToCss(style: Style | undefined): CSSProperties {
   return attributes;
 }
 
-/**
- * Transform CSS properties into a CSS string.
- */
 export function cssPropertiesToCss(attributes: CSSProperties): string {
   let styleStr = "";
   for (const attName in attributes) {

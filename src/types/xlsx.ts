@@ -2,76 +2,6 @@ import { Alias, ExcelChartDefinition, Format, PaneDivision, UID } from ".";
 import { ExcelImage } from "../types/image";
 import { ExcelFigureSize } from "./figure";
 
-/**
- * Most of the times we tried to create Objects that matched quite closely with the data in the XLSX files.
- * The most notable exceptions are graphs and charts, as their definition are complex and we won't use most of it.
- *
- * Used the specification of the OpenXML file formats
- * https://www.ecma-international.org/publications-and-standards/standards/ecma-376/
- *
- * Or XLSX extension of OpenXml
- * https://docs.microsoft.com/en-us/openspecs/office_standards/ms-xlsx/2c5dee00-eff2-4b22-92b6-0738acd4475e
- *
- *
- * Quick reference :
- * [OpenXml] :
- *  - border (XLSXBorder): §18.8.4 (border)
- *  - cells (XLSXCell): §18.3.1.4 (c)
- *  - color (XLSXColor): §18.3.1.15 (color)
- *  - columns (XLSXColumn): §18.3.1.13 (col)
- *  - conditional format (XLSXConditionalFormat): §18.3.1.18 (conditionalFormatting)
- *  - chart (ExcelChartDefinition): §21.2.2.27 (chart)
- *  - cf rule (XLSXCfRule): §18.3.1.10 (cfRule)
- *  - cf rule icon set (XLSXIconSet) : §18.3.1.49 (iconSet)
- *  - cf value object (XLSXCfValueObject): §18.3.1.11 (cfvo)
- *  - data filter (XLSXSimpleFilter): §18.3.2.6 (filter)
- *  - data filter column (XLSXFilterColumn): §18.3.2.7 (filterColumns)
- *  - data filter zone (XLSXAutoFilter): §18.3.1.2 (autoFilter)
- *  - data validation (XLSXDataValidation): §18.3.1.33 (dataValidations)
- *  - external workbook (XLSXExternalBook): $18.14.7 (externalBook)
- *  - fills (XLSXFill): §18.8.20 (fill)
- *  - figure (XLSXFigure): §20.5.2.35 (wsDr (Worksheet Drawing))
- *  - fonts (XLSXFont): §18.8.22 (font)
- *  - images (XLSXImageFile): §20.2.2.5 (pic)
- *  - merge (string): §18.3.1.55 (mergeCell)
- *  - number format (XLSXNumFormat) : §18.8.30 (numFmt)
- *  - outline properties (XLSXOutlineProperties): §18.3.1.31 (outlinePr)
- *  - pivot table (XLSXPivotTable): §18.10.1.73 (pivotTableDefinition)
- *  - pivot table location (XLSXPivotTableLocation): §18.10.1.49 (location)
- *  - pivot table style info (XLSXPivotTableStyleInfo): §18.10.7.74 (pivotTableStyleInfo)
- *  - rows (XLSXRow): §18.3.1.73 (row)
- *  - sheet (XLSXWorksheet): §18.3.1.99 (worksheet)
- *  - sheet format (XLSXSheetFormat): §18.3.1.81 (sheetFormatPr)
- *  - sheet properties (XLSXSheetProperties): §18.3.1.82 (sheetPr)
- *  - sheet tab color: (XLSXColor): §18.3.1.93 (tabColor)
- *  - sheet view (XLSXSheetView): §18.3.1.87 (sheetFormatPr)
- *  - sheet workbook info (XLSXSheetWorkbookInfo): §18.2.19 (sheet)
- *  - style, for cell (XLSXStyle): §18.8.45 (xf)
- *  - style, for non-cell (eg. conditional format) (XLSXDxf): §18.8.14 (dxf)
- *  - table (XLSXTable) : §18.5.1.2 (table)
- *  - table column (XLSXTableCol) : §18.5.1.3 (tableColumn)
- *  - table style (XLSXTableStyleInfo) : §18.5.1.5 (tableStyleInfo)
- *  - theme color : §20.1.2.3.32 (srgbClr/sysClr)
- *
- * [XLSX]: :
- * - cf rule (XLSXCfRule): §2.6.2 (CT_ConditionalFormatting)
- * - cf rule icon set (XLSXIconSet): §2.6.28 (CT_IconSet)
- * - cf icon (XLSXCfIcon): §2.6.36 (CT_CfIcon)
- *
- * Simple Types :
- * [OpenXml] :
- *  - border style (XLSXBorderStyle):  §18.18.3 (Border Line Styles)
- *  - cell type (XLSXCellType):  §18.18.11 (Cell Type) (mapped with xlsxCellTypeMap to be human readable)
- *  - cf type (XLSXCfType):  §18.18.12 (Conditional Format Type)
- *  - cf value object type (XLSXCfValueObjectType):  §18.18.13 (Conditional Format Value Object Type)
- *  - cf operator type (XLSXCfOperatorType):  §18.18.15 (Conditional Format Operators)
- *  - fill pattern types (XLSXFillPatternType):  §18.18.55 (Pattern Type)
- *  - horizontal alignment (XLSXHorizontalAlignment):  §18.18.40 (Horizontal Alignment Type)
- *  - vertical alignment (XLSXVerticalAlignment):  §18.18.88 (Horizontal Alignment Type)
- *
- * [XLSX] :
- *  - icon set types (ExcelIconSet):  §2.7.10 (ST_IconSetType)
- */
 
 /**
  * This structure covers all the necessary "assets" to generate an XLSX file.
@@ -126,9 +56,6 @@ export type XMLAttributeValue = string | number | boolean;
 type XMLAttribute = [string, XMLAttributeValue];
 export type XMLAttributes = XMLAttribute[];
 
-/**
- * Represent a raw XML string
- */
 export class XMLString {
   /**
    * @param xmlString should be a well formed, properly escaped XML string
@@ -202,7 +129,7 @@ export interface XLSXCellAlignment {
 
 export interface XLSXFill {
   patternType?: XLSXFillPatternType;
-  reservedAttribute?: string; // will generate a specific specific attribute in XML. If set, fgColor is ignored.
+  reservedAttribute?: string;
   fgColor?: XLSXColor;
   bgColor?: XLSXColor;
 }
@@ -242,7 +169,6 @@ export interface XLSXWorksheet {
 }
 
 export interface XLSXSheetView {
-  /** True if this is the sheet currently selected */
   tabSelected: boolean;
   showFormulas: boolean;
   showGridLines: boolean;
@@ -284,7 +210,7 @@ export interface XLSXFormula {
 }
 
 export interface XLSXCell {
-  xc: string; // OpenXml specs defines it as optional, but not having it makes no sense
+  xc: string;
   styleIndex?: number;
   type: XLSXCellType;
   value?: string;
@@ -342,11 +268,6 @@ export type ExcelIconSet =
   | "3Triangles"
   | "5Boxes";
 
-/**
- * Standardized XLSX hexadecimal color (with or without alpha channel).
- * Note that the alpha channel goes first! AARRGGBB
- * e.g. "1E5010" or "331E5010"
- */
 export type XlsxHexColor = string & Alias;
 
 export interface ImportedFiles {
@@ -493,7 +414,7 @@ export interface XLSXDataBar {
 export interface XLSXIconSet {
   iconSet: ExcelIconSet;
   cfvos: XLSXCfValueObject[];
-  cfIcons?: XLSXCfIcon[]; // Icons can be defined individually instead of following iconSet
+  cfIcons?: XLSXCfIcon[];
   showValue?: boolean;
   percent?: boolean;
   reverse?: boolean;
@@ -560,9 +481,9 @@ export interface XLSXColor {
 
 export interface XLSXFigureAnchor {
   col: number;
-  colOffset: number; // in EMU (English Metrical Unit)
+  colOffset: number;
   row: number;
-  rowOffset: number; // in EMU (English Metrical Unit)
+  rowOffset: number;
 }
 
 export interface XLSXFigureSize {
@@ -598,7 +519,6 @@ export const XLSX_CHART_TYPES = [
 ] as const;
 export type XLSXChartType = (typeof XLSX_CHART_TYPES)[number];
 
-/** An XLSX File is a main XML file and optionally a corresponding rel file */
 export interface XLSXImportFile {
   file: XMLFile;
   rels?: XMLFile;
@@ -688,7 +608,7 @@ export interface XLSXExternalBook {
 
 export interface XLSXExternalSheetData {
   sheetId: number;
-  data: Record<string, string>; // Record XC : value
+  data: Record<string, string>;
 }
 
 export type XLSXSheetState = "visible" | "hidden" | "veryHidden";

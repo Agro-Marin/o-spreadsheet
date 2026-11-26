@@ -63,7 +63,7 @@ describe("composerTokenizer", () => {
       { start: 13, end: 14, length: 1, type: "OPERATOR", value: "+", parenthesesCode: "" },
       { start: 14, end: 16, length: 2, type: "REFERENCE", value: "a3", parenthesesCode: "" },
     ]);
-  }); //"= SUM ( C4 : C5 )"
+  });
 
   test("= SUM ( C4 : C5 )", () => {
     expect(composerTokenize("= SUM ( C4 : C5 )", DEFAULT_LOCALE)).toMatchSnapshot();
@@ -297,7 +297,6 @@ describe("composerTokenizer base tests", () => {
     expect(composerTokenize('"hello"', DEFAULT_LOCALE)).toEqual([
       { start: 0, end: 7, length: 7, type: "STRING", value: '"hello"', parenthesesCode: "" },
     ]);
-    //expect(() => composerTokenize("'hello'")).toThrow("kikou");
     expect(composerTokenize("'hello'", DEFAULT_LOCALE)).toEqual([
       { start: 0, end: 7, length: 7, type: "SYMBOL", value: "'hello'", parenthesesCode: "" },
     ]);

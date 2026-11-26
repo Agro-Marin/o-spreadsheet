@@ -6,9 +6,6 @@ import { Registry } from "./registry";
 interface CellAnimationItem {
   id: string;
   easingFn: keyof typeof EASING_FN;
-  /**
-   * Checks if the changes between the oldBox and newBox require an animation.
-   */
   hasAnimation: (oldBox?: RenderingBox, newBox?: RenderingBox) => boolean;
   /**
    * Updates in place the given animatedBox with the animation progress.
@@ -164,8 +161,6 @@ cellAnimationRegistry.add("textChange", {
   hasAnimation: (oldBox, newBox) => {
     const oldText = oldBox?.content?.textLines?.join("\n");
     const newText = newBox?.content?.textLines?.join("\n");
-    // Note: here, we also animate changes to icons layout (margins/size change, or icon appearing/disappearing)
-    // because a change to the icon layout will impact where the text is positioned.
     return Boolean(
       oldText && newText && (oldText !== newText || hasIconLayoutChange(newBox, oldBox))
     );
@@ -188,8 +183,6 @@ cellAnimationRegistry.add("textChange", {
       content: newBox.content ? { ...newBox.content } : undefined,
       clipRect: newBox.clipRect || {
         ...newBox,
-        // large width to avoid clipping the text it it didn't have a clipRect before,
-        // we mainly want to clip the Y for the animation
         x: Math.max(0, newBox.x - (newBox.content?.width || 0)),
         width: newBox.width + (newBox.content?.width || 0) * 2,
       },
@@ -404,9 +397,6 @@ function addClipRectToIcons(icons: Box["icons"], clipRect: Rect): Box["icons"] {
   };
 }
 
-/**
- *  Check if the icons have appeared, disappeared or changed margin/size/align. Those changes affect where the text is positioned.
- */
 function hasIconLayoutChange(
   newBox: RenderingBox | undefined,
   oldBox: RenderingBox | undefined

@@ -97,14 +97,6 @@ function isDatasetTitled(getters: Getters, column: ColumnInfo): boolean {
   return ![CellValueType.number, CellValueType.empty].includes(titleCell.type);
 }
 
-/**
- * Builds a chart definition for a single column selection. The logic to detect the chart type is as follows:
- * - If the column contains a single cell, create a scorecard.
- * - If the column type is "percentage", create a pie chart.
- * - If the column type is "text", create a pie chart
- * - If the column type is "date", create a line chart.
- * - Otherwise, create a bar chart.
- */
 function buildSingleColumnChart(column: ColumnInfo, getters: Getters): ChartDefinition {
   const { type, zone } = column;
   const sheetId = getters.getActiveSheetId();
@@ -160,15 +152,6 @@ function buildSingleColumnChart(column: ColumnInfo, getters: Getters): ChartDefi
   };
 }
 
-/**
- * Builds a chart definition for a selection of two columns. The logic to detect the chart type always consider the
- * columns left to right, and is as follows:
- * - any type + percentage columns: pie chart
- * - number + number columns: scatter chart
- * - date + number columns: line chart
- * - text + number columns: treemap if repetition in labels
- * - any other combination: bar chart
- */
 function buildTwoColumnChart(columns: ColumnInfo[], getters: Getters): ChartDefinition {
   if (columns.length !== 2) {
     throw new Error("buildTwoColumnChart expects exactly two columns");
@@ -198,7 +181,6 @@ function buildTwoColumnChart(columns: ColumnInfo[], getters: Getters): ChartDefi
     };
   }
 
-  // TODO: Handle date + number with calendar chart when implemented (and change the docstring)
   if (columns[0].type === "date" && columns[1].type === "number") {
     return {
       ...DEFAULT_LINE_CHART_CONFIG,
@@ -236,14 +218,6 @@ function buildTwoColumnChart(columns: ColumnInfo[], getters: Getters): ChartDefi
   };
 }
 
-/**
- * Builds a chart definition for a selection more than two columns. The logic to detect the chart type always consider
- * the columns left to right, and is as follows:
- * - multiple text + single number/percentage columns: sunburst if 3+ text columns, treemap otherwise
- * - any type + multiple percentage columns: pie chart
- * - date + multiple number columns: line chart
- * - any other combination: bar chart
- */
 function buildMultiColumnChart(columns: ColumnInfo[], getters: Getters): ChartDefinition {
   if (columns.length < 3) {
     throw new Error("buildMultiColumnChart expects at least three columns");
@@ -328,9 +302,6 @@ function buildScorecard(zone: Zone, getters: Getters): ChartDefinition {
   };
 }
 
-/**
- * Analyzes selected zones and intelligently determines the most suitable chart.
- */
 export function getSmartChartDefinition(zones: Zone[], getters: Getters): ChartDefinition {
   const columns = categorizeColumns(zones, getters);
 

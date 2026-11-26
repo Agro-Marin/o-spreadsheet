@@ -8,7 +8,7 @@ import { ValidationMessages } from "../../validation_messages/validation_message
 import { Checkbox } from "../components/checkbox/checkbox";
 import { Section } from "../components/section/section";
 
-css/* scss */ `
+css `
   .o-checkbox-selection {
     max-height: 300px;
   }
@@ -103,9 +103,6 @@ export class RemoveDuplicatesPanel extends Component<Props, SpreadsheetChildEnv>
     return this.errorMessages.length === 0;
   }
 
-  // ---------------------------------------------------------------------------
-  // Private
-  // ---------------------------------------------------------------------------
 
   private updateColumns() {
     const zone = this.env.model.getters.getSelectedZone();

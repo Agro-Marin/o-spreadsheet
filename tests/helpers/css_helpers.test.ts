@@ -1,6 +1,3 @@
-/**
- * Imported from owl 1 and adapted to spreadsheet needs.
- */
 
 import { Component, mount, xml } from "@odoo/owl";
 import { css, processSheet } from "../../src/components/helpers/css";
@@ -17,13 +14,10 @@ afterEach(() => {
   fixture.remove();
 });
 
-//------------------------------------------------------------------------------
-// Tests
-//------------------------------------------------------------------------------
 
 describe("styles and component", () => {
   test("can define an inline stylesheet", async () => {
-    const name = css/* scss */ `
+    const name = css `
       .app {
         color: red;
       }
@@ -45,12 +39,12 @@ describe("styles and component", () => {
   });
 
   test("inherited components properly apply css", async () => {
-    const appName = css/* scss */ `
+    const appName = css `
       .app {
         color: red;
       }
     `;
-    const subAppName = css/* scss */ `
+    const subAppName = css `
       .app {
         font-weight: bold;
       }
@@ -75,7 +69,7 @@ describe("styles and component", () => {
   });
 
   test("inline stylesheets are processed", async () => {
-    css/* scss */ `
+    css `
       .app {
         color: red;
         .some-class {

@@ -393,8 +393,8 @@ describe("basic search", () => {
 
     expect(store.highlights.map(flattenHighlightRange)).toMatchObject([
       { zone: toZone("A2") },
-      { zone: toZone("A3"), noBorder: true }, // Not selected, we don't show a border
-      { zone: toZone("A1:A3"), noFill: true }, // Searched range
+      { zone: toZone("A3"), noBorder: true },
+      { zone: toZone("A1:A3"), noFill: true },
     ]);
   });
 });
@@ -418,13 +418,9 @@ test("replace don't replace value resulting from array formula", () => {
   replaceAll("kikou");
   expect(store.searchMatches).toHaveLength(0);
   expect(store.selectedMatchIndex).toStrictEqual(null);
-  // Check that the original value has correctly been replaced
   expect(getCellContent(model, "A2")).toBe("kikou");
-  // Check that the array formula has not been modified : If nothing has
-  // been written in C1, B1 should still be an array formula (not errored)
   expect(getCellContent(model, "B1")).not.toBe("#ERROR");
   expect(getCell(model, "C1")?.content).toBe(undefined);
-  // Check that the spread value has been updated according to the modified value of A2
   expect(getCellContent(model, "C1")).toBe("kikou");
 });
 
@@ -679,22 +675,18 @@ describe("search options", () => {
       match(sheetId1, "A4"),
       match(sheetId1, "A5"),
     ]);
-    //match case
     updateSearch(model, "hell", { matchCase: true });
     expect(store.selectedMatchIndex).toStrictEqual(0);
     expect(store.searchMatches).toStrictEqual([match(sheetId1, "A1"), match(sheetId1, "A4")]);
 
-    //match case + exact match
     updateSearch(model, "hell", { matchCase: true, exactMatch: true });
     expect(store.selectedMatchIndex).toStrictEqual(0);
     expect(store.searchMatches).toStrictEqual([match(sheetId1, "A4")]);
 
-    //change input and remove match case + exact match and add look in formula
     updateSearch(model, "SUM", { matchCase: false, exactMatch: false, searchFormulas: true });
     expect(store.selectedMatchIndex).toStrictEqual(0);
     expect(store.searchMatches).toStrictEqual([match(sheetId1, "A1"), match(sheetId1, "A3")]);
 
-    //add match case
     updateSearch(model, "SUM", { matchCase: true, searchFormulas: true });
     expect(store.selectedMatchIndex).toStrictEqual(0);
     expect(store.searchMatches).toStrictEqual([match(sheetId1, "A3")]);

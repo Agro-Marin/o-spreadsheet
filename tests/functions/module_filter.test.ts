@@ -727,9 +727,9 @@ describe("SORT function", () => {
     const grid = {
       C1: "=10",
       C2: "=0",
-      C3: "=EQ(A1, 4)", // FALSE
+      C3: "=EQ(A1, 4)",
       C4: '=CONCAT("ki", "kou")',
-      C5: "=BADBUNNY", // #BAD_EXPR
+      C5: "=BADBUNNY",
       C6: "=0/0",
     };
     const model = createModelFromGrid(grid);
@@ -882,7 +882,6 @@ describe("SORTN function", () => {
 
   test("Accept at least two arguments", () => {
     // @compatibility: Google Sheets requires at least one argument only.
-    // Here, depending on the implementation, they couldn't have more (or equal) optional arguments than repeatable arguments.
     const grid = {
       A1: "1",
       A2: "2",
@@ -940,7 +939,6 @@ describe("SORTN function", () => {
   });
 
   test("When 4 values supplied, the 3th value and 4th value correspond to the 4th and 5th arguments", () => {
-    // see 'argTargeting' to understand how the arguments are targeted
     //prettier-ignore
     const grid = {
       A1: "1",  B1: "1",  C1: "1",
@@ -1122,9 +1120,9 @@ describe("SORTN function", () => {
     const grid = {
       C1: "=10",
       C2: "=0",
-      C3: "=EQ(A1, 4)", // FALSE
+      C3: "=EQ(A1, 4)",
       C4: '=CONCAT("ki", "kou")',
-      C5: "=BADBUNNY", // #BAD_EXPR
+      C5: "=BADBUNNY",
       C6: "=0/0",
     };
     const model = createModelFromGrid(grid);

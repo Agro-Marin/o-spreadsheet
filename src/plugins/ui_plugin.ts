@@ -37,10 +37,6 @@ export interface UIPluginConstructor {
   getters: readonly string[];
 }
 
-/**
- * UI plugins handle any transient data required to display a spreadsheet.
- * They can draw on the grid canvas.
- */
 export class UIPlugin<State = any> extends BasePlugin<State, Command> {
   static layers: Readonly<LayerName[]> = [];
 
@@ -66,9 +62,6 @@ export class UIPlugin<State = any> extends BasePlugin<State, Command> {
     this.canDispatch = canDispatch;
   }
 
-  // ---------------------------------------------------------------------------
-  // Grid rendering
-  // ---------------------------------------------------------------------------
 
   drawLayer(ctx: GridRenderingContext, layer: LayerName) {}
 }

@@ -34,7 +34,6 @@ export function addColumns(cols: { [key: number]: ExcelHeaderData }): XMLString 
   }
   const colNodes: XMLString[] = [];
   for (const [id, col] of Object.entries(cols)) {
-    // Always force our own col width
     const attributes: XMLAttributes = [
       ["min", parseInt(id) + 1],
       ["max", parseInt(id) + 1],
@@ -48,11 +47,11 @@ export function addColumns(cols: { [key: number]: ExcelHeaderData }): XMLString 
     if (col.collapsed) {
       attributes.push(["collapsed", 1]);
     }
-    colNodes.push(escapeXml/*xml*/ `
+    colNodes.push(escapeXml `
       <col ${formatAttributes(attributes)}/>
     `);
   }
-  return escapeXml/*xml*/ `
+  return escapeXml `
     <cols>
       ${joinXmlNodes(colNodes)}
     </cols>
@@ -95,19 +94,16 @@ export function addRows(
       if (content || styleId || formatId || borderId || value !== undefined) {
         const attributes: XMLAttributes = [["r", xc]];
 
-        // style
         const id = normalizeStyle(
           construct,
           extractStyle(data, content, styleId, formatId, borderId)
         );
-        // don't add style if default
         if (id) {
           attributes.push(["s", id]);
         }
 
         let additionalAttrs: XMLAttributes = [];
         let cellNode = escapeXml``;
-        // Either formula or static value inside the cell
         if (content?.startsWith("=") && value !== undefined) {
           const res = addFormula(content, value, sheet.formulaSpillRanges[xc] ?? xc);
           if (!res) {
@@ -129,7 +125,7 @@ export function addRows(
         }
         attributes.push(...additionalAttrs);
         // prettier-ignore
-        cellNodes.push(escapeXml/*xml*/ `<c ${formatAttributes(attributes)}>
+        cellNodes.push(escapeXml `<c ${formatAttributes(attributes)}>
   ${cellNode}
 </c>`);
       }
@@ -141,14 +137,14 @@ export function addRows(
       row.outlineLevel ||
       row.collapsed
     ) {
-      rowNodes.push(escapeXml/*xml*/ `
+      rowNodes.push(escapeXml `
         <row ${formatAttributes(rowAttrs)}>
           ${joinXmlNodes(cellNodes)}
         </row>
       `);
     }
   }
-  return escapeXml/*xml*/ `
+  return escapeXml `
     <sheetData>
       ${joinXmlNodes(rowNodes)}
     </sheetData>
@@ -195,7 +191,7 @@ export function addHyperlinks(
           ["location", position],
           ["ref", xc],
         ];
-        linkNodes.push(escapeXml/*xml*/ `
+        linkNodes.push(escapeXml `
           <hyperlink ${formatAttributes(hyperlinkAttributes)}/>
         `);
       } else {
@@ -212,7 +208,7 @@ export function addHyperlinks(
           ["r:id", linkRelId],
           ["ref", xc],
         ];
-        linkNodes.push(escapeXml/*xml*/ `
+        linkNodes.push(escapeXml `
           <hyperlink ${formatAttributes(hyperlinkAttributes)}/>
         `);
       }
@@ -221,7 +217,7 @@ export function addHyperlinks(
   if (!linkNodes.length) {
     return escapeXml``;
   }
-  return escapeXml/*xml*/ `
+  return escapeXml `
     <hyperlinks>
       ${joinXmlNodes(linkNodes)}
     </hyperlinks>
@@ -230,8 +226,8 @@ export function addHyperlinks(
 
 export function addMerges(merges: string[]): XMLString {
   if (merges.length) {
-    const mergeNodes = merges.map((merge) => escapeXml/*xml*/ `<mergeCell ref="${merge}" />`);
-    return escapeXml/*xml*/ `
+    const mergeNodes = merges.map((merge) => escapeXml `<mergeCell ref="${merge}" />`);
+    return escapeXml `
       <mergeCells count="${merges.length}">
         ${joinXmlNodes(mergeNodes)}
       </mergeCells>
@@ -243,10 +239,9 @@ export function addMerges(merges: string[]): XMLString {
 
 export function addSheetViews(sheet: ExcelSheetData) {
   const panes = sheet.panes;
-  let splitPanes: XMLString = escapeXml/*xml*/ ``;
+  let splitPanes: XMLString = escapeXml ``;
   if (panes && (panes.xSplit || panes.ySplit)) {
     const xc = toXC(panes.xSplit, panes.ySplit);
-    //workbookViewId should be defined in the workbook file but it seems like Excel has a default behaviour.
     const xSplit = panes.xSplit ? escapeXml`xSplit="${panes.xSplit}"` : "";
     const ySplit = panes.ySplit ? escapeXml`ySplit="${panes.ySplit}"` : "";
     const topRight = panes.xSplit ? escapeXml`<selection pane="topRight"/>` : "";
@@ -254,7 +249,7 @@ export function addSheetViews(sheet: ExcelSheetData) {
     const bottomRight =
       panes.xSplit && panes.ySplit ? escapeXml`<selection pane="bottomRight"/>` : "";
 
-    splitPanes = escapeXml/*xml*/ `
+    splitPanes = escapeXml `
     <pane
       ${xSplit}
       ${ySplit}
@@ -272,7 +267,7 @@ export function addSheetViews(sheet: ExcelSheetData) {
     ["workbookViewId", 0],
   ];
 
-  return escapeXml/*xml*/ `
+  return escapeXml `
       <sheetViews>
         <sheetView ${formatAttributes(sheetViewAttrs)}>
           ${splitPanes}
@@ -286,7 +281,7 @@ export function addSheetProperties(sheet: ExcelSheetData) {
     return "";
   }
 
-  return escapeXml/*xml*/ `
+  return escapeXml `
       <sheetPr>
         <tabColor ${formatAttributes([["rgb", toXlsxHexColor(sheet.color)]])} />
       </sheetPr>

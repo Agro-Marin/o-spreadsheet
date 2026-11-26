@@ -48,7 +48,6 @@ describe("Integration tests", () => {
       expect(gridContainer.style.gridTemplateRows).toBe(`${GROUP_LAYER_WIDTH + 2}px auto`);
       expect(gridContainer.style.gridTemplateColumns).toBe("0px auto");
 
-      // Two layers
       groupColumns(model, "A", "D");
       await nextTick();
       expect(gridContainer.style.gridTemplateRows).toBe(`${GROUP_LAYER_WIDTH * 2 + 2}px auto`);
@@ -65,7 +64,6 @@ describe("Integration tests", () => {
       expect(gridContainer.style.gridTemplateRows).toBe("0px auto");
       expect(gridContainer.style.gridTemplateColumns).toBe(`${GROUP_LAYER_WIDTH + 2}px auto`);
 
-      // Two layers
       groupRows(model, 1, 4);
       await nextTick();
       expect(gridContainer.style.gridTemplateRows).toBe("0px auto");
@@ -81,7 +79,6 @@ describe("Integration tests", () => {
       expect(gridContainer.style.gridTemplateRows).toBe(`${GROUP_LAYER_WIDTH + 2}px auto`);
       expect(gridContainer.style.gridTemplateColumns).toBe(`${GROUP_LAYER_WIDTH + 2}px auto`);
 
-      // Two layers
       groupColumns(model, "A", "D");
       groupRows(model, 1, 4);
       await nextTick();
@@ -110,7 +107,7 @@ describe("Integration tests", () => {
 
     expect(document.activeElement).toBe(fixture.querySelector(".o-grid div.o-composer"));
 
-    (document.activeElement as HTMLElement).blur(); // blur element manually because JSDom don't change focus on click event
+    (document.activeElement as HTMLElement).blur();
     await click(fixture.querySelectorAll<HTMLElement>(".o-header-group")[0]);
     expect(document.activeElement).toBe(fixture.querySelector(".o-grid div.o-composer"));
 
@@ -156,7 +153,6 @@ describe("Header group component test", () => {
       const groups = fixture.querySelectorAll<HTMLElement>(".o-header-group");
       expect(groups.length).toBe(2);
 
-      // For all the sizing/positioning, we include the group header that is on the columns before the group
       const group1 = fixture.querySelector<HTMLElement>('.o-header-group[data-id="0-5"]')!;
       expect(getStylePropertyInPx(group1, "left")).toBe(0);
       expect(getStylePropertyInPx(group1, "top")).toBe(0);
@@ -222,7 +218,6 @@ describe("Header group component test", () => {
         -HEADER_WIDTH - DEFAULT_CELL_WIDTH * 2
       );
 
-      // Group is duplicated in both containers
       expect(mainPaneContainer.querySelectorAll(".o-header-group")).toHaveLength(1);
       expect(frozenPaneContainer.querySelectorAll(".o-header-group")).toHaveLength(1);
     });
@@ -246,7 +241,7 @@ describe("Header group component test", () => {
       );
       expect(getStylePropertyInPx(scrollContainer, "left")).toBe(
         -HEADER_WIDTH - DEFAULT_CELL_WIDTH * 3
-      ); // - frozenPaneContainer width - 1 scrolled columns
+      );
     });
 
     test("End of group border is not there when last column of group is hidden", async () => {
@@ -280,7 +275,6 @@ describe("Header group component test", () => {
       const groups = fixture.querySelectorAll<HTMLElement>(".o-header-group");
       expect(groups.length).toBe(2);
 
-      // For all the sizing/positioning, we include the group header that is on the rows before the group
       const group1 = fixture.querySelector<HTMLElement>('.o-header-group[data-id="0-5"]')!;
       expect(getStylePropertyInPx(group1, "left")).toBe(0);
       expect(getStylePropertyInPx(group1, "top")).toBe(0);
@@ -346,7 +340,6 @@ describe("Header group component test", () => {
         -HEADER_HEIGHT - DEFAULT_CELL_HEIGHT * 2
       );
 
-      // Group is duplicated in both containers
       expect(mainPaneContainer.querySelectorAll(".o-header-group")).toHaveLength(1);
       expect(frozenPaneContainer.querySelectorAll(".o-header-group")).toHaveLength(1);
     });
@@ -370,7 +363,7 @@ describe("Header group component test", () => {
       );
       expect(getStylePropertyInPx(scrollContainer, "top")).toBe(
         -HEADER_HEIGHT - DEFAULT_CELL_HEIGHT * 3
-      ); // - frozenPaneContainer height - 1 scrolled row
+      );
     });
 
     test("End of group border is not there when last row of group is hidden", async () => {

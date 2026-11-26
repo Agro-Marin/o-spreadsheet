@@ -133,7 +133,6 @@ class Root extends Component {
 }
 const Scheduler = new App(Root).scheduler.constructor as unknown as { requestAnimationFrame: any };
 
-// modifies scheduler to make it faster to test components
 Scheduler.requestAnimationFrame = function (callback: FrameRequestCallback) {
   realTimeSetTimeout(callback, 1);
   return 1;
@@ -144,12 +143,6 @@ export async function nextTick(): Promise<void> {
   await new Promise((resolve) => Scheduler.requestAnimationFrame(resolve));
 }
 
-/**
- * Get the instance of the given cls, which is a child of the component.
- *
- * new (...args: any) => any is a constructor, which ensure us to have
- * a return value correctly typed.
- */
 export function getChildFromComponent<T extends new (...args: any) => any>(
   component: Component,
   cls: T
@@ -165,7 +158,6 @@ export function makeTestFixture() {
 }
 
 class FakeRendererStore extends RendererStore {
-  // we don't want to actually draw anything on the canvas as it cannot be tested
   draw() {
     return "noStateChange";
   }
@@ -203,7 +195,6 @@ export function makeTestEnv(
     askConfirmation: mockEnv.askConfirmation || (() => {}),
   });
 
-  // For tests without the grid composer mounted, we register fake composer
   const composerFocusStore = container.get(ComposerFocusStore);
   composerFocusStore.focusComposer(
     {
@@ -227,8 +218,6 @@ export function makeTestEnv(
     replaceSidePanel: mockEnv.replaceSidePanel || sidePanelStore.replace.bind(sidePanelStore),
     toggleSidePanel: mockEnv.toggleSidePanel || sidePanelStore.toggle.bind(sidePanelStore),
     clipboard: mockEnv.clipboard || new MockClipboard(),
-    //FIXME : image provider is not built on top of the file store of the model if provided
-    // and imageProvider is defined even when there is no file store on the model
     imageProvider: new ImageProvider(new FileStore()),
     notifyUser: notificationStore.notifyUser,
     raiseError: notificationStore.raiseError,
@@ -274,7 +263,7 @@ class ParentWithPortalTarget<Props extends ComponentProps> extends Component<
   ParentProps<Props>,
   SpreadsheetChildEnv
 > {
-  static template = xml/*xml*/ `
+  static template = xml `
     <div class="o-spreadsheet" >
       <t t-component="props.childComponent" t-props="props.childProps"/>
     </div>
@@ -287,7 +276,7 @@ interface MountComponentArgs<Props extends ComponentProps> {
   env?: Partial<SpreadsheetChildEnv>;
   model?: Model;
   fixture?: HTMLElement;
-  renderOnModelUpdate?: boolean; // true by default
+  renderOnModelUpdate?: boolean;
 }
 
 interface MountComponentReturn<Props extends ComponentProps> {
@@ -345,7 +334,6 @@ export async function mountComponent<Props extends { [key: string]: any }>(
   return { app, parent, model, fixture, env: parent.env };
 }
 
-// Requires to be called wit jest realTimers
 export async function mountSpreadsheet(
   props: SpreadsheetProps = { model: new Model() },
   partialEnv: Partial<SpreadsheetChildEnv> = {}
@@ -363,10 +351,6 @@ export async function mountSpreadsheet(
     renderOnModelUpdate: false,
   });
 
-  /**
-   * The following nextTick is necessary to ensure that a re-render is correctly
-   * done after the resize of the sheet view.
-   */
   await nextTick();
   return { app, parent: parent as Spreadsheet, model, fixture, env };
 }
@@ -448,14 +432,6 @@ export function setGridStyle(model: Model, grid: GridStyleDescr) {
   }
 }
 
-/**
- * Evaluate the final state of a grid according to the different values ​​and
- * different functions submitted in the grid cells
- *
- * Examples:
- *   {A1: "=sum(B2:B3)", B2: "2", B3: "3"} => {A1: 5, B2: 2, B3: 3}
- *   {B5: "5", D8: "2.6", W4: "=round(A2)"} => {B5: 5, D8: 2.6, W4: 3}
- */
 export function evaluateGrid(grid: GridDescr): GridResult {
   const model = new Model({ sheets: [{ cells: grid }] });
   const result = {};
@@ -493,14 +469,6 @@ export function evaluateGridFormat(grid: GridDescr): FormattedGridDescr {
   return result;
 }
 
-/**
- * Evaluate the final state of a cell according to the different values and
- * different functions submitted in a grid cells
- *
- * Examples:
- *   "A2", {A1: "41", A2: "42", A3: "43"} => 42
- *   "A1", {A1: "=sum(A2:A4)", A2: "2", A3: "3", "A4": "4"} => 9
- */
 export function evaluateCell(xc: string, grid: GridDescr): any {
   const gridResult = evaluateGrid(grid);
   return gridResult[xc];
@@ -565,10 +533,6 @@ export function evaluateCellFormat(xc: string, grid: GridDescr): string {
   return gridResult[xc] || "";
 }
 
-/**
- *  Check if there is value to the right/below the given range XC. This is useful to check if an array
- *  formula has spread beyond the range it should have.
- */
 export function checkFunctionDoesntSpreadBeyondRange(
   model: Model,
   rangeXc: string,
@@ -592,13 +556,7 @@ export function checkFunctionDoesntSpreadBeyondRange(
   return true;
 }
 
-//------------------------------------------------------------------------------
-// DOM/Misc Mocks
-//------------------------------------------------------------------------------
 
-/*
- * Remove all functions from the internal function list.
- */
 export function clearFunctions() {
   _clearFunctions();
   registerCleanup(restoreDefaultFunctions);
@@ -730,8 +688,6 @@ export async function typeInComposerGrid(text: string, fromScratch: boolean = tr
 }
 
 export async function typeInComposerTopBar(text: string, fromScratch: boolean = true) {
-  // TODO: fix this helper. From scratch does not do what we expect.
-  // It will start the composition on the grid and then type in the topbar
   return await typeInComposerHelper(".o-spreadsheet-topbar .o-composer", text, fromScratch);
 }
 
@@ -768,7 +724,6 @@ export async function editStandaloneComposer(
   await click(composerEl);
 
   if (fromScratch) {
-    // select the entire content
     const textNodes = getTextNodes(composerEl);
     const firstTextNode = textNodes[0];
     const lastTextNode = textNodes.at(-1);
@@ -792,17 +747,7 @@ export async function editStandaloneComposer(
   return composerEl;
 }
 
-/**
- * This simulates the insertion of text in the composer DOM and sets the selection
- * (focusNode, anchorNode and offsets) at a sensible position in the DOM.
- * This does not 100% reflect the actual behavior of browsers (they all behave in slightly
- * different ways anyway).
- * If you want to test a very specific behavior about the selection, you should probably
- * set the selection manually exactly where you want after calling this function.
- */
 function insertText(el: HTMLElement, text: string) {
-  // Reads the text content of `el` line per line, inserts the text
-  // than rebuilds the entire DOM matching the new text.
 
   const selection = document.getSelection()!;
   const { start, end } = getCurrentSelection(el as HTMLElement);
@@ -847,9 +792,6 @@ function insertText(el: HTMLElement, text: string) {
   }
 }
 
-/**
- * Return the text of every node matching the selector
- */
 export function textContentAll(cssSelector: string): string[] {
   const nodes = document.querySelectorAll(cssSelector);
   if (!nodes) {
@@ -868,9 +810,6 @@ export function getInputSelection() {
   };
 }
 
-/**
- * Return XLSX export with prettified XML files.
- */
 export async function exportPrettifiedXlsx(model: Model): Promise<XLSXExport> {
   const xlsxExport = await model.exportXLSX();
   return {
@@ -930,7 +869,7 @@ export const mockChart = (options: any = {}) => {
       Object.assign(mockChartData, chartData);
       this.constructorMock();
     }
-    constructorMock() {} // for spying
+    constructorMock() {}
     set data(value) {
       mockChartData.data = value;
     }
@@ -1069,7 +1008,6 @@ export function getFigureDefinition(
   }
 }
 
-/** Extract a property of the style of the given html element and return its size in pixel */
 export function getStylePropertyInPx(el: HTMLElement, property: string): number | undefined {
   const styleProperty = el.style[property] as string;
   if (!styleProperty) {
@@ -1085,7 +1023,7 @@ type ComposerWrapperProps = {
 
 export class ComposerWrapper extends Component<ComposerWrapperProps, SpreadsheetChildEnv> {
   static components = { Composer };
-  static template = xml/*xml*/ `
+  static template = xml `
     <div class="o-spreadsheet"/>
     <Composer t-props="composerProps"/>
   `;
@@ -1147,7 +1085,6 @@ export function toCellPosition(sheetId: UID, xc: string): CellPosition {
   return { sheetId, col, row };
 }
 
-/** Get the data validation rules a sheet, transforming ranges into strings for easier testing */
 export function getDataValidationRules(model: Model, sheetId = model.getters.getActiveSheetId()) {
   return model.getters.getDataValidationRules(sheetId).map((rule) => ({
     ...rule,
@@ -1210,7 +1147,6 @@ export function makeTestComposerStore(
   return container.get(CellComposerStore);
 }
 
-/** Return the values of the first filter found in the sheet */
 export function getFilterHiddenValues(model: Model, sheetId = model.getters.getActiveSheetId()) {
   const table = model.getters.getTables(sheetId)[0];
   return table.filters.map((filter) => ({

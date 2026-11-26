@@ -9,25 +9,20 @@ import {
   evaluateGridText,
 } from "../test_helpers/helpers";
 
-// All these tests should pass no matter the machine timezone.
 
 describe("DATE formula", () => {
   test("functional tests on cell arguments", () => {
     // prettier-ignore
     const grid = {
-      // YEAR / MONTH / DAY
       A2:  "=DATE(B2 , C2 , D2 )",
       A3:  "=DATE(B3 , C3 , D3 )",                C3: "1"    , D3:  "1",
       A4:  "=DATE(B4 , C4 , D4 )", B4:  "2028"  , C4: "12"   , D4:  "5",
-      // calculate numeric dates which fall outside of valid month or day ranges.
       A6:  "=DATE(B6 , C6 , D6 )", B6:  "2028"  , C6: "13"   , D6:  "5" ,
       A7:  "=DATE(B7 , C7 , D7 )", B7:  "2028"  , C7: "5"    , D7:  "87",
       A8:  "=DATE(B8 , C8 , D8 )", B8:  "2028"  , C8: "12"   , D8:  "5" ,
-      // truncate decimal values input into the function.
       A10: "=DATE(B10, C10, D10)", B10: "2028"  , C10: "12.9", D10: "5"  ,
       A11: "=DATE(B11, C11, D11)", B11: "2028"  , C11: "12.9", D11: "5.6",
       A12: "=DATE(B12, C12, D12)", B12: "2028.5", C12: "12.9", D12: "5.6",
-      // Between 0 and 1899, add value to 1900 to calculate the year.
       A14: "=DATE(B14, C14, D14)", B14: "119"   , C14: "12"  , D14: "5",
       A15: "=DATE(B15, C15, D15)", B15: "19"    , C15: "12"  , D15: "5",
       A16: "=DATE(B16, C16, D16)", B16: "1850"  , C16: "12"  , D16: "5",
@@ -37,7 +32,6 @@ describe("DATE formula", () => {
       A20: "=DATE(B20, C20, D20)", B20: "1900"  , C20: "-24" , D20: "5",
       A21: "=DATE(B21, C21, D21)", B21: "2000"  , C21: "-22" , D21: "5",
       A22: "=DATE(B22, C22, D22)", B22: "1899"  , C22: "-22" , D22: "5",
-      // For years less than 0 or greater than 10,000 return the #ERROR.
       A24: "=DATE(B24, C24, D24)", B24: "-2020" , C24: "12"  , D24: "5",
       A25: "=DATE(B25, C25, D25)", B25: "9999"  , C25: "12"  , D25: "5",
       A26: "=DATE(B26, C26, D26)", B26: "10000" , C26: "12"  , D26: "5",
@@ -394,10 +388,10 @@ describe("MONTH formula", () => {
   test("functional tests on cell arguments", () => {
     expect(evaluateCell("A1", { A1: "=MONTH(A2)", A2: "1/2/1954" })).toBe(1);
     expect(evaluateCell("A1", { A1: "=MONTH(A2)", A2: "5/13/1954" })).toBe(5);
-    expect(evaluateCell("A1", { A1: "=MONTH(A2)", A2: "43964" })).toBe(5); // 43964 corespond to 5/13/195
-    expect(evaluateCell("A1", { A1: "=MONTH(A2)", A2: "0" })).toBe(12); // 0 corespond to 12/30/1899
-    expect(evaluateCell("A1", { A1: "=MONTH(A2)", A2: "1" })).toBe(12); // 1 corespond to 12/31/1899
-    expect(evaluateCell("A1", { A1: "=MONTH(A2)", A2: "2" })).toBe(1); // 2 corespond to 1/1/1900
+    expect(evaluateCell("A1", { A1: "=MONTH(A2)", A2: "43964" })).toBe(5);
+    expect(evaluateCell("A1", { A1: "=MONTH(A2)", A2: "0" })).toBe(12);
+    expect(evaluateCell("A1", { A1: "=MONTH(A2)", A2: "1" })).toBe(12);
+    expect(evaluateCell("A1", { A1: "=MONTH(A2)", A2: "2" })).toBe(1);
     expect(evaluateCell("A1", { A1: "=MONTH(A2)", A2: '="43964"' })).toBe(5);
     expect(evaluateCell("A1", { A1: "=MONTH(A2)", A2: "TRUE" })).toBe(12);
   });
@@ -477,9 +471,6 @@ describe("NETWORKDAYS.INTL formula", () => {
     expect(gridResult.D10).toBe(2);
     expect(gridResult.D11).toBe(0); // @compatibility on Google Sheets, return  #NUM!
     expect(gridResult.D12).toBe("#ERROR"); // @compatibility on Google Sheets, return  #NUM!
-    // To do:
-    //expect(gridResult.D13).toBe(43969);
-    //expect(gridResult.D14).toBe(-43956);
 
     expect(gridResult.D75).toBe(14);
     expect(gridResult.D76).toBe(5);
@@ -778,13 +769,13 @@ describe("WEEKDAY formula", () => {
     [17, [2, 3, 4, 5, 6, 7, 1]],
   ])("functional tests on other type", (type, results) => {
     const grid = {
-      A1: "08/11/2025", // This date is a Monday
-      A2: "08/12/2025", // This date is a Tuesday
-      A3: "08/13/2025", // This date is a Wednesday
-      A4: "08/14/2025", // This date is a Thursday
-      A5: "08/15/2025", // This date is a Friday
-      A6: "08/16/2025", // This date is a Saturday
-      A7: "08/17/2025", // This date is a Sunday
+      A1: "08/11/2025",
+      A2: "08/12/2025",
+      A3: "08/13/2025",
+      A4: "08/14/2025",
+      A5: "08/15/2025",
+      A6: "08/16/2025",
+      A7: "08/17/2025",
       C1: `=WEEKDAY(A1,${type})`,
       C2: `=WEEKDAY(A2,${type})`,
       C3: `=WEEKDAY(A3,${type})`,
@@ -1109,10 +1100,10 @@ describe("YEAR formula", () => {
   test("functional tests on cell arguments", () => {
     expect(evaluateCell("A1", { A1: "=YEAR(A2)", A2: "5/13/1950" })).toBe(1950);
     expect(evaluateCell("A1", { A1: "=YEAR(A2)", A2: "5/13/2020" })).toBe(2020);
-    expect(evaluateCell("A1", { A1: "=YEAR(A2)", A2: "43964" })).toBe(2020); // 43964 corespond to 5/13/2020
-    expect(evaluateCell("A1", { A1: "=YEAR(A2)", A2: "0" })).toBe(1899); // 0 corespond to 12/30/1899
-    expect(evaluateCell("A1", { A1: "=YEAR(A2)", A2: "1" })).toBe(1899); // 1 corespond to 12/31/1899
-    expect(evaluateCell("A1", { A1: "=YEAR(A2)", A2: "2" })).toBe(1900); // 2 corespond to 1/1/1900
+    expect(evaluateCell("A1", { A1: "=YEAR(A2)", A2: "43964" })).toBe(2020);
+    expect(evaluateCell("A1", { A1: "=YEAR(A2)", A2: "0" })).toBe(1899);
+    expect(evaluateCell("A1", { A1: "=YEAR(A2)", A2: "1" })).toBe(1899);
+    expect(evaluateCell("A1", { A1: "=YEAR(A2)", A2: "2" })).toBe(1900);
     expect(evaluateCell("A1", { A1: "=YEAR(A2)", A2: '="43964"' })).toBe(2020);
     expect(evaluateCell("A1", { A1: "=YEAR(A2)", A2: "TRUE" })).toBe(1899);
   });
@@ -1228,23 +1219,15 @@ describe("YEARFRAC formula", () => {
     describe("return the YEARFRAC with convention 1", () => {
       const conv = "1";
 
-      // note that for convention 1, Excel and googleSheet haven't same results
 
       test.each([
-        // normal year / normal year
-        ["3/9/2005", "2/9/2006", 0.92329], // 0.92329 on googleSheet
-        // normal year / leap year (29 Feb include)
-        ["3/29/2007", "2/29/2008", 0.92077], // 0.92285 on googleSheet
-        // normal year / leap year (29 Feb on limit)
-        ["3/29/2007", "2/29/2008", 0.92077], // 0.92285 on googleSheet
-        // normal year / leap year (29 Feb not include)
-        ["3/9/2007", "2/9/2008", 0.92329], // 0.92300 on googleSheet
-        // leap year / normal year (29 Feb include)
-        ["2/9/2008", "1/9/2009", 0.9153], // 0.91536 on googleSheet
-        // leap year / normal year (29 Feb on limit)
-        ["2/29/2008", "1/29/2009", 0.9153], // 0.91551 on googleSheet
-        // leap year / normal year (29 Feb not include)
-        ["4/9/2008", "3/9/2009", 0.91507], // 0.91307 on googleSheet
+        ["3/9/2005", "2/9/2006", 0.92329],
+        ["3/29/2007", "2/29/2008", 0.92077],
+        ["3/29/2007", "2/29/2008", 0.92077],
+        ["3/9/2007", "2/9/2008", 0.92329],
+        ["2/9/2008", "1/9/2009", 0.9153],
+        ["2/29/2008", "1/29/2009", 0.9153],
+        ["4/9/2008", "3/9/2009", 0.91507],
       ])(
         "case: dates are different by less than a year (sitting on different years)",
         (d1, d2, result) => {
@@ -1254,17 +1237,11 @@ describe("YEARFRAC formula", () => {
       );
 
       test.each([
-        // normal year / normal year
         ["1/9/2005", "12/9/2005", 0.91507],
-        // leap year / leap year (29 Feb not include - at left)
         ["3/9/2008", "12/9/2008", 0.75137],
-        // leap year / leap year (29 Feb on left limit)
         ["2/29/2008", "11/29/2008", 0.74863],
-        // leap year / leap year (29 Feb include)
         ["1/9/2008", "10/9/2008", 0.74863],
-        // leap year / leap year (29 Feb on right limit)
         ["1/29/2008", "2/29/2008", 0.0847],
-        // leap year / leap year (29 Feb not include - at right)
         ["1/9/2008", "2/9/2008", 0.0847],
       ])(
         "case: dates are different by less than a year (sitting on same years)",
@@ -1275,32 +1252,22 @@ describe("YEARFRAC formula", () => {
       );
 
       test.each([
-        // normal year / normal year
-        ["3/9/2005", "2/9/2007", 1.92329], // 1.92329 on googleSheet
-        // normal year / leap year (29 Feb include)
-        ["4/9/2005", "3/9/2008", 2.91581], // 2.91730 on googleSheet
-        // normal year / leap year (29 Feb on limit)
-        ["3/29/2005", "2/29/2008", 2.92129], // 2.92285 on googleSheet
-        // normal year / leap year (29 Feb not include)
-        ["3/9/2005", "2/9/2008", 2.92129], // 2.92300 on googleSheet
-        // leap year / normal year (29 Feb include)
-        ["2/9/2004", "1/9/2007", 2.91581], // 2.91536 on googleSheet
-        // leap year / normal year (29 Feb on limit)
-        ["2/29/2004", "1/29/2007", 2.91581], // 2.91551 on googleSheet
-        // leap year / normal year (29 Feb not include)
-        ["3/9/2004", "2/9/2007", 2.92129], // 2.92106 on googleSheet
-        // leap year / leap year (29 Feb include)
-        ["2/9/2004", "3/9/2008", 4.07772], // 4.07923 on googleSheet
-        ["3/9/2004", "3/9/2008", 3.99836], // 4.00000 on googleSheet
-        ["2/9/2004", "2/9/2008", 3.99836], // 4.00000 on googleSheet
-        // leap year / leap year (29 Feb on limit)
-        ["1/29/2004", "2/29/2008", 4.0832], // 4.08470 on googleSheet
-        ["2/29/2004", "2/29/2008", 3.99836], // 4.00000 on googleSheet
-        ["3/29/2004", "2/29/2008", 3.91899], // 3.92077 on googleSheet
-        ["2/29/2004", "1/29/2008", 3.91352], // 3.91530 on googleSheet
-        ["2/29/2004", "3/29/2008", 4.07772], // 4.07923 on googleSheet
-        // leap year / leap year (29 Feb not include)
-        ["3/9/2004", "2/9/2008", 3.91899], // 3.92077 on googleSheet
+        ["3/9/2005", "2/9/2007", 1.92329],
+        ["4/9/2005", "3/9/2008", 2.91581],
+        ["3/29/2005", "2/29/2008", 2.92129],
+        ["3/9/2005", "2/9/2008", 2.92129],
+        ["2/9/2004", "1/9/2007", 2.91581],
+        ["2/29/2004", "1/29/2007", 2.91581],
+        ["3/9/2004", "2/9/2007", 2.92129],
+        ["2/9/2004", "3/9/2008", 4.07772],
+        ["3/9/2004", "3/9/2008", 3.99836],
+        ["2/9/2004", "2/9/2008", 3.99836],
+        ["1/29/2004", "2/29/2008", 4.0832],
+        ["2/29/2004", "2/29/2008", 3.99836],
+        ["3/29/2004", "2/29/2008", 3.91899],
+        ["2/29/2004", "1/29/2008", 3.91352],
+        ["2/29/2004", "3/29/2008", 4.07772],
+        ["3/9/2004", "2/9/2008", 3.91899],
       ])("case: dates are different by more than a year", (d1, d2, result) => {
         const grid = { A1: "=YEARFRAC(A2, A3, A4)", A2: d1, A3: d2, A4: conv };
         expect(evaluateCell("A1", grid)).toBeCloseTo(result, 5);
@@ -1580,10 +1547,10 @@ describe("QUARTER formula", () => {
     expect(evaluateCell("A1", { A1: "=QUARTER(A2)", A2: "1/2/1954" })).toBe(1);
     expect(evaluateCell("A1", { A1: "=QUARTER(A2)", A2: "5/13/1954" })).toBe(2);
     expect(evaluateCell("A1", { A1: "=QUARTER(A2)", A2: "7/13/1954" })).toBe(3);
-    expect(evaluateCell("A1", { A1: "=QUARTER(A2)", A2: "43964" })).toBe(2); // 43964 corespond to 5/13/195
-    expect(evaluateCell("A1", { A1: "=QUARTER(A2)", A2: "0" })).toBe(4); // 0 corespond to 12/30/1899
-    expect(evaluateCell("A1", { A1: "=QUARTER(A2)", A2: "1" })).toBe(4); // 1 corespond to 12/31/1899
-    expect(evaluateCell("A1", { A1: "=QUARTER(A2)", A2: "2" })).toBe(1); // 2 corespond to 1/1/1900
+    expect(evaluateCell("A1", { A1: "=QUARTER(A2)", A2: "43964" })).toBe(2);
+    expect(evaluateCell("A1", { A1: "=QUARTER(A2)", A2: "0" })).toBe(4);
+    expect(evaluateCell("A1", { A1: "=QUARTER(A2)", A2: "1" })).toBe(4);
+    expect(evaluateCell("A1", { A1: "=QUARTER(A2)", A2: "2" })).toBe(1);
     expect(evaluateCell("A1", { A1: "=QUARTER(A2)", A2: '="43964"' })).toBe(2);
     expect(evaluateCell("A1", { A1: "=QUARTER(A2)", A2: "TRUE" })).toBe(4);
   });

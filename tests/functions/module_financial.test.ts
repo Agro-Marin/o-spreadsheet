@@ -1118,8 +1118,8 @@ describe("DDB formula", () => {
     [1000, 200, 12, 10, 2, 0],
     [1000, 200, 12, 11, 2, 0],
     [1000, 200, 12, 12, 2, 0],
-    [1000.5, 50, 5, 2, 2, 240.12], //decimal cost
-    [1000, 50.56, 5, 2, 2, 240], // decimal salvage
+    [1000.5, 50, 5, 2, 2, 240.12],
+    [1000, 50.56, 5, 2, 2, 240],
     [28, 30, 9, 2, 2, 0],
     [12, 5, 8, 8, 2, 0],
     [120, 5, 5, 1, 2, 48],
@@ -1128,12 +1128,12 @@ describe("DDB formula", () => {
     [28, 5, 9, 2, 1, 2.765432099],
     [12, 12, 8, 2, 3, 0],
     [120, 5, 15, 2, 10, 26.66666667],
-    [0, 200, 12, 1, 2, 0], // cost = 0
-    [1000, 0, 12, 1, 2, 166.6666667], // salvage = 0
-    [1000, 200, 12, 1, 13, 800], // factor/life > 1
-    [300, 50, 12, 1, 50, 250], // factor/life > 1
-    [300, 320, 12, 1, 2, 0], // salvage > cost
-    [100, 200, 10, 2, 2, 0], // salvage > cost
+    [0, 200, 12, 1, 2, 0],
+    [1000, 0, 12, 1, 2, 166.6666667],
+    [1000, 200, 12, 1, 13, 800],
+    [300, 50, 12, 1, 50, 250],
+    [300, 320, 12, 1, 2, 0],
+    [100, 200, 10, 2, 2, 0],
   ])(
     "function result =DDB(%s, %s, %s, %s, %s)",
     (
@@ -1171,7 +1171,6 @@ describe("DDB formula", () => {
       expectedResult: number
     ) => {
       // @compatibility : decimals periods are truncated in google sheet, except in the first and last deprecation. They
-      // are supported in Excel/Calc.
       const cellValue = evaluateCell("A1", {
         A1: `=DDB(${cost}, ${salvage}, ${life}, ${period}, ${factor})`,
       });
@@ -1355,14 +1354,6 @@ describe("DURATION formula", () => {
         ).toBeCloseTo(result, 5);
       });
 
-      // test.each([
-      //   ["1", 11.38911],
-      //   ["2", 11.40578],
-      //   ["3", 11.39185],
-      //   ["4", 11.38911],
-      // ])("variation on 6th argument", (arg, result) => {
-      //   expect(evaluateCell("A1", { A1: '=DURATION("1/1/2000", "1/1/2040", 0.05, 0.1, 1, A2)', A2: arg })).toBeCloseTo(result, 5);
-      // })
     });
 
     test.each([
@@ -2425,14 +2416,6 @@ describe("MDURATION formula", () => {
         ).toBeCloseTo(result, 5);
       });
 
-      // test.each([
-      //   ["1", 10.35374],
-      //   ["2", 10.36889],
-      //   ["3", 10.35623],
-      //   ["4", 10.35374],
-      // ])("variation on 6th argument", (arg, result) => {
-      //   expect(evaluateCell("A1", { A1: '=MDURATION("1/1/2000", "1/1/2040", 0.05, 0.1, 1, A2)', A2: arg })).toBeCloseTo(result, 5);
-      // })
     });
 
     test.each([
@@ -3639,14 +3622,6 @@ describe("PRICE formula", () => {
         ).toBeCloseTo(result, 5);
       });
 
-      // test.each([
-      //   ["1", 51.54664],
-      //   ["2", 51.54664],
-      //   ["3", 51.54664],
-      //   ["4", 51.54664],
-      // ])("variation on 7th argument", (arg, result) => {
-      //   expect(evaluateCell("A1", { A1: '=PRICE("1/1/2000", "1/1/2040", 0.05, 0.1, 1, A2)', A2: arg })).toBeCloseTo(result, 5);
-      // })
     });
 
     test.each([
@@ -4218,7 +4193,6 @@ describe("RATE formula", () => {
   });
 
   test("rate_guess is RATE_GUESS_DEFAULT and not 0 if referencing an empty cell or is set to 0", () => {
-    // would not converge and return error if rate_guess 0 was used in the evaluation
     expect(evaluateCell("A1", { A1: "=RATE(100, 100, -1000, 0, 0, B1)" })).toBeCloseTo(0.099992743);
     expect(evaluateCell("A1", { A1: "=RATE(100, 100, -1000, 0, 0, 0)" })).toBeCloseTo(0.099992743);
   });
@@ -4556,10 +4530,10 @@ describe("TBILLEQ formula", () => {
   });
 
   test.each([
-    ["05/01/1997", "10/30/1997", "20%", 0.225587145], // < 6 months (6 months = 182 days)
-    ["05/01/1997", "10/31/1997", "20%", 0.22565709], // > 6 months (6 montsh = 182 days)
-    ["02/29/2012", "03/01/2013", "20%", 0.240741061], // 366 days between settlement and maturity
-    ["02/29/2012", "02/28/2013", "20%", 0.239960179], // 365 days between settlement and maturity
+    ["05/01/1997", "10/30/1997", "20%", 0.225587145],
+    ["05/01/1997", "10/31/1997", "20%", 0.22565709],
+    ["02/29/2012", "03/01/2013", "20%", 0.240741061],
+    ["02/29/2012", "02/28/2013", "20%", 0.239960179],
     ["01/01/2012", "05/01/2012", "10%", 0.104915206],
     ["10/01/2012", "11/10/2012", "10%", 0.10252809],
     ["12/30/2014", "12/31/2014", "68%", 0.690749193],
@@ -5027,7 +5001,6 @@ describe("XNPV formula", () => {
     expect(evaluateCell("A1", { A1: "=XNPV(1, B1:B2, C1:C2)", ...grid })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
   });
 
-  //TODO undefined valeus => error
   test.each([
     [
       0.1,
@@ -5203,14 +5176,6 @@ describe("YIELD formula", () => {
         ).toBeCloseTo(result, 5);
       });
 
-      // test.each([
-      //   ["1", 51.54664],
-      //   ["2", 51.54664],
-      //   ["3", 51.54664],
-      //   ["4", 51.54664],
-      // ])("variation on 7th argument", (arg, result) => {
-      //   expect(evaluateCell("A1", { A1: '=YIELD("1/1/2000", "1/1/2040", 0.05, 90, 1, A2)', A2: arg })).toBeCloseTo(result, 5);
-      // })
     });
 
     test.each([

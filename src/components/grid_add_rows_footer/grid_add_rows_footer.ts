@@ -6,7 +6,7 @@ import { SpreadsheetChildEnv } from "../../types";
 import { css, cssPropertiesToCss } from "../helpers";
 import { ValidationMessages } from "../validation_messages/validation_messages";
 
-css/* scss */ `
+css `
   .o-grid-add-rows {
     input.o-input {
       width: 60px;
@@ -89,7 +89,6 @@ export class GridAddRowsFooter extends Component<Props, SpreadsheetChildEnv> {
     });
     this.focusDefaultElement();
 
-    // After adding new rows, scroll down to the new last row
     const { scrollX } = this.env.model.getters.getActiveSheetScrollInfo();
     const { end } = this.env.model.getters.getRowDimensions(
       activeSheetId,

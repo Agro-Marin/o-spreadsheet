@@ -42,7 +42,6 @@ function convertFigure(
   let offset: PixelPosition;
   let height: number, width: number;
   if (figure.anchors.length === 1) {
-    // one cell anchor
     ({ col, row, offset } = convertAnchor(figure.anchors[0]));
     width = convertEMUToDotValue(figure.figureSize!.cx);
     height = convertEMUToDotValue(figure.figureSize!.cy);
@@ -103,7 +102,6 @@ function convertChartData(chartData: ExcelChartDefinition): ChartDefinition | un
       trend: convertExcelTrendline(data.trend),
     };
   });
-  // For doughnut charts, in chartJS first dataset = outer dataset, in excel first dataset = inner dataset
   if (chartData.type === "pie") {
     dataSets.reverse();
   }

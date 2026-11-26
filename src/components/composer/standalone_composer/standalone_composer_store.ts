@@ -10,10 +10,6 @@ import { AbstractComposerStore } from "../composer/abstract_composer_store";
 export interface StandaloneComposerArgs {
   onConfirm: (content: string) => void;
   content: string;
-  /**
-   * the sheet id to which unqualified references (A1 vs Sheet1!A1)
-   * will be resolved.
-   */
   defaultStatic?: boolean;
   defaultRangeSheetId: UID;
   contextualAutocomplete?: AutoCompleteProviderDefinition;
@@ -35,9 +31,6 @@ export class StandaloneComposerStore extends AbstractComposerStore {
     return providersDefinitions;
   }
 
-  /**
-   * Replace the current reference selected by the new one.
-   * */
   protected getZoneReference(zone: Zone | UnboundedZone): string {
     const res = super.getZoneReference(zone);
     if (this.args().defaultStatic) {
@@ -47,9 +40,6 @@ export class StandaloneComposerStore extends AbstractComposerStore {
   }
 
   protected getComposerContent() {
-    // References in the content might not be linked to the current active sheet
-    // We here force the sheet name prefix for all references that are not in
-    // the current active sheet
     const defaultRangeSheetId = this.args().defaultRangeSheetId;
     const content = rangeTokenize(this.args().content)
       .map((token) => {
@@ -82,10 +72,6 @@ export class StandaloneComposerStore extends AbstractComposerStore {
   }
 
   hoverToken() {
-    /**
-     * Some functions can only be evaluated in the context of the grid, which is not feasible
-     * in the standalone composer.
-     */
     return;
   }
 }

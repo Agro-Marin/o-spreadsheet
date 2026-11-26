@@ -655,7 +655,7 @@ describe("Pivot calculated measure", () => {
       A2: "Alice",
       B1: "Price",
       B2: "123",
-      A4: '=PIVOT.VALUE(1, "standard")', // depends on the pivot
+      A4: '=PIVOT.VALUE(1, "standard")',
       A6: "=PIVOT(1)",
     };
     const model = createModelFromGrid(grid);
@@ -672,7 +672,7 @@ describe("Pivot calculated measure", () => {
           id: "basedOnCell",
           fieldName: "basedOnCell",
           aggregator: "sum",
-          computedBy: { formula: "=A4", sheetId }, // depends on a cell depending on the pivot
+          computedBy: { formula: "=A4", sheetId },
         },
       ],
     });
@@ -683,8 +683,8 @@ describe("Pivot calculated measure", () => {
 
   test("can depend on a cell containing another header", () => {
     const grid = {
-      A1: '=PIVOT.HEADER(1, "Customer", "Alice")', // not referenced by the computed measure
-      A10: '=PIVOT.HEADER(1, "Customer", "Alice")', // referenced by the computed measure
+      A1: '=PIVOT.HEADER(1, "Customer", "Alice")',
+      A10: '=PIVOT.HEADER(1, "Customer", "Alice")',
       A2: "Customer",
       A3: "Alice",
     };
@@ -707,8 +707,8 @@ describe("Pivot calculated measure", () => {
 
   test("can depend on a cell containing another value", () => {
     const grid = {
-      A1: '=PIVOT.VALUE(1, "Customer")', // not referenced by the computed measure
-      A10: '=PIVOT.VALUE(1, "Customer")', // referenced by the computed measure
+      A1: '=PIVOT.VALUE(1, "Customer")',
+      A10: '=PIVOT.VALUE(1, "Customer")',
       A2: "Customer",
       A3: "Alice",
     };
@@ -735,8 +735,6 @@ describe("Pivot calculated measure", () => {
       A1: "Customer", B1: "Price",
       A2: "Alice",    B2: "10",
       A3: '=PIVOT.VALUE(1, "Price times A4")',
-      // this symbol is invalid in the grid, only in the measure formula,
-      // even if A4 is referenced in the formula
       A4: "=Price",
     };
     const model = createModelFromGrid(grid);
@@ -781,9 +779,9 @@ describe("Pivot calculated measure", () => {
     expect(getEvaluatedGrid(model, "D1:F6")).toEqual([
       ["Pivot",           "Total", ""],
       ["",                "Price", "calculated"],
-      ["Alice",           "30",    "50"], // 50 = 20 + 30
-      ["2020",            "10",    "20"], // 20 = 10 + 10
-      ["2021",            "20",    "30"], // 30 = 20 + 10
+      ["Alice",           "30",    "50"],
+      ["2020",            "10",    "20"],
+      ["2021",            "20",    "30"],
       ["Total",           "30",    "50"],
     ]);
   });
@@ -937,7 +935,6 @@ describe("Pivot calculated measure", () => {
     expect(getEvaluatedCell(model, "A5").formattedValue).toBe("20€");
     expect(getEvaluatedCell(model, "A6").formattedValue).toBe("0€");
 
-    // same if sorted the other way
     updatePivot(model, "1", {
       rows: [
         { fieldName: "Customer", order: "desc" },
@@ -962,7 +959,7 @@ describe("Pivot calculated measure", () => {
     addPivot(model, "A1:C4", {
       rows: [{ fieldName: "Customer" }, { fieldName: "Year" }],
       measures: [
-        { id: "Price", fieldName: "Price", aggregator: "min" }, // not the default sum aggregator
+        { id: "Price", fieldName: "Price", aggregator: "min" },
         {
           id: "calculated",
           fieldName: "calculated",
@@ -1261,10 +1258,10 @@ describe("Pivot calculated measure", () => {
       A2: "Alice",
       B2: "BE",
       C2: "10",
-      A3: '=PIVOT.VALUE(1, "calculated", "Country", "BE", "Customer", "Bob")', // Missing Bob in BE
-      A4: '=PIVOT.VALUE(1, "calculated", "Country", "IN", "Customer", "Alice")', // Missing IN
-      A5: '=PIVOT.VALUE(1, "calculated", "Country", "IN", "Customer", "Bob")', // All missing
-      A6: '=PIVOT.VALUE(1, "calculated", "Country", "IN")', // aggregated value
+      A3: '=PIVOT.VALUE(1, "calculated", "Country", "BE", "Customer", "Bob")',
+      A4: '=PIVOT.VALUE(1, "calculated", "Country", "IN", "Customer", "Alice")',
+      A5: '=PIVOT.VALUE(1, "calculated", "Country", "IN", "Customer", "Bob")',
+      A6: '=PIVOT.VALUE(1, "calculated", "Country", "IN")',
     };
     const model = createModelFromGrid(grid);
     const sheetId = model.getters.getActiveSheetId();
@@ -1334,7 +1331,6 @@ test("calculated measure do not break meta formula", () => {
         fieldName: "calculated",
         aggregator: "sum",
         computedBy: {
-          // references A3 in sheet2
           formula: '=INDIRECT("A3")',
           sheetId: "sheet2",
         },

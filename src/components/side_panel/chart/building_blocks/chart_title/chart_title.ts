@@ -4,7 +4,7 @@ import { css } from "../../../../helpers";
 import { Section } from "../../../components/section/section";
 import { TextStyler } from "../text_styler/text_styler";
 
-css/* scss */ `
+css `
   .o-chart-title-designer {
     > span {
       height: 30px;

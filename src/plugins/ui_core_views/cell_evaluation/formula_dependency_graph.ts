@@ -5,13 +5,6 @@ import { DependenciesRTree } from "./dependencies_r_tree";
 import { RTreeBoundingBox, RTreeItem } from "./r_tree";
 import { RangeSet } from "./range_set";
 
-/**
- * Implementation of a dependency Graph.
- * The graph is used to evaluate the cells in the correct
- * order, and should be updated each time a cell's content is modified
- *
- * It uses an R-Tree data structure to efficiently find dependent cells.
- */
 export class FormulaDependencyGraph {
   private readonly dependencies: PositionMap<RTreeItem<BoundedRange>[]> = new PositionMap();
   private readonly rTree: DependenciesRTree;
@@ -53,14 +46,9 @@ export class FormulaDependencyGraph {
     }
   }
 
-  /**
-   * Return all the cells that depend on the provided ranges.
-   */
   getCellsDependingOn(ranges: Iterable<BoundedRange>, visited = new RangeSet()): RangeSet {
     visited = visited.copy();
 
-    // At the end we want to remove from the visited set all the initial range positions, except the ones we're actually depending on
-    // Some of the cells of the initial ranges might be depending on other cells of the initial ranges, and we want to keep those in the visited set
     let initialRangesToRemove = visited.copy();
 
     const queue: BoundedRange[] = Array.from(ranges).reverse();
@@ -72,7 +60,6 @@ export class FormulaDependencyGraph {
       initialRangesToRemove = initialRangesToRemove.difference(impactedRanges);
     }
 
-    // remove initial ranges
     for (const range of initialRangesToRemove) {
       visited.delete(range);
     }

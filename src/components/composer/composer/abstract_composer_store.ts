@@ -199,7 +199,6 @@ export abstract class AbstractComposerStore extends SpreadsheetStore {
         break;
       case "START_CHANGE_HIGHLIGHT":
         const { left, top } = cmd.zone;
-        // changing the highlight can conflit with the 'selecting' mode
         if (this.isSelectingRange) {
           this.editionMode = "editing";
         }
@@ -211,9 +210,6 @@ export abstract class AbstractComposerStore extends SpreadsheetStore {
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // Getters
-  // ---------------------------------------------------------------------------
 
   get currentContent(): string {
     if (this.editionMode === "inactive") {
@@ -237,9 +233,6 @@ export abstract class AbstractComposerStore extends SpreadsheetStore {
     return this.isSelectingRange && this.canStartComposerRangeSelection();
   }
 
-  /**
-   * Return the (enriched) token just before the cursor.
-   */
   get tokenAtCursor(): EnrichedToken | undefined {
     const start = Math.min(this.selectionStart, this.selectionEnd);
     const end = Math.max(this.selectionStart, this.selectionEnd);
@@ -293,7 +286,6 @@ export abstract class AbstractComposerStore extends SpreadsheetStore {
       if (sheetId && sheetId !== currentSheetId) {
         this.model.dispatch("ACTIVATE_SHEET", { sheetIdFrom: currentSheetId, sheetIdTo: sheetId });
       }
-      // move cursor to the right part of the token
       this.selectionStart = this.selectionEnd = refToken.end;
       const zone = this.getters.getRangeFromSheetXC(this.sheetId, xc).zone;
       this.captureSelection(zone);
@@ -323,7 +315,6 @@ export abstract class AbstractComposerStore extends SpreadsheetStore {
       const notHoveredTokens = tokens.filter(
         (t) => !relatedTokens.includes(t) && t.type !== "SPACE"
       );
-      // Includes starting "=" if all the other tokens are hovered
       hoveredContextTokens =
         notHoveredTokens.length === 1 && notHoveredTokens[0] === tokens[0] ? tokens : relatedTokens;
     }
@@ -356,7 +347,7 @@ export abstract class AbstractComposerStore extends SpreadsheetStore {
         }
       }
       if (!match) {
-        return tokens; // Happens if we're hovering spaces at the start/end of the formula
+        return tokens;
       }
       return tokens.slice(match.tokenStartIndex, match.tokenEndIndex + 1);
     } catch (e) {
@@ -418,9 +409,6 @@ export abstract class AbstractComposerStore extends SpreadsheetStore {
     return start >= 0 && start <= length && end >= 0 && end <= length;
   }
 
-  /**
-   * Enable the selecting mode
-   */
   private startComposerRangeSelection() {
     if (this.sheetId === this.getters.getActiveSheetId()) {
       const zone = positionToZone({ col: this.col, row: this.row });
@@ -508,9 +496,6 @@ export abstract class AbstractComposerStore extends SpreadsheetStore {
     this.hideHelp();
   }
 
-  /**
-   * Reset the current content to the active cell content
-   */
   protected resetContent() {
     this.setContent(this.initialContent || "");
   }
@@ -552,7 +537,6 @@ export abstract class AbstractComposerStore extends SpreadsheetStore {
   }
 
   private insertSelectedRange(zone: Zone | UnboundedZone) {
-    // infer if range selected or selecting range from cursor position
     const start = Math.min(this.selectionStart, this.selectionEnd);
     const ref = this.getZoneReference(zone);
     if (this.canStartComposerRangeSelection()) {
@@ -562,9 +546,6 @@ export abstract class AbstractComposerStore extends SpreadsheetStore {
     }
   }
 
-  /**
-   * Replace the current reference selected by the new one.
-   * */
   private replaceSelectedRange(zone: Zone | UnboundedZone) {
     const ref = this.getZoneReference(zone);
     const currentToken = this.tokenAtCursor;
@@ -572,9 +553,6 @@ export abstract class AbstractComposerStore extends SpreadsheetStore {
     this.replaceText(ref, start, this.selectionEnd);
   }
 
-  /**
-   * Replace the reference of the old zone by the new one.
-   */
   private updateComposerRange(oldZone: Zone, newZone: Zone | UnboundedZone) {
     const activeSheetId = this.getters.getActiveSheetId();
 
@@ -619,10 +597,6 @@ export abstract class AbstractComposerStore extends SpreadsheetStore {
     return this.getters.getSelectionRangeString(newRange, this.sheetId);
   }
 
-  /**
-   * Replace the current selection by a new text.
-   * The cursor is then set at the end of the text.
-   */
   private replaceSelection(text: string) {
     const start = Math.min(this.selectionStart, this.selectionEnd);
     const end = Math.max(this.selectionStart, this.selectionEnd);
@@ -636,10 +610,6 @@ export abstract class AbstractComposerStore extends SpreadsheetStore {
     this.insertText(text, start);
   }
 
-  /**
-   * Insert a text at the given position.
-   * The cursor is then set at the end of the text.
-   */
   private insertText(text: string, start: number) {
     const content = this._currentContent.slice(0, start) + text + this._currentContent.slice(start);
     const end = start + text.length;
@@ -691,15 +661,7 @@ export abstract class AbstractComposerStore extends SpreadsheetStore {
     return highlight && highlight.color ? highlight.color : undefined;
   }
 
-  /**
-   * Compute for each token if it is part of the same
-   * formula as the current selector token.
-   * If no specific formula found for the current selected
-   * token, it assumes all tokens are part of the formula
-   * context.
-   */
   private computeFormulaCursorContext() {
-    // reset everything first
     for (let i = 0; i < this.currentTokens.length; i++) {
       this.currentTokens[i].isBlurred = false;
     }
@@ -709,7 +671,7 @@ export abstract class AbstractComposerStore extends SpreadsheetStore {
     }
 
     const parenthesesCodeAtCursor = this.getParenthesesCodeAfterCursor();
-    const previousSymbolAtCursor = [...this.currentTokens] // a formula correspond to a symbol token
+    const previousSymbolAtCursor = [...this.currentTokens]
       .reverse()
       .find((t) => parenthesesCodeAtCursor.startsWith(t.parenthesesCode!) && t.type === "SYMBOL");
 
@@ -717,10 +679,6 @@ export abstract class AbstractComposerStore extends SpreadsheetStore {
       return;
     }
 
-    // we refer to the previous symbol parenthesesCode and not directly the
-    // parenthesesCode of the token at the cursor because we don't want to
-    // match cases where the token at the cursor is between parentheses which
-    // are not function parentheses
     for (let i = 0; i < this.currentTokens.length; i++) {
       if (
         !(this.currentTokens[i].parenthesesCode || "").startsWith(
@@ -733,9 +691,6 @@ export abstract class AbstractComposerStore extends SpreadsheetStore {
   }
 
   private getParenthesesCodeAfterCursor(): string {
-    // we always look at the code associated with the token located after the cursor.
-    // This code is the same as the 'tokenAtCursor' except in the case of a closing parenthesis.
-    // In this case we look at the code located one degree below in the parentheses tree
     const code = this.tokenAtCursor?.parenthesesCode || "";
     if (this.tokenAtCursor?.type === "RIGHT_PAREN") {
       return code.slice(0, -1) || "";
@@ -744,7 +699,6 @@ export abstract class AbstractComposerStore extends SpreadsheetStore {
   }
 
   private computeParenthesisRelatedToCursor() {
-    // reset everything first
     for (let i = 0; i < this.currentTokens.length; i++) {
       this.currentTokens[i].isParenthesisLinkedToCursor = false;
     }
@@ -801,9 +755,6 @@ export abstract class AbstractComposerStore extends SpreadsheetStore {
     this.colorIndexByRange = colorsToKeep;
   }
 
-  /**
-   * Highlight all ranges that can be found in the composer content.
-   */
   get highlights(): Highlight[] {
     if (!isFormula(this.currentContent) || this.editionMode === "inactive") {
       return [];
@@ -828,9 +779,6 @@ export abstract class AbstractComposerStore extends SpreadsheetStore {
     });
   }
 
-  /**
-   * Return ranges currently referenced in the composer
-   */
   private getReferencedRanges(): Range[] {
     const editionSheetId = this.sheetId;
     const referenceRanges = this.currentTokens
@@ -876,7 +824,6 @@ export abstract class AbstractComposerStore extends SpreadsheetStore {
     for (const provider of providers) {
       let proposals = await provider.getProposals();
       const exactMatch = proposals?.find((p) => p.text === tokenAtCursor.value);
-      // remove tokens that are likely to be other parts of the formula that slipped in the token if it's a string
       const searchTerm = tokenAtCursor.value.replace(/[ ,\(\)]/g, "");
       if (
         this._currentContent === this.initialContent &&
@@ -891,7 +838,6 @@ export abstract class AbstractComposerStore extends SpreadsheetStore {
         };
       }
       if (exactMatch && this._currentContent !== this.initialContent) {
-        // this means the user has chosen a proposal
         return;
       }
       if (
@@ -958,13 +904,6 @@ export abstract class AbstractComposerStore extends SpreadsheetStore {
     this.autoComplete.moveSelection(direction);
   }
 
-  /**
-   * Function used to determine when composer selection can start.
-   * Three conditions are necessary:
-   * - the previous token is among ["ARG_SEPARATOR", "LEFT_PAREN", "OPERATOR"], and is not a postfix unary operator
-   * - the next token is missing or is among ["ARG_SEPARATOR", "RIGHT_PAREN", "OPERATOR"]
-   * - Previous and next tokens can be separated by spaces
-   */
   private canStartComposerRangeSelection(): boolean {
     if (isFormula(this._currentContent)) {
       const tokenAtCursor = this.tokenAtCursor;
@@ -976,7 +915,6 @@ export abstract class AbstractComposerStore extends SpreadsheetStore {
 
       let count = tokenIdex;
       let currentToken = tokenAtCursor;
-      // check previous token
       while (
         !["ARG_SEPARATOR", "LEFT_PAREN", "OPERATOR"].includes(currentToken.type) ||
         POSTFIX_UNARY_OPERATORS.includes(currentToken.value)
@@ -990,7 +928,6 @@ export abstract class AbstractComposerStore extends SpreadsheetStore {
 
       count = tokenIdex + 1;
       currentToken = this.currentTokens[count];
-      // check next token
       while (
         currentToken &&
         !["ARG_SEPARATOR", "RIGHT_PAREN", "OPERATOR"].includes(currentToken.type)

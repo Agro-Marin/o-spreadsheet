@@ -110,8 +110,6 @@ export class XlsxSheetExtractor extends XlsxBaseExtractor {
     const workbookRels = this.extractRelationships(this.xlsxFileStructure.workbook.rels!);
     const relId = workbookRels.find((rel) => rel.target === relativePath)!.id;
 
-    // Having a namespace in the attributes names mess with the querySelector, and the behavior is not the same
-    // for every XML parser. So we'll search manually instead of using a querySelector to search for an attribute value.
     for (const sheetElement of this.querySelectorAll(
       this.xlsxFileStructure.workbook.file.xml,
       "sheet"
@@ -345,7 +343,6 @@ export class XlsxSheetExtractor extends XlsxBaseExtractor {
     const sharedIndex = this.extractAttr(formulaElement, "si")?.asNum();
     const ref = this.extractAttr(formulaElement, "ref")?.asString();
 
-    // This is the case of spilled cells of array formulas where <f> is empty
     if ((content === undefined || content.trim() === "") && sharedIndex === undefined) {
       return undefined;
     }

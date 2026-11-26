@@ -51,17 +51,10 @@ import {
 } from "../../types/index";
 
 interface CoreState {
-  // this.cells[sheetId][cellId] --> cell|undefined
   cells: Record<UID, Record<UID, Cell | undefined> | undefined>;
   nextId: number;
 }
 
-/**
- * Core Plugin
- *
- * This is the most fundamental of all plugins. It defines how to interact with
- * cell and sheet content.
- */
 export class CellPlugin extends CorePlugin<CoreState> implements CoreState {
   static getters = [
     "zoneToXC",
@@ -100,9 +93,6 @@ export class CellPlugin extends CorePlugin<CoreState> implements CoreState {
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // Command Handling
-  // ---------------------------------------------------------------------------
 
   allowDispatch(cmd: CoreCommand): CommandResult | CommandResult[] {
     switch (cmd.type) {
@@ -185,9 +175,6 @@ export class CellPlugin extends CorePlugin<CoreState> implements CoreState {
     }
   }
 
-  /**
-   * Set a format to all the cells in a zone
-   */
   private setFormatter(sheetId: UID, zones: Zone[], format: Format) {
     for (const zone of recomputeZones(zones)) {
       for (let row = zone.top; row <= zone.bottom; row++) {
@@ -203,9 +190,6 @@ export class CellPlugin extends CorePlugin<CoreState> implements CoreState {
     }
   }
 
-  /**
-   * Clear the styles and format of zones
-   */
   private clearFormatting(sheetId: UID, zones: Zone[]) {
     for (const zone of recomputeZones(zones)) {
       for (let col = zone.left; col <= zone.right; col++) {
@@ -222,9 +206,6 @@ export class CellPlugin extends CorePlugin<CoreState> implements CoreState {
     }
   }
 
-  /**
-   * Clear the styles, the format and the content of zones
-   */
   private clearCells(sheetId: UID, zones: Zone[]) {
     for (const zone of zones) {
       for (let col = zone.left; col <= zone.right; col++) {
@@ -242,14 +223,10 @@ export class CellPlugin extends CorePlugin<CoreState> implements CoreState {
     }
   }
 
-  /**
-   * Copy the style of the reference column/row to the new columns/rows.
-   */
   private handleAddColumnsRows(
     cmd: AddColumnsRowsCommand,
     fn: (sheetId: UID, styleRef: HeaderIndex, elements: HeaderIndex[]) => void
   ) {
-    // The new elements have already been inserted in the sheet at this point.
     let insertedElements: HeaderIndex[];
     let styleReference: HeaderIndex;
     if (cmd.position === "before") {
@@ -262,15 +239,11 @@ export class CellPlugin extends CorePlugin<CoreState> implements CoreState {
     fn(cmd.sheetId, styleReference, insertedElements);
   }
 
-  // ---------------------------------------------------------------------------
-  // Import/Export
-  // ---------------------------------------------------------------------------
 
   import(data: WorkbookData) {
     for (const sheet of data.sheets) {
       const sheetId = sheet.id;
       const cellsData = new PositionMap<{ content?: string; style?: number; format?: number }>();
-      // cells content
       for (const xc in sheet.cells) {
         if (sheet.cells[xc]) {
           const { col, row } = toCartesian(xc);
@@ -278,7 +251,6 @@ export class CellPlugin extends CorePlugin<CoreState> implements CoreState {
           cellsData.set(position, { content: sheet.cells[xc] });
         }
       }
-      // cells style and format
       for (const [cellProperty, valuesByZones] of [
         ["style", sheet.styles],
         ["format", sheet.formats],
@@ -390,27 +362,16 @@ export class CellPlugin extends CorePlugin<CoreState> implements CoreState {
     return cleanedStyle;
   }
 
-  // ---------------------------------------------------------------------------
-  // GETTERS
-  // ---------------------------------------------------------------------------
   getCells(sheetId: UID): Record<UID, Cell> {
     return this.cells[sheetId] || {};
   }
 
-  /**
-   * get a cell by ID. Used in evaluation when evaluating an async cell, we need to be able to find it back after
-   * starting an async evaluation even if it has been moved or re-allocated
-   */
   getCellById(cellId: UID): Cell | undefined {
-    // this must be as fast as possible
     const position = this.getters.getCellPosition(cellId);
     const sheet = this.cells[position.sheetId];
     return sheet[cellId];
   }
 
-  /*
-   * Reconstructs the original formula string based on new dependencies
-   */
   getFormulaString(
     sheetId: UID,
     tokens: Token[],
@@ -432,9 +393,6 @@ export class CellPlugin extends CorePlugin<CoreState> implements CoreState {
     );
   }
 
-  /*
-   * Constructs a formula string based on an initial formula and a translation vector
-   */
   getTranslatedCellFormula(sheetId: UID, offsetX: number, offsetY: number, tokens: Token[]) {
     const adaptedDependencies = this.getters.createAdaptedRanges(
       compileTokens(tokens).dependencies.map((d) => this.getters.getRangeFromSheetXC(sheetId, d)),
@@ -457,22 +415,6 @@ export class CellPlugin extends CorePlugin<CoreState> implements CoreState {
     return this.getters.getCell(position)?.style || {};
   }
 
-  /**
-   * Converts a zone to a XC coordinate system
-   *
-   * The conversion also treats merges as one single cell
-   *
-   * Examples:
-   * {top:0,left:0,right:0,bottom:0} ==> A1
-   * {top:0,left:0,right:1,bottom:1} ==> A1:B2
-   *
-   * if A1:B2 is a merge:
-   * {top:0,left:0,right:1,bottom:1} ==> A1
-   * {top:1,left:0,right:1,bottom:2} ==> A1:B3
-   *
-   * if A1:B2 and A4:B5 are merges:
-   * {top:1,left:0,right:1,bottom:3} ==> A1:A5
-   */
   zoneToXC(
     sheetId: UID,
     zone: Zone,
@@ -519,9 +461,6 @@ export class CellPlugin extends CorePlugin<CoreState> implements CoreState {
     }
   }
 
-  /**
-   * Copy the style of one column to other columns.
-   */
   private copyColumnStyle(sheetId: UID, refColumn: HeaderIndex, targetCols: HeaderIndex[]) {
     for (let row = 0; row < this.getters.getNumberRows(sheetId); row++) {
       const format = this.getFormat(sheetId, refColumn, row);
@@ -533,9 +472,6 @@ export class CellPlugin extends CorePlugin<CoreState> implements CoreState {
     }
   }
 
-  /**
-   * Copy the style of one row to other rows.
-   */
   private copyRowStyle(sheetId: UID, refRow: HeaderIndex, targetRows: HeaderIndex[]) {
     for (let col = 0; col < this.getters.getNumberCols(sheetId); col++) {
       const format = this.getFormat(sheetId, col, refRow);
@@ -547,9 +483,6 @@ export class CellPlugin extends CorePlugin<CoreState> implements CoreState {
     }
   }
 
-  /**
-   * gets the currently used style/border of a cell based on it's coordinates
-   */
   private getFormat(
     sheetId: UID,
     col: HeaderIndex,
@@ -579,7 +512,6 @@ export class CellPlugin extends CorePlugin<CoreState> implements CoreState {
     const before = this.getters.getCell({ sheetId, col, row });
     const hasContent = after.content !== undefined || "formula" in after;
 
-    // Compute the new cell properties
     const afterContent = hasContent
       ? replaceNewLines(after?.content || undefined)
       : before?.content || "";
@@ -591,13 +523,6 @@ export class CellPlugin extends CorePlugin<CoreState> implements CoreState {
     }
     const format = after.format !== undefined ? after.format : before && before.format;
 
-    /* Read the following IF as:
-     * we need to remove the cell if it is completely empty, but we can know if it completely empty if:
-     * - the command says the new content is empty and has no border/format/style
-     * - the command has no content property, in this case
-     *     - either there wasn't a cell at this place and the command says border/format/style is empty
-     *     - or there was a cell at this place, but it's an empty cell and the command says border/format/style is empty
-     *  */
     if (
       ((hasContent && !afterContent && !after.formula) ||
         (!hasContent && (!before || before.content === ""))) &&
@@ -686,10 +611,6 @@ export class CellPlugin extends CorePlugin<CoreState> implements CoreState {
     };
   }
 
-  /**
-   * Create a new formula cell with the content
-   * being a computed property to rebuild the dependencies XC.
-   */
   private createFormulaCellWithDependencies(
     id: UID,
     compiledFormula: CompiledFormula,

@@ -28,12 +28,6 @@ export interface CorePluginConstructor {
   getters: readonly string[];
 }
 
-/**
- * Core plugins handle spreadsheet data.
- * They are responsible to import, export and maintain the spreadsheet
- * persisted state.
- * They should not be concerned about UI parts or transient state.
- */
 export class CorePlugin<State = any>
   extends BasePlugin<State, CoreCommand>
   implements RangeProvider
@@ -50,9 +44,6 @@ export class CorePlugin<State = any>
     this.canDispatch = canDispatch;
   }
 
-  // ---------------------------------------------------------------------------
-  // Import/Export
-  // ---------------------------------------------------------------------------
 
   import(data: WorkbookData) {}
   export(data: WorkbookData) {}
@@ -74,9 +65,5 @@ export class CorePlugin<State = any>
     sheetName: AdaptSheetName
   ): void {}
 
-  /**
-   * Implement this method to clean unused external resources, such as images
-   * stored on a server which have been deleted.
-   */
   garbageCollectExternalResources() {}
 }

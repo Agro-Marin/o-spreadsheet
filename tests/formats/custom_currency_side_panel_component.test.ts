@@ -74,9 +74,6 @@ describe("custom currency sidePanel component", () => {
   });
 
   describe("Sidepanel", () => {
-    // -------------------------------------------------------------------------
-    // available currencies selector
-    // -------------------------------------------------------------------------
 
     test("select currency in available currencies selector --> changes code input and symbol input", async () => {
       expect((document.querySelector(selectors.inputCode) as HTMLInputElement).value).toBe("");
@@ -125,9 +122,6 @@ describe("custom currency sidePanel component", () => {
       expect((document.querySelector(selectors.inputSymbol) as HTMLInputElement).value).toBe("");
     });
 
-    // -------------------------------------------------------------------------
-    // Input Symbol and Input Code
-    // -------------------------------------------------------------------------
 
     test("disable formatProposals/applyFormat if inputSymbol and inputCode are empty", async () => {
       setInputValueAndTrigger(selectors.inputSymbol, "$");
@@ -318,9 +312,6 @@ describe("custom currency sidePanel component", () => {
       }
     );
 
-    // -------------------------------------------------------------------------
-    // Currency proposals
-    // -------------------------------------------------------------------------
     test.each([
       ["0", "#,##0[$$]"],
       ["1", "#,##0.00[$$]"],

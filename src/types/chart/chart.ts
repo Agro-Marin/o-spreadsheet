@@ -143,9 +143,9 @@ export type AxisType = "category" | "linear" | "time";
 export type ChartDatasetOrientation = "rows" | "columns";
 
 export interface DataSet {
-  readonly labelCell?: Range; // range of the label
-  readonly dataRange: Range; // range of the data
-  readonly rightYAxis?: boolean; // if the dataset should be on the right Y axis
+  readonly labelCell?: Range;
+  readonly dataRange: Range;
+  readonly rightYAxis?: boolean;
   readonly backgroundColor?: Color;
   readonly customLabel?: string;
   readonly trend?: TrendConfiguration;
@@ -235,7 +235,6 @@ export interface ChartRuntimeGenerationArgs {
   topPadding?: number;
 }
 
-/** Generic definition of chart to create a runtime: omit the chart type and the dataRange of the dataSets*/
 export type GenericDefinition<T extends ChartWithDataSetDefinition> = Partial<
   Omit<T, "dataSets" | "type">
 > & {

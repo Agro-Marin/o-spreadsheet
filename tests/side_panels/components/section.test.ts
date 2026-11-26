@@ -10,7 +10,7 @@ type Props = Section["props"];
 describe("Section", () => {
   test("Can render a section without a title", async () => {
     class SectionContainer extends Component<Props, SpreadsheetChildEnv> {
-      static template = xml/* xml */ `
+      static template = xml `
     <div class="container">
       <Section t-props="props">
         <div class="content">My content</div>
@@ -27,7 +27,7 @@ describe("Section", () => {
 
   test("Can render a section with a title slot", async () => {
     class SectionContainer extends Component<Props, SpreadsheetChildEnv> {
-      static template = xml/* xml */ `
+      static template = xml `
     <div class="container">
       <Section t-props="props">
         <t t-set-slot="title">My title</t>
@@ -45,7 +45,7 @@ describe("Section", () => {
 
   test("Can render a section with a title props", async () => {
     class SectionContainer extends Component<Props, SpreadsheetChildEnv> {
-      static template = xml/* xml */ `
+      static template = xml `
     <div class="container">
       <Section t-props="props" title.translate="My title">
         <div class="content">My content</div>
@@ -62,7 +62,7 @@ describe("Section", () => {
 
   test("Can render a section with both title props and slot", async () => {
     class SectionContainer extends Component<Props, SpreadsheetChildEnv> {
-      static template = xml/* xml */ `
+      static template = xml `
     <div class="container">
       <Section t-props="props" title.translate="My title from props">
       <t t-set-slot="title">My title from slot</t>

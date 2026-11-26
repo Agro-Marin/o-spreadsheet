@@ -14,7 +14,7 @@ interface Props {
   onScroll: (offset: Pixel) => void;
 }
 
-css/* scss */ `
+css `
   .o-scrollbar {
     position: absolute;
     overflow: auto;
@@ -42,7 +42,7 @@ export class ScrollBar extends Component<Props> {
     offset: Number,
     onScroll: Function,
   };
-  static template = xml/*xml*/ `
+  static template = xml `
     <div
         t-attf-class="o-scrollbar {{props.direction}}"
         t-on-scroll="onScroll"
@@ -64,7 +64,6 @@ export class ScrollBar extends Component<Props> {
     onMounted(() => {
       this.scrollbar.el = this.scrollbarRef.el!;
     });
-    // TODO improve useEffect dependencies typing in owl
     useEffect(
       () => {
         if (this.scrollbar.scroll !== this.props.offset) {

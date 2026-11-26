@@ -100,7 +100,6 @@ export function convertStyle(
     align: styleStruct.alignment?.horizontal
       ? H_ALIGNMENT_CONVERSION_MAP[styleStruct.alignment.horizontal]
       : undefined,
-    // In xlsx fills, bgColor is the color of the fill, and fgColor is the color of the pattern above the background, except in solid fills
     fillColor:
       styleStruct.fillStyle?.patternType === "solid"
         ? convertColor(styleStruct.fillStyle?.fgColor)
@@ -127,9 +126,6 @@ export function convertFormats(
   return arrayToObject(formats, 1);
 }
 
-// ---------------------------------------------------------------------------
-// Warnings
-// ---------------------------------------------------------------------------
 
 function addStyleWarnings(
   font: XLSXFont | undefined,

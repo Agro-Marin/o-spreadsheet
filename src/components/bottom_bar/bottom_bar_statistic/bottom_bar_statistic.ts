@@ -7,11 +7,8 @@ import { Ripple } from "../../animation/ripple";
 import { css } from "../../helpers/css";
 import { AggregateStatisticsStore } from "./aggregate_statistics_store";
 
-// -----------------------------------------------------------------------------
-// SpreadSheet
-// -----------------------------------------------------------------------------
 
-css/* scss */ `
+css `
   .o-selection-statistic {
     margin-right: 20px;
     padding: 4px 4px 4px 8px;
@@ -49,7 +46,6 @@ export class BottomBarStatistic extends Component<Props, SpreadsheetChildEnv> {
   }
 
   getSelectedStatistic() {
-    // don't display button if no function has a result
     if (Object.values(this.store.statisticFnResults).every((result) => result === undefined)) {
       return undefined;
     }

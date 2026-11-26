@@ -33,7 +33,7 @@ async function setBorder({
 }
 
 class BorderWidgetContainer extends Component<Props, SpreadsheetChildEnv> {
-  static template = xml/* xml */ `
+  static template = xml `
     <div class="o-spreadsheet">
       <div class="container">
         <BorderEditorWidget t-props="borderWidgetProps"/>
@@ -85,10 +85,8 @@ describe("BorderEditorWidget", () => {
       sheetId,
       target: [toZone("A1")],
     });
-    // close the menu
     await simulateClick(".border-widget");
     expect(fixture.querySelector(".o-border-selector") as HTMLElement).toBeNull();
-    // reopen the menu
     await simulateClick(".border-widget");
     await setBorder({ position: "external" });
     expect(dispatch).toHaveBeenCalledWith("SET_ZONE_BORDERS", {
@@ -111,9 +109,7 @@ describe("BorderEditorWidget", () => {
     });
     expect(fixture.querySelector('span[name="all"].active')).not.toBeNull();
 
-    // close the menu
     await simulateClick(".border-widget");
-    // reopen the menu
     await simulateClick(".border-widget");
     expect(fixture.querySelector('span[name="all"].active')).toBeNull();
   });

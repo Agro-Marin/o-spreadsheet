@@ -102,7 +102,6 @@ export class ConditionalFormatClipboardHandler extends AbstractCellClipboardHand
       for (const rule of origin.rules) {
         const toRemoveZones: Zone[] = [];
         if (isCutOperation) {
-          //remove from current rule
           toRemoveZones.push(originZone);
         }
         if (origin.position.sheetId === target.sheetId) {
@@ -116,9 +115,6 @@ export class ConditionalFormatClipboardHandler extends AbstractCellClipboardHand
     }
   }
 
-  /**
-   * Add or remove cells to a given conditional formatting rule.
-   */
   private adaptCFRules(sheetId: UID, cf: ConditionalFormat, toAdd: Zone[], toRemove: Zone[]) {
     if (!this.queuedChanges[sheetId]) {
       this.queuedChanges[sheetId] = [];

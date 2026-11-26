@@ -90,10 +90,10 @@ describe("Waterfall chart", () => {
     expect(getWaterfallRuntime(chartId).chartJsConfig.data.datasets[0].data).toEqual([
       [0, 10],
       [10, -10],
-      [0, -10], //subtotal
+      [0, -10],
       [-10, 20],
       [20, -20],
-      [0, -20], //subtotal
+      [0, -20],
     ]);
     expect(getWaterfallRuntime(chartId).chartJsConfig.data.labels).toEqual([
       "Value 1",
@@ -123,7 +123,7 @@ describe("Waterfall chart", () => {
       [10, 10],
       [10, 40],
       [40, 40],
-      [0, 40], // subtotal
+      [0, 40],
     ]);
   });
 
@@ -144,8 +144,8 @@ describe("Waterfall chart", () => {
       aggregated: true,
     });
     expect(getWaterfallRuntime(chartId).chartJsConfig.data.datasets[0].data).toEqual([
-      [0, 30], // 10 + 20
-      [30, 20], // -20 + 10
+      [0, 30],
+      [30, 20],
     ]);
   });
 

@@ -1,10 +1,6 @@
 import { Action, ActionBuilder, ActionSpec, createActions } from "../actions/action";
 import { Registry } from "./registry";
 
-/**
- * The class Registry is extended in order to add the function addChild
- *
- */
 export class MenuItemRegistry extends Registry<ActionSpec> {
   /**
    * @override

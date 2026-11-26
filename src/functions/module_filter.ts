@@ -100,14 +100,10 @@ function sortMatrix(
   return indexes.map((i) => matrix[i]);
 }
 
-// -----------------------------------------------------------------------------
-// FILTER
-// -----------------------------------------------------------------------------
 export const FILTER = {
   description: _t(
     "Returns a filtered version of the source range, returning only rows or columns that meet the specified conditions."
   ),
-  // TODO modify args description when vectorization on formulas is available
   args: [
     arg("range (any, range<any>)", _t("The data to be filtered.")),
     arg(
@@ -161,9 +157,6 @@ export const FILTER = {
   isExported: false,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// SORT
-// -----------------------------------------------------------------------------
 export const SORT: AddFunctionDescription = {
   description: _t("Sorts the rows of a given array or range by the values in one or more columns."),
   args: [
@@ -193,9 +186,6 @@ export const SORT: AddFunctionDescription = {
   isExported: true,
 };
 
-// -----------------------------------------------------------------------------
-// SORTN
-// -----------------------------------------------------------------------------
 export const SORTN: AddFunctionDescription = {
   description: _t("Returns the first n items in a data set after performing a sort."),
   args: [
@@ -252,13 +242,6 @@ export const SORTN: AddFunctionDescription = {
     const sameRows = (i: number, j: number) =>
       JSON.stringify(sortedData[i].map((c) => c.value)) ===
       JSON.stringify(sortedData[j].map((c) => c.value));
-    /*
-     * displayTiesMode determine how ties (equal values) are dealt with:
-     * 0 - ignore ties and show first n rows only
-     * 1 - show first n rows plus any additional ties with nth row
-     * 2 - show n rows but remove duplicates
-     * 3 - show first n unique rows and all duplicates of these rows
-     */
     switch (_displayTiesMode) {
       case 0:
         return transposeMatrix(sortedData.slice(0, _n));
@@ -302,9 +285,6 @@ export const SORTN: AddFunctionDescription = {
   isExported: false,
 };
 
-// -----------------------------------------------------------------------------
-// UNIQUE
-// -----------------------------------------------------------------------------
 export const UNIQUE = {
   description: _t("Unique rows in the provided source range."),
   args: [

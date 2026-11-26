@@ -6,7 +6,7 @@ import { Ref } from "../../types";
 import { css } from "../helpers";
 import { useAutofocus } from "../helpers/autofocus_hook";
 
-css/* scss */ `
+css `
   .o-spreadsheet {
     .os-input {
       border-width: 0 0 1px 0;
@@ -104,7 +104,6 @@ export class TextInput extends Component<Props, SpreadsheetChildEnv> {
   }
 
   onMouseDown(ev: MouseEvent) {
-    // Stop the event if the input is not focused, we handle everything in onMouseUp
     if (ev.target !== document.activeElement) {
       ev.preventDefault();
       ev.stopPropagation();

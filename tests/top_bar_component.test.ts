@@ -91,7 +91,7 @@ let fixture: HTMLElement;
 let parent: Parent;
 
 class Parent extends Component<any, SpreadsheetChildEnv> {
-  static template = xml/* xml */ `
+  static template = xml `
     <div class="o-spreadsheet">
       <TopBar
         onClick="() => {}"
@@ -166,13 +166,11 @@ describe("TopBar component", () => {
     const { model } = await mountParent();
     const mergeTool = () => fixture.querySelector('.o-menu-item-button[title="Merge cells"]')!;
 
-    // Case 1: A selected zone contains merged cells → should be active
     merge(model, "A1:B2");
     setSelection(model, ["A1:C3", "D1:F3"]);
     await nextTick();
     expect(mergeTool().classList.contains("active")).toBeTruthy();
 
-    // Case 2: No selected zone contains merged cells → should not be active
     setSelection(model, ["D1:F3", "H1:J3"]);
     await nextTick();
     expect(mergeTool().classList.contains("active")).toBeFalsy();
@@ -240,7 +238,6 @@ describe("TopBar component", () => {
     const { model } = await mountParent();
     const sheetId = model.getters.getActiveSheetId();
 
-    // First select zones without merged cells
     setSelection(model, ["A1:C3", "D1:E2"]);
     await nextTick();
 
@@ -256,7 +253,6 @@ describe("TopBar component", () => {
       { id: 2, top: 0, left: 3, bottom: 1, right: 4 },
     ]);
 
-    // Now select a zone with merged cells
     setSelection(model, ["G1:H2", "A1:C3", "D1:E2"]);
     await nextTick();
 
@@ -276,7 +272,7 @@ describe("TopBar component", () => {
     expect(undoTool.classList.contains("o-disabled")).toBeTruthy();
     expect(redoTool.classList.contains("o-disabled")).toBeTruthy();
 
-    setSelection(model, ["A2"]); // non repeatable command
+    setSelection(model, ["A2"]);
     await nextTick();
     expect(undoTool.classList.contains("o-disabled")).toBeTruthy();
     expect(redoTool.classList.contains("o-disabled")).toBeTruthy();
@@ -647,7 +643,6 @@ describe("TopBar component", () => {
     await click(fixture, ".o-topbar-menu[data-id='edit']");
     expect(fixture.querySelectorAll(".o-menu")).toHaveLength(1);
     expect(menuItem?.classList).toContain("active");
-    // close the menu by clicking on menu item
     await click(fixture.querySelector('.o-menu-item[title="Copy"]')!);
     expect(menuItem?.classList).not.toContain("active");
     expect(fixture.querySelectorAll(".o-menu")).toHaveLength(0);
@@ -682,7 +677,6 @@ describe("TopBar component", () => {
     expect(fixture.querySelectorAll(".o-topbar-test1")).toHaveLength(1);
     expect(fixture.querySelectorAll(".o-topbar-test2")).toHaveLength(1);
 
-    // reset Top Component Registry
     topbarComponentRegistry.content = compDefinitions;
   });
 
@@ -707,7 +701,6 @@ describe("TopBar component", () => {
     expect(composerEl.attributes.getNamedItem("contentEditable")!.value).toBe("false");
     await simulateClick(composerEl);
 
-    // Won't update the current content
     const content = composerStore.currentContent;
     expect(content).toBe("");
     await typeInComposerTopBar("tabouret", false);
@@ -1006,7 +999,6 @@ test("The composer helper should be closed on toggle topbar context menu", async
 test("prettified formula should have the cursor", async () => {
   const { model } = await mountSpreadsheet();
 
-  // I'll set the cursor in between the fours
   const firstPart = "=SUM(11111111, 22222222, 33333333, 4444";
   const secondPart = "4444, 55555555, 66666666, 77777777, 88888888)";
   setCellContent(model, "A1", firstPart + secondPart);
@@ -1084,7 +1076,7 @@ test("Clicking on a topbar button triggers two renders", async () => {
 
   const model = new Model({}, { transportService });
   const { fixture, env } = await mountSpreadsheet({ model });
-  jest.advanceTimersByTime(DEBOUNCE_TIME + 10); // wait for the debounce of session.move
+  jest.advanceTimersByTime(DEBOUNCE_TIME + 10);
   jest.useRealTimers();
 
   const modelRender = jest.fn();
@@ -1094,7 +1086,6 @@ test("Clicking on a topbar button triggers two renders", async () => {
 
   await click(fixture, ".o-spreadsheet-topbar [title='Bold (Ctrl+B)']");
 
-  // two renders from the model (one from the command handling and one from the collaborative session)
   expect(modelRender).toHaveBeenCalledTimes(2);
   expect(storeRender).toHaveBeenCalledTimes(0);
 });
@@ -1125,7 +1116,7 @@ describe("Responsive Top bar behaviour", () => {
       expect(fixture.querySelector('.o-menu-item-button[title="Horizontal align"]')).not.toBeNull();
       expect(fixture.querySelector('.o-menu-item-button[title="Wrapping"]')).not.toBeNull();
 
-      spreadsheetWidth = (categories.length - 2) * toolWidth + moreToolsContainerWidth + 1; // hides the last 2 categories
+      spreadsheetWidth = (categories.length - 2) * toolWidth + moreToolsContainerWidth + 1;
       await nextTick();
 
       expect(
@@ -1202,7 +1193,6 @@ describe("Responsive Top bar behaviour", () => {
   });
 
   test("Use a color picker from the popover", async () => {
-    // Hide the text Style section
     const index = categories.findIndex((category) => category === "cellStyle");
     spreadsheetWidth = index * toolWidth + moreToolsContainerWidth + 1;
 
@@ -1216,7 +1206,6 @@ describe("Responsive Top bar behaviour", () => {
   });
 
   test("use an action button from the popover", async () => {
-    // Hide a section with an action button
     const index = categories.findIndex((category) => category === "textStyle");
     spreadsheetWidth = index * toolWidth + moreToolsContainerWidth + 1;
     const model = new Model();

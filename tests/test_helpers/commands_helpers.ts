@@ -57,16 +57,10 @@ import { Image } from "../../src/types/image";
 import { CoreTableType, CriterionFilter, TableConfig } from "../../src/types/table";
 import { CarouselItem, FigureSize } from "./../../src/types/figure";
 
-/**
- * Dispatch an UNDO to the model
- */
 export function undo(model: Model): DispatchResult {
   return model.dispatch("REQUEST_UNDO");
 }
 
-/**
- * Dispatch a REDO to the model
- */
 export function redo(model: Model): DispatchResult {
   return model.dispatch("REQUEST_REDO");
 }
@@ -79,10 +73,6 @@ export function activateSheet(
   return model.dispatch("ACTIVATE_SHEET", { sheetIdFrom, sheetIdTo });
 }
 
-/**
- * Create a new sheet. By default, the sheet is added at position 1
- * If data.activate is true, a "ACTIVATE_SHEET" is dispatched
- */
 export function createSheet(
   model: Model,
   data: Partial<CreateSheetCommand & { activate: boolean; hidden: boolean; color: Color }>
@@ -205,10 +195,6 @@ export function createImage(
   });
 }
 
-/**
- * Create a new chart by default of type bar with titles
- * in the data sets, on the active sheet.
- */
 export function createChart(
   model: Model,
   data: { type: ChartDefinition["type"] } & Partial<ChartWithDataSetDefinition>,
@@ -458,9 +444,6 @@ export function createGeoChart(
   });
 }
 
-/**
- * Update a chart
- */
 export function updateChart(
   model: Model,
   chartId: UID,
@@ -479,9 +462,6 @@ export function updateChart(
   });
 }
 
-/**
- * Copy a zone
- */
 export function copy(model: Model, ...ranges: string[]): DispatchResult {
   if (ranges && ranges.length) {
     setSelection(model, ranges);
@@ -489,9 +469,6 @@ export function copy(model: Model, ...ranges: string[]): DispatchResult {
   return model.dispatch("COPY");
 }
 
-/**
- * Cut a zone
- */
 export function cut(model: Model, ...ranges: string[]): DispatchResult {
   if (ranges && ranges.length) {
     setSelection(model, ranges);
@@ -499,9 +476,6 @@ export function cut(model: Model, ...ranges: string[]): DispatchResult {
   return model.dispatch("CUT");
 }
 
-/**
- * Paste on a zone
- */
 export function paste(
   model: Model,
   range: string,
@@ -510,9 +484,6 @@ export function paste(
   return model.dispatch("PASTE", { target: target(range), pasteOption });
 }
 
-/**
- * Paste from OS clipboard on a zone
- */
 export function pasteFromOSClipboard(
   model: Model,
   range: string,
@@ -526,30 +497,18 @@ export function pasteFromOSClipboard(
   });
 }
 
-/**
- * Copy cells above a zone and paste on zone
- */
 export function copyPasteAboveCells(model: Model): DispatchResult {
   return model.dispatch("COPY_PASTE_CELLS_ABOVE");
 }
 
-/**
- * Copy cells to the left of a zone and paste on zone
- */
 export function copyPasteCellsOnLeft(model: Model): DispatchResult {
   return model.dispatch("COPY_PASTE_CELLS_ON_LEFT");
 }
 
-/**
- * Clean clipboard highlight selection.
- */
 export function cleanClipBoardHighlight(model: Model): DispatchResult {
   return model.dispatch("CLEAN_CLIPBOARD_HIGHLIGHT");
 }
 
-/**
- * Add columns
- */
 export function addColumns(
   model: Model,
   position: "before" | "after",
@@ -568,9 +527,6 @@ export function addColumns(
   });
 }
 
-/**
- * Delete columns
- */
 export function deleteColumns(
   model: Model,
   columns: string[],
@@ -585,9 +541,6 @@ export function deleteColumns(
   });
 }
 
-/**
- * Resize columns
- */
 export function resizeColumns(
   model: Model,
   columns: string[],
@@ -602,9 +555,6 @@ export function resizeColumns(
   });
 }
 
-/**
- * Add rows
- */
 export function addRows(
   model: Model,
   position: "before" | "after",
@@ -623,9 +573,6 @@ export function addRows(
   });
 }
 
-/**
- * Delete rows
- */
 export function deleteRows(
   model: Model,
   rows: number[],
@@ -654,9 +601,6 @@ export function deleteHeaders(
   });
 }
 
-/**
- * Resize rows
- */
 export function resizeRows(
   model: Model,
   rows: number[],
@@ -671,9 +615,6 @@ export function resizeRows(
   });
 }
 
-/**
- * Hide Columns
- */
 export function hideColumns(
   model: Model,
   columns: string[],
@@ -686,9 +627,6 @@ export function hideColumns(
   });
 }
 
-/**
- * Unhide Columns
- */
 export function unhideColumns(
   model: Model,
   columns: string[],
@@ -701,9 +639,6 @@ export function unhideColumns(
   });
 }
 
-/**
- * Hide Rows
- */
 export function hideRows(
   model: Model,
   rows: number[],
@@ -716,9 +651,6 @@ export function hideRows(
   });
 }
 
-/**
- * Unhide Rows
- */
 export function unhideRows(
   model: Model,
   rows: number[],
@@ -756,9 +688,6 @@ export function insertCells(model: Model, range: string, shift: "right" | "down"
   });
 }
 
-/**
- * Set a border to a given zone or the selected zones
- */
 export function setZoneBorders(model: Model, border: BorderData, xcs?: string[]) {
   const target = xcs ? xcs.map(toZone) : model.getters.getSelectedZones();
   model.dispatch("SET_ZONE_BORDERS", {
@@ -800,9 +729,6 @@ export function setBordersOnTarget(
   });
 }
 
-/**
- * Clear a cell
- */
 export function clearCell(
   model: Model,
   xc: string,
@@ -812,9 +738,6 @@ export function clearCell(
   return model.dispatch("CLEAR_CELL", { col, row, sheetId });
 }
 
-/**
- * Clear cells in zones
- */
 export function clearCells(
   model: Model,
   xcs: string[],
@@ -823,9 +746,6 @@ export function clearCells(
   return model.dispatch("CLEAR_CELLS", { target: xcs.map(toZone), sheetId });
 }
 
-/**
- * Set the content of a cell
- */
 export function setCellContent(
   model: Model,
   xc: string,
@@ -836,9 +756,6 @@ export function setCellContent(
   return model.dispatch("UPDATE_CELL", { col, row, sheetId, content });
 }
 
-/**
- * Set the content of a cell
- */
 export function setCellFormat(
   model: Model,
   xc: string,
@@ -849,9 +766,6 @@ export function setCellFormat(
   return model.dispatch("UPDATE_CELL", { col, row, sheetId, format });
 }
 
-/**
- * Select a cell
- */
 export function selectCell(model: Model, xc: string): DispatchResult {
   const { col, row } = toCartesian(xc);
   return model.selection.selectCell(col, row);
@@ -883,9 +797,6 @@ export function addCellToSelection(model: Model, xc: string): DispatchResult {
   return model.selection.addCellToSelection(col, row);
 }
 
-/**
- * Move a conditianal formatting rule
- */
 export function changeCFPriority(
   model: Model,
   cfId: UID,
@@ -914,12 +825,11 @@ export function setSelection(
   if (options.anchor) {
     const { col, row } = toCartesian(options.anchor);
 
-    // find the zones that contain the anchor and if several found ,select the last one as the anchorZone
     const anchorZoneIndex = zones.findIndex((zone) => isInside(col, row, zone));
     if (anchorZoneIndex === -1) {
       throw new Error(`Anchor cell ${options.anchor} should be inside a selected zone`);
     }
-    const anchorZone = zones.splice(anchorZoneIndex, 1)[0]; // remove the zone from zones
+    const anchorZone = zones.splice(anchorZoneIndex, 1)[0];
     anchor = {
       cell: {
         col,
@@ -928,7 +838,7 @@ export function setSelection(
       zone: anchorZone,
     };
   } else {
-    const anchorZone = zones.splice(0, 1)[0]; // the default for most tests is to have the anchor as the first zone
+    const anchorZone = zones.splice(0, 1)[0];
     anchor = {
       cell: {
         col: anchorZone.left,
@@ -1116,9 +1026,6 @@ export function setStyle(
   });
 }
 
-/**
- * Freeze a given number of rows on top of the sheet
- */
 export function freezeRows(
   model: Model,
   quantity: number,
@@ -1136,9 +1043,6 @@ export function unfreezeRows(model: Model, sheetId: UID = model.getters.getActiv
   });
 }
 
-/**
- * Freeze a given number of columns on top of the sheet
- */
 export function freezeColumns(
   model: Model,
   quantity: number,
@@ -1341,10 +1245,6 @@ export function updateLocale(model: Model, locale: Locale) {
   return model.dispatch("UPDATE_LOCALE", { locale });
 }
 
-/**
- * Group the given columns. The groupId isn't part of the command, but we'll use jest to mock the uuid generator to
- * return the given groupId, to make the writing of the tests easier.
- */
 export function groupColumns(
   model: Model,
   start: string,
@@ -1354,10 +1254,6 @@ export function groupColumns(
   return groupHeaders(model, "COL", lettersToNumber(start), lettersToNumber(end), sheetId);
 }
 
-/**
- * Group the given rows. The groupId isn't part of the command, but we'll use jest to mock the uuid generator to
- * return the given groupId, to make the writing of the tests easier.
- */
 export function groupRows(
   model: Model,
   start: number,
@@ -1367,10 +1263,6 @@ export function groupRows(
   return groupHeaders(model, "ROW", start, end, sheetId);
 }
 
-/**
- * Group the given headers. The groupId isn't part of the command, but we'll use jest to mock the uuid generator to
- * return the given groupId, to make the writing of the tests easier.
- */
 export function groupHeaders(
   model: Model,
   dimension: "ROW" | "COL",

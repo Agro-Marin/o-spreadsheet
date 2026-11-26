@@ -20,7 +20,7 @@ interface Props {
   onFocusInput?: () => void;
 }
 
-css/* scss */ `
+css `
   .o-font-size-editor {
     width: max-content !important;
     height: calc(100% - 4px);
@@ -123,7 +123,6 @@ export class FontSizeEditor extends Component<Props, SpreadsheetChildEnv> {
     if (ev.key === "Enter" || ev.key === "Escape") {
       this.closeFontList();
       const target = ev.target as HTMLInputElement;
-      // In the case of a ESCAPE key, we get the previous font size back
       if (ev.key === "Escape") {
         target.value = `${this.props.currentFontSize}`;
       }

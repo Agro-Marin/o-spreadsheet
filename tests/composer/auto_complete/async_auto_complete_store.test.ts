@@ -20,18 +20,14 @@ describe("Async auto complete", () => {
     registerCleanup(() => autoCompleteProviders.remove("async_test"));
     const { store: composer } = makeStore(CellComposerStore);
     composer.startEdition();
-    // first auto-complete will resolve in 100ms (after the next one)
     composer.setCurrentContent("=a");
 
-    // second auto-complete will resolve in 50ms (before the first one)
     delay = 50;
     composer.setCurrentContent("=as");
-    jest.advanceTimersByTime(150); // both async should have resolved by now
+    jest.advanceTimersByTime(150);
     await nextTick();
     const proposals = composer.autoCompleteProposals;
     expect(proposals).toHaveLength(1);
-    // only the latest auto-complete should be taken into account,
-    // even if a slower async one resolves after
     expect(proposals?.[0].text).toEqual("async_test 50");
   });
 });

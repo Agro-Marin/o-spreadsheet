@@ -118,12 +118,9 @@ export class CellClipboardHandler extends AbstractCellClipboardHandler<
       return CommandResult.Success;
     }
     if (clipboardOptions?.isCutOperation && clipboardOptions?.pasteOption !== undefined) {
-      // cannot paste only format or only value if the previous operation is a CUT
       return CommandResult.WrongPasteOption;
     }
     if (target.length > 1) {
-      // cannot paste if we have a clipped zone larger than a cell and multiple
-      // zones selected
       if (content.cells.length > 1 || content.cells[0].length > 1) {
         return CommandResult.WrongPasteSelection;
       }
@@ -144,9 +141,6 @@ export class CellClipboardHandler extends AbstractCellClipboardHandler<
     return CommandResult.Success;
   }
 
-  /**
-   * Paste the clipboard content in the given target
-   */
   paste(target: ClipboardPasteTarget, content: ClipboardContent, options: ClipboardOptions) {
     const zones = target.zones;
     const sheetId = target.sheetId;
@@ -195,9 +189,6 @@ export class CellClipboardHandler extends AbstractCellClipboardHandler<
     this.pasteZone(sheetId, selection.left, selection.top, content.cells, options);
   }
 
-  /**
-   * Clear the clipped zones: remove the cells and clear the formatting
-   */
   private clearClippedZones(content: ClipboardContent) {
     this.dispatch("CLEAR_CELLS", {
       sheetId: content.sheetId,
@@ -216,7 +207,6 @@ export class CellClipboardHandler extends AbstractCellClipboardHandler<
     cells: ClipboardCell[][],
     clipboardOptions?: ClipboardOptions
   ) {
-    // then, perform the actual paste operation
     for (const [r, rowCells] of cells.entries()) {
       for (const [c, origin] of rowCells.entries()) {
         if (!origin) {
@@ -228,9 +218,6 @@ export class CellClipboardHandler extends AbstractCellClipboardHandler<
     }
   }
 
-  /**
-   * Paste the cell at the given position to the target position
-   */
   private pasteCell(
     origin: ClipboardCell,
     target: CellPosition,

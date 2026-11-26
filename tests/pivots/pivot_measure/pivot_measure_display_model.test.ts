@@ -328,7 +328,7 @@ describe("Measure display", () => {
       // prettier-ignore
       expect(getFormattedGrid(model)).toMatchObject({
         A20:"Pivot",       B20: "Alice",    C20: "Bob",  D20: "Total",
-        A22: "February",   B22: "100.00%",  C22: "",     D22: "100.00%", // No value for Bob in February, so the whole col is empty
+        A22: "February",   B22: "100.00%",  C22: "",     D22: "100.00%",
         A23: "March",      B23: "557.33%",  C23: "",     D23: "841.78%",
         A24: "April",      B24: "365.78%",  C24: "",     D24: "481.33%",
         A25: "Total",      B25: "",         C25: "",     D25: "",
@@ -607,16 +607,15 @@ describe("Measure display", () => {
         ],
       });
 
-      // No value for Bob in February, so the percentage from Bob for Alice is empty
       expect(getEvaluatedCell(model, "B22").value).toEqual("");
       expect(getEvaluatedCell(model, "C22").value).toEqual("");
 
       setCellContent(model, "A2", "02/02/2024");
-      setCellContent(model, "C2", ""); // Empty Expected Revenue for Bob in February
+      setCellContent(model, "C2", "");
       expect(getEvaluatedCell(model, "B22").value).toEqual("");
       expect(getEvaluatedCell(model, "C22").value).toEqual("");
 
-      setCellContent(model, "C2", "0"); // 0 Expected Revenue for Bob in February
+      setCellContent(model, "C2", "0");
       expect(getEvaluatedCell(model, "B22").value).toEqual(CellErrorType.DivisionByZero);
       expect(getEvaluatedCell(model, "C22").value).toEqual(CellErrorType.DivisionByZero);
     });
@@ -934,16 +933,15 @@ describe("Measure display", () => {
         ],
       });
 
-      // No value for Bob in February, so the percentage from Bob for Alice is empty
       expect(getEvaluatedCell(model, "B22").value).toEqual("");
       expect(getEvaluatedCell(model, "C22").value).toEqual("");
 
       setCellContent(model, "A2", "02/02/2024");
-      setCellContent(model, "C2", ""); // Empty Expected Revenue for Bob in February
+      setCellContent(model, "C2", "");
       expect(getEvaluatedCell(model, "B22").value).toEqual("");
       expect(getEvaluatedCell(model, "C22").value).toEqual("");
 
-      setCellContent(model, "C2", "0"); // 0 Expected Revenue for Bob in February
+      setCellContent(model, "C2", "0");
       expect(getEvaluatedCell(model, "B22").value).toEqual(CellErrorType.DivisionByZero);
       expect(getEvaluatedCell(model, "C22").value).toEqual("");
     });
@@ -1436,7 +1434,7 @@ describe("Measure display", () => {
         A22: "February",   B22: "22500",
         A23: "March",      B23: "211900",
         A24: "April",      B24: "320200",
-        A25: "FALSE",      B25: "246100", // Values shouldn't have changed because the rows are collapsed
+        A25: "FALSE",      B25: "246100",
         A26: "TRUE",       B26: "74100",
         A27: "Total",      B27: "",
       });

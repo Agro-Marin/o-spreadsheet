@@ -503,14 +503,6 @@ describe("Scorecard charts rendering", () => {
     };
     ({ fixture, env } = await mountComponentWithPortalTarget(SidePanels, { model }));
 
-    /*
-     * We mock the fillText method of the canvas context to get the font size and color used
-     * to display each element of the chart. This is done by checking the text that is passed
-     * and trying to match it with one of the element of the chart.
-     * Be careful when writing new test using this, as the switch will mismatch elements
-     * that have the same text (ie baseline text = baselineDescr text = title text, ...).
-     * Be sure, when using this, to have all elements that are different in the test.
-     */
     jest
       .spyOn(MockCanvasRenderingContext2D.prototype, "fillText")
       .mockImplementation(function (this: MockCanvasRenderingContext2D, text: string) {

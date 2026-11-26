@@ -24,8 +24,6 @@ export class MockClipboard implements ClipboardInterface {
   }
 }
 
-// jsDom does not support the creation of FileList
-// https://github.com/jsdom/jsdom/blame/main/lib/jsdom/living/file-api/FileList-impl.js#L7
 class MockFileList extends Array<File> implements FileList {
   item(index: number): File | null {
     return this[index] || null;

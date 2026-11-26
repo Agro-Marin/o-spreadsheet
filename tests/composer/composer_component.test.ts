@@ -58,7 +58,6 @@ async function typeInComposer(text: string, fromScratch: boolean = true) {
 }
 
 async function moveToStart() {
-  // TODO: remove keyup at refactoring of content editable helper
   keyDown({ key: "Home" });
   keyUp({ key: "Home" });
   const firstTextNode = getTextNodes(composerEl)[0];
@@ -571,8 +570,6 @@ describe("composer", () => {
   test("keyup event triggered after edition end", async () => {
     await startComposition("d");
     expect(composerStore.editionMode).toBe("editing");
-    // Enter is pressed really fast while another character is pressed such that
-    // the character keyup event happens after the Enter
     keyDown({ key: "Enter" });
     keyUp({ key: "Enter" });
     keyUp({ key: "d" });
@@ -944,20 +941,17 @@ describe("composer", () => {
   });
 
   test("type '=', stop editing with enter, click on the modified cell --> the edition mode should be inactive", async () => {
-    // type '=' in C8
     selectCell(model, "C8");
     await nextTick();
     composerEl = await typeInComposer("=");
     expect(composerStore.editionMode).toBe("selecting");
 
-    // stop editing with enter
     await keyDown({ key: "Enter" });
     expect(getCellText(model, "C8")).toBe("=");
     expect(getEvaluatedCell(model, "C8").value).toBe("#BAD_EXPR");
     expect(getSelectionAnchorCellXc(model)).toBe("C9");
     expect(composerStore.editionMode).toBe("inactive");
 
-    // click on the modified cell C8
     selectCell(model, "C8");
     await nextTick();
     expect(getSelectionAnchorCellXc(model)).toBe("C8");
@@ -1246,11 +1240,11 @@ describe("Composer blurs formula parts not affected by cursor position.", () => 
     test.each([
       "",
       "=",
-      "= ", // controversy case --> on google Sheet, lighten only elements in "SUM"
+      "= ",
       "= SUM( COS ( A1 ) )",
       "= SUM( COS ( A1 ) ) ",
       "= SUM( COS ( A1 ) ) +",
-      "= SUM( COS ( A1 ) ) + ", // controversy case --> on google Sheet, lighten only elements in "ABS"
+      "= SUM( COS ( A1 ) ) + ",
       "= SUM( COS ( A1 ) ) + ABS ( 42 + (3*2) )",
       "= SUM( COS ( A1 ) ) + ABS ( 42 + (3*2) ) ",
     ])(
@@ -1269,7 +1263,7 @@ describe("Composer blurs formula parts not affected by cursor position.", () => 
       "= SU",
       "= SUM",
       "= SUM(",
-      "= SUM( ", // controversy case --> on google Sheet, lighten only elements in "COS"
+      "= SUM( ",
       "= SUM( COS ( A1 )",
       "= SUM( COS ( A1 ) ",
     ])(
@@ -1351,7 +1345,7 @@ describe("Composer blurs formula parts not affected by cursor position.", () => 
   describe("lighten correctly when too much parenthesis", () => {
     test.each([
       "",
-      "=", // controversy case --> on google Sheet, lighten only elements in "SUM"
+      "=",
       "=SUM(COS(A1))",
       "=SUM(COS(A1)) ",
       "=SUM(COS(A1)) )",
@@ -1359,7 +1353,7 @@ describe("Composer blurs formula parts not affected by cursor position.", () => 
       "=SUM(COS(A1)) )))",
       "=SUM(COS(A1)) ))) ",
       "=SUM(COS(A1)) ))) +",
-      "=SUM(COS(A1)) ))) + ", // controversy case --> on google Sheet, lighten only elements in "ABS"
+      "=SUM(COS(A1)) ))) + ",
       "=SUM(COS(A1)) ))) + ABS(42+(3*2))",
       "=SUM(COS(A1)) ))) + ABS(42+(3*2)) ",
     ])(
@@ -1377,7 +1371,7 @@ describe("Composer blurs formula parts not affected by cursor position.", () => 
       "=S",
       "=SU",
       "=SUM",
-      "=SUM(", // controversy case --> on google Sheet, lighten only elements in "COS"
+      "=SUM(",
       "=SUM(COS(A1)",
     ])(
       'type "=SUM(COS(A1)) ))) + ABS(42+(3*2)) " and move cursor after "%s" --> lighten all elements in "SUM"',
@@ -1671,9 +1665,6 @@ describe("Copy/paste in composer", () => {
 describe("Double click selection in composer", () => {
   test("Double click on range in the formula will select the whole range", async () => {
     const composerEl = await typeInComposer("=SUM(A1:A30)");
-    // mock the real situation
-    // first, A30 will be selected if we double click on the A30 part
-    // this step is done in `onClick` before `onDblClick`
     composerStore.changeComposerCursorSelection(8, 11);
     await nextTick();
     expect(composerStore.composerSelection).toEqual({
@@ -1723,7 +1714,7 @@ describe("Double click selection in composer", () => {
 
   test("Double quoted STRING token after = sign will be selected word by word after double click", async () => {
     const composerEl = await typeInComposer('="Doule quoted string"');
-    composerStore.changeComposerCursorSelection(8, 14); // select word "quoted"
+    composerStore.changeComposerCursorSelection(8, 14);
     await nextTick();
     expect(composerStore.composerSelection).toEqual({
       start: 8,

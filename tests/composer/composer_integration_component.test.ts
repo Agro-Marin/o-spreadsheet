@@ -115,12 +115,10 @@ describe("Composer interactions", () => {
     const topBarComposer = document.querySelector(".o-spreadsheet-topbar .o-composer");
     const gridComposer = document.querySelector(".o-grid .o-composer");
 
-    // Type in top bar composer
     await typeInComposerTopBar("from topbar");
     expect(topBarComposer!.textContent).toBe("from topbar");
     expect(gridComposer!.textContent).toBe("from topbar");
 
-    // Focus grid composer and type
     await click(fixture, ".o-grid .o-composer");
     await typeInComposerGrid("from grid", false);
     expect(topBarComposer!.textContent).toBe("from topbarfrom grid");
@@ -141,7 +139,6 @@ describe("Composer interactions", () => {
     await nextTick();
     const topBarComposer = document.querySelector(".o-spreadsheet-topbar .o-composer")!;
     expect(topBarComposer.textContent).toBe("10/10/2021");
-    // Focus top bar composer
     await click(topBarComposer);
     expect(topBarComposer!.textContent).toBe("10/10/2021");
   });
@@ -200,7 +197,6 @@ describe("Composer interactions", () => {
   test("selecting ranges multiple times in topbar bar does not resize grid composer", async () => {
     await click(fixture, ".o-spreadsheet-topbar .o-composer");
     const gridComposerContainer = document.querySelector(".o-grid-composer")! as HTMLElement;
-    // Type in top bar composer
     await typeInComposerTopBar("=");
     const spy = jest.spyOn(gridComposerContainer.style, "width", "set");
     await nextTick();
@@ -214,7 +210,6 @@ describe("Composer interactions", () => {
   test("Selecting a range should not scroll the viewport to the current Grid selection", async () => {
     const { top, bottom, left, right } = model.getters.getActiveMainViewport();
     await typeInComposerTopBar("=");
-    // scroll
     triggerWheelEvent(".o-grid", { deltaY: 3 * DEFAULT_CELL_HEIGHT });
     await nextTick();
     const scrolledViewport = model.getters.getActiveMainViewport();
@@ -475,9 +470,9 @@ describe("Composer interactions", () => {
       ".o-spreadsheet-topbar .o-composer-container div"
     )!;
     expect(topbarComposerElement.textContent).toBe("I am Tabouret");
-    await simulateClick(topbarComposerElement); // gain focus on topbar composer
+    await simulateClick(topbarComposerElement);
     await keyDown({ key: "ArrowLeft" });
-    await simulateClick(".o-grid-overlay", 300, 200); // focus another Cell (i.e. C8)
+    await simulateClick(".o-grid-overlay", 300, 200);
     expect(topbarComposerElement.textContent).toBe("");
   });
 
@@ -603,14 +598,12 @@ describe("Grid composer", () => {
     createSheet(model, { sheetId: "42", name: "Sheet2" });
     await nextTick();
 
-    // Editing text
     await typeInComposerGrid("hey");
     expect(composerStore.editionMode).not.toBe("inactive");
     activateSheet(model, "42");
     await nextTick();
     expect(composerStore.editionMode).toBe("inactive");
 
-    // Editing formula
     await typeInComposerGrid("=");
     expect(composerStore.editionMode).not.toBe("inactive");
     activateSheet(model, baseSheetId);
@@ -642,7 +635,6 @@ describe("Grid composer", () => {
 
   test("Wheel event on the composer should not scroll the viewport if the composer has a scrollbar", async () => {
     const viewport = model.getters.getActiveMainViewport();
-    // Describes a div that has a scrollbar - the scrollHeight is greater than the clientHeight
     jest.spyOn(HTMLDivElement.prototype, "clientHeight", "get").mockImplementation(() => 50);
     jest.spyOn(HTMLDivElement.prototype, "scrollHeight", "get").mockImplementation(() => 150);
     await startComposition("5");
@@ -650,7 +642,6 @@ describe("Grid composer", () => {
     await nextTick();
     expect(model.getters.getActiveMainViewport()).toMatchObject(viewport);
 
-    // Describes a div without a scrollbar, the scrollHeight matches the clientheight
     jest.spyOn(HTMLDivElement.prototype, "clientHeight", "get").mockImplementation(() => 50);
     jest.spyOn(HTMLDivElement.prototype, "scrollHeight", "get").mockImplementation(() => 50);
     await nextTick();
@@ -675,7 +666,7 @@ describe("Grid composer", () => {
       await typeInComposerGrid("A");
 
       const expectedTop = HEADER_HEIGHT + 2 * DEFAULT_CELL_HEIGHT;
-      const expectedLeft = HEADER_WIDTH + 2 * DEFAULT_CELL_WIDTH - 1; //-1 to include cell border
+      const expectedLeft = HEADER_WIDTH + 2 * DEFAULT_CELL_WIDTH - 1;
 
       expect(getElComputedStyle(composerContainerSelector, "top")).toBe(expectedTop + "px");
       expect(getElComputedStyle(composerContainerSelector, "left")).toBe(expectedLeft + "px");
@@ -683,7 +674,7 @@ describe("Grid composer", () => {
 
     test("Grid Composer Position is recomputed if we change the edited cell", async () => {
       const expectedTop = (index: HeaderIndex) => HEADER_HEIGHT + index * DEFAULT_CELL_HEIGHT;
-      const expectedLeft = (index: HeaderIndex) => HEADER_WIDTH + index * DEFAULT_CELL_WIDTH - 1; //-1 to include cell border
+      const expectedLeft = (index: HeaderIndex) => HEADER_WIDTH + index * DEFAULT_CELL_WIDTH - 1;
       env.model.selection.selectCell(2, 4);
       await typeInComposerGrid("coucou", true);
       expect(getElComputedStyle(composerContainerSelector, "top")).toBe(expectedTop(4) + "px");
@@ -702,7 +693,7 @@ describe("Grid composer", () => {
       resizeColumns(model, ["A"], 50);
       await typeInComposerGrid("A");
 
-      const expectedMinHeight = 40 + 1; // +1 to include cell border
+      const expectedMinHeight = 40 + 1;
       const expectedMinWidth = 50 + 1;
 
       expect(getElComputedStyle(composerContainerSelector, "min-height")).toBe(

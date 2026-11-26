@@ -110,8 +110,6 @@ describe("bar chart", () => {
           },
         ],
       });
-      // Note: this is a chartJS limitation, it bugs when trying to display an horizontal bar chart with datasets with
-      // axis on both right and left sides
       createChart(
         model,
         {

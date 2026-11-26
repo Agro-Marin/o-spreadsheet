@@ -1,10 +1,6 @@
 import { onMounted, onPatched, useComponent, useState } from "@odoo/owl";
 import { Rect } from "../../types";
 
-/**
- * Return the o-spreadsheet element position relative
- * to the browser viewport.
- */
 export function useSpreadsheetRect(): Rect {
   const position = useState({ x: 0, y: 0, width: 0, height: 0 });
   let spreadsheetElement: Element | null = null;
@@ -25,13 +21,6 @@ export function useSpreadsheetRect(): Rect {
   return position;
 }
 
-/**
- * Get the rectangle inside which a popover should stay when being displayed.
- * It's the value defined in `env.getPopoverContainerRect`, or the Rect of the "o-spreadsheet"
- * element by default.
- *
- * Coordinates are expressed expressed as absolute DOM position.
- */
 export function usePopoverContainer(): Rect {
   const container = useState({ x: 0, y: 0, width: 0, height: 0 });
   const component = useComponent();

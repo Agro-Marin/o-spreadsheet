@@ -60,48 +60,15 @@ import { WorkbookData } from "./types/workbook_data";
 import { XLSXExport } from "./types/xlsx";
 import { getXLSX } from "./xlsx/xlsx_writer";
 
-/**
- * Model
- *
- * The Model class is the owner of the state of the Spreadsheet. However, it
- * has more a coordination role: it defers the actual state manipulation work to
- * plugins.
- *
- * At creation, the Model instantiates all necessary plugins. They each have
- * a private state (for example, the Selection plugin has the current selection).
- *
- * State changes are then performed through commands.  Commands are dispatched
- * to the model, which will then relay them to each plugins (and the history
- * handler). Then, the model will trigger an 'update' event to notify whoever
- * is concerned that the command was applied (if it was not cancelled).
- *
- * Also, the model has an unconventional responsibility: it actually renders the
- * visible viewport on a canvas. This is because each plugins actually manage a
- * specific concern about the content of the spreadsheet, and it is more natural
- * if they are able to read data from their internal state to represent it on the
- * screen.
- *
- * Note that the Model can be used in a standalone way to manipulate
- * programmatically a spreadsheet.
- */
 
 export type Mode = "normal" | "readonly" | "dashboard";
 
 export interface ModelConfig {
   readonly mode: Mode;
-  /**
-   * Any external custom dependencies your custom plugins or functions might need.
-   * They are available in plugins config and functions
-   * evaluation context.
-   */
   readonly custom: Readonly<{
     [key: string]: any;
   }>;
   readonly defaultCurrency?: Partial<Currency>;
-  /**
-   * External dependencies required to enable some features
-   * such as uploading images.
-   */
   readonly external: Readonly<ModelExternalConfig>;
   readonly moveClient: (position: ClientPosition) => void;
   readonly transportService: TransportService;
@@ -119,7 +86,6 @@ export interface ModelExternalConfig {
   readonly geoJsonService?: {
     getAvailableRegions: () => GeoChartRegion[];
     getTopoJson: (region: string) => Promise<any>;
-    /**  Convert the name of a geographical feature (eg. France) to the id of the corresponding feature in the TopoJSON */
     geoFeatureNameToId: (region: string, territory: string) => string | undefined;
   };
 }
@@ -140,29 +106,12 @@ export class Model extends EventBus<any> implements CommandDispatcher {
 
   private session: Session;
 
-  /**
-   * In a collaborative context, some commands can be replayed, we have to ensure
-   * that these commands are not replayed on the UI plugins.
-   */
   private isReplayingCommand: boolean = false;
 
-  /**
-   * A plugin can draw some contents on the canvas. But even better: it can do
-   * so multiple times.  The order of the render calls will determine a list of
-   * "layers" (i.e., earlier calls will be obviously drawn below later calls).
-   * This list simply keeps the renderers+layer information so the drawing code
-   * can just iterate on it
-   */
   private renderers: Partial<Record<LayerName, UIPlugin[]>> = {};
 
-  /**
-   * Internal status of the model. Important for command handling coordination
-   */
   private status: Status = Status.Ready;
 
-  /**
-   * The config object contains some configuration flag and callbacks
-   */
   readonly config: ModelConfig;
   private corePluginConfig: CorePluginConfig;
   private coreViewPluginConfig: CoreViewPluginConfig;
@@ -172,17 +121,8 @@ export class Model extends EventBus<any> implements CommandDispatcher {
 
   readonly selection: SelectionStreamProcessor;
 
-  /**
-   * Getters are the main way the rest of the UI read data from the model. Also,
-   * it is shared between all plugins, so they can also communicate with each
-   * other.
-   */
   getters: Getters;
 
-  /**
-   * Getters that are accessible from the core plugins. It's a subset of `getters`,
-   * without the UI getters
-   */
   private coreGetters: CoreGetters;
 
   uuidGenerator: UuidGenerator;
@@ -240,7 +180,6 @@ export class Model extends EventBus<any> implements CommandDispatcher {
       isDashboard: () => this.config.mode === "dashboard",
     } as Getters;
 
-    // Initiate stream processor
     this.selection = new SelectionStreamProcessorImpl(this.getters);
 
     this.coreHandlers.push(this.range);
@@ -250,7 +189,6 @@ export class Model extends EventBus<any> implements CommandDispatcher {
     this.coreViewPluginConfig = this.setupCoreViewPluginConfig();
     this.uiPluginConfig = this.setupUiPluginConfig();
 
-    // registering plugins
     for (const Plugin of corePluginRegistry.getAll()) {
       this.setupCorePlugin(Plugin, workbookData);
     }
@@ -276,15 +214,10 @@ export class Model extends EventBus<any> implements CommandDispatcher {
       this.uiHandlers.push(plugin);
     }
 
-    // starting plugins
     this.dispatch("START");
-    // Model should be the last permanent subscriber in the list since he should render
-    // after all changes have been applied to the other subscribers (plugins)
     this.selection.observe(this, {
       handleEvent: () => this.trigger("update"),
     });
-    // This should be done after construction of LocalHistory due to order of
-    // events
     this.setupSessionEvents();
 
     this.joinSession();
@@ -296,8 +229,6 @@ export class Model extends EventBus<any> implements CommandDispatcher {
       this.garbageCollectExternalResources();
       console.debug("Snapshot taken in", performance.now() - startSnapshot, "ms");
     }
-    // mark all models as "raw", so they will not be turned into reactive objects
-    // by owl, since we do not rely on reactivity
     markRaw(this);
     console.debug("Model created in", performance.now() - start, "ms");
     console.debug("######");
@@ -346,12 +277,6 @@ export class Model extends EventBus<any> implements CommandDispatcher {
     return plugin;
   }
 
-  /**
-   * Initialize and properly configure a plugin.
-   *
-   * This method is private for now, but if the need arise, there is no deep
-   * reason why the model could not add dynamically a plugin while it is running.
-   */
   private setupCorePlugin(Plugin: CorePluginConstructor, data: WorkbookData) {
     const plugin = new Plugin(this.corePluginConfig);
     for (const name of Plugin.getters) {
@@ -387,7 +312,6 @@ export class Model extends EventBus<any> implements CommandDispatcher {
         dispatch: (command: CoreCommand) => {
           const result = this.checkDispatchAllowed(command);
           if (!result.isSuccessful) {
-            // core views plugins need to be invalidated
             this.dispatchToHandlers(this.coreHandlers, {
               type: "UNDO",
               commands: [command],
@@ -414,8 +338,6 @@ export class Model extends EventBus<any> implements CommandDispatcher {
       this.dispatchFromCorePlugin("REDO", { commands });
       this.finalize();
     });
-    // How could we improve communication between the session and UI?
-    // It feels weird to have the model piping specific session events to its own bus.
     this.session.on("unexpected-revision-id", this, () => this.trigger("unexpected-revision-id"));
     this.session.on("collaborative-event-received", this, () => {
       this.trigger("update");
@@ -498,13 +420,7 @@ export class Model extends EventBus<any> implements CommandDispatcher {
     };
   }
 
-  // ---------------------------------------------------------------------------
-  // Command Handling
-  // ---------------------------------------------------------------------------
 
-  /**
-   * Check if the given command is allowed by all the plugins and the history.
-   */
   private checkDispatchAllowed(command: Command): DispatchResult {
     const results = isCoreCommand(command)
       ? this.checkDispatchAllowedCoreCommand(command)
@@ -534,28 +450,10 @@ export class Model extends EventBus<any> implements CommandDispatcher {
     this.trigger("command-finalized");
   }
 
-  /**
-   * Check if a command can be dispatched, and returns a DispatchResult object with the possible
-   * reasons the dispatch failed.
-   */
   canDispatch: CommandDispatcher["dispatch"] = (type: string, payload?: any) => {
     return this.checkDispatchAllowed(createCommand(type, payload));
   };
 
-  /**
-   * The dispatch method is the only entry point to manipulate data in the model.
-   * This is through this method that commands are dispatched most of the time
-   * recursively until no plugin want to react anymore.
-   *
-   * CoreCommands dispatched from this function are saved in the history.
-   *
-   * Small technical detail: it is defined as an arrow function.  There are two
-   * reasons for this:
-   * 1. this means that the dispatch method can be "detached" from the model,
-   *    which is done when it is put in the environment (see the Spreadsheet
-   *    component)
-   * 2. This allows us to define its type by using the interface CommandDispatcher
-   */
   dispatch: CommandDispatcher["dispatch"] = (type: CommandTypes, payload?: any) => {
     const command: Command = createCommand(type, payload);
     const status: Status = this.status;
@@ -610,10 +508,6 @@ export class Model extends EventBus<any> implements CommandDispatcher {
     return DispatchResult.Success;
   };
 
-  /**
-   * Dispatch a command from a Core Plugin (or the History).
-   * A command dispatched from this function is not added to the history.
-   */
   private dispatchFromCorePlugin: CommandDispatcher["dispatch"] = (type: string, payload?: any) => {
     const command = createCommand(type, payload);
     const previousStatus = this.status;
@@ -624,10 +518,6 @@ export class Model extends EventBus<any> implements CommandDispatcher {
     return DispatchResult.Success;
   };
 
-  /**
-   * Dispatch the given command to the given handlers.
-   * It will call `beforeHandle` and `handle`
-   */
   private dispatchToHandlers(handlers: CommandHandler<Command>[], command: Command) {
     const isCommandCore = isCoreCommand(command);
     for (const handler of handlers) {
@@ -645,20 +535,7 @@ export class Model extends EventBus<any> implements CommandDispatcher {
     this.trigger("command-dispatched", command);
   }
 
-  // ---------------------------------------------------------------------------
-  // Grid Rendering
-  // ---------------------------------------------------------------------------
 
-  /**
-   * When the Grid component is ready (= mounted), it has a reference to its
-   * canvas and need to draw the grid on it.  This is then done by calling this
-   * method, which will dispatch the call to all registered plugins.
-   *
-   * Note that nothing prevent multiple grid components from calling this method
-   * each, or one grid component calling it multiple times with a different
-   * context. This is probably the way we should do if we want to be able to
-   * freeze a part of the grid (so, we would need to render different zones)
-   */
   drawLayer(context: GridRenderingContext, layer: LayerName) {
     const renderers = this.renderers[layer];
     if (!renderers) {
@@ -671,14 +548,7 @@ export class Model extends EventBus<any> implements CommandDispatcher {
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // Data Export
-  // ---------------------------------------------------------------------------
 
-  /**
-   * As the name of this method strongly implies, it is useful when we need to
-   * export date out of the model.
-   */
   exportData(): WorkbookData {
     let data = createEmptyWorkbookData();
     for (const handler of this.handlers) {
@@ -697,15 +567,6 @@ export class Model extends EventBus<any> implements CommandDispatcher {
     this.trigger("update");
   }
 
-  /**
-   * Exports the current model data into a list of serialized XML files
-   * to be zipped together as an *.xlsx file.
-   *
-   * We need to trigger a cell revaluation  on every sheet and ensure that even
-   * async functions are evaluated.
-   * This prove to be necessary if the client did not trigger that evaluation in the first place
-   * (e.g. open a document with several sheet and click on download before visiting each sheet)
-   */
   exportXLSX(): XLSXExport {
     this.dispatch("EVALUATE_CELLS");
     let data = createEmptyExcelWorkbookData();

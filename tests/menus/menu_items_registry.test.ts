@@ -202,7 +202,7 @@ describe("Menu Item actions", () => {
   test("Edit -> paste from OS clipboard if copied from outside world last", async () => {
     setCellContent(model, "A1", "a1");
     selectCell(model, "A1");
-    await doAction(["edit", "copy"], env); // first copy from grid
+    await doAction(["edit", "copy"], env);
     await env.clipboard!.writeText("Then copy in OS clipboard");
     selectCell(model, "C3");
     await doAction(["edit", "paste"], env);
@@ -211,7 +211,7 @@ describe("Menu Item actions", () => {
 
   test("Edit -> paste if copied from grid last", async () => {
     await env.clipboard!.writeText("First copy in OS clipboard");
-    await doAction(["edit", "copy"], env); // then copy from grid
+    await doAction(["edit", "copy"], env);
     await doAction(["edit", "paste"], env);
     interactivePaste(env, target("A1"));
     expect(getCellContent(model, "A1")).toEqual("");
@@ -219,7 +219,7 @@ describe("Menu Item actions", () => {
 
   test("'Edit -> paste' if copied from grid and content altered before paste", async () => {
     setCellContent(model, "A1", "a1");
-    await doAction(["edit", "copy"], env); // first copy from grid
+    await doAction(["edit", "copy"], env);
     setCellContent(model, "A1", "os clipboard");
     selectCell(model, "C3");
     await doAction(["edit", "paste"], env);
@@ -246,7 +246,7 @@ describe("Menu Item actions", () => {
     setCellContent(model, "C1", "c1");
     setStyle(model, "C1", { fillColor: "#FA0000" });
     selectCell(model, "C1");
-    await doAction(["edit", "copy"], env); // first copy from grid
+    await doAction(["edit", "copy"], env);
     await env.clipboard!.writeText("Then copy in OS clipboard");
     selectCell(model, "A1");
     await doAction(["edit", "paste_special", "paste_special_format"], env);
@@ -1508,7 +1508,6 @@ describe("Menu Item actions", () => {
       expect(getNode(unhidePath, env, colMenuRegistry).isVisible(env)).toBeFalsy();
     });
     test("Unhide all cols from top menu", () => {
-      // no hidden rows
       expect(getNode(["edit", "edit_unhide_columns"], env).isVisible(env)).toBeFalsy();
       hideColumns(model, ["C"]);
       expect(getNode(["edit", "edit_unhide_columns"], env).isVisible(env)).toBeTruthy();
@@ -1580,7 +1579,6 @@ describe("Menu Item actions", () => {
     });
 
     test("Unhide all rows from top menu", () => {
-      // no hidden rows
       expect(getNode(["edit", "edit_unhide_rows"], env).isVisible(env)).toBeFalsy();
       hideRows(model, [2]);
       expect(getNode(["edit", "edit_unhide_rows"], env).isVisible(env)).toBeTruthy();

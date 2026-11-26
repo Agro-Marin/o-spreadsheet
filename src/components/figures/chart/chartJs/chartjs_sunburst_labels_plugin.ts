@@ -57,7 +57,6 @@ function drawSunburstChartValues(
 
       const arc = dataset.data[i];
       let { startAngle, endAngle, innerRadius, outerRadius, circumference } = arc;
-      // Same computations as in ChartJs ArcElement's draw method. Don't ask me why they divide by 4.
       const offset = arc.options.offset / 4;
       const fix = 1 - Math.sin(Math.min(Math.PI, circumference || 0));
       const radiusOffset = offset * fix;

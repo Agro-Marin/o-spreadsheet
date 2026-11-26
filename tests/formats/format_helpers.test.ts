@@ -80,7 +80,6 @@ describe("formatValue on number", () => {
     expect(formatValue(10000.123456789, { locale })).toBe("10000.12346");
     expect(formatValue(-10000.123456789, { locale })).toBe("-10000.12346");
 
-    // too many integer digit to display decimal part
     expect(formatValue(12345123456.1234, { locale })).toBe("12345123456");
     expect(formatValue(12345123456.9999, { locale })).toBe("12345123457");
 
@@ -263,7 +262,7 @@ describe("formatValue on number", () => {
 
   test("apply format with thousand separator", () => {
     expect(formatValue(100, { format: "000", locale })).toBe("100");
-    expect(formatValue(100, { format: ",000", locale })).toBe(",100"); // Thousand separator not between digits is a simple string
+    expect(formatValue(100, { format: ",000", locale })).toBe(",100");
     expect(formatValue(100, { format: "0,00", locale })).toBe("100");
 
     expect(formatValue(1000, { format: "000", locale })).toBe("1000");
@@ -275,12 +274,11 @@ describe("formatValue on number", () => {
     expect(formatValue(100000, { format: "#,##0", locale })).toBe("100,000");
     expect(formatValue(1000000, { format: "#,##0", locale })).toBe("1,000,000");
 
-    expect(formatValue(1000, { format: "###0.0,0", locale })).toBe("1000.00"); // Thousand separator is ignored in decimal part
-    expect(formatValue(1000, { format: "#,##,0.0", locale })).toBe("1,000.0"); // Multiple thousand separator are ignored
+    expect(formatValue(1000, { format: "###0.0,0", locale })).toBe("1000.00");
+    expect(formatValue(1000, { format: "#,##,0.0", locale })).toBe("1,000.0");
   });
 
   test("apply format with thousand separator as a magnitude marker", () => {
-    // Thousand separator at the end of the number placeholder divide the number by 1000
     expect(formatValue(100, { format: "00,", locale })).toBe("00");
     expect(formatValue(100, { format: "##.0,", locale })).toBe(".1");
     expect(formatValue(1000, { format: "00,", locale })).toBe("01");
@@ -289,7 +287,7 @@ describe("formatValue on number", () => {
 
     expect(formatValue(5000000, { format: "0,,", locale })).toBe("5");
     expect(formatValue(5000000, { format: "0,,%", locale })).toBe("500%");
-    expect(formatValue(5, { format: "0%,,", locale })).toBe("500%,,"); // Thousand separator not at the end of number placeholder
+    expect(formatValue(5, { format: "0%,,", locale })).toBe("500%,,");
   });
 
   test.each([
@@ -306,7 +304,7 @@ describe("formatValue on number", () => {
     expect(formatValue(0.1234, { format: "0.0%", locale })).toBe("12.3%");
     expect(formatValue(0.1234, { format: "0.00%", locale })).toBe("12.34%");
     expect(formatValue(0.1234, { format: "0.000%", locale })).toBe("12.340%");
-    expect(formatValue(0.1234, { format: "0.%0%", locale })).toBe("1234.%0%"); // Each % symbol in the format multiply by 100 the value
+    expect(formatValue(0.1234, { format: "0.%0%", locale })).toBe("1234.%0%");
   });
 
   test("various percent format give the same result for infinity", () => {
@@ -332,7 +330,6 @@ describe("formatValue on number", () => {
     ).toBe(" toulmonde il veut seulement la thune 1,234.0");
     expect(formatValue(1234, { format: "[$kama]#,##0.0", locale })).toBe("kama1,234.0");
     expect(formatValue(1234, { format: "[$兔]#,##0.0", locale })).toBe("兔1,234.0");
-    // test with char used in the format reading
     expect(formatValue(1234, { format: '[$#,##0.0E+00 %"$"]#,##0.0', locale })).toBe(
       '#,##0.0E+00 %"$"1,234.0'
     );
@@ -359,9 +356,9 @@ describe("formatValue on number", () => {
   });
 
   test("Unicode space characters are normalized to ASCII space in format strings", () => {
-    expect(formatValue(5, { format: "0 ", locale })).toBe("5 "); // nbsp
-    expect(formatValue(5, { format: "0 ", locale })).toBe("5 "); // nnbsp
-    expect(formatValue(5, { format: "0 ", locale })).toBe("5 "); // thin space
+    expect(formatValue(5, { format: "0 ", locale })).toBe("5 ");
+    expect(formatValue(5, { format: "0 ", locale })).toBe("5 ");
+    expect(formatValue(5, { format: "0 ", locale })).toBe("5 ");
   });
 
   test("Escaped string in the middle of a number format", () => {
@@ -869,7 +866,7 @@ describe("formatValue on date and time", () => {
     test.each([
       ["2023/01/01", "Q1"],
       ["2023/02/01", "Q1"],
-      ["2024/02/29", "Q1"], // Leap year
+      ["2024/02/29", "Q1"],
       ["2023/03/01", "Q1"],
       ["2023/04/01", "Q2"],
       ["2023/05/01", "Q2"],
@@ -953,22 +950,22 @@ describe("formatValue on date and time", () => {
     });
 
     test.each([
-      [44927 /* 01/01/2023 */, "01-23"],
-      [45292 /* 01/01/2024 */, "01-24"],
-      [24838 /* 01/01/1968 */, "01-68"],
-      [38718 /* 01/01/2006 */, "01-06"],
-      [-691767 /* 01/01/0006 */, "01-06"],
-      [-715508 /* 01/01/-0059 */, "01-59"],
-      [-737422 /* 01/01/-0119 */, "01-19"],
+      [44927 , "01-23"],
+      [45292 , "01-24"],
+      [24838 , "01-68"],
+      [38718 , "01-06"],
+      [-691767 , "01-06"],
+      [-715508 , "01-59"],
+      [-737422 , "01-19"],
     ])("2 last digits of year (yy) %s", (value, result) => {
       expect(formatValue(value, { format: "mm-yy", locale })).toBe(result);
     });
 
     test.each([
-      [44927 /* 01/01/2023 */, "2023"],
-      [-401765 /* 01/01/0800 */, "0800"],
-      [-715508 /* 01/01/-0059 */, "0059"],
-      [-737422 /* 01/01/-0119 */, "0119"],
+      [44927 , "2023"],
+      [-401765 , "0800"],
+      [-715508 , "0059"],
+      [-737422 , "0119"],
     ])("All digits of the year (yyyy) %s", (value, result) => {
       expect(formatValue(value, { format: "yyyy", locale })).toBe(result);
     });
@@ -1231,13 +1228,13 @@ describe("Multi-part format", () => {
   });
 
   test("Test some particular multi parts format", () => {
-    let format = ";;;"; // Empty format
+    let format = ";;;";
     expect(formatValue(1, { locale, format })).toBe("");
     expect(formatValue(0, { locale, format })).toBe("");
     expect(formatValue(-1, { locale, format })).toBe("");
     expect(formatValue("text", { locale, format })).toBe("");
 
-    format = "0.0;dd/mm/yyyy"; // Mix of number and date format
+    format = "0.0;dd/mm/yyyy";
     expect(formatValue(1, { locale, format })).toBe("1.0");
     expect(formatValue(0, { locale, format })).toBe("0.0");
     expect(formatValue(-1, { locale, format })).toBe("31/12/1899");

@@ -3,9 +3,6 @@ import { GridIcon } from "../registries/icons_on_cell_registry";
 import { ImageSVG } from "./image";
 import { Alias, Align, BorderDescr, Color, DataBarFill, Pixel, Style, Zone } from "./misc";
 
-/**
- * Coordinate in pixels
- */
 export interface DOMCoordinates {
   x: Pixel;
   y: Pixel;
@@ -67,26 +64,16 @@ export type Box = RenderingBox & Rect;
 export interface Image {
   clipIcon: Rect | null;
   size: Pixel;
-  type: "icon"; //| "Picture"
+  type: "icon";
   svg: ImageSVG;
 }
 
-/**
- * The viewport is the visible area of a sheet.
- * Column and row headers are not included in the viewport.
- */
 
 export type Viewport = Zone & Alias;
 
 export interface SheetDOMScrollInfo {
-  /**
-   * The scrollBar offset in the X coordinate
-   */
   scrollX: Pixel;
 
-  /**
-   * The scrollBar offset in the Y coordinate
-   */
   scrollY: Pixel;
 }
 
@@ -103,7 +90,7 @@ const LAYERS = {
   Chart: 4,
   Autofill: 5,
   Selection: 6,
-  Headers: 100, // ensure that we end up on  top
+  Headers: 100,
 } as const;
 
 export type LayerName = keyof typeof LAYERS;

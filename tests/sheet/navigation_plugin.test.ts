@@ -123,13 +123,11 @@ describe("navigation", () => {
     const model = new Model({ sheets: [{ colNumber: 10, rowNumber: 10, merges: ["B1:C2"] }] });
     expect(getActivePosition(model)).toBe("A1");
 
-    // move to the right, inside the merge
     moveAnchorCell(model, "right");
 
     expect(model.getters.getSelectedZones()[0]).toEqual({ top: 0, right: 2, left: 1, bottom: 1 });
     expect(getActivePosition(model)).toBe("B1");
 
-    // move to the right, outside the merge
     moveAnchorCell(model, "right");
     expect(model.getters.getSelectedZones()[0]).toEqual({ top: 0, right: 3, left: 3, bottom: 0 });
     expect(getActivePosition(model)).toBe("D1");
@@ -140,10 +138,8 @@ describe("navigation", () => {
     const model = new Model({ sheets: [{ colNumber: 10, rowNumber: 10, merges: ["B1:C2"] }] });
     expect(getSelectionAnchorCellXc(model)).toEqual("A1");
 
-    // put selection below merge
     selectCell(model, "B3");
 
-    // enter merge from below
     expect(getSelectionAnchorCellXc(model)).toBe("B3");
     moveAnchorCell(model, "up");
     expect(getSelectionAnchorCellXc(model)).toBe("B2");
@@ -151,7 +147,6 @@ describe("navigation", () => {
     expect(model.getters.getSelectedZones()[0]).toEqual({ top: 0, right: 2, left: 1, bottom: 1 });
     expect(getSelectionAnchorCellXc(model)).toEqual("B2");
 
-    // move to the top, outside the merge
     moveAnchorCell(model, "up");
     expect(model.getters.getSelectedZones()[0]).toEqual({ top: 0, right: 2, left: 1, bottom: 1 });
     expect(getSelectionAnchorCellXc(model)).toEqual("B2");
@@ -258,11 +253,9 @@ describe("navigation", () => {
     const model = new Model({
       sheets: [{ colNumber: 5, rowNumber: 1, cols: { 2: { isHidden: true } } }],
     });
-    //from the right
     selectCell(model, "D1");
     moveAnchorCell(model, "left");
     expect(getActivePosition(model)).toBe("B1");
-    //from the left
     moveAnchorCell(model, "right");
     expect(getActivePosition(model)).toBe("D1");
   });
@@ -273,11 +266,9 @@ describe("navigation", () => {
         { colNumber: 5, rowNumber: 1, cols: { 0: { isHidden: true }, 4: { isHidden: true } } },
       ],
     });
-    // move left from the first visible column
     selectCell(model, "B1");
     moveAnchorCell(model, "left");
     expect(getActivePosition(model)).toBe("B1");
-    // move right from last visible column
     selectCell(model, "D1");
     moveAnchorCell(model, "right");
     expect(getActivePosition(model)).toBe("D1");
@@ -290,7 +281,6 @@ describe("navigation", () => {
     selectCell(model, "A4");
     moveAnchorCell(model, "up");
     expect(getActivePosition(model)).toBe("A2");
-    //from the top
     moveAnchorCell(model, "down");
     expect(getActivePosition(model)).toBe("A4");
   });
@@ -318,17 +308,17 @@ describe("Navigation starting from hidden cells", () => {
   });
 
   test.each([
-    [["A"], "A1", "right", "B1"], // move right from A1 if column A is hidden => B1
-    [["A", "B"], "A1", "right", "C1"], // move right from A1 if columns A and B are hidden => C1
-    [["A"], "A1", "left", "B1"], // move left from A1 if column A is hidden => B1
-    [["A", "B"], "A1", "left", "C1"], // move left from A1 if column A and B are hidden => C1
-    [["A", "B"], "B1", "left", "C1"], // move left from B1 if column A and B are hidden => C1
+    [["A"], "A1", "right", "B1"],
+    [["A", "B"], "A1", "right", "C1"],
+    [["A"], "A1", "left", "B1"],
+    [["A", "B"], "A1", "left", "C1"],
+    [["A", "B"], "B1", "left", "C1"],
 
-    [["Z"], "Z1", "left", "Y1"], // move left from Z1 if column Z is hidden => Y1
-    [["Y", "Z"], "Z1", "left", "X1"], // move left from Z1 if column Y and Z are hidden => X1
-    [["Z"], "Z1", "right", "Y1"], // move right from Z1 if column Z is hidden => Y1
-    [["Y", "Z"], "Z1", "right", "X1"], // move right from Z1 if column Y and Z are hidden => X1
-    [["Y", "Z"], "Y1", "right", "X1"], // move right from Y1 if column Y and Z are hidden => X1
+    [["Z"], "Z1", "left", "Y1"],
+    [["Y", "Z"], "Z1", "left", "X1"],
+    [["Z"], "Z1", "right", "Y1"],
+    [["Y", "Z"], "Z1", "right", "X1"],
+    [["Y", "Z"], "Y1", "right", "X1"],
   ])(
     "Move from position horizontally from hidden col",
     (hiddenCols, startPosition, direction, endPosition) => {
@@ -340,17 +330,17 @@ describe("Navigation starting from hidden cells", () => {
     }
   );
   test.each([
-    [[0], "A1", "down", "A2"], // move bottom from A1 if row 1 is hidden => A2
-    [[0, 1], "A1", "down", "A3"], // move bottom from A1 if rows 1 and 2 are hidden => A3
-    [[0], "A1", "up", "A2"], // move top from A1 if row 1 is hidden => A2
-    [[0, 1], "A1", "up", "A3"], // move top from A1 if rows 1 and 2 are hidden => A3
-    [[0, 1], "A2", "up", "A3"], // move top from A2 if rows 1 and 2 are hidden => A3
+    [[0], "A1", "down", "A2"],
+    [[0, 1], "A1", "down", "A3"],
+    [[0], "A1", "up", "A2"],
+    [[0, 1], "A1", "up", "A3"],
+    [[0, 1], "A2", "up", "A3"],
 
-    [[99], "A100", "up", "A99"], // move top from A100 if row 100 is hidden => A99
-    [[98, 99], "A100", "up", "A98"], // move top from A100 if rows 99 and 100 are hidden => A98
-    [[99], "A100", "down", "A99"], // move bottom from A100 if row 100 is hidden => A99
-    [[98, 99], "A100", "down", "A98"], // move bottom from A100 if rows 99 and 100 are hidden => A98
-    [[98, 99], "A99", "down", "A98"], // move bottom from A99 if rows 99 and 100 are hidden => A98
+    [[99], "A100", "up", "A99"],
+    [[98, 99], "A100", "up", "A98"],
+    [[99], "A100", "down", "A99"],
+    [[98, 99], "A100", "down", "A98"],
+    [[98, 99], "A99", "down", "A98"],
   ])(
     "Move from position vertically from hidden col",
     (hiddenRows, startPosition, direction, endPosition) => {

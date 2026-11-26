@@ -16,9 +16,9 @@ import { setGrid } from "../../../test_helpers/helpers";
 interface TreeMapElementCtx {
   type: "data";
   raw: {
-    v: number; // value
-    g: string; // group
-    l: number; // depth
+    v: number;
+    g: string;
+    l: number;
     _data: { children: Record<string, number | string | undefined>[]; path: string };
     isLeaf: boolean;
   };
@@ -66,8 +66,6 @@ describe("TreeMap chart", () => {
   });
 
   test("Labels and datasets are swapped from the creation context", () => {
-    // In TreeMap, the labels are the values (numbers) and the datasets are the categories (strings). This is the inverse
-    // of the usual chart structure.
     const context: Required<ChartCreationContext> = {
       ...GENERAL_CHART_CREATION_CONTEXT,
       range: [{ dataRange: "Sheet1!B1:B4" }, { dataRange: "Sheet1!C1:C4" }],
@@ -244,11 +242,11 @@ describe("TreeMap chart", () => {
   test("Invalid values are filtered out", () => {
     // prettier-ignore
     const grid = {
-      A1: "",     B1: "Q1",      C1: "",     D1: "50",         // No root group value
+      A1: "",     B1: "Q1",      C1: "",     D1: "50",
       A2: "2024", B2: "Q1",      C2: "W1",   D2: "100",
-                  B4: "Q2",      C4: "W1",   D4: "notANumber", // Invalid value
+                  B4: "Q2",      C4: "W1",   D4: "notANumber",
                                  C5: "W2",   D5: "400",
-      A7: "2025", B7: "Q1",      C7: "W1",   D7: "",           // No data value
+      A7: "2025", B7: "Q1",      C7: "W1",   D7: "",
     };
     setGrid(model, grid);
 

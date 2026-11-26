@@ -402,7 +402,7 @@ describe("Resizer component", () => {
     setCellContent(model, "B2", "b2");
     await dblClickColumn("B");
     await nextTick();
-    const expectedSize = 2 * 13 + 2 * PADDING_AUTORESIZE_HORIZONTAL; // 2 * letter size + 2 * padding
+    const expectedSize = 2 * 13 + 2 * PADDING_AUTORESIZE_HORIZONTAL;
     expect(model.getters.getColSize(model.getters.getActiveSheetId(), 1)).toBe(expectedSize);
     expect(fixture.querySelector(".o-handle")).toBeFalsy();
   });
@@ -415,7 +415,7 @@ describe("Resizer component", () => {
     await dblClickColumn("D");
     const sheet = model.getters.getActiveSheetId();
     const initialSize = model.getters.getColSize(sheet, 0);
-    const resizedSize = 2 * 13 + 2 * PADDING_AUTORESIZE_HORIZONTAL; // 2 letter fontSize 13 + 2*3px padding
+    const resizedSize = 2 * 13 + 2 * PADDING_AUTORESIZE_HORIZONTAL;
     expect(model.getters.getColSize(sheet, 1)).toBe(initialSize);
     expect(model.getters.getColSize(sheet, 2)).toBe(resizedSize);
     expect(model.getters.getColSize(sheet, 3)).toBe(resizedSize);
@@ -574,7 +574,7 @@ describe("Resizer component", () => {
     await selectColumn("C", { shiftKey: true });
     await selectColumn("E", { ctrlKey: true });
     await dblClickColumn("E");
-    const resizedSize = 13 + 2 * PADDING_AUTORESIZE_HORIZONTAL; // 1 letter fontSize 13 + 2 * padding
+    const resizedSize = 13 + 2 * PADDING_AUTORESIZE_HORIZONTAL;
     expect(model.getters.getColSize(model.getters.getActiveSheetId(), 0)).toBe(resizedSize);
     expect(model.getters.getColSize(model.getters.getActiveSheetId(), 1)).toBe(resizedSize);
     expect(model.getters.getColSize(model.getters.getActiveSheetId(), 2)).toBe(resizedSize);
@@ -588,7 +588,7 @@ describe("Resizer component", () => {
     await selectColumn("C", { shiftKey: true });
     await selectColumn("E", { ctrlKey: true });
     await dblClickColumn("F");
-    const resizedSize = 13 + 2 * PADDING_AUTORESIZE_HORIZONTAL; // 1 letter fontSize 13 + 2 * padding
+    const resizedSize = 13 + 2 * PADDING_AUTORESIZE_HORIZONTAL;
     expect(model.getters.getColSize(model.getters.getActiveSheetId(), 0)).toBe(DEFAULT_CELL_WIDTH);
     expect(model.getters.getColSize(model.getters.getActiveSheetId(), 1)).toBe(DEFAULT_CELL_WIDTH);
     expect(model.getters.getColSize(model.getters.getActiveSheetId(), 2)).toBe(DEFAULT_CELL_WIDTH);
@@ -684,12 +684,10 @@ describe("Hide/show columns", () => {
 
   test("hide BCD, unhide it", async () => {
     hideColumns(model, ["B", "C", "D"]);
-    // from the left
     await nextTick();
     let x = model.getters.getColDimensions(model.getters.getActiveSheetId(), 1)!.start - 10;
     click(fixture, ".o-overlay .o-col-resizer>div>div:nth-child(1) .o-unhide[data-index='0']");
     expect(model.getters.getHiddenColsGroups(model.getters.getActiveSheetId())).toEqual([]);
-    // from the right
     undo(model);
     expect(model.getters.getHiddenColsGroups(model.getters.getActiveSheetId())).toEqual([
       [1, 2, 3],
@@ -806,12 +804,10 @@ describe("Hide/show rows", () => {
 
   test("hide 2:4, unhide it", async () => {
     hideRows(model, [1, 2, 3]);
-    // from the left
     await nextTick();
     let y = model.getters.getRowDimensions(model.getters.getActiveSheetId(), 1)!.start - 10;
     click(fixture, ".o-overlay .o-row-resizer>div>div:nth-child(1) .o-unhide[data-index='0']");
     expect(model.getters.getHiddenRowsGroups(model.getters.getActiveSheetId())).toEqual([]);
-    // from the right
     undo(model);
     expect(model.getters.getHiddenRowsGroups(model.getters.getActiveSheetId())).toEqual([
       [1, 2, 3],
@@ -930,7 +926,6 @@ describe("Edge-Scrolling on mouseMove in selection", () => {
 
     triggerMouseEvent(".o-col-resizer", "pointerdown", width / 2, y);
     triggerMouseEvent(".o-col-resizer", "pointermove", 1.5 * width, y);
-    // we want 5 ticks of setTimeout
     const advanceTimer = edgeScrollDelay(0.5 * width, 5);
 
     jest.advanceTimersByTime(advanceTimer);
@@ -945,7 +940,6 @@ describe("Edge-Scrolling on mouseMove in selection", () => {
 
     triggerMouseEvent(".o-col-resizer", "pointerdown", width / 2, y);
     triggerMouseEvent(".o-col-resizer", "pointermove", -0.5 * width, y);
-    // we want 2 ticks of setTimeout
     const advanceTimer2 = edgeScrollDelay(0.5 * width, 2);
 
     jest.advanceTimersByTime(advanceTimer2);
@@ -1009,12 +1003,9 @@ describe("move selected element(s)", () => {
 
   test("select the last selected cols/rows keep all selected zone active", async () => {
     await selectColumn("A");
-    // last selected column is now column A
     await selectColumn("C", { ctrlKey: true });
     await selectColumn("E", { shiftKey: true });
-    // last selected columns are now columns C, D, E
     await selectColumn("C");
-    // A, C, D, E stay active
     expect(model.getters.getActiveCols()).toEqual(new Set([0, 2, 3, 4]));
   });
 
@@ -1024,7 +1015,6 @@ describe("move selected element(s)", () => {
       setCellContent(model, "C1", "c1");
 
       await selectColumn("B");
-      // last selected column is now the column B
       await dragColumn("B", "C");
 
       expect(getEvaluatedCell(model, "B1").value).toBe("c1");
@@ -1036,7 +1026,6 @@ describe("move selected element(s)", () => {
       setCellContent(model, "C1", "c1");
 
       await selectColumn("C");
-      // last selected column is now the column C
       await dragColumn("C", "B");
 
       expect(getEvaluatedCell(model, "B1").value).toBe("c1");
@@ -1050,7 +1039,6 @@ describe("move selected element(s)", () => {
 
       await selectColumn("C");
       await selectColumn("D", { shiftKey: true });
-      // last selected columns are now columns C, D
       await dragColumn("C", "B");
 
       expect(getEvaluatedCell(model, "B1").value).toBe("c1");
@@ -1065,7 +1053,6 @@ describe("move selected element(s)", () => {
 
       await selectColumn("C");
       await selectColumn("D", { shiftKey: true });
-      // last selected columns are now columns C, D
       await dragColumn("D", "B");
 
       expect(getEvaluatedCell(model, "B1").value).toBe("c1");
@@ -1080,7 +1067,6 @@ describe("move selected element(s)", () => {
 
       await selectColumn("C");
       await selectColumn("D", { shiftKey: true });
-      // last selected columns are now columns C, D
       await dragColumn("C", "E");
 
       expect(getEvaluatedCell(model, "C1").value).toBe("e1");
@@ -1095,7 +1081,6 @@ describe("move selected element(s)", () => {
 
       await selectColumn("C");
       await selectColumn("D", { shiftKey: true });
-      // last selected columns are now columns C, D
       await dragColumn("D", "E");
 
       expect(getEvaluatedCell(model, "C1").value).toBe("e1");
@@ -1109,7 +1094,6 @@ describe("move selected element(s)", () => {
 
       await selectColumn("C");
       await selectColumn("D", { shiftKey: true });
-      // last selected columns are now columns C, D
       await dragColumn("D", "C");
 
       expect(getEvaluatedCell(model, "C1").value).toBe("c1");
@@ -1122,7 +1106,6 @@ describe("move selected element(s)", () => {
 
       await selectColumn("C");
       await selectColumn("D", { shiftKey: true });
-      // last selected columns are now columns C, D
       await dragColumn("C", "D");
 
       expect(getEvaluatedCell(model, "C1").value).toBe("c1");
@@ -1135,10 +1118,8 @@ describe("move selected element(s)", () => {
       setCellContent(model, "D1", "d1");
 
       await selectColumn("B");
-      // last selected column is now column B
       await selectColumn("C", { ctrlKey: true });
       await selectColumn("D", { shiftKey: true });
-      // last selected columns are now columns C, D
       await dragColumn("B", "D");
 
       expect(getEvaluatedCell(model, "B1").value).toBe("b1");
@@ -1162,7 +1143,6 @@ describe("move selected element(s)", () => {
       setCellContent(model, "A3", "a3");
 
       await selectRow(1);
-      // last selected row is now row 2
       await dragRow(1, 2);
 
       expect(getEvaluatedCell(model, "A2").value).toBe("a3");
@@ -1174,7 +1154,6 @@ describe("move selected element(s)", () => {
       setCellContent(model, "A3", "a3");
 
       await selectRow(2);
-      // last selected row is now row 3
       await dragRow(2, 1);
 
       expect(getEvaluatedCell(model, "A2").value).toBe("a3");
@@ -1188,7 +1167,6 @@ describe("move selected element(s)", () => {
 
       await selectRow(2);
       await selectRow(3, { shiftKey: true });
-      // last selected rows are now rows 3, 4
       await dragRow(2, 1);
 
       expect(getEvaluatedCell(model, "A2").value).toBe("a3");
@@ -1203,7 +1181,6 @@ describe("move selected element(s)", () => {
 
       await selectRow(2);
       await selectRow(3, { shiftKey: true });
-      // last selected rows are now rows 3, 4
       await dragRow(3, 1);
 
       expect(getEvaluatedCell(model, "A2").value).toBe("a3");
@@ -1218,7 +1195,6 @@ describe("move selected element(s)", () => {
 
       await selectRow(2);
       await selectRow(3, { shiftKey: true });
-      // last selected rows are now row 3, 4
       await dragRow(2, 4);
 
       expect(getEvaluatedCell(model, "A3").value).toBe("a5");
@@ -1233,7 +1209,6 @@ describe("move selected element(s)", () => {
 
       await selectRow(2);
       await selectRow(3, { shiftKey: true });
-      // last selected rows are now row 3, 4
       await dragRow(3, 4);
 
       expect(getEvaluatedCell(model, "A3").value).toBe("a5");
@@ -1247,7 +1222,6 @@ describe("move selected element(s)", () => {
 
       await selectRow(2);
       await selectRow(3, { shiftKey: true });
-      // last selected rows are now rows 3, 4
       await dragRow(3, 2);
 
       expect(getEvaluatedCell(model, "A3").value).toBe("a3");
@@ -1260,7 +1234,6 @@ describe("move selected element(s)", () => {
 
       await selectRow(2);
       await selectRow(3, { shiftKey: true });
-      // last selected rows are now rows 3, 4
       await dragRow(2, 3);
 
       expect(getEvaluatedCell(model, "A3").value).toBe("a3");
@@ -1273,10 +1246,8 @@ describe("move selected element(s)", () => {
       setCellContent(model, "A4", "a4");
 
       await selectRow(1);
-      // last selected row is now row 2
       await selectRow(2, { ctrlKey: true });
       await selectRow(3, { shiftKey: true });
-      // last selected rows are now rows 3, 4
       await dragRow(1, 3);
 
       expect(getEvaluatedCell(model, "A2").value).toBe("a2");

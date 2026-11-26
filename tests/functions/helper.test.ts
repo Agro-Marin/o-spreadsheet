@@ -328,7 +328,6 @@ describe("Locale helpers", () => {
 
     expect(isValidLocale(locale)).toBe(true);
 
-    // Missing values
     expect(isValidLocale("en_US")).toBe(false);
     expect(isValidLocale({})).toBe(false);
     expect(isValidLocale({ ...locale, thousandsSeparator: undefined })).toBe(true);
@@ -349,7 +348,6 @@ describe("Locale helpers", () => {
 
     expect(isValidLocale({ ...locale, thousandsSeparator: 56 })).toBe(false);
 
-    // Invalid formats
     expect(isValidLocale({ ...locale, dateFormat: "hey" })).toBe(false);
     expect(isValidLocale({ ...locale, dateFormat: "mmmmmmmm/ddddddd/y" })).toBe(false);
     expect(isValidLocale({ ...locale, dateFormat: "not a format" })).toBe(false);
@@ -358,7 +356,6 @@ describe("Locale helpers", () => {
     expect(isValidLocale({ ...locale, timeFormat: "hhhhhhh:mmmmm:sssssss" })).toBe(false);
     expect(isValidLocale({ ...locale, timeFormat: "not a format" })).toBe(false);
 
-    // Invalid formulaArgSeparator
     expect(isValidLocale({ ...locale, formulaArgSeparator: ".", decimalSeparator: "." })).toBe(
       false
     );

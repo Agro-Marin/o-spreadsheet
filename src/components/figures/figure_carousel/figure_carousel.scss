@@ -1,6 +1,6 @@
 .o-spreadsheet {
   .o-carousel-content {
-    height: 0; /* To make flex-fill work */
+    height: 0;
   }
 
   .o-carousel-empty {
@@ -17,7 +17,7 @@
     z-index: 1;
 
     overflow: hidden;
-    padding-left: 4px; /* Align with MIN_CELL_TEXT_MARGIN */
+    padding-left: 4px;
 
     border: 1px solid transparent;
 
@@ -31,7 +31,7 @@
     }
 
     .o-carousel-tabs {
-      width: 0; /* To make flex-fill work */
+      width: 0;
     }
 
     .o-carousel-button {

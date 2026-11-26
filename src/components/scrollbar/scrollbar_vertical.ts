@@ -13,7 +13,7 @@ export class VerticalScrollBar extends Component<Props, SpreadsheetChildEnv> {
     topOffset: { type: Number, optional: true },
   };
   static components = { ScrollBar };
-  static template = xml/*xml*/ `
+  static template = xml `
     <ScrollBar
       t-if="isDisplayed"
       height="height"
@@ -54,7 +54,7 @@ export class VerticalScrollBar extends Component<Props, SpreadsheetChildEnv> {
   onScroll(offset) {
     const { scrollX } = this.env.model.getters.getActiveSheetScrollInfo();
     this.env.model.dispatch("SET_VIEWPORT_OFFSET", {
-      offsetX: scrollX, // offsetX is the same
+      offsetX: scrollX,
       offsetY: offset,
     });
   }

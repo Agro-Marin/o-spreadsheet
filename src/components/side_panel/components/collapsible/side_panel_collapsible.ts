@@ -2,7 +2,7 @@ import { Component, useState } from "@odoo/owl";
 import { css } from "../../../helpers";
 import { Collapse } from "../collapse/collapse";
 
-css/* scss */ `
+css `
   .o_side_panel_collapsible_title {
     font-size: 16px;
     cursor: pointer;

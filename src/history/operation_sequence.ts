@@ -1,15 +1,5 @@
 import { OperationSequenceNode, UID } from "../types";
 
-/**
- * An execution object is a sequence of executionSteps (each execution step is an operation in a branch).
- *
- * You can iterate over the steps of an execution
- * ```js
- * for (const operation of execution) {
- *   // ... do something
- * }
- * ```
- */
 
 export class OperationSequence<T> implements Iterable<OperationSequenceNode<T>> {
   constructor(private readonly operations: Iterable<OperationSequenceNode<T>>) {}

@@ -6,15 +6,6 @@ export class Revision implements RevisionData {
   private _commands: readonly CoreCommand[] = [];
   private _changes: readonly HistoryChange[] = [];
 
-  /**
-   * A revision represents a whole client action (Create a sheet, merge a Zone, Undo, ...).
-   * A revision contains the following information:
-   *  - id: ID of the revision
-   *  - commands: CoreCommands that are linked to the action, and should be
-   *              dispatched in other clients
-   *  - clientId: Client who initiated the action
-   *  - changes: List of changes applied on the state.
-   */
   constructor(
     id: UID,
     clientId: ClientId,

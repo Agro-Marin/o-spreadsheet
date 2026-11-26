@@ -5,9 +5,6 @@ export class UIOptionsPlugin extends UIPlugin {
   static getters = ["shouldShowFormulas"] as const;
   private showFormulas: boolean = false;
 
-  // ---------------------------------------------------------------------------
-  // Command Handling
-  // ---------------------------------------------------------------------------
 
   handle(cmd: Command) {
     switch (cmd.type) {
@@ -17,9 +14,6 @@ export class UIOptionsPlugin extends UIPlugin {
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // Getters
-  // ---------------------------------------------------------------------------
 
   shouldShowFormulas(): boolean {
     return this.showFormulas;

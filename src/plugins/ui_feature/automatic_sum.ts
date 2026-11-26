@@ -50,9 +50,6 @@ export class AutomaticSumPlugin extends UIPlugin {
       : this.sumData(sheetId, zone);
   }
 
-  // ---------------------------------------------------------------------------
-  // Private methods
-  // ---------------------------------------------------------------------------
 
   private sumData(sheetId: UID, zone: Zone): AutomaticSum[] {
     const dimensions = this.dimensionsToSum(sheetId, zone);
@@ -87,38 +84,6 @@ export class AutomaticSumPlugin extends UIPlugin {
     }
   }
 
-  /**
-   * Find a zone to automatically sum a column or row of numbers.
-   *
-   * We first decide which direction will be summed (column or row).
-   * Here is the strategy:
-   *  1. If the left cell is a number and the top cell is not: choose horizontal
-   *  2. Try to find a valid vertical zone. If it's valid: choose vertical
-   *  3. Try to find a valid horizontal zone. If it's valid: choose horizontal
-   *  4. Otherwise, no zone is returned
-   *
-   * Now, how to find a valid zone?
-   * The zone starts directly above or on the left of the starting point
-   * (depending on the direction).
-   * The zone ends where the first continuous sequence of numbers ends.
-   * Empty or text cells can be part of the zone while no number has been found.
-   * Other kind of cells (boolean, dates, etc.) are not valid in the zone and the
-   * search stops immediately if one is found.
-   *
-   *  -------                                       -------
-   * |   1   |                                     |   1   |
-   *  -------                                       -------
-   * |       |                                     |       |
-   *  -------  <= end of the sequence, stop here    -------
-   * |   2   |                                     |   2   |
-   *  -------                                       -------
-   * |   3   | <= start of the number sequence     |   3   |
-   *  -------                                       -------
-   * |       | <= ignored                          | FALSE | <= invalid, no zone is found
-   *  -------                                       -------
-   * |   A   | <= ignored                          |   A   | <= ignored
-   *  -------                                       -------
-   */
   private findAdjacentData(sheetId: UID, col: HeaderIndex, row: HeaderIndex): Zone | undefined {
     const sheet = this.getters.getSheet(sheetId);
     const mainCellPosition = this.getters.getMainCellPosition({ sheetId, col, row });
@@ -222,10 +187,6 @@ export class AutomaticSumPlugin extends UIPlugin {
     return this.getters.isEmpty(sheetId, { ...zone, top: zone.bottom });
   }
 
-  /**
-   * Decides which dimensions (columns or rows) should be summed
-   * based on its shape and what's inside the zone.
-   */
   private dimensionsToSum(sheetId: UID, zone: Zone): Set<Dimension> {
     const dimensions = new Set<Dimension>();
     if (isOneDimensional(zone)) {
@@ -244,10 +205,6 @@ export class AutomaticSumPlugin extends UIPlugin {
     return dimensions;
   }
 
-  /**
-   * Sum each column and/or row in the zone in the appropriate cells,
-   * depending on the available space.
-   */
   private sumDimensions(sheetId: UID, zone: Zone, dimensions: Set<Dimension>): AutomaticSum[] {
     return [
       ...(dimensions.has("COL") ? this.sumColumns(zone, sheetId) : []),
@@ -255,10 +212,6 @@ export class AutomaticSumPlugin extends UIPlugin {
     ];
   }
 
-  /**
-   * Sum the total of the zone in the bottom right cell, assuming
-   * the last row contains summed columns.
-   */
   private sumTotal(zone: Zone): AutomaticSum {
     const { bottom, right } = zone;
     return {
@@ -297,9 +250,6 @@ export class AutomaticSumPlugin extends UIPlugin {
     }
   }
 
-  /**
-   * Find the first row where all cells below the zone are empty.
-   */
   private nextEmptyRow(sheetId: UID, zone: Zone): Zone {
     let start: HeaderIndex = zone.bottom + 1;
     const { left, right } = zone;
@@ -313,9 +263,6 @@ export class AutomaticSumPlugin extends UIPlugin {
     };
   }
 
-  /**
-   * Find the first column where all cells right of the zone are empty.
-   */
   private nextEmptyCol(sheetId: UID, zone: Zone): Zone {
     let start: HeaderIndex = zone.right + 1;
     const { top, bottom } = zone;
@@ -329,11 +276,6 @@ export class AutomaticSumPlugin extends UIPlugin {
     };
   }
 
-  /**
-   * Transpose the given dimensions.
-   * COL becomes ROW
-   * ROW becomes COL
-   */
   private transpose(dimensions: Set<Dimension>): Set<Dimension> {
     return new Set(
       [...dimensions.values()].map((dimension) => (dimension === "COL" ? "ROW" : "COL"))

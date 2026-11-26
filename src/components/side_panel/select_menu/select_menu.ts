@@ -15,7 +15,6 @@ interface State {
   isMenuOpen: boolean;
 }
 
-/** This component looks like a select input, but on click it opens a MenuPopover with the items given as props instead of a dropdown */
 export class SelectMenu extends Component<SelectMenuProps, SpreadsheetChildEnv> {
   static template = "o-spreadsheet-SelectMenu";
   static props = {

@@ -208,7 +208,7 @@ describe("Composer hover", () => {
     setFormat(model, "B1", "0.0$");
 
     setCellContent(model, "C1", "1.1000000001");
-    expect(getEvaluatedCell(model, "C1").formattedValue).toEqual("1.1"); // default format
+    expect(getEvaluatedCell(model, "C1").formattedValue).toEqual("1.1");
 
     await typeInComposer("=B1+DATE(2025,1,1)+C1");
     await hoverComposerContent("B1");
@@ -308,9 +308,7 @@ describe("Composer hover", () => {
     await typeInComposer("=50");
     await hoverComposerContent("=");
 
-    // center of bubble at the center of the hovered token
     expect(getElStyle(".o-speech-bubble", "left")).toEqual(10 + 20 / 2 - 100 / 2 - 66 + "px");
-    // top above the hovered token + BUBBLE_ARROW_SIZE (7px)
     expect(getElStyle(".o-speech-bubble", "top")).toEqual(10 - 50 - 7 - 66 + "px");
     jest.restoreAllMocks();
   });

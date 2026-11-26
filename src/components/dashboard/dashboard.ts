@@ -25,7 +25,7 @@ interface Props {
   getGridSize: () => DOMDimension;
 }
 
-css/* scss */ `
+css `
   .o-dashboard-clickable-cell {
     position: absolute;
     cursor: pointer;
@@ -104,12 +104,6 @@ export class SpreadsheetDashboard extends Component<Props, SpreadsheetChildEnv> 
     });
   }
 
-  /**
-   * Get all the boxes for the cell in the sheet view that are clickable.
-   * This function is used to render an overlay over each clickable cell in
-   * order to display a pointer cursor.
-   *
-   */
   getClickableCells(): ClickableCell[] {
     return toRaw(this.clickableCellsStore.clickableCells);
   }

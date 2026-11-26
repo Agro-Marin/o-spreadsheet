@@ -75,7 +75,6 @@ export class CellComputedStylePlugin extends UIPlugin {
     const cellBorder = this.getters.getCellBorder(position) || {};
     const cellTableBorder = this.getters.getCellTableBorder(position) || {};
 
-    // Use removeFalsyAttributes to avoid overwriting borders with undefined values
     const border = {
       ...removeFalsyAttributes(cellTableBorder),
       ...removeFalsyAttributes(cellBorder),

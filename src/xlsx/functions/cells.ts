@@ -35,10 +35,7 @@ export function addFormula(
   const XlsxFormula = adaptFormulaToExcel(formula);
 
   const exportedValue = adaptFormulaValueToExcel(value);
-  // We treat all formulas as array formulas (a simple formula
-  // is an array formula that spills on only one cell) to avoid
-  // trying to detect spilling sub-formulas which is not a trivial task.
-  const node = escapeXml/*xml*/ `<f t="array" ref="${formulaSpillRange}">${XlsxFormula}</f><v>${exportedValue}</v>`;
+  const node = escapeXml `<f t="array" ref="${formulaSpillRange}">${XlsxFormula}</f><v>${exportedValue}</v>`;
   return { attrs, node };
 }
 
@@ -61,7 +58,7 @@ export function addContent(
     value = pushElement(content, sharedStrings);
     attrs.push(["t", "s"]);
   }
-  return { attrs, node: escapeXml/*xml*/ `<v>${value}</v>` };
+  return { attrs, node: escapeXml `<v>${value}</v>` };
 }
 
 export function adaptFormulaToExcel(formulaText: string): string {
@@ -91,10 +88,6 @@ function adaptFormulaValueToExcel(formulaValue: CellValue): CellValue {
   return formulaValue === CellErrorType.InvalidReference ? "#REF!" : formulaValue;
 }
 
-/**
- * Some Excel function need required args that might not be mandatory in o-spreadsheet.
- * This adds those missing args.
- */
 function addMissingRequiredArgs(ast: ASTFuncall): ASTFuncall {
   const formulaName = ast.value.toUpperCase();
   const args = ast.args;
@@ -103,7 +96,6 @@ function addMissingRequiredArgs(ast: ASTFuncall): ASTFuncall {
     const requiredArgs = functionRegistry.content[formulaName].args.filter((el) => !el.optional);
     const diffArgs = requiredArgs.length - ast.args.length;
     if (diffArgs) {
-      // We know that we have at least 1 default Value missing
       for (let i = ast.args.length; i < requiredArgs.length; i++) {
         const currentDefaultArg = exportDefaultArgs[i - diffArgs];
         args.push({
@@ -118,9 +110,6 @@ function addMissingRequiredArgs(ast: ASTFuncall): ASTFuncall {
   return { ...ast, args };
 }
 
-/**
- * Prepend function names that are not compatible with Old Excel versions
- */
 function prependNonRetrocompatibleFunction(ast: ASTFuncall): ASTFuncall {
   const formulaName = ast.value.toUpperCase();
   return {
@@ -131,9 +120,6 @@ function prependNonRetrocompatibleFunction(ast: ASTFuncall): ASTFuncall {
   };
 }
 
-/**
- * Convert strings that correspond to a date to the format YYYY-DD-MM
- */
 function convertDateFormat(ast: ASTString): ASTString {
   const value = ast.value.replace(new RegExp('"', "g"), "");
   const internalDate = parseDateTime(value, DEFAULT_LOCALE);

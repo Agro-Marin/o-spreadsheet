@@ -14,7 +14,7 @@ let fixture: HTMLElement;
 
 class Parent extends Component<{}, SpreadsheetChildEnv> {
   static components = { TableDropdownButton, SidePanels };
-  static template = xml/*xml*/ `
+  static template = xml `
   <div class="o-spreadsheet">
     <TableDropdownButton />
     <SidePanels />

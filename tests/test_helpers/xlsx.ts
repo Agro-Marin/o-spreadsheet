@@ -30,7 +30,6 @@ export function getWorkbookCellBorder(
   data: WorkbookData
 ): Border | undefined {
   const border = borderId ? data.borders[borderId] : undefined;
-  // Add undefined borders for toMatchObject matchers
   if (border) {
     ["top", "left", "right", "bottom"].forEach(
       (dir) => (border[dir] = border[dir] ? border[dir] : undefined)
@@ -68,9 +67,6 @@ export function getDataValidationBeginningAt(
   );
 }
 
-/**
- * Transform a color in a standard #RRGGBBAA representation
- */
 export function standardizeColor(color: Color) {
   if (color.startsWith("#")) {
     color = color.slice(1).toUpperCase();

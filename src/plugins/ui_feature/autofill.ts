@@ -34,31 +34,7 @@ import { UIPlugin } from "../ui_plugin";
 
 type AutofillCellData = Omit<AutoFillCellCommand, "type">;
 
-/**
- * This plugin manage the autofill.
- *
- * The way it works is the next one:
- * For each line (row if the direction is left/right, col otherwise), we create
- * a "AutofillGenerator" object which is used to compute the cells to
- * autofill.
- *
- * When we need to autofill a cell, we compute the origin cell in the source.
- *  EX: from A1:A2, autofill A3->A6.
- *      Target | Origin cell
- *        A3   |   A1
- *        A4   |   A2
- *        A5   |   A1
- *        A6   |   A2
- * When we have the origin, we take the associated cell in the AutofillGenerator
- * and we apply the modifier (AutofillModifier) associated to the content of the
- * cell.
- */
 
-/**
- * This class is used to generate the next values to autofill.
- * It's done from a selection (the source) and describe how the next values
- * should be computed.
- */
 class AutofillGenerator {
   private readonly cells: GeneratorCell[];
   private readonly getters: Getters;
@@ -71,9 +47,6 @@ class AutofillGenerator {
     this.direction = direction;
   }
 
-  /**
-   * Get the next value to autofill
-   */
   next(): AutofillResult {
     const genCell = this.cells[this.index++ % this.cells.length];
     const rule = genCell.rule;
@@ -91,10 +64,6 @@ class AutofillGenerator {
   }
 }
 
-/**
- * Autofill Plugin
- *
- */
 export class AutofillPlugin extends UIPlugin {
   static layers = ["Autofill"] as const;
   static getters = ["getAutofillTooltip"] as const;
@@ -105,9 +74,6 @@ export class AutofillPlugin extends UIPlugin {
   private direction: DIRECTION | undefined;
   private tooltip: Tooltip | undefined;
 
-  // ---------------------------------------------------------------------------
-  // Command Handling
-  // ---------------------------------------------------------------------------
 
   allowDispatch(cmd: LocalCommand): CommandResult {
     switch (cmd.type) {
@@ -143,17 +109,11 @@ export class AutofillPlugin extends UIPlugin {
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // Getters
-  // ---------------------------------------------------------------------------
 
   getAutofillTooltip(): Tooltip | undefined {
     return this.tooltip;
   }
 
-  // ---------------------------------------------------------------------------
-  // Private methods
-  // ---------------------------------------------------------------------------
 
   /**
    * Autofill the autofillZone from the current selection
@@ -294,7 +254,6 @@ export class AutofillPlugin extends UIPlugin {
       style: data.style || null,
       format: data.format || "",
     });
-    // Still usefull in odoo ATM to autofill field sync
     this.dispatch("AUTOFILL_CELL", data);
   }
 
@@ -349,9 +308,6 @@ export class AutofillPlugin extends UIPlugin {
     }
   }
 
-  /**
-   * Select a cell which becomes the last cell of the autofillZone
-   */
   private select(col: HeaderIndex, row: HeaderIndex) {
     const source = this.getters.getSelectedZone();
     if (isInside(col, row, source)) {
@@ -380,17 +336,12 @@ export class AutofillPlugin extends UIPlugin {
     this.autofill(false);
   }
 
-  /**
-   * Computes the autofillZone to autofill when the user double click on the
-   * autofiller
-   */
   private autofillAuto() {
     const activePosition = this.getters.getActivePosition();
 
     const table = this.getters.getTable(activePosition);
     let autofillRow = table ? table.range.zone.bottom : this.getAutofillAutoLastRow();
 
-    // Stop autofill at the next non-empty cell
     const selection = this.getters.getSelectedZone();
     for (let row = selection.bottom + 1; row <= autofillRow; row++) {
       if (this.getters.getEvaluatedCell({ ...activePosition, row }).type !== CellValueType.empty) {
@@ -431,9 +382,6 @@ export class AutofillPlugin extends UIPlugin {
     return row - 1;
   }
 
-  /**
-   * Generate the next cell
-   */
   private computeNewCell(
     generator: AutofillGenerator,
     col: HeaderIndex,
@@ -454,18 +402,12 @@ export class AutofillPlugin extends UIPlugin {
     };
   }
 
-  /**
-   * Get the rule associated to the current cell
-   */
   private getRule(cell: Cell, cells: (Cell | undefined)[]): AutofillModifier | undefined {
     const rules = autofillRulesRegistry.getAll().sort((a, b) => a.sequence - b.sequence);
     const rule = rules.find((rule) => rule.condition(cell, cells));
     return rule && this.direction && rule.generateRule(cell, cells, this.direction);
   }
 
-  /**
-   * Create the generator to be able to autofill the next cells.
-   */
   private createGenerator(source: string[]): AutofillGenerator {
     const nextCells: GeneratorCell[] = [];
 
@@ -501,10 +443,6 @@ export class AutofillPlugin extends UIPlugin {
     this.autofillZone = { top, bottom, left, right };
   }
 
-  /**
-   * Compute the direction of the autofill from the last selected zone and
-   * a given cell (col, row)
-   */
   private getDirection(col: HeaderIndex, row: HeaderIndex): DIRECTION {
     const source = this.getters.getSelectedZone();
     const position = {
@@ -557,9 +495,6 @@ export class AutofillPlugin extends UIPlugin {
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // Grid rendering
-  // ---------------------------------------------------------------------------
 
   drawLayer(renderingContext: GridRenderingContext) {
     if (!this.autofillZone) {

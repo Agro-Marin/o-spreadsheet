@@ -263,8 +263,6 @@ test("Can instantiate a spreadsheet with a given client id-name", async () => {
   ({ model } = await mountSpreadsheet({ model: new Model({}, { client }) }));
   expect(model.getters.getCurrentClient()).toEqual(client);
 
-  // Validate that after the move debounce has run, the client has a position ad
-  // additional property
   jest.advanceTimersByTime(DEBOUNCE_TIME + 1);
   expect(model.getters.getCurrentClient()).toEqual({
     id: "alice",
@@ -287,7 +285,6 @@ test("Spreadsheet detects frozen panes that exceed the limit size at start", asy
 test("Warns user when viewport is too small for frozen panes but stops warning after resizing/Unmounted", async () => {
   const originalViewSize = getDefaultSheetViewSize();
 
-  // Setting the sheet viewport size to 0 to represent the "real life" scenario where the default size is 0
   setDefaultSheetViewSize(0);
   const notifyUser = jest.fn();
   const model = new Model({ sheets: [{ panes: { xSplit: 0, ySplit: 20 } }] });
@@ -304,17 +301,14 @@ test("Warn user only once when the viewport is too small for its frozen panes", 
   freezeRows(model, 51);
   await nextTick();
   expect(notifyUser).toHaveBeenCalledTimes(1);
-  //dispatching commands that do not alter the viewport/pane status and rerendering won't notify
   addRows(model, "after", 0, 1);
   await nextTick();
   expect(notifyUser).toHaveBeenCalledTimes(1);
 
-  // resetting the status - the panes no longer exceed limit size
   freezeRows(model, 3);
   await nextTick();
   expect(notifyUser).toHaveBeenCalledTimes(1);
 
-  // dispatching that makes the panes exceed the limit size in viewport notifies again
   freezeRows(model, 51);
   await nextTick();
   expect(notifyUser).toHaveBeenCalledTimes(2);
@@ -398,7 +392,6 @@ describe("Composer / selectionInput interactions", () => {
 
   test("Switching from selection input to composer should update the highlihts", async () => {
     const composerStore = env.getStore(CellComposerStore);
-    //open cf sidepanel
     selectCell(model, "B2");
     OPEN_CF_SIDEPANEL_ACTION(env);
     await nextTick();
@@ -410,7 +403,6 @@ describe("Composer / selectionInput interactions", () => {
     expect(composerStore.highlights).toEqual([]);
     expect(fixture.querySelectorAll(".o-spreadsheet .o-highlight")).toHaveLength(1);
 
-    // select Composer
     await simulateClick(".o-spreadsheet-topbar .o-composer");
 
     expect(env.getStore(HighlightStore).highlights.map((h) => h.range.zone)).toEqual([
@@ -429,7 +421,6 @@ describe("Composer / selectionInput interactions", () => {
       await startGridComposition(composerContent);
       expect(fixture.querySelectorAll(".o-grid-composer")).toHaveLength(1);
 
-      // focus selection input
       await simulateClick(".o-selection-input input");
       expect(env.getStore(CellComposerStore).editionMode).toBe("inactive");
     }
@@ -448,7 +439,6 @@ describe("Composer / selectionInput interactions", () => {
     ]);
     expect(fixture.querySelectorAll(".o-spreadsheet .o-highlight")).toHaveLength(2);
 
-    //open cf sidepanel
     await simulateClick(".o-selection-input input");
 
     expect(highlightStore.highlights.map((h) => h.range.zone)).toEqual([toZone("B2:C4")]);

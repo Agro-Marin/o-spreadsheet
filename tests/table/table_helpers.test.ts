@@ -24,11 +24,6 @@ const TEST_TABLE_CONFIG: TableConfig = {
 let tableConfig: TableConfig;
 let tableStyle: TableStyle;
 
-/**
- * Get the borders for a cell in a table, combining the borders of the cell in the computedStyle with the borders of the
- * adjacent cells to get all the visible borders of the cell. This allow us to not worry about the implementation details
- * of the table style (whether it return only the right/bottom borders or top/left borders or all border).
- */
 function getBorders(tableStyle: ComputedTableStyle, col: number, row: number): Border {
   const borders = tableStyle.borders;
   return {
@@ -190,7 +185,6 @@ describe("Table cell style", () => {
     tableStyle.firstColumnStripe = { style: firstColumnStripeStyle };
     tableStyle.secondColumnStripe = { style: secondColumnStripeStyle };
 
-    // Note that unlike header rows, the first and last column are NOT ignored in the col banding indexing (Excel behaviour)
     const computedStyle = getComputedTableStyle(tableConfig, tableStyle, 5, 5);
     expect(computedStyle.styles[0][0]).toMatchObject(firstColumnStyle);
     expect(computedStyle.styles[1][0]).toMatchObject(secondColumnStripeStyle);

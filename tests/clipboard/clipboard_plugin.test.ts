@@ -128,7 +128,6 @@ describe("clipboard", () => {
 
     expect(getClipboardVisibleZones(model).length).toBe(0);
 
-    // select D3 and paste. it should do nothing
     paste(model, "D3");
 
     expect(getCell(model, "D3")).toBeUndefined();
@@ -186,7 +185,6 @@ describe("clipboard", () => {
 
     expect(getClipboardVisibleZones(model).length).toBe(0);
 
-    // select D3 and paste. it should do nothing
     paste(model, "D3");
 
     expect(getCell(model, "D3")).toBeUndefined();
@@ -278,18 +276,15 @@ describe("clipboard", () => {
 
   test("can copy into a cell with style", () => {
     const model = new Model();
-    // set value and style in B2
     setCellContent(model, "B2", "b2");
     selectCell(model, "B2");
     setStyle(model, "B2", { bold: true });
     expect(getCell(model, "B2")!.style).toEqual({ bold: true });
 
-    // set value in A1, select and copy it
     setCellContent(model, "A1", "a1");
     selectCell(model, "A1");
     copy(model, "A1");
 
-    // select B2 again and paste
     paste(model, "B2");
 
     expect(getEvaluatedCell(model, "B2").value).toBe("a1");
@@ -298,13 +293,11 @@ describe("clipboard", () => {
 
   test("can copy from an empty cell into a cell with style", () => {
     const model = new Model();
-    // set value and style in B2
     setCellContent(model, "B2", "b2");
     selectCell(model, "B2");
     setStyle(model, "B2", { bold: true });
     expect(getCell(model, "B2")!.style).toEqual({ bold: true });
 
-    // set value in A1, select and copy it
     selectCell(model, "A1");
     copy(model, "A1");
 
@@ -822,7 +815,6 @@ describe("clipboard", () => {
       const model = new Model();
       copy(model, "A1:B2");
 
-      // select C3:G7
       selectCell(model, "C3");
       setAnchorCorner(model, "G7");
       expect(model.getters.getSelectedZones()[0]).toEqual({ top: 2, left: 2, bottom: 6, right: 6 });
@@ -874,7 +866,6 @@ describe("clipboard", () => {
       const model = new Model();
       cut(model, "A1:B2");
 
-      // select C3:G7
       selectCell(model, "C3");
       setAnchorCorner(model, "G7");
 
@@ -899,7 +890,6 @@ describe("clipboard", () => {
       const model = new Model();
       copy(model, "A1");
 
-      // select C1 and E1
       selectCell(model, "C1");
       addCellToSelection(model, "E1");
 
@@ -930,7 +920,6 @@ describe("clipboard", () => {
       const model = new Model();
       cut(model, "A1");
 
-      // select C1 and E1
       selectCell(model, "C1");
       addCellToSelection(model, "E1");
 
@@ -994,7 +983,6 @@ describe("clipboard", () => {
       });
 
       test("paste zones without gap", () => {
-        // gap between 1st selection and 2nd selection is one row
         copy(model, "A1:B1", "A3:B3");
         expect(getClipboardVisibleZones(model)[0]).toEqual(toZone("A1:B1"));
         expect(getClipboardVisibleZones(model)[1]).toEqual(toZone("A3:B3"));
@@ -1044,7 +1032,6 @@ describe("clipboard", () => {
       });
 
       test("paste zones without gap", () => {
-        // gap between 1st selection and 2nd selection is one column
         copy(model, "A1:A2", "C1:C2");
         paste(model, "F6");
         expect(getCellContent(model, "F6")).toBe("a1");
@@ -1301,7 +1288,7 @@ describe("clipboard", () => {
     paste(model, "E4", "asValue");
     expect(getCell(model, "E4")).toMatchObject({ content: "45448", format: undefined });
 
-    setFormat(model, "D4", ""); // An empty string format is equivalent to no format
+    setFormat(model, "D4", "");
     expect(getCellContent(model, "D4")).toBe("6/5/2024");
 
     copy(model, "D4");
@@ -1370,26 +1357,20 @@ describe("clipboard", () => {
   test("can copy a formula and paste -> apply the format defined by user, if not apply the automatic evaluated format ", () => {
     const model = new Model();
 
-    // formula without format
     setCellContent(model, "A1", "=SUM(1+2)");
 
-    // formula with format seted on it
     setCellContent(model, "A2", "=SUM(1+2)");
     setCellFormat(model, "A2", "0%");
 
-    // formula that return value with format
     setCellContent(model, "A3", "=DATE(2042,1,1)");
 
-    // formula that return value with format and other format seted on it
     setCellContent(model, "A4", "=DATE(2042,1,1)");
     setCellFormat(model, "A4", "0%");
 
-    // formula that return value with format infered from reference
     setCellContent(model, "A5", "3");
     setCellFormat(model, "A5", "0%");
     setCellContent(model, "A6", "=SUM(1+A5)");
 
-    // formula that return value with format infered from reference and other format seted on it
     setCellContent(model, "A7", "3");
     setCellFormat(model, "A7", "0%");
     setCellContent(model, "A8", "=SUM(1+A7)");
@@ -1412,26 +1393,20 @@ describe("clipboard", () => {
   test("can copy a formula and paste format only --> apply the automatic evaluated format", () => {
     const model = new Model();
 
-    // formula without format
     setCellContent(model, "A1", "=SUM(1+2)");
 
-    // formula with format seted on it
     setCellContent(model, "A2", "=SUM(1+2)");
     setCellFormat(model, "A2", "0%");
 
-    // formula that return value with format
     setCellContent(model, "A3", "=DATE(2042,1,1)");
 
-    // formula that return value with format and other format seted on it
     setCellContent(model, "A4", "=DATE(2042,1,1)");
     setCellFormat(model, "A4", "0%");
 
-    // formula that return value with format infered from reference
     setCellContent(model, "A5", "3");
     setCellFormat(model, "A5", "0%");
     setCellContent(model, "A6", "=SUM(1+A5)");
 
-    // formula that return value with format infered from reference and other format seted on it
     setCellContent(model, "A7", "3");
     setCellFormat(model, "A7", "0%");
     setCellContent(model, "A8", "=SUM(1+A7)");
@@ -1495,22 +1470,11 @@ describe("clipboard", () => {
       expect(getCellText(model, "B2")).toBe("=SUM(D2:D3)");
     });
 
-    /* $C2:E$1 <=> $C$1:E2
-     *
-     *    a    b           c         d         e
-     * --------------------------------------------
-     * 1      |         |          |         |   x
-     *        |         |          |         |
-     * ----------------------------|---------
-     * 2      |         |     x    |         |
-     *
-     *
-     * */
 
     test.each([
       ["=SUM(C1:C2)", "=SUM(D2:D3)"],
       ["=$C1", "=$C2"],
-      ["=SUM($C1:D$1)", "=SUM($C$1:E2)"], //excel and g-sheet compatibility ($C2:E$1 <=> $C$1:E2)
+      ["=SUM($C1:D$1)", "=SUM($C$1:E2)"],
     ])("does not update fixed references", (value, expected) => {
       const model = new Model();
       setCellContent(model, "A1", value);
@@ -1687,16 +1651,13 @@ describe("clipboard", () => {
   test("can copy format from empty cell to another cell to clear format", () => {
     const model = new Model();
 
-    // write something in B2 and set its format
     setCellContent(model, "B2", "b2");
     selectCell(model, "B2");
     setStyle(model, "B2", { bold: true });
     expect(getCell(model, "B2")!.style).toEqual({ bold: true });
 
-    // select A1 and copy format
     copy(model, "A1");
 
-    // select B2 and paste format
     paste(model, "B2", "onlyFormat");
 
     expect(getCellContent(model, "B2")).toBe("b2");
@@ -2204,13 +2165,11 @@ describe("clipboard", () => {
       measures: [{ id: "Price:sum", fieldName: "Price", aggregator: "sum" }],
     });
 
-    // copy 1 cell
-    copy(model, "D1"); // copy the header Total
+    copy(model, "D1");
     paste(model, "G4");
     expect(getEvaluatedCell(model, "G4").value).toBe("Total");
     expect(getCell(model, "G4")!.content).toBe("=PIVOT.HEADER(1)");
 
-    // copy part of pivot
     copy(model, "C1:D4");
     paste(model, "G4");
     model.dispatch("SET_FORMULA_VISIBILITY", { show: true });
@@ -2269,12 +2228,10 @@ describe("clipboard", () => {
     copy(model, "D4:D5");
     paste(model, "G4");
 
-    // automatic format on G4
     expect(getCell(model, "G4")?.content).toBe('=PIVOT.VALUE(1,"Price:sum","Customer","Bob")');
     expect(getCell(model, "G4")?.format).toBeUndefined();
     expect(getEvaluatedCell(model, "G4").format).toBe("#,##0[$$]");
 
-    // forced format copied from D5
     expect(getCell(model, "G5")?.content).toBe('=PIVOT.VALUE(1,"Price:sum")');
     expect(getCell(model, "G5")?.format).toBe("#,##0.0");
     expect(getEvaluatedCell(model, "G5").format).toBe("#,##0.0");
@@ -2705,26 +2662,20 @@ describe("clipboard: pasting outside of sheet", () => {
   test("can copy and paste format only from spread value", () => {
     const model = new Model();
 
-    // formula without format
     setCellContent(model, "A1", "=SUM(1+2)");
 
-    // formula with format set on it
     setCellContent(model, "A2", "=SUM(1+2)");
     setCellFormat(model, "A2", "0%");
 
-    // formula that return value with format
     setCellContent(model, "A3", "=DATE(2042,1,1)");
 
-    // formula that return value with format and other format seted on it
     setCellContent(model, "A4", "=DATE(2042,1,1)");
     setCellFormat(model, "A4", "0%");
 
-    // formula that return value with format inferred from reference
     setCellContent(model, "A5", "3");
     setCellFormat(model, "A5", "0%");
     setCellContent(model, "A6", "=SUM(1+A5)");
 
-    // formula that return value with format inferred from reference and other format seted on it
     setCellContent(model, "A7", "3");
     setCellFormat(model, "A7", "0%");
     setCellContent(model, "A8", "=SUM(1+A7)");
@@ -3190,7 +3141,7 @@ describe("cross spreadsheet copy/paste", () => {
     copy(modelA, "B2");
     const clipboardContent = await modelA.getters.getClipboardTextAndImageContent();
     const parsedContent = parseOSClipboardContent(clipboardContent);
-    parsedContent.data!.version = "3"; // Version mismatch
+    parsedContent.data!.version = "3";
     pasteFromOSClipboard(modelB, "D2", parsedContent);
 
     expect(getCellContent(modelB, "D2")).toBe("Hello");

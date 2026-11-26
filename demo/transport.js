@@ -1,6 +1,3 @@
-/**
- * This class is used to communicate with the demo server through websocket
- */
 export class WebsocketTransport {
   listeners = [];
   queue = [];

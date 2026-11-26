@@ -69,8 +69,6 @@ export class XlsxStyleExtractor extends XlsxBaseExtractor {
     }).asNum();
     const color = this.extractColor(this.querySelector(fontElement, `color`), this.theme);
 
-    // The behavior for these is kinda strange. The text is italic if there is either a "italic" tag with no "val"
-    // attribute, or a tag with a "val" attribute = "1" (boolean).
     const italicElement = this.querySelector(fontElement, `i`) || undefined;
     const italic = italicElement && italicElement.attributes["val"]?.value !== "0";
     const boldElement = this.querySelector(fontElement, `b`) || undefined;
@@ -93,7 +91,6 @@ export class XlsxStyleExtractor extends XlsxBaseExtractor {
   }
 
   private extractFill(fillElement: Element): XLSXFill {
-    // Fills are either patterns of gradients
     const fillChild = fillElement.children[0];
     if (fillChild.tagName === "patternFill") {
       return {
@@ -102,7 +99,6 @@ export class XlsxStyleExtractor extends XlsxBaseExtractor {
         fgColor: this.extractColor(this.querySelector(fillChild, "fgColor"), this.theme),
       };
     } else {
-      // We don't support gradients. Take the second gradient color as fill color
       return {
         patternType: "solid",
         fgColor: this.extractColor(this.querySelectorAll(fillChild, "color")[1], this.theme),

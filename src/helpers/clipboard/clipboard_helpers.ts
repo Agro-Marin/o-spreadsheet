@@ -24,8 +24,6 @@ export function getClipboardDataPositions(sheetId: UID, zones: Zone[]): Clipboar
   const areZonesCompatible =
     (tops.size === 1 && bottoms.size === 1) || (lefts.size === 1 && rights.size === 1);
 
-  // In order to don't paste several times the same cells in intersected zones
-  // --> we merge zones that have common cells
   const clippedZones = areZonesCompatible
     ? mergeOverlappingZones(zones)
     : [zones[zones.length - 1]];
@@ -36,10 +34,6 @@ export function getClipboardDataPositions(sheetId: UID, zones: Zone[]): Clipboar
   return { sheetId, zones, clippedZones, columnsIndexes, rowsIndexes };
 }
 
-/**
- * The clipped zone is copied as many times as it fits in the target.
- * This returns the list of zones where the clipped zone is copy-pasted.
- */
 function splitZoneForPaste(selection: Zone, splitWidth: number, splitHeight: number): Zone[] {
   const right = Math.max(selection.right - splitWidth + 1, selection.left);
   const bottom = Math.max(selection.bottom - splitHeight + 1, selection.top);
@@ -57,9 +51,6 @@ function splitZoneForPaste(selection: Zone, splitWidth: number, splitHeight: num
   return zones;
 }
 
-/**
- * Compute the complete zones where to paste the current clipboard
- */
 export function getPasteZones<T>(target: Zone[], content: T[][]): Zone[] {
   if (!content.length || !content[0].length) {
     return target;
@@ -99,7 +90,6 @@ export function parseOSClipboardContent(content: OSClipboardContent): ParsedOSCl
 
 function getOSheetDataFromHTML(htmlDocument: Document) {
   const attributes = [...htmlDocument.documentElement.attributes];
-  // Check if it's a Microsoft Office clipboard data (it will have some namespaces defined in the root element)
   if (attributes.some((attr) => attr.value.includes("microsoft"))) {
     return undefined;
   }
@@ -109,9 +99,6 @@ function getOSheetDataFromHTML(htmlDocument: Document) {
   return oSheetClipboardData && JSON.parse(oSheetClipboardData);
 }
 
-/**
- * Applies each clipboard handler to paste its corresponding data into the target.
- */
 export const applyClipboardHandlersPaste = (
   handlers: { handlerName: string; handler: ClipboardHandler<any> }[],
   copiedData: MinimalClipboardData,
@@ -126,10 +113,6 @@ export const applyClipboardHandlersPaste = (
   });
 };
 
-/**
- * Returns the paste target based on clipboard handlers.
- * Also includes the full affected zone and the list of pasted zones for selection.
- */
 export function getPasteTargetFromHandlers(
   sheetId: string,
   zones: Zone[],
@@ -174,9 +157,6 @@ export function getPasteTargetFromHandlers(
   };
 }
 
-/**
- * Updates the selection after a paste operation.
- */
 export const selectPastedZone = (
   selection: SelectionStreamProcessor,
   sourceZones: Zone[],

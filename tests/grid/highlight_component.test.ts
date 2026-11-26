@@ -18,7 +18,6 @@ import {
   typeInComposerGrid,
 } from "../test_helpers/helpers";
 
-// As we test an isolated component, grid and gridOverlay won't exist
 jest.mock("../../src/components/helpers/dom_helpers", () => {
   return {
     ...jest.requireActual("../../src/components/helpers/dom_helpers"),
@@ -126,7 +125,7 @@ interface Props {
 
 class Parent extends Component<Props> {
   static components = { Highlight };
-  static template = xml/*xml*/ `
+  static template = xml `
     <Highlight range="props.range" color="props.color"/>
   `;
   static props = { ...Highlight.props, model: Object };
@@ -134,7 +133,6 @@ class Parent extends Component<Props> {
   setup() {
     spyDispatch = jest.spyOn(model, "dispatch");
     spyHandleEvent = jest.fn();
-    // register component to listen to selection changes
     const zone = this.props.range.zone;
     model.selection.capture(
       this,
@@ -193,10 +191,8 @@ describe("Corner component", () => {
       await mountHighlight("B2", "#666");
       cornerEl = fixture.querySelector(".o-corner-nw")!;
 
-      // select B2 nw corner
       selectNWCellCorner(cornerEl, "B2");
       expect(spyDispatch).toHaveBeenCalledWith("START_CHANGE_HIGHLIGHT", { zone: toZone("B2") });
-      // move to A1
       moveToCell(cornerEl, "A1");
       expect(spyHandleEvent).toHaveBeenCalledWith(expectedResult("A1:B2"));
     });
@@ -205,13 +201,11 @@ describe("Corner component", () => {
       await mountHighlight("B2", "#666");
       cornerEl = fixture.querySelector(".o-corner-ne")!;
 
-      // select B2 ne corner
       selectNECellCorner(cornerEl, "B2");
       expect(model.dispatch).toHaveBeenCalledWith("START_CHANGE_HIGHLIGHT", {
         zone: toZone("B2"),
       });
 
-      // move to C1
       moveToCell(cornerEl, "C1");
       expect(spyHandleEvent).toHaveBeenCalledWith(expectedResult("B1:C2"));
     });
@@ -220,13 +214,11 @@ describe("Corner component", () => {
       const parent = await mountHighlight("B2", "#666");
       cornerEl = fixture.querySelector(".o-corner-sw")!;
 
-      // select B2 sw corner
       selectSWCellCorner(cornerEl, "B2");
       expect(parent.model.dispatch).toHaveBeenCalledWith("START_CHANGE_HIGHLIGHT", {
         zone: toZone("B2"),
       });
 
-      // move to A3
       moveToCell(cornerEl, "A3");
       expect(spyHandleEvent).toHaveBeenCalledWith(expectedResult("A2:B3"));
     });
@@ -235,13 +227,11 @@ describe("Corner component", () => {
       const parent = await mountHighlight("B2", "#666");
       cornerEl = fixture.querySelector(".o-corner-se")!;
 
-      // select B2 se corner
       selectSECellCorner(cornerEl, "B2");
       expect(parent.model.dispatch).toHaveBeenCalledWith("START_CHANGE_HIGHLIGHT", {
         zone: toZone("B2"),
       });
 
-      // move to C3
       moveToCell(cornerEl, "C3");
       expect(spyHandleEvent).toHaveBeenCalledWith(expectedResult("B2:C3"));
     });
@@ -333,14 +323,12 @@ describe("Corner component", () => {
     await mountHighlight("A1", "#666");
     cornerEl = fixture.querySelector(".o-corner-nw")!;
 
-    // select A1 nw corner
     selectNWCellCorner(cornerEl, "A1");
 
     expect(spyDispatch).toHaveBeenCalledWith("START_CHANGE_HIGHLIGHT", {
       zone: toZone("A1"),
     });
 
-    // move outside the grid
     triggerMouseEvent(
       cornerEl,
       "pointermove",
@@ -369,13 +357,11 @@ describe("Corner component", () => {
       const parent = await mountHighlight("B2", "#666");
       cornerEl = fixture.querySelector(".o-corner-nw")!;
 
-      // select B2 ne corner
       selectNWCellCorner(cornerEl, "B2");
       expect(parent.model.dispatch).toHaveBeenCalledWith("START_CHANGE_HIGHLIGHT", {
         zone: toZone("B2"),
       });
 
-      // move to B1
       moveToCell(cornerEl, "B1");
       expect(spyHandleEvent).toHaveBeenCalledWith(expectedResult("B1:C2"));
     });
@@ -420,13 +406,11 @@ describe("Corner component", () => {
     const parent = await mountHighlight("B1", "#666");
     cornerEl = fixture.querySelector(".o-corner-nw")!;
 
-    // select B1 nw corner
     selectNWCellCorner(cornerEl, "B1");
     expect(parent.model.dispatch).toHaveBeenCalledWith("START_CHANGE_HIGHLIGHT", {
       zone: toZone("B1"),
     });
 
-    // move to C1
     moveToCell(cornerEl, "C1");
     expect(parent.model.dispatch).toHaveBeenCalledWith("SET_VIEWPORT_OFFSET", {
       offsetX: width / 2,
@@ -445,13 +429,11 @@ describe("Corner component", () => {
     const parent = await mountHighlight("A2", "#666");
     cornerEl = fixture.querySelector(".o-corner-nw")!;
 
-    // select A2 nw corner
     selectTopCellBorder(cornerEl, "A2");
     expect(parent.model.dispatch).toHaveBeenCalledWith("START_CHANGE_HIGHLIGHT", {
       zone: toZone("A2"),
     });
 
-    // move to A3
     moveToCell(cornerEl, "A3");
     expect(parent.model.dispatch).toHaveBeenCalledWith("SET_VIEWPORT_OFFSET", {
       offsetX: 0,
@@ -473,13 +455,11 @@ describe("Border component", () => {
       const parent = await mountHighlight("B2", "#666");
       borderEl = fixture.querySelector(".o-border-n")!;
 
-      // select B2 top border
       selectTopCellBorder(borderEl, "B2");
       expect(parent.model.dispatch).toHaveBeenCalledWith("START_CHANGE_HIGHLIGHT", {
         zone: toZone("B2"),
       });
 
-      // move to C2
       moveToCell(borderEl, "C2");
       expect(spyHandleEvent).toHaveBeenCalledWith(expectedResult("C2"));
     });
@@ -488,13 +468,11 @@ describe("Border component", () => {
       const parent = await mountHighlight("B2", "#666");
       borderEl = fixture.querySelector(".o-border-w")!;
 
-      // select B2 left border
       selectLeftCellBorder(borderEl, "B2");
       expect(parent.model.dispatch).toHaveBeenCalledWith("START_CHANGE_HIGHLIGHT", {
         zone: toZone("B2"),
       });
 
-      // move to C2
       moveToCell(borderEl, "C2");
       expect(spyHandleEvent).toHaveBeenCalledWith(expectedResult("C2"));
     });
@@ -503,13 +481,11 @@ describe("Border component", () => {
       const parent = await mountHighlight("B2", "#666");
       borderEl = fixture.querySelector(".o-border-e")!;
 
-      // select B2 right border
       selectRightCellBorder(borderEl, "B2");
       expect(parent.model.dispatch).toHaveBeenCalledWith("START_CHANGE_HIGHLIGHT", {
         zone: toZone("B2"),
       });
 
-      // move to C2
       moveToCell(borderEl, "C2");
       expect(spyHandleEvent).toHaveBeenCalledWith(expectedResult("C2"));
     });
@@ -518,13 +494,11 @@ describe("Border component", () => {
       const parent = await mountHighlight("B2", "#666");
       borderEl = fixture.querySelector(".o-border-s")!;
 
-      // select B2 bottom border
       selectBottomCellBorder(borderEl, "B2");
       expect(parent.model.dispatch).toHaveBeenCalledWith("START_CHANGE_HIGHLIGHT", {
         zone: toZone("B2"),
       });
 
-      // move to C2
       moveToCell(borderEl, "C2");
       expect(spyHandleEvent).toHaveBeenCalledWith(expectedResult("C2"));
     });
@@ -607,17 +581,14 @@ describe("Border component", () => {
     const parent = await mountHighlight("A1:B2", "#666");
     borderEl = fixture.querySelector(".o-border-n")!;
 
-    // select A1 top border
     selectTopCellBorder(borderEl, "A1");
     expect(parent.model.dispatch).toHaveBeenCalledWith("START_CHANGE_HIGHLIGHT", {
       zone: toZone("A1:B2"),
     });
 
-    // move to B1
     moveToCell(borderEl, "B1");
     expect(spyHandleEvent).toHaveBeenCalledWith(expectedResult("B1:C2"));
 
-    // move to C1
     moveToCell(borderEl, "C1");
     expect(spyHandleEvent).toHaveBeenCalledWith(expectedResult("C1:D2"));
   });
@@ -626,13 +597,11 @@ describe("Border component", () => {
     const parent = await mountHighlight("A1:B2", "#666");
     borderEl = fixture.querySelector(".o-border-n")!;
 
-    // select B1 top border
     selectTopCellBorder(borderEl, "B1");
     expect(parent.model.dispatch).toHaveBeenCalledWith("START_CHANGE_HIGHLIGHT", {
       zone: toZone("A1:B2"),
     });
 
-    // move to C1
     moveToCell(borderEl, "C1");
     expect(spyHandleEvent).toHaveBeenCalledWith(expectedResult("B1:C2"));
   });
@@ -641,13 +610,11 @@ describe("Border component", () => {
     const parent = await mountHighlight("A1:B2", "#666");
     borderEl = fixture.querySelector(".o-border-s")!;
 
-    // select B2 bottom border
     selectBottomCellBorder(borderEl, "B2");
     expect(parent.model.dispatch).toHaveBeenCalledWith("START_CHANGE_HIGHLIGHT", {
       zone: toZone("A1:B2"),
     });
 
-    // move to A2
     moveToCell(borderEl, "A2");
     expect(parent.model.dispatch).toHaveBeenCalledTimes(1);
   });
@@ -669,13 +636,11 @@ describe("Border component", () => {
       const parent = await mountHighlight("A1", "#666");
       borderEl = fixture.querySelector(".o-border-n")!;
 
-      // select A1 top border
       selectTopCellBorder(borderEl, "A1");
       expect(parent.model.dispatch).toHaveBeenCalledWith("START_CHANGE_HIGHLIGHT", {
         zone: toZone("A1"),
       });
 
-      // move to B1
       moveToCell(borderEl, "B1");
       expect(spyHandleEvent).toHaveBeenCalledWith(expectedResult("B1:C1"));
     });
@@ -720,13 +685,11 @@ describe("Border component", () => {
     const parent = await mountHighlight("B1", "#666");
     borderEl = fixture.querySelector(".o-border-n")!;
 
-    // select B1 top border
     selectTopCellBorder(borderEl, "B1");
     expect(parent.model.dispatch).toHaveBeenCalledWith("START_CHANGE_HIGHLIGHT", {
       zone: toZone("B1"),
     });
 
-    // move to C1
     moveToCell(borderEl, "C1");
     expect(parent.model.dispatch).toHaveBeenCalledWith("SET_VIEWPORT_OFFSET", {
       offsetX: width / 2,
@@ -745,13 +708,11 @@ describe("Border component", () => {
     const parent = await mountHighlight("A2", "#666");
     borderEl = fixture.querySelector(".o-border-n")!;
 
-    // select A2 top border
     selectTopCellBorder(borderEl, "A2");
     expect(parent.model.dispatch).toHaveBeenCalledWith("START_CHANGE_HIGHLIGHT", {
       zone: toZone("A2"),
     });
 
-    // move to A3
     moveToCell(borderEl, "A3");
     expect(parent.model.dispatch).toHaveBeenCalledWith("SET_VIEWPORT_OFFSET", {
       offsetX: 0,
@@ -764,7 +725,6 @@ describe("Edge-Scrolling on mouseMove of hightlights", () => {
   beforeEach(async () => {
     jest.useFakeTimers();
     ({ model, fixture } = await mountSpreadsheet());
-    // ensure that highlights exist
     await startGridComposition();
     await typeInComposerGrid("=A1");
   });
@@ -786,7 +746,6 @@ describe("Edge-Scrolling on mouseMove of hightlights", () => {
       bottom: 42,
     });
 
-    // force a nextTick to update the props of Highlight as it is not using an internal state
     await nextTick();
 
     triggerMouseEvent(".o-border-n", "pointerdown", width / 2, y);
@@ -821,7 +780,6 @@ describe("Edge-Scrolling on mouseMove of hightlights", () => {
       bottom: 48,
     });
 
-    // force a nextTick to update the props of Highlight as it is not using an internal state
     await nextTick();
 
     triggerMouseEvent(".o-border-n", "pointerdown", x, height / 2);
@@ -856,7 +814,6 @@ describe("Edge-Scrolling on mouseMove of hightlights", () => {
       bottom: 42,
     });
 
-    // force a nextTick to update the props of Highlight as it is not using an internal state
     await nextTick();
 
     triggerMouseEvent(".o-corner-nw", "pointerdown", width / 2, y);
@@ -891,7 +848,6 @@ describe("Edge-Scrolling on mouseMove of hightlights", () => {
       bottom: 48,
     });
 
-    // force a nextTick to update the props of Highlight as it is not using an internal state
     await nextTick();
 
     triggerMouseEvent(".o-corner-nw", "pointerdown", x, height / 2);

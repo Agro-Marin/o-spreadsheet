@@ -11,7 +11,6 @@ import { BaselineArrowDirection, ScorecardChartRuntime } from "../../../types/ch
 import { getDefaultContextFont } from "../../text_helper";
 import { chartMutedFontColor } from "./chart_common";
 
-/* Padding at the border of the chart */
 const BOTTOM_PADDING_RATIO = 0.05;
 
 type ScorecardChartElement = {

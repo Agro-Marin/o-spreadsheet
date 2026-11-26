@@ -26,10 +26,6 @@ export interface NumberFormatActionSpec extends ActionSpec {
   format?: Format | ((env: SpreadsheetChildEnv) => Format);
 }
 
-/**
- * Create a format action specification for a given format.
- * The format can be dynamically computed from the environment.
- */
 export function createFormatActionSpec({
   name,
   format,

@@ -30,7 +30,6 @@ import { convertDataValidationRules } from "./data_validation_conversion";
 import { convertFigures } from "./figure_conversion";
 import { convertFormulasContent } from "./formula_conversion";
 
-/** map XC : Hyperlink */
 type HyperlinkMap = Record<string, XLSXHyperLink>;
 
 export function convertSheets(
@@ -73,7 +72,6 @@ function convertCols(
   headerGroups: HeaderGroup[]
 ): Record<number, HeaderData> {
   const cols: Record<number, HeaderData> = {};
-  // Excel begins indexes at 1
   for (let i = 1; i < numberOfCols + 1; i++) {
     const col = sheet.cols.find((col) => col.min <= i && i <= col.max);
     let colSize: number;
@@ -84,8 +82,6 @@ function convertCols(
     } else {
       colSize = EXCEL_DEFAULT_COL_WIDTH;
     }
-    // In xlsx there is no difference between hidden columns and columns inside a folded group.
-    // But in o-spreadsheet folded columns are not considered hidden.
     const colIndex = i - 1;
     const isColFolded = headerGroups.some(
       (group) => group.isFolded && group.start <= colIndex && colIndex <= group.end
@@ -104,7 +100,6 @@ function convertRows(
   headerGroups: HeaderGroup[]
 ): Record<number, HeaderData> {
   const rows: Record<number, HeaderData> = {};
-  // Excel begins indexes at 1
   for (let i = 1; i < numberOfRows + 1; i++) {
     const row = sheet.rows.find((row) => row.index === i);
     let rowSize: number;
@@ -115,8 +110,6 @@ function convertRows(
     } else {
       rowSize = EXCEL_DEFAULT_ROW_HEIGHT;
     }
-    // In xlsx there is no difference between hidden rows and rows inside a folded group.
-    // But in o-spreadsheet folded rows are not considered hidden.
     const rowIndex = i - 1;
     const isRowFolded = headerGroups.some(
       (group) => group.isFolded && group.start <= rowIndex && rowIndex <= group.end
@@ -154,7 +147,6 @@ function convertCells(
     for (const cell of row.cells) {
       cells[cell.xc] = getCellValue(cell, hyperlinkMap, sharedStrings, warningManager);
       if (cell.styleIndex) {
-        // + 1 : our indexes for normalized values begin at 1 and not 0
         styles[cell.xc] = cell.styleIndex + 1;
         formats[cell.xc] = data.styles[cell.styleIndex].numFmtId + 1;
         borders[cell.xc] = data.styles[cell.styleIndex].borderId + 1;
@@ -162,21 +154,19 @@ function convertCells(
     }
   }
 
-  // Apply row style
   for (const row of sheet.rows.filter((row) => row.styleIndex)) {
     for (let colIndex = 1; colIndex <= sheetDims[0]; colIndex++) {
-      const xc = toXC(colIndex - 1, row.index - 1); // Excel indexes start at 1
+      const xc = toXC(colIndex - 1, row.index - 1);
       styles[xc] ??= row.styleIndex! + 1;
       borders[xc] ??= data.styles[row.styleIndex!].borderId + 1;
       formats[xc] ??= data.styles[row.styleIndex!].numFmtId + 1;
     }
   }
 
-  // Apply col style
   for (const col of sheet.cols.filter((col) => col.styleIndex)) {
     for (let colIndex = col.min; colIndex <= Math.min(col.max, sheetDims[0]); colIndex++) {
       for (let rowIndex = 1; rowIndex <= sheetDims[1]; rowIndex++) {
-        const xc = toXC(colIndex - 1, rowIndex - 1); // Excel indexes start at 1
+        const xc = toXC(colIndex - 1, rowIndex - 1);
         styles[xc] ??= col.styleIndex! + 1;
         borders[xc] ??= data.styles[col.styleIndex!].borderId + 1;
         formats[xc] ??= data.styles[col.styleIndex!].numFmtId + 1;
@@ -202,8 +192,8 @@ function getCellValue(
     case "boolean":
       cellValue = Number(cell.value) ? "TRUE" : "FALSE";
       break;
-    case "date": // I'm not sure where this is used rather than a number with a format
-    case "error": // I don't think Excel really uses this
+    case "date":
+    case "error":
     case "inlineStr":
     case "number":
     case "str":
@@ -256,11 +246,6 @@ function getSheetDims(sheet: XLSXWorksheet): number[] {
   return dims;
 }
 
-/**
- * Get the header groups from the XLS file.
- *
- * See ASCII art in HeaderGroupingPlugin.exportForExcel() for details on how the groups are defined in the xlsx.
- */
 function convertHeaderGroup(
   sheet: XLSXWorksheet,
   dim: Dimension,
@@ -273,7 +258,6 @@ function convertHeaderGroup(
     const header = getHeader(sheet, dim, i);
     const headerLayer = header?.outlineLevel || 0;
     if (headerLayer > currentLayer) {
-      // Whether the flag indicating if the group is collapsed is on the header before or after the group. Default is after.
       const collapseFlagAfter =
         (dim === "ROW" ? outlineProperties?.summaryBelow : outlineProperties?.summaryRight) ?? true;
       const group = computeHeaderGroup(sheet, dim, i, collapseFlagAfter);
@@ -312,7 +296,7 @@ function computeHeaderGroup(
     ? getHeader(sheet, dim, end + 1)
     : getHeader(sheet, dim, start - 1);
   const isFolded = collapseFlagHeader?.collapsed || false;
-  return { start: start - 1, end: end - 1, isFolded }; // -1 because indices start at 1 in excel and 0 in o-spreadsheet
+  return { start: start - 1, end: end - 1, isFolded };
 }
 
 function getHeader(

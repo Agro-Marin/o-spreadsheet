@@ -42,9 +42,6 @@ interface SheetInfo {
   gridSelection: Selection;
 }
 
-/**
- * SelectionPlugin
- */
 export class GridSelectionPlugin extends UIPlugin {
   static layers = ["Selection"] as const;
   static getters = [
@@ -84,8 +81,6 @@ export class GridSelectionPlugin extends UIPlugin {
   private moveClient: (position: ClientPosition) => void;
   private isUnbounded: boolean;
 
-  // This flag is used to avoid to historize the ACTIVE_SHEET command when it's
-  // the main command.
 
   activeSheet: Sheet = null as any;
 
@@ -95,9 +90,6 @@ export class GridSelectionPlugin extends UIPlugin {
     this.isUnbounded = false;
   }
 
-  // ---------------------------------------------------------------------------
-  // Command Handling
-  // ---------------------------------------------------------------------------
 
   allowDispatch(cmd: LocalCommand): CommandResult {
     switch (cmd.type) {
@@ -139,7 +131,6 @@ export class GridSelectionPlugin extends UIPlugin {
         break;
     }
     this.setSelectionMixin(event.anchor, zones);
-    /** Any change to the selection has to be reflected in the selection processor. */
     this.selection.resetDefaultAnchor(this, deepCopy(this.gridSelection.anchor));
     const { col, row } = this.gridSelection.anchor.cell;
     this.moveClient({
@@ -261,13 +252,9 @@ export class GridSelectionPlugin extends UIPlugin {
 
   finalize(): void {
     this.fallbackToVisibleSheet();
-    /** Any change to the selection has to be  reflected in the selection processor. */
     this.selection.resetDefaultAnchor(this, deepCopy(this.gridSelection.anchor));
   }
 
-  // ---------------------------------------------------------------------------
-  // Getters
-  // ---------------------------------------------------------------------------
 
   isGridSelectionActive(): boolean {
     return this.selection.isListening(this);
@@ -390,16 +377,6 @@ export class GridSelectionPlugin extends UIPlugin {
     return true;
   }
 
-  /**
-   * Returns a sorted array of indexes of all columns (respectively rows depending
-   * on the dimension parameter) intersected by the currently selected zones.
-   *
-   * example:
-   * assume selectedZones: [{left:0, right: 2, top :2, bottom: 4}, {left:5, right: 6, top :3, bottom: 5}]
-   *
-   * if dimension === "COL" => [0,1,2,5,6]
-   * if dimension === "ROW" => [2,3,4,5]
-   */
   getElementsFromSelection(dimension: Dimension): number[] {
     if (dimension === "COL" && this.getters.getActiveCols().size === 0) {
       return [];
@@ -421,9 +398,6 @@ export class GridSelectionPlugin extends UIPlugin {
     return [...new Set(elements)].sort();
   }
 
-  // ---------------------------------------------------------------------------
-  // Other
-  // ---------------------------------------------------------------------------
 
   private activateSheet(sheetIdFrom: UID, sheetIdTo: UID) {
     this.setActiveSheet(sheetIdTo);
@@ -445,10 +419,6 @@ export class GridSelectionPlugin extends UIPlugin {
     this.moveClient({ sheetId: this.activeSheet.id, col, row });
   }
 
-  /**
-   * Ensure selections are not outside sheet boundaries.
-   * They are clipped to fit inside the sheet if needed.
-   */
   private setSelectionMixin(anchor: AnchorZone, zones: Zone[]) {
     const { anchor: clippedAnchor, zones: clippedZones } = this.clipSelection(
       this.getters.getActiveSheetId(),
@@ -457,13 +427,6 @@ export class GridSelectionPlugin extends UIPlugin {
     this.gridSelection.anchor = clippedAnchor;
     this.gridSelection.zones = uniqueZones(clippedZones);
   }
-  /**
-   * Change the anchor of the selection active cell to an absolute col and row index.
-   *
-   * This is a non trivial task. We need to stop the editing process and update
-   * properly the current selection.  Also, this method can optionally create a new
-   * range in the selection.
-   */
   private selectCell(col: HeaderIndex, row: HeaderIndex) {
     const sheetId = this.getters.getActiveSheetId();
     const zone = this.getters.expandZone(sheetId, { left: col, right: col, top: row, bottom: row });
@@ -586,8 +549,6 @@ export class GridSelectionPlugin extends UIPlugin {
       },
     ];
 
-    // The clipboards copy the data before pasting to ensure that
-    // clipboardA paste doesn't interfere with clipboardB copy
     const handlers: [string, AbstractCellClipboardHandler<unknown, unknown>][] =
       clipboardHandlersRegistries.cellHandlers.getKeys().map((name) => {
         const Handler = clipboardHandlersRegistries.cellHandlers.get(name);
@@ -723,8 +684,6 @@ export class GridSelectionPlugin extends UIPlugin {
 
       const headerRowEnd = top + config.numberOfHeaders - 1;
 
-      // Moving the table is allowed if table header rows are not part of the selection
-      // Or if the entire table (including header) is selected
       const isHeaderSelected = selectedRows.some((row) => row >= top && row <= headerRowEnd);
       if (!isHeaderSelected) {
         return true;
@@ -757,12 +716,6 @@ export class GridSelectionPlugin extends UIPlugin {
     }
   }
 
-  //-------------------------------------------
-  // Helpers for extensions
-  // ------------------------------------------
-  /**
-   * Clip the selection if it spans outside the sheet
-   */
   private clipSelection(sheetId: UID, selection: Selection): Selection {
     const cols = this.getters.getNumberCols(sheetId) - 1;
     const rows = this.getters.getNumberRows(sheetId) - 1;
@@ -791,16 +744,12 @@ export class GridSelectionPlugin extends UIPlugin {
     };
   }
 
-  // ---------------------------------------------------------------------------
-  // Grid rendering
-  // ---------------------------------------------------------------------------
 
   drawLayer(renderingContext: GridRenderingContext) {
     if (this.getters.isDashboard()) {
       return;
     }
     const { ctx, thinLineWidth } = renderingContext;
-    // selection
     const zones = this.getSelectedZones();
     ctx.fillStyle = "#f3f7fe";
     const onlyOneCell =
@@ -817,7 +766,6 @@ export class GridSelectionPlugin extends UIPlugin {
     }
 
     ctx.globalCompositeOperation = "source-over";
-    // active zone
     const position = this.getActivePosition();
 
     ctx.strokeStyle = SELECTION_BORDER_COLOR;

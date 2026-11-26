@@ -204,7 +204,7 @@ describe("Autofill component", () => {
   test("Can display tooltip with a custom component", async () => {
     const autofill = fixture.querySelector(".o-autofill");
     class CustomTooltip extends Component {
-      static template = xml/* xml */ `
+      static template = xml `
         <div class="custom_tooltip" t-esc="props.content"/>
       `;
       static props = { content: String };
@@ -258,7 +258,6 @@ describe("Autofill component", () => {
     triggerMouseEvent(autofill, "pointerdown", 4, 4);
     await nextTick();
     expect(fixture.querySelector(".o-autofill")).not.toBeNull();
-    // force composer to capture the selection
     await keyDown({ key: "Enter" });
     expect(fixture.querySelector(".o-autofill")).toBeNull();
   });
@@ -349,7 +348,7 @@ describe("Autofill edge scrolling", () => {
     triggerMouseEvent(autofill, "pointermove", width * 1.5, 0);
     const advanceTimer = edgeScrollDelay(width / 2, 5);
     jest.advanceTimersByTime(advanceTimer);
-    await nextTick(); // now the cursor is out of the sheet
+    await nextTick();
     const tooltipElement = fixture.querySelector(".o-autofill-nextvalue")! as HTMLElement;
     expect(tooltipElement).not.toBeNull();
     expect(tooltipElement.textContent).toBe("test");
@@ -376,7 +375,7 @@ describe("Autofill edge scrolling", () => {
     triggerMouseEvent(autofill, "pointermove", 0, height * 1.5);
     const advanceTimer = edgeScrollDelay(height / 2, 5);
     jest.advanceTimersByTime(advanceTimer);
-    await nextTick(); // now the cursor is out of the viewport
+    await nextTick();
 
     const tooltipElement = fixture.querySelector(".o-autofill-nextvalue")! as HTMLElement;
     expect(tooltipElement).not.toBeNull();
@@ -384,11 +383,6 @@ describe("Autofill edge scrolling", () => {
     expect(isVisibleInViewport(tooltipElement, model)).toBeFalsy();
 
     triggerMouseEvent(autofill, "pointermove", 0, height / 2);
-    /**
-     * We have a time out when dragging
-     * (see line 162 in `drag_and_drop.ts`)
-     * so we need to wait for the time out
-     */
     const timerToTriggerLastMouseMove = edgeScrollDelay(height / 2, 0);
     jest.advanceTimersByTime(timerToTriggerLastMouseMove);
     await nextTick();

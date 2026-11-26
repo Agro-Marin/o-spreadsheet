@@ -112,7 +112,6 @@ describe("Table autofill with composer", () => {
     expect(getCell(model, "A1")?.content).toEqual("=C1");
     expect(getCell(model, "A2")?.content).toEqual("=C2");
 
-    // Unfortunately, we cannot do the editCell + the autofill in a single history step
     undo(model);
     expect(getCell(model, "A1")?.content).toEqual("=C1");
     expect(getCell(model, "A2")?.content).toEqual(undefined);

@@ -312,7 +312,6 @@ export function getHierarchalChartData(
   labelRange: Range | undefined,
   getters: Getters
 ): ChartRuntimeGenerationArgs {
-  // In hierarchical charts, labels are the leaf values (numbers), and the hierarchy is defined in the dataSets (strings)
   let labels = getChartLabelValues(getters, dataSets, labelRange).values;
   let dataSetsValues = getHierarchicalDatasetValues(getters, dataSets);
   const removeFirstLabel = shouldRemoveFirstLabel(
@@ -491,13 +490,6 @@ function normalizeLabels(
   let normalizedLabels: number[] = [];
   let normalizedNewLabels: number[] = [];
   if (config.type === "logarithmic") {
-    // Logarithmic trends in charts are used to visualize proportional growth or
-    // relative changes. Therefore, we change the normalization technique for
-    // logarithmic trend lines for a better fit. The method used here is Max Absolute
-    // Scaling. This Technique is ideal for data spanning several orders of magnitude,
-    // as it balances differences between small and large values by compressing larger
-    // values while preserving proportionality and ensuring all values are scaled relative
-    // to the largest magnitude.
     const labelMax = Math.max(...labels.map(Math.abs));
     normalizedLabels = labels.map((l) => l / labelMax);
     normalizedNewLabels = newLabels.map((l) => l / labelMax);
@@ -673,9 +665,6 @@ function getDatasetRange(getters: Getters, ds: DataSet): Range | undefined {
   return getters.getRangeFromZone(ds.dataRange.sheetId, dataZone);
 }
 
-/**
- * Get the data from a dataSet
- */
 export function getData(getters: Getters, ds: DataSet): (CellValue | undefined)[] {
   const range = getDatasetRange(getters, ds);
   if (!range) {
@@ -685,9 +674,6 @@ export function getData(getters: Getters, ds: DataSet): (CellValue | undefined)[
   return getters.getRangeValues(range).map((value) => (value === "" ? undefined : value));
 }
 
-/**
- * Get the formatted data from a dataSet
- */
 function getFormattedData(getters: Getters, ds: DataSet): (FormattedValue | undefined)[] {
   const range = getDatasetRange(getters, ds);
   if (!range) {
@@ -697,11 +683,6 @@ function getFormattedData(getters: Getters, ds: DataSet): (FormattedValue | unde
   return getters.getRangeFormattedValues(range).map((value) => (value === "" ? undefined : value));
 }
 
-/**
- * Filter the data points that:
- * - have neither a label nor a value
- * - have no label and a non-numeric value
- */
 function filterInvalidDataPoints(
   labels: string[],
   datasets: DatasetValues[]
@@ -726,9 +707,6 @@ function filterInvalidDataPoints(
   };
 }
 
-/**
- * Filter the data points that have either no value, a negative value, no root group or null group values in the middle
- */
 function filterInvalidHierarchicalPoints(
   values: string[],
   hierarchy: DatasetValues[]
@@ -743,7 +721,6 @@ function filterInvalidHierarchicalPoints(
     if (isEmpty(groups[0])) {
       return false;
     }
-    // Filter points with empty group in the middle
     let hasFoundEmptyGroup = false;
     for (const group of groups) {
       hasFoundEmptyGroup ||= isEmpty(group);
@@ -762,9 +739,6 @@ function filterInvalidHierarchicalPoints(
   };
 }
 
-/**
- * If the values are a mix of positive and negative values, keep only the positive ones
- */
 function filterValuesWithDifferentSigns(values: string[], hierarchy: DatasetValues[]) {
   const positivePointsIndexes: number[] = [];
   const negativePointsIndexes: number[] = [];
@@ -789,9 +763,6 @@ function filterValuesWithDifferentSigns(values: string[], hierarchy: DatasetValu
   };
 }
 
-/**
- * Aggregates data based on labels
- */
 function aggregateDataForLabels(
   labels: string[],
   datasets: DatasetValues[]
@@ -882,10 +853,6 @@ function getChartLabelValues(
   return labels;
 }
 
-/**
- * Get the format to apply to the the dataset values. This format is defined as the first format
- * found in the dataset ranges that isn't a date format.
- */
 function getChartDatasetFormat(
   getters: Getters,
   allDataSets: DataSet[],
@@ -920,7 +887,6 @@ function getChartDatasetValues(getters: Getters, dataSets: DataSet[]): DatasetVa
       data.every((e) => !e || (typeof e === "string" && !isEvaluationError(e))) &&
       data.filter((e) => typeof e === "string").length > 1
     ) {
-      // Convert categorical data into counts
       data = data.map((e) => (e && !isEvaluationError(e) ? 1 : null));
     } else if (
       data.every(

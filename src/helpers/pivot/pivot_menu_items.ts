@@ -197,7 +197,6 @@ export const ungroupPivotHeadersAction: ActionSpec = {
     const definition = env.model.getters.getPivotCoreDefinition(pivotId);
 
     if (!field.isCustomField) {
-      // Check if the parent custom grouped field is in the pivot
       const customField = getCustomFieldWithParentField(definition, field, pivot.getFields());
       const dimensions = [...definition.rows, ...definition.columns];
       if (!dimensions.some((d) => d.fieldName === customField.name)) {
@@ -255,10 +254,6 @@ export function sortPivot(
   });
 }
 
-/*
- * Get the values of the pivot headers in the current selection, if all the pivot headers on the selection belong
- * to the same pivot, the same field and that the pivot formula is a dynamic pivot. Otherwise return undefined.
- */
 function getMatchingPivotHeadersInSelection(env: SpreadsheetChildEnv) {
   let pivotId: string | undefined;
   let fieldName: string | undefined;
@@ -303,9 +298,6 @@ function getMatchingPivotHeadersInSelection(env: SpreadsheetChildEnv) {
   return { pivotId, values, field };
 }
 
-/**
- *  Remove existing groups containing the selected values, and create a new group
- */
 function groupValuesInNormalField(
   definition: PivotCoreDefinition,
   selectedValues: CellValue[],
@@ -328,9 +320,6 @@ function groupValuesInNormalField(
   addDimensionToPivotDefinition(definition, field.name, customField.name);
 }
 
-/**
- * We either merge the selected values into a single existing group, or create a new group
- */
 function groupValuesInCustomField(customField: PivotCustomGroupedField, fieldValues: CellValue[]) {
   const valuesToGroup: Set<CellValue> = new Set();
   const groupsInSelection: PivotCustomGroup[] = [];
@@ -368,11 +357,9 @@ function ungroupPivotHeaders(
   fields: PivotFields
 ) {
   let customField: PivotCustomGroupedField | undefined;
-  // Non-custom field: remove existing groups containing the selected values
   if (!field.isCustomField) {
     customField = getCustomFieldWithParentField(definition, field, fields);
 
-    // Check if some values are in the  "Others" group
     if (
       customField.groups.some((g) => g.isOtherGroup) &&
       fieldValues.some((v) => !customField?.groups.some((g) => g.values.includes(v)))
@@ -381,7 +368,6 @@ function ungroupPivotHeaders(
     }
     removePivotGroupsContainingValues(fieldValues, customField);
   }
-  // Custom field: remove the selected groups
   else {
     customField = (definition.customFields || {})[field.name];
     if (!customField) {
@@ -396,23 +382,18 @@ function ungroupPivotHeaders(
   }
 }
 
-/**
- * Checks if the given field values are in any of the groups of the given field.
- */
 function areFieldValuesInGroups(
   definition: PivotCoreDefinition,
   fieldValues: CellValue[],
   field: PivotField,
   fields: PivotFields
 ): boolean {
-  // If the field is not a custom field, check if there are any custom groups containing the selected values
   if (!field.isCustomField) {
     const customField = getCustomFieldWithParentField(definition, field, fields);
     return customField.groups.some(
       (group) => group.isOtherGroup || fieldValues.some((value) => group.values.includes(value))
     );
   }
-  // If the field is a custom field, check if there are any groups named after the selected values
   else {
     const customField = (definition.customFields || {})[field.name];
     if (!customField) {
@@ -422,7 +403,6 @@ function areFieldValuesInGroups(
   }
 }
 
-/** Checks that the values given are equal to all the values that are not grouped in the pivot dimension. */
 function valuesAreAllNonGroupedValues(
   env: SpreadsheetChildEnv,
   pivotId: string,
@@ -459,10 +439,6 @@ function valuesAreAllNonGroupedValues(
   return possibleValues.size === 0;
 }
 
-/**
- * Remove the given custom field from the rows/columns of the pivot, and replace it by the field it's based on (if the
- * field isn't already in the pivot). Modifies the definition in place.
- */
 function removeCustomFieldFromDimensions(definition: PivotCoreDefinition, customFieldName: string) {
   const customField = definition.customFields?.[customFieldName];
   if (!customField) {

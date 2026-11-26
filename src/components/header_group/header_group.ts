@@ -25,7 +25,7 @@ interface GroupBox {
   isEndHidden: boolean;
 }
 
-css/* scss */ `
+css `
   .o-header-group {
     .o-header-group-header {
       z-index: ${ComponentsImportance.HeaderGroupingButton};
@@ -92,7 +92,6 @@ abstract class AbstractHeaderGroup extends Component<Props, SpreadsheetChildEnv>
     return this.env.model.getters.isGroupFolded(sheetId, this.dimension, group.start, group.end);
   }
 
-  /** The box that will be used to draw the header group. */
   abstract get groupBox(): GroupBox;
 
   onContextMenu(ev: MouseEvent) {
@@ -115,7 +114,7 @@ export class RowGroup extends AbstractHeaderGroup {
     }
     return cssPropertiesToCss({
       top: `${groupBox.headerRect.height / 2}px`,
-      left: `calc(50% - 1px)`, // -1px: we want the border to be on the center
+      left: `calc(50% - 1px)`,
       width: `30%`,
       height: `calc(100% - ${groupBox.headerRect.height / 2}px)`,
       "border-left": `1px solid ${HEADER_GROUPING_BORDER_COLOR}`,
@@ -175,7 +174,7 @@ export class ColGroup extends AbstractHeaderGroup {
       return "";
     }
     return cssPropertiesToCss({
-      top: `calc(50% - 1px)`, // -1px: we want the border to be on the center
+      top: `calc(50% - 1px)`,
       left: `${groupBox.headerRect.width / 2}px`,
       width: `calc(100% - ${groupBox.headerRect.width / 2}px)`,
       height: `30%`,

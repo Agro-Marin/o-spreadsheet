@@ -10,10 +10,6 @@ type MaxSizedComponentConstructor = ComponentConstructor & {
   maxSize?: { maxWidth?: number; maxHeight?: number };
 };
 
-/**
- * If the cell at the given position have an associated component (linkDisplay, errorTooltip, ...),
- * returns the parameters to display the component
- */
 type CellPopoverBuilder = (
   position: CellPosition,
   getters: Getters
@@ -35,11 +31,6 @@ export interface OpenCellPopover {
   row: number;
 }
 
-/**
- * Description of a cell component.
- * i.e. which component class, which props and where to
- * display it relative to the cell
- */
 type OpenCellPopoverComponent<C extends ComponentConstructor> = {
   isOpen: true;
   Component: C;

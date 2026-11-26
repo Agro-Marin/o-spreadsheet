@@ -25,10 +25,8 @@ export function addConditionalFormatting(
   dxfs: XLSXDxf[],
   conditionalFormats: ConditionalFormat[]
 ): XMLString[] {
-  // Conditional Formats
   const cfNodes: XMLString[] = [];
   for (const cf of conditionalFormats) {
-    // Special case for each type of rule: might be better to extract that logic in dedicated functions
     switch (cf.rule.type) {
       case "CellIsRule":
         cfNodes.push(addCellIsRule(cf, cf.rule, dxfs));
@@ -51,9 +49,6 @@ export function addConditionalFormatting(
   return cfNodes;
 }
 
-// ----------------------
-//         RULES
-// ----------------------
 
 function addCellIsRule(cf: ConditionalFormat, rule: CellIsRule, dxfs: XLSXDxf[]): XMLString {
   const ruleAttributes = commonCfAttributes(cf);
@@ -63,7 +58,7 @@ function addCellIsRule(cf: ConditionalFormat, rule: CellIsRule, dxfs: XLSXDxf[])
     ruleAttributes.push(["operator", operator]);
   }
   const formulas = cellRuleFormula(cf.ranges, rule).map(
-    (formula) => escapeXml/*xml*/ `<formula>${formula}</formula>`
+    (formula) => escapeXml `<formula>${formula}</formula>`
   );
   const dxf: XLSXDxf = {
     font: {
@@ -79,7 +74,7 @@ function addCellIsRule(cf: ConditionalFormat, rule: CellIsRule, dxfs: XLSXDxf[])
   }
   ruleAttributes.push(["dxfId", pushElement(dxf, dxfs)]);
 
-  return escapeXml/*xml*/ `
+  return escapeXml `
     <conditionalFormatting sqref="${cf.ranges.join(" ")}">
       <cfRule ${formatAttributes(ruleAttributes)}>
         ${joinXmlNodes(formulas)}
@@ -151,9 +146,7 @@ function addDataBarRule(cf: ConditionalFormat, rule: DataBarRule): XMLString {
   const ruleAttributes = commonCfAttributes(cf);
   ruleAttributes.push(["type", "dataBar"]);
 
-  // TODO ATM we do not support min and max values, so to have the same result
-  // in Excel, we export with min=0 and max=100
-  return escapeXml/*xml*/ `
+  return escapeXml `
     <conditionalFormatting sqref="${cf.ranges.join(" ")}">
       <cfRule ${formatAttributes(ruleAttributes)}>
         <dataBar>
@@ -169,9 +162,6 @@ function addDataBarRule(cf: ConditionalFormat, rule: DataBarRule): XMLString {
 function addColorScaleRule(cf: ConditionalFormat, rule: ColorScaleRule): XMLString {
   const ruleAttributes = commonCfAttributes(cf);
   ruleAttributes.push(["type", "colorScale"]);
-  /** mimic our flow:
-   * for a given ColorScale CF, each range of the "ranges set" has its own behaviour.
-   */
   const conditionalFormats: XMLString[] = [];
   for (const range of cf.ranges) {
     const cfValueObject: XMLAttributes[] = [];
@@ -182,7 +172,6 @@ function addColorScaleRule(cf: ConditionalFormat, rule: ColorScaleRule): XMLStri
       const threshold: ColorScaleThreshold | ColorScaleMidPointThreshold | undefined =
         rule[position];
       if (!threshold) {
-        // pass midpoint if not defined
         continue;
       }
       if (threshold.type === "formula") {
@@ -200,12 +189,12 @@ function addColorScaleRule(cf: ConditionalFormat, rule: ColorScaleRule): XMLStri
       continue;
     }
     const cfValueObjectNodes = cfValueObject.map(
-      (attrs) => escapeXml/*xml*/ `<cfvo ${formatAttributes(attrs)}/>`
+      (attrs) => escapeXml `<cfvo ${formatAttributes(attrs)}/>`
     );
     const cfColorNodes = colors.map(
-      (attrs) => escapeXml/*xml*/ `<color ${formatAttributes(attrs)}/>`
+      (attrs) => escapeXml `<color ${formatAttributes(attrs)}/>`
     );
-    conditionalFormats.push(escapeXml/*xml*/ `
+    conditionalFormats.push(escapeXml `
       <conditionalFormatting sqref="${range}">
         <cfRule ${formatAttributes(ruleAttributes)}>
           <colorScale>
@@ -223,13 +212,9 @@ function addColorScaleRule(cf: ConditionalFormat, rule: ColorScaleRule): XMLStri
 function addIconSetRule(cf: ConditionalFormat, rule: IconSetRule): XMLString {
   const ruleAttributes = commonCfAttributes(cf);
   ruleAttributes.push(["type", "iconSet"]);
-  /** mimic our flow:
-   * for a given IconSet CF, each range of the "ranges set" has its own behaviour.
-   */
   const conditionalFormats: XMLString[] = [];
   for (const range of cf.ranges) {
     const cfValueObject: XMLAttributes[] = [
-      // It looks like they always want 3 cfvo and they add a dummy entry
       [
         ["type", "percent"],
         ["val", 0],
@@ -254,13 +239,13 @@ function addIconSetRule(cf: ConditionalFormat, rule: IconSetRule): XMLString {
       continue;
     }
     const cfValueObjectNodes = cfValueObject.map(
-      (attrs) => escapeXml/*xml*/ `<cfvo ${formatAttributes(attrs)} />`
+      (attrs) => escapeXml `<cfvo ${formatAttributes(attrs)} />`
     );
     const iconSetAttrs: XMLAttributes = [["iconSet", getIconSet(rule.icons)]];
     if (isIconSetReversed(rule.icons)) {
       iconSetAttrs.push(["reverse", "1"]);
     }
-    conditionalFormats.push(escapeXml/*xml*/ `
+    conditionalFormats.push(escapeXml `
       <conditionalFormatting sqref="${range}">
         <cfRule ${formatAttributes(ruleAttributes)}>
           <iconSet ${formatAttributes(iconSetAttrs)}>
@@ -274,9 +259,6 @@ function addIconSetRule(cf: ConditionalFormat, rule: IconSetRule): XMLString {
   return joinXmlNodes(conditionalFormats);
 }
 
-// ----------------------
-//         MISC
-// ----------------------
 
 function commonCfAttributes(cf: ConditionalFormat): XMLAttributes {
   return [
@@ -294,11 +276,6 @@ function getIconSet(iconSet: IconSet): ExcelIconSet {
   return XLSX_ICONSET_MAP[detectIconsType(iconSet)];
 }
 
-/**
- * Partial detection based on "upper" point only.
- * We support any arbitrary icon in the set, while excel doesn't allow
- * mixing icons from different types.
- */
 function detectIconsType(iconSet: IconSet): IconSetType {
   const type =
     Object.keys(ICON_SETS).find((type: IconSetType) =>
@@ -314,30 +291,19 @@ function thresholdAttributes(
   const type = getExcelThresholdType(threshold.type, position);
   const attrs: XMLAttributes = [["type", type]];
   if (type !== "min" && type !== "max") {
-    // what if the formula is not correct
-    // references cannot be relative :/
     let val = threshold.value!;
     if (type === "formula") {
       try {
-        // Relative references are not supported in formula
         val = adaptFormulaToExcel(threshold.value!);
       } catch (error) {
         val = threshold.value!;
       }
     }
-    attrs.push(["val", val]); // value is undefined only for type="value")
+    attrs.push(["val", val]);
   }
   return attrs;
 }
 
-/**
- * This function adapts our Threshold types to their Excel equivalents.
- *
- * if type === "value" ,then we must replace it by min or max according to the position
- * if type === "number", then it becomes num
- * if type === "percentage", it becomes "percent"
- * rest of the time, the type is unchanged
- */
 function getExcelThresholdType(
   type: ThresholdType,
   position: "minimum" | "midpoint" | "maximum" | "lowerInflectionPoint" | "upperInflectionPoint"

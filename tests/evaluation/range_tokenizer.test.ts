@@ -236,9 +236,6 @@ describe("knows what is a reference and what is not", () => {
       { type: "OPERATOR", value: "=" },
       { type: "REFERENCE", value: "'S h i t'!a1" },
     ]);
-    // single quotes should forbidden in sheet names
-    // but I don't think it's the tokenizer responsibility
-    // to know that
     expect(rangeTokenize("='S ''h i t'!a1")).toEqual([
       { type: "OPERATOR", value: "=" },
       { type: "REFERENCE", value: "'S ''h i t'!a1" },

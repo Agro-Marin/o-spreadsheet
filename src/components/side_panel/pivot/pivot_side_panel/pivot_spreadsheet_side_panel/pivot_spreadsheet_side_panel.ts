@@ -99,7 +99,6 @@ export class PivotSpreadsheetSidePanel extends Component<Props, SpreadsheetChild
 
       const dataSet = { sheetId: range.sheetId, zone: range.zone };
       this.store.update({ dataSet });
-      // Immediately apply the update to recompute the pivot fields
       this.store.applyUpdate();
     }
   }

@@ -45,8 +45,6 @@ export class SplitIntoColumnsPanel extends Component<Props, SpreadsheetChildEnv>
 
   setup() {
     const composerFocusStore = useStore(ComposerFocusStore);
-    // The feature makes no sense if we are editing a cell, because then the selection isn't active
-    // Stop the edition when the panel is mounted, and close the panel if the user start editing a cell
     useEffect(
       (editionMode) => {
         if (editionMode !== "inactive") {

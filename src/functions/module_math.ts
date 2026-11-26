@@ -37,9 +37,6 @@ const DEFAULT_SIGNIFICANCE = 1;
 
 const DECIMAL_REPRESENTATION = /^-?[a-z0-9]+$/i;
 
-// -----------------------------------------------------------------------------
-// ABS
-// -----------------------------------------------------------------------------
 export const ABS = {
   description: _t("Absolute value of a number."),
   args: [arg("value (number)", _t("The number of which to return the absolute value."))],
@@ -49,9 +46,6 @@ export const ABS = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// ACOS
-// -----------------------------------------------------------------------------
 export const ACOS = {
   description: _t("Inverse cosine of a value, in radians."),
   args: [
@@ -72,9 +66,6 @@ export const ACOS = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// ACOSH
-// -----------------------------------------------------------------------------
 export const ACOSH = {
   description: _t("Inverse hyperbolic cosine of a number."),
   args: [
@@ -95,16 +86,12 @@ export const ACOSH = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// ACOT
-// -----------------------------------------------------------------------------
 export const ACOT = {
   description: _t("Inverse cotangent of a value."),
   args: [arg("value (number)", _t("The value for which to calculate the inverse cotangent."))],
   compute: function (value: Maybe<FunctionResultObject>): number {
     const _value = toNumber(value, this.locale);
     const sign = Math.sign(_value) || 1;
-    // ACOT has two possible configurations:
     // @compatibility Excel: return Math.PI / 2 - Math.atan(toNumber(_value, this.locale));
     // @compatibility Google: return sign * Math.PI / 2 - Math.atan(toNumber(_value, this.locale));
     return (sign * Math.PI) / 2 - Math.atan(_value);
@@ -112,9 +99,6 @@ export const ACOT = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// ACOTH
-// -----------------------------------------------------------------------------
 export const ACOTH = {
   description: _t("Inverse hyperbolic cotangent of a value."),
   args: [
@@ -137,9 +121,6 @@ export const ACOTH = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// ASIN
-// -----------------------------------------------------------------------------
 export const ASIN = {
   description: _t("Inverse sine of a value, in radians."),
   args: [
@@ -158,9 +139,6 @@ export const ASIN = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// ASINH
-// -----------------------------------------------------------------------------
 export const ASINH = {
   description: _t("Inverse hyperbolic sine of a number."),
   args: [
@@ -172,9 +150,6 @@ export const ASINH = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// ATAN
-// -----------------------------------------------------------------------------
 export const ATAN = {
   description: _t("Inverse tangent of a value, in radians."),
   args: [arg("value (number)", _t("The value for which to calculate the inverse tangent."))],
@@ -184,9 +159,6 @@ export const ATAN = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// ATAN2
-// -----------------------------------------------------------------------------
 export const ATAN2 = {
   description: _t("Angle from the X axis to a point (x,y), in radians."),
   args: [
@@ -216,9 +188,6 @@ export const ATAN2 = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// ATANH
-// -----------------------------------------------------------------------------
 export const ATANH = {
   description: _t("Inverse hyperbolic tangent of a number."),
   args: [
@@ -239,9 +208,6 @@ export const ATANH = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// CEILING
-// -----------------------------------------------------------------------------
 export const CEILING = {
   description: _t("Rounds number up to nearest multiple of factor."),
   args: [
@@ -271,9 +237,6 @@ export const CEILING = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// CEILING.MATH
-// -----------------------------------------------------------------------------
 function ceilingMath(number: number, significance: number, mode: number = 0): number {
   if (significance === 0) {
     return 0;
@@ -324,9 +287,6 @@ export const CEILING_MATH = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// CEILING.PRECISE
-// -----------------------------------------------------------------------------
 export const CEILING_PRECISE = {
   description: _t("Rounds number up to nearest multiple of factor."),
   args: [
@@ -353,9 +313,6 @@ export const CEILING_PRECISE = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// COS
-// -----------------------------------------------------------------------------
 export const COS = {
   description: _t("Cosine of an angle provided in radians."),
   args: [arg("angle (number)", _t("The angle to find the cosine of, in radians."))],
@@ -365,9 +322,6 @@ export const COS = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// COSH
-// -----------------------------------------------------------------------------
 export const COSH = {
   description: _t("Hyperbolic cosine of any real number."),
   args: [arg("value (number)", _t("Any real value to calculate the hyperbolic cosine of."))],
@@ -377,9 +331,6 @@ export const COSH = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// COT
-// -----------------------------------------------------------------------------
 export const COT = {
   description: _t("Cotangent of an angle provided in radians."),
   args: [arg("angle (number)", _t("The angle to find the cotangent of, in radians."))],
@@ -395,9 +346,6 @@ export const COT = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// COTH
-// -----------------------------------------------------------------------------
 export const COTH = {
   description: _t("Hyperbolic cotangent of any real number."),
   args: [arg("value (number)", _t("Any real value to calculate the hyperbolic cotangent of."))],
@@ -413,9 +361,6 @@ export const COTH = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// COUNTBLANK
-// -----------------------------------------------------------------------------
 export const COUNTBLANK = {
   description: _t("Number of empty values."),
   args: [
@@ -449,9 +394,6 @@ export const COUNTBLANK = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// COUNTIF
-// -----------------------------------------------------------------------------
 export const COUNTIF = {
   description: _t("A conditional count across a range."),
   args: [
@@ -472,9 +414,6 @@ export const COUNTIF = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// COUNTIFS
-// -----------------------------------------------------------------------------
 export const COUNTIFS = {
   description: _t("Count values depending on multiple criteria."),
   args: [
@@ -502,9 +441,6 @@ export const COUNTIFS = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// COUNTUNIQUE
-// -----------------------------------------------------------------------------
 
 export const COUNTUNIQUE = {
   description: _t("Counts number of unique values in a range."),
@@ -520,9 +456,6 @@ export const COUNTUNIQUE = {
   },
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// COUNTUNIQUEIFS
-// -----------------------------------------------------------------------------
 
 export const COUNTUNIQUEIFS = {
   description: _t("Counts number of unique values in a range, filtered by a set of criteria."),
@@ -562,9 +495,6 @@ export const COUNTUNIQUEIFS = {
   },
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// CSC
-// -----------------------------------------------------------------------------
 export const CSC = {
   description: _t("Cosecant of an angle provided in radians."),
   args: [arg("angle (number)", _t("The angle to find the cosecant of, in radians."))],
@@ -580,9 +510,6 @@ export const CSC = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// CSCH
-// -----------------------------------------------------------------------------
 export const CSCH = {
   description: _t("Hyperbolic cosecant of any real number."),
   args: [arg("value (number)", _t("Any real value to calculate the hyperbolic cosecant of."))],
@@ -598,9 +525,6 @@ export const CSCH = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// DECIMAL
-// -----------------------------------------------------------------------------
 export const DECIMAL = {
   description: _t("Converts from another base to decimal."),
   args: [
@@ -642,9 +566,6 @@ export const DECIMAL = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// DEGREES
-// -----------------------------------------------------------------------------
 export const DEGREES = {
   description: _t("Converts an angle value in radians to degrees."),
   args: [arg("angle (number)", _t("The angle to convert from radians to degrees."))],
@@ -654,9 +575,6 @@ export const DEGREES = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// EXP
-// -----------------------------------------------------------------------------
 export const EXP = {
   description: _t("Euler's number, e (~2.718) raised to a power."),
   args: [arg("value (number)", _t("The exponent to raise e."))],
@@ -666,9 +584,6 @@ export const EXP = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// FLOOR
-// -----------------------------------------------------------------------------
 export const FLOOR = {
   description: _t("Rounds number down to nearest multiple of factor."),
   args: [
@@ -697,9 +612,6 @@ export const FLOOR = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// FLOOR.MATH
-// -----------------------------------------------------------------------------
 
 function floorMath(number: number, significance: number, mode: number = 0): number {
   if (significance === 0) {
@@ -751,9 +663,6 @@ export const FLOOR_MATH = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// FLOOR.PRECISE
-// -----------------------------------------------------------------------------
 export const FLOOR_PRECISE = {
   description: _t("Rounds number down to nearest multiple of factor."),
   args: [
@@ -780,9 +689,6 @@ export const FLOOR_PRECISE = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// ISEVEN
-// -----------------------------------------------------------------------------
 export const ISEVEN = {
   description: _t("Whether the provided value is even."),
   args: [arg("value (number)", _t("The value to be verified as even."))],
@@ -794,9 +700,6 @@ export const ISEVEN = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// ISO.CEILING
-// -----------------------------------------------------------------------------
 export const ISO_CEILING = {
   description: _t("Rounds number up to nearest multiple of factor."),
   args: [
@@ -823,9 +726,6 @@ export const ISO_CEILING = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// ISODD
-// -----------------------------------------------------------------------------
 export const ISODD = {
   description: _t("Whether the provided value is even."),
   args: [arg("value (number)", _t("The value to be verified as even."))],
@@ -837,9 +737,6 @@ export const ISODD = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// LN
-// -----------------------------------------------------------------------------
 export const LN = {
   description: _t("The logarithm of a number, base e (euler's number)."),
   args: [arg("value (number)", _t("The value for which to calculate the logarithm, base e."))],
@@ -853,9 +750,6 @@ export const LN = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// LOG
-// -----------------------------------------------------------------------------
 export const LOG = {
   description: _t("The logarithm of a number, for a given base."),
   args: [
@@ -882,13 +776,9 @@ export const LOG = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// MOD
-// -----------------------------------------------------------------------------
 function mod(dividend: number, divisor: number): number {
   assertNotZero(divisor, _t("The divisor must be different from 0."));
   const modulus = dividend % divisor;
-  // -42 % 10 = -2 but we want 8, so need the code below
   if ((modulus > 0 && divisor < 0) || (modulus < 0 && divisor > 0)) {
     return modulus + divisor;
   }
@@ -915,9 +805,6 @@ export const MOD = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// MUNIT
-// -----------------------------------------------------------------------------
 export const MUNIT = {
   description: _t("Returns a n x n unit matrix, where n is the input dimension."),
   args: [
@@ -936,9 +823,6 @@ export const MUNIT = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// ODD
-// -----------------------------------------------------------------------------
 export const ODD = {
   description: _t("Rounds a number up to the nearest odd integer."),
   args: [arg("value (number)", _t("The value to round to the next greatest odd number."))],
@@ -955,9 +839,6 @@ export const ODD = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// PI
-// -----------------------------------------------------------------------------
 export const PI = {
   description: _t("The number pi."),
   args: [],
@@ -967,9 +848,6 @@ export const PI = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// POWER
-// -----------------------------------------------------------------------------
 export const POWER = {
   description: _t("A number raised to a power."),
   args: [
@@ -989,9 +867,6 @@ export const POWER = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// PRODUCT
-// -----------------------------------------------------------------------------
 export const PRODUCT = {
   description: _t("Result of multiplying a series of numbers together."),
   args: [
@@ -1034,9 +909,6 @@ export const PRODUCT = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// RAND
-// -----------------------------------------------------------------------------
 export const RAND = {
   description: _t("A random number between 0 inclusive and 1 exclusive."),
   args: [],
@@ -1046,9 +918,6 @@ export const RAND = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// RANDARRAY
-// -----------------------------------------------------------------------------
 export const RANDARRAY = {
   description: _t("Returns a grid of random numbers between 0 inclusive and 1 exclusive."),
   args: [
@@ -1113,9 +982,6 @@ export const RANDARRAY = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// RANDBETWEEN
-// -----------------------------------------------------------------------------
 export const RANDBETWEEN = {
   description: _t("Random integer between two values, inclusive."),
   args: [
@@ -1146,9 +1012,6 @@ export const RANDBETWEEN = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// ROUND
-// -----------------------------------------------------------------------------
 export const ROUND = {
   description: _t("Rounds a number according to standard rules."),
   args: [
@@ -1183,9 +1046,6 @@ export const ROUND = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// ROUNDDOWN
-// -----------------------------------------------------------------------------
 export const ROUNDDOWN = {
   description: _t("Rounds down a number."),
   args: [
@@ -1223,9 +1083,6 @@ export const ROUNDDOWN = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// ROUNDUP
-// -----------------------------------------------------------------------------
 export const ROUNDUP = {
   description: _t("Rounds up a number."),
   args: [
@@ -1260,9 +1117,6 @@ export const ROUNDUP = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// SEC
-// -----------------------------------------------------------------------------
 export const SEC = {
   description: _t("Secant of an angle provided in radians."),
   args: [arg("angle (number)", _t("The angle to find the secant of, in radians."))],
@@ -1272,9 +1126,6 @@ export const SEC = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// SECH
-// -----------------------------------------------------------------------------
 export const SECH = {
   description: _t("Hyperbolic secant of any real number."),
   args: [arg("value (number)", _t("Any real value to calculate the hyperbolic secant of."))],
@@ -1284,9 +1135,6 @@ export const SECH = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// SEQUENCE
-// -----------------------------------------------------------------------------
 export const SEQUENCE = {
   description: _t("Returns a sequence of numbers."),
   args: [
@@ -1323,9 +1171,6 @@ export const SEQUENCE = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// SIN
-// -----------------------------------------------------------------------------
 export const SIN = {
   description: _t("Sine of an angle provided in radians."),
   args: [arg("angle (number)", _t("The angle to find the sine of, in radians."))],
@@ -1335,9 +1180,6 @@ export const SIN = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// SINH
-// -----------------------------------------------------------------------------
 export const SINH = {
   description: _t("Hyperbolic sine of any real number."),
   args: [arg("value (number)", _t("Any real value to calculate the hyperbolic sine of."))],
@@ -1347,9 +1189,6 @@ export const SINH = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// SQRT
-// -----------------------------------------------------------------------------
 export const SQRT = {
   description: _t("Positive square root of a positive number."),
   args: [arg("value (number)", _t("The number for which to calculate the positive square root."))],
@@ -1363,9 +1202,6 @@ export const SQRT = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// SUBTOTAL
-// -----------------------------------------------------------------------------
 
 const subtotalFunctionAggregateByCode = {
   1: "AVERAGE",
@@ -1461,9 +1297,6 @@ export const SUBTOTAL = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// SUM
-// -----------------------------------------------------------------------------
 export const SUM = {
   description: _t("Sum of a series of numbers and/or cells."),
   args: [
@@ -1483,9 +1316,6 @@ export const SUM = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// SUMIF
-// -----------------------------------------------------------------------------
 export const SUMIF = {
   description: _t("A conditional sum across a range."),
   args: [
@@ -1521,9 +1351,6 @@ export const SUMIF = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// SUMIFS
-// -----------------------------------------------------------------------------
 export const SUMIFS = {
   description: _t("Sums a range depending on multiple criteria."),
   args: [
@@ -1550,9 +1377,6 @@ export const SUMIFS = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// TAN
-// -----------------------------------------------------------------------------
 export const TAN = {
   description: _t("Tangent of an angle provided in radians."),
   args: [arg("angle (number)", _t("The angle to find the tangent of, in radians."))],
@@ -1562,9 +1386,6 @@ export const TAN = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// TANH
-// -----------------------------------------------------------------------------
 export const TANH = {
   description: _t("Hyperbolic tangent of any real number."),
   args: [arg("value (number)", _t("Any real value to calculate the hyperbolic tangent of."))],
@@ -1574,9 +1395,6 @@ export const TANH = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// TRUNC
-// -----------------------------------------------------------------------------
 function trunc(value: number, places: number): number {
   if (places === 0) {
     return Math.trunc(value);
@@ -1607,9 +1425,6 @@ export const TRUNC = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// INT
-// -----------------------------------------------------------------------------
 export const INT = {
   description: _t("Rounds a number down to the nearest integer that is less than or equal to it."),
   args: [arg("value (number)", _t("The number to round down to the nearest integer."))],

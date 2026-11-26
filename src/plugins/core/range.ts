@@ -61,9 +61,6 @@ export class RangeAdapterPlugin implements CommandHandler<CoreCommand> {
     "removeRangesSheetPrefix",
   ] as const;
 
-  // ---------------------------------------------------------------------------
-  // Command Handling
-  // ---------------------------------------------------------------------------
   allowDispatch(cmd: CoreCommand): CommandResult {
     if (cmd.type === "MOVE_RANGES") {
       return cmd.target.length === 1 ? CommandResult.Success : CommandResult.InvalidZones;
@@ -84,12 +81,6 @@ export class RangeAdapterPlugin implements CommandHandler<CoreCommand> {
 
   finalize() {}
 
-  /**
-   * Return a modified adapting function that verifies that after adapting a range, the range is still valid.
-   * Any range that gets adapted by the function adaptRange in parameter does so
-   * without caring if the start and end of the range in both row and column
-   * direction can be incorrect. This function ensure that an incorrect range gets removed.
-   */
   private verifyRangeRemoved(adaptRange: ApplyRangeChange): ApplyRangeChange {
     return (range: Range) => {
       const result: ApplyRangeChangeResult<Range> = adaptRange(range);
@@ -127,9 +118,6 @@ export class RangeAdapterPlugin implements CommandHandler<CoreCommand> {
     this.providers.push(provider);
   }
 
-  // ---------------------------------------------------------------------------
-  // Getters
-  // ---------------------------------------------------------------------------
 
   createAdaptedRanges(ranges: Range[], offsetX: number, offsetY: number, sheetId: UID): Range[] {
     return ranges.map((range) => {
@@ -141,22 +129,18 @@ export class RangeAdapterPlugin implements CommandHandler<CoreCommand> {
       const isFullCol = isFullColRange(range);
       const unboundZone = {
         ...range.unboundedZone,
-        // Don't shift left if the range is a full row without header
         left:
           isFullRow && !range.unboundedZone.hasHeader
             ? range.unboundedZone.left
             : range.unboundedZone.left + (range.parts[0].colFixed ? 0 : offsetX),
-        // Don't shift right if the range is a full row
         right: isFullRow
           ? range.unboundedZone.right
           : range.unboundedZone.right! +
             ((range.parts[1] || range.parts[0]).colFixed ? 0 : offsetX),
-        // Don't shift up if the range is a column row without header
         top:
           isFullCol && !range.unboundedZone.hasHeader
             ? range.unboundedZone.top
             : range.unboundedZone.top + (range.parts[0].rowFixed ? 0 : offsetY),
-        // Don't shift down if the range is a full column
         bottom: isFullCol
           ? range.unboundedZone.bottom
           : range.unboundedZone.bottom! +
@@ -171,9 +155,6 @@ export class RangeAdapterPlugin implements CommandHandler<CoreCommand> {
     });
   }
 
-  /**
-   * Remove the sheet name prefix if a range is part of the given sheet.
-   */
   removeRangesSheetPrefix(sheetId: UID, ranges: Range[]): Range[] {
     return ranges.map((range) => {
       if (range.prefixSheet && range.sheetId === sheetId) {
@@ -270,9 +251,6 @@ export class RangeAdapterPlugin implements CommandHandler<CoreCommand> {
     );
   }
 
-  /**
-   * Allows you to recompute ranges from the same sheet
-   */
   recomputeRanges(ranges: Range[], rangesToRemove: Range[]): Range[] {
     const zones = ranges.map((range) => range.unboundedZone);
     const zonesToRemove = rangesToRemove.map((range) => range.unboundedZone);

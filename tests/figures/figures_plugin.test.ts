@@ -78,7 +78,7 @@ describe("figure plugin", () => {
   test("can create a figure in a different sheet", () => {
     const model = new Model();
     const sheetId = "Sheet2";
-    createSheet(model, { sheetId }); // The sheet is not activated
+    createSheet(model, { sheetId });
 
     createFigure(model, {
       sheetId,
@@ -105,7 +105,7 @@ describe("figure plugin", () => {
       },
     ]);
 
-    expect(model.getters.getVisibleFigures()).toEqual([]); // empty because active sheet is sheet1
+    expect(model.getters.getVisibleFigures()).toEqual([]);
   });
 
   test.each([

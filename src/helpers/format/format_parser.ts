@@ -15,10 +15,6 @@ import {
   tokenizeFormat,
 } from "./format_tokenizer";
 
-/**
- *  Constant used to indicate the maximum of digits that is possible to display
- *  in a cell with standard size.
- */
 export const MAX_DECIMAL_PLACES = 20;
 
 export interface MultiPartInternalFormat {
@@ -45,13 +41,7 @@ export interface NumberInternalFormat {
   )[];
   readonly percentSymbols: number;
   readonly thousandsSeparator: boolean;
-  /** A thousand separator after the last digit in the format means that we divide the number by a thousand */
   readonly magnitude: number;
-  /**
-   * optional because we need to differentiate a number
-   * with a dot but no decimals with a number without any decimals.
-   * i.e. '5.'  !=== '5' !=== '5.0'
-   */
   readonly decimalPart?: (
     | DigitToken
     | StringToken
@@ -83,7 +73,6 @@ export function parseFormat(formatString: Format): MultiPartInternalFormat {
 function convertFormatToInternalFormat(format: Format): MultiPartInternalFormat {
   const formatParts = tokenizeFormat(format);
 
-  // A format can only have a single REPEATED_CHAR token. The rest are converted to simple CHAR tokens.
   for (const part of formatParts) {
     const repeatedCharTokens: FormatToken[] = part.filter(
       (token) => token.type === "REPEATED_CHAR"
@@ -221,14 +210,10 @@ function parseNumberFormatTokens(
         percentSymbols++;
         parsedPart.push(token);
         break;
-      // Per OpenXML Spec:
-      // - If a comma is between two DIGIT tokens, and in the integer part, a thousand separator is applied in the formatted value.
-      // - If a comma is at the end of the number placeholder, the number is divided by a thousand.
-      // - Otherwise, it's a string.
       case "THOUSANDS_SEPARATOR":
         if (i - 1 === lastIndexOfDigit) {
           magnitude += 1;
-          lastIndexOfDigit++; // Can have multiple commas in a row
+          lastIndexOfDigit++;
           parsedPart.push(token);
         } else if (tokens[i + 1]?.type === "DIGIT" && tokens[i - 1]?.type === "DIGIT") {
           if (parsedPart === integerPart) {
@@ -280,12 +265,6 @@ function tokensToTextInternalFormat(
   return tokens && areValidTextFormatTokens(tokens) ? { type: "text", tokens } : undefined;
 }
 
-/**
- * Replace in place tokens "mm" and "m" that denote minutes in date format with "MM" to avoid confusion with months.
- *
- * As per OpenXML specification, in date formats if a date token "m" or "mm" is followed by a date token "s" or
- * preceded by a data token "h", then it's not a month but a minute.
- */
 function convertTokensToMinutesInDateFormat(tokens: DateInternalFormat["tokens"]) {
   const dateParts = tokens.filter((token) => token.type === "DATE_PART") as DatePartToken[];
   for (let i = 0; i < dateParts.length; i++) {
@@ -333,7 +312,7 @@ function internalFormatPartToFormat(
         format += "*" + token.value;
         break;
       case "DATE_PART":
-        format += token.value === "MM" ? "mm" : token.value; // Convert "MM" back to "mm" for minutes
+        format += token.value === "MM" ? "mm" : token.value;
         break;
       default:
         format += token.value;

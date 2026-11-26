@@ -1,6 +1,3 @@
-//------------------------------------------------------------------------------
-// Miscellaneous
-//------------------------------------------------------------------------------
 import { FORBIDDEN_SHEETNAME_CHARS_IN_EXCEL_REGEX, NEWLINE } from "../constants";
 import { ChartStyle, ConsecutiveIndexes, Lazy, UID } from "../types";
 import { SearchOptions } from "../types/find_and_replace";
@@ -8,13 +5,6 @@ import { Cloneable, DebouncedFunction, Style } from "./../types/misc";
 
 const sanitizeSheetNameRegex = new RegExp(FORBIDDEN_SHEETNAME_CHARS_IN_EXCEL_REGEX, "g");
 
-/**
- * Remove quotes from a quoted string
- * ```js
- * removeStringQuotes('"Hello"')
- * > 'Hello'
- * ```
- */
 export function removeStringQuotes(str: string): string {
   if (str[0] === '"') {
     str = str.slice(1);
@@ -37,11 +27,6 @@ export function escapeRegExp(str: string): string {
   return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-/**
- * Deep copy arrays, plain objects and primitive values.
- * Throws an error for other types such as class instances.
- * Sparse arrays remain sparse.
- */
 export function deepCopy<T>(obj: T): T {
   switch (typeof obj) {
     case "object": {
@@ -77,14 +62,10 @@ export function deepCopy<T>(obj: T): T {
   }
 }
 
-/**
- * Check if the object is a plain old javascript object.
- */
 function isPlainObject(obj: unknown): boolean {
   return (
     typeof obj === "object" &&
     obj !== null &&
-    // obj.constructor can be undefined when there's no prototype (`Object.create(null, {})`)
     (obj?.constructor === Object || obj?.constructor === undefined)
   );
 }
@@ -119,7 +100,6 @@ export function getCanonicalSymbolName(symbolName: string): string {
   return symbolName;
 }
 
-/** Replace the excel-excluded characters of a sheetName */
 export function sanitizeSheetName(sheetName: string, replacementChar: string = " "): string {
   return sheetName.replace(sanitizeSheetNameRegex, replacementChar);
 }
@@ -128,11 +108,6 @@ export function clip(val: number, min: number, max: number): number {
   return val < min ? min : val > max ? max : val;
 }
 
-/**
- * Create a range from start (included) to end (excluded).
- * range(10, 13) => [10, 11, 12]
- * range(2, 8, 2) => [2, 4, 6]
- */
 export function range(start: number, end: number, step = 1) {
   if (end <= start && step > 0) {
     return [];
@@ -196,8 +171,6 @@ export function isBoolean(str: string): boolean {
 }
 
 const MARKDOWN_LINK_REGEX = /^\[(.+)\]\((.+)\)$/;
-//link must start with http or https
-//https://stackoverflow.com/a/3809435/4760614
 const WEB_LINK_REGEX =
   /^https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,4}\b([-a-zA-Z0-9@:%_\+.~#?&//=]*)$/;
 
@@ -205,17 +178,10 @@ export function isMarkdownLink(str: string): boolean {
   return MARKDOWN_LINK_REGEX.test(str);
 }
 
-/**
- * Check if the string is a web link.
- * e.g. http://odoo.com
- */
 export function isWebLink(str: string): boolean {
   return WEB_LINK_REGEX.test(str);
 }
 
-/**
- * Build a markdown link from a label and an url
- */
 export function markdownLink(label: string, url: string): string {
   return `[${label}](${url})`;
 }
@@ -243,9 +209,6 @@ export function buildSheetLink(sheetId: UID) {
   return `${O_SPREADSHEET_LINK_PREFIX}${sheetId}`;
 }
 
-/**
- * Parse a sheet link and return the sheet id
- */
 export function parseSheetUrl(sheetLink: string) {
   if (sheetLink.startsWith(O_SPREADSHEET_LINK_PREFIX)) {
     return sheetLink.slice(O_SPREADSHEET_LINK_PREFIX.length);
@@ -253,10 +216,6 @@ export function parseSheetUrl(sheetLink: string) {
   throw new Error(`${sheetLink} is not a valid sheet link`);
 }
 
-/**
- * This helper function can be used as a type guard when filtering arrays.
- * const foo: number[] = [1, 2, undefined, 4].filter(isDefined)
- */
 export function isDefined<T>(argument: T | undefined): argument is T {
   return argument !== undefined;
 }
@@ -265,9 +224,6 @@ export function isNotNull<T>(argument: T | null): argument is T {
   return argument !== null;
 }
 
-/**
- * Check if all the values of an object, and all the values of the objects inside of it, are undefined.
- */
 export function isObjectEmptyRecursive<T extends object>(argument: T | undefined): boolean {
   if (argument === undefined) {
     return true;
@@ -277,16 +233,6 @@ export function isObjectEmptyRecursive<T extends object>(argument: T | undefined
   );
 }
 
-/**
- * Returns a function, that, as long as it continues to be invoked, will not
- * be triggered. The function will be called after it stops being called for
- * N milliseconds. If `immediate` is passed, trigger the function on the
- * leading edge, instead of the trailing.
- *
- * Also decorate the argument function with two methods: stopDebounce and isDebouncePending.
- *
- * Inspired by https://davidwalsh.name/javascript-debounce-function
- */
 export function debounce<T extends (...args: any) => void>(
   func: T,
   wait: number,
@@ -337,11 +283,7 @@ export function batched(callback: () => void): () => void {
   };
 }
 
-/*
- * Concatenate an array of strings.
- */
 export function concat(chars: string[]): string {
-  // ~40% faster than chars.join("")
   let output = "";
   for (let i = 0, len = chars.length; i < len; i++) {
     output += chars[i];
@@ -349,9 +291,6 @@ export function concat(chars: string[]): string {
   return output;
 }
 
-/**
- * Lazy value computed by the provided function.
- */
 export function lazy<T>(fn: (() => T) | T): Lazy<T> {
   let isMemoized = false;
   let memo: T | undefined;
@@ -366,12 +305,6 @@ export function lazy<T>(fn: (() => T) | T): Lazy<T> {
   return lazyValue as Lazy<T>;
 }
 
-/**
- * Find the next defined value after the given index in an array of strings. If there is no defined value
- * after the index, return the closest defined value before the index. Return an empty string if no
- * defined value was found.
- *
- */
 export function findNextDefinedValue(arr: string[], index: number): string {
   let value = arr.slice(index).find((val) => val);
   if (!value) {
@@ -383,14 +316,10 @@ export function findNextDefinedValue(arr: string[], index: number): string {
   return value || "";
 }
 
-/** Get index of first header added by an ADD_COLUMNS_ROWS command */
 export function getAddHeaderStartIndex(position: "before" | "after", base: number): number {
   return position === "after" ? base + 1 : base;
 }
 
-/**
- * Compares n objects.
- */
 
 export function deepEquals(...o: any[]): boolean {
   if (o.length <= 1) {
@@ -418,7 +347,6 @@ function _deepEquals(o1: any, o2: any): boolean {
     return false;
   }
 
-  // Objects can have different keys if the values are undefined
   for (const key in o2) {
     if (!(key in o1) && o2[key] !== undefined) {
       return false;
@@ -443,11 +371,6 @@ function _deepEquals(o1: any, o2: any): boolean {
   return true;
 }
 
-/**
- * Compares two arrays.
- * For performance reasons, this function is to be preferred
- * to 'deepEquals' in the case we know that the inputs are arrays.
- */
 export function deepEqualsArray(arr1: unknown[], arr2: unknown[]): boolean {
   if (arr1.length !== arr2.length) {
     return false;
@@ -460,10 +383,6 @@ export function deepEqualsArray(arr1: unknown[], arr2: unknown[]): boolean {
   return true;
 }
 
-/**
- * Check if the given array contains all the values of the other array.
- * It makes the assumption that both array do not contain duplicates.
- */
 export function includesAll<T>(arr: T[], values: T[]): boolean {
   if (arr.length < values.length) {
     return false;
@@ -473,9 +392,6 @@ export function includesAll<T>(arr: T[], values: T[]): boolean {
   return values.every((value) => set.has(value));
 }
 
-/**
- * Return an object with all the keys in the object that have a falsy value removed.
- */
 export function removeFalsyAttributes<T extends Object | undefined | null>(obj: T): T {
   if (!obj) {
     return obj;
@@ -485,11 +401,6 @@ export function removeFalsyAttributes<T extends Object | undefined | null>(obj: 
   return cleanObject;
 }
 
-/**
- * Equivalent to "\s" in regexp, minus the new lines characters
- *
- * https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions/Character_Classes
- */
 const specialWhiteSpaceSpecialCharacters = [
   "\t",
   "\f",
@@ -513,9 +424,6 @@ const newLineRegexp = /(\r\n|\r)/g;
 
 export const whiteSpaceCharacters = specialWhiteSpaceSpecialCharacters.concat([" "]);
 
-/**
- * Replace all different newlines characters by \n
- */
 export function replaceNewLines(text: string | undefined): string {
   if (!text) {
     return "";
@@ -523,11 +431,8 @@ export function replaceNewLines(text: string | undefined): string {
   return text.replace(newLineRegexp, NEWLINE);
 }
 
-/**
- * Determine if the numbers are consecutive.
- */
 export function isConsecutive(iterable: Iterable<number>): boolean {
-  const array = Array.from(iterable).sort((a, b) => a - b); // sort numerically rather than lexicographically
+  const array = Array.from(iterable).sort((a, b) => a - b);
   for (let i = 1; i < array.length; i++) {
     if (array[i] - array[i - 1] !== 1) {
       return false;
@@ -536,10 +441,6 @@ export function isConsecutive(iterable: Iterable<number>): boolean {
   return true;
 }
 
-/**
- * Creates a version of the function that's memoized on the value of its first
- * argument, if any.
- */
 export function memoize<T extends any[], U>(func: (...args: T) => U): (...args: T) => U {
   const cache = new Map<any, U>();
   const funcName = func.name ? func.name + " (memoized)" : "memoized";
@@ -553,10 +454,6 @@ export function memoize<T extends any[], U>(func: (...args: T) => U): (...args: 
   }[funcName];
 }
 
-/**
- * Removes the specified indexes from the array.
- * Sparse (empty) elements are transformed to undefined (unless their index is explicitly removed).
- */
 export function removeIndexesFromArray<T>(array: readonly T[], indexes: number[]): T[] {
   const toRemove = new Set(indexes);
   const newArray: T[] = [];
@@ -590,9 +487,6 @@ export function isNumberBetween(value: number, min: number, max: number): boolea
   return value >= min && value <= max;
 }
 
-/**
- * Get a Regex for the find & replace that matches the given search string and options.
- */
 export function getSearchRegex(searchStr: string, searchOptions: SearchOptions): RegExp {
   let searchValue = escapeRegExp(searchStr);
   const flags = !searchOptions.matchCase ? "i" : "";
@@ -602,10 +496,6 @@ export function getSearchRegex(searchStr: string, searchOptions: SearchOptions):
   return RegExp(searchValue, flags);
 }
 
-/**
- * Alternative to Math.max that works with large arrays.
- * Typically useful for arrays bigger than 100k elements.
- */
 export function largeMax(array: number[]) {
   let len = array.length;
 
@@ -620,10 +510,6 @@ export function largeMax(array: number[]) {
   return max;
 }
 
-/**
- * Alternative to Math.min that works with large arrays.
- * Typically useful for arrays bigger than 100k elements.
- */
 export function largeMin(array: number[]) {
   let len = array.length;
 
@@ -699,12 +585,6 @@ export function removeDuplicates<T>(array: T[], cb: (a: T) => any = (a) => a): T
   });
 }
 
-/**
- * Similar to transposing and array, but with POJOs instead of arrays. Useful, for example, when manipulating
- * a POJO grid[col][row] and you want to transpose it to grid[row][col].
- *
- * The resulting object is created such as result[key1][key2] = pojo[key2][key1]
- */
 export function transpose2dPOJO<T>(
   pojo: Record<string, Record<string, T>>
 ): Record<string, Record<string, T>> {
@@ -743,7 +623,6 @@ export function isFormula(content: string): boolean {
   return content.startsWith("=") || content.startsWith("+");
 }
 
-// TODO: we should make make ChartStyle be the same as Style sometime ...
 export function chartStyleToCellStyle(style: ChartStyle): Style {
   return {
     bold: style.bold,

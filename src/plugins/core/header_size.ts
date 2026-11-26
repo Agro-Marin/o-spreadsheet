@@ -112,7 +112,6 @@ export class HeaderSizePlugin extends CorePlugin<HeaderSizeState> implements Hea
    */
   exportData(data: WorkbookData, exportDefaults = false) {
     for (const sheet of data.sheets) {
-      // Export row sizes
       if (sheet.rows === undefined) {
         sheet.rows = {};
       }
@@ -125,7 +124,6 @@ export class HeaderSizePlugin extends CorePlugin<HeaderSizeState> implements Hea
         }
       }
 
-      // Export col sizes
       if (sheet.cols === undefined) {
         sheet.cols = {};
       }

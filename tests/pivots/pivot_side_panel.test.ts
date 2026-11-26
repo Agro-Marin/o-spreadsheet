@@ -39,8 +39,6 @@ describe("Pivot side panel", () => {
     const scrollableContainer = sidePanel.querySelector(".overflow-y-auto")!;
     expect(scrollableContainer).toBeTruthy();
 
-    // The [inert] wrapper with `pe-none` and `opacity-50` is placed inside the scrollable container,
-    // ensuring that user interactions are blocked while still allowing vertical scrolling.
     interactiveWrapper = scrollableContainer.querySelector("[inert]")!;
     expect(interactiveWrapper).toBeTruthy();
     expect(interactiveWrapper.classList).toContain("pe-none");
@@ -72,7 +70,6 @@ describe("Pivot side panel", () => {
     await nextTick();
     createSheet(model, { sheetId: "toDelete", activate: true });
     await nextTick();
-    // force the invalidation of the pivot definition
     deleteSheet(model, "toDelete");
     await nextTick();
     expect(fixture.querySelector(".o-sidePanel")).not.toBeNull();
@@ -206,14 +203,11 @@ describe("Pivot side panel", () => {
     await nextTick();
     expect(".o-sidePanel .o-composer").toHaveText("=50");
 
-    // Focus the composer. It should stay the same value
     await simulateClick(".o-sidePanel .o-composer");
     expect(".o-sidePanel .o-composer").toHaveText("=50");
   });
 
   test("Collapsed dimension with correct field but wrong value is not filtered out at pivot update", async () => {
-    // Note: we don't want to remove those, because different users may have different value,
-    // and a domain might be valid for one user and not for another
 
     // prettier-ignore
     const grid = {

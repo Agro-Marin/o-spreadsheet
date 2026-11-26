@@ -89,7 +89,6 @@ export interface TreemapControllerDatasetOptions<DType> {
 
   displayMode?: "containerBoxes" | "headerBoxes";
 
-  /* Groups and their colors. Not present in original library*/
   groupColors?: TreeMapGroupColor[];
 }
 
@@ -98,37 +97,15 @@ export interface TreemapDataPoint {
   y: number;
   w: number;
   h: number;
-  /**
-   * Value
-   */
   v: number;
-  /**
-   * Sum
-   */
   s: number;
-  /**
-   * Depth, only available if grouping
-   */
   l?: number;
-  /**
-   * Group name, only available if grouping
-   */
   g?: string;
-  /**
-   * Group Sum, only available if grouping
-   */
   gs?: number;
-  /**
-   * additonal keys sums, only available if grouping
-   */
   vs?: AnyObject;
   isLeaf?: boolean;
 }
 
-/*
-  export interface TreemapInteractionOptions {
-    position: Scriptable<"treemap", ScriptableTooltipContext<"treemap">>
-  }*/
 
 declare module "chart.js" {
   export interface ChartTypeRegistry {
@@ -142,8 +119,6 @@ declare module "chart.js" {
     };
   }
 
-  // interface TooltipOptions<TType extends ChartType> extends CoreInteractionOptions, TreemapInteractionOptions {
-  // }
 }
 
 export interface TreemapOptions {

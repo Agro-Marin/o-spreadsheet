@@ -22,7 +22,7 @@ export function createTable(
     ["xmlns:mc", NAMESPACE.markupCompatibility],
   ];
 
-  const xml = escapeXml/*xml*/ `
+  const xml = escapeXml `
     <table ${formatAttributes(tableAttributes)}>
       ${table.config.hasFilters ? addAutoFilter(table) : ""}
       ${addTableColumns(table, sheetData)}
@@ -34,7 +34,7 @@ export function createTable(
 
 function addAutoFilter(table: ExcelTableData): XMLString {
   const autoFilterAttributes: XMLAttributes = [["ref", table.range]];
-  return escapeXml/*xml*/ `
+  return escapeXml `
   <autoFilter ${formatAttributes(autoFilterAttributes)}>
     ${joinXmlNodes(addFilterColumns(table))}
   </autoFilter>
@@ -44,7 +44,7 @@ function addAutoFilter(table: ExcelTableData): XMLString {
 function addFilterColumns(table: ExcelTableData): XMLString[] {
   const columns: XMLString[] = [];
   for (const filter of table.filters) {
-    const colXml = escapeXml/*xml*/ `
+    const colXml = escapeXml `
       <filterColumn ${formatAttributes([["colId", filter.colId]])}>
         ${addFilter(filter)}
       </filterColumn>
@@ -56,10 +56,10 @@ function addFilterColumns(table: ExcelTableData): XMLString[] {
 
 function addFilter(filter: ExcelFilterData): XMLString {
   const filterValues = filter.displayedValues.map(
-    (val) => escapeXml/*xml*/ `<filter ${formatAttributes([["val", val]])}/>`
+    (val) => escapeXml `<filter ${formatAttributes([["val", val]])}/>`
   );
   const filterAttributes: XMLAttributes = filter.displayBlanks ? [["blank", 1]] : [];
-  return escapeXml/*xml*/ `
+  return escapeXml `
   <filters ${formatAttributes(filterAttributes)}>
       ${joinXmlNodes(filterValues)}
   </filters>
@@ -73,22 +73,20 @@ function addTableColumns(table: ExcelTableData, sheetData: ExcelSheetData): XMLS
     const colHeaderXc = toXC(tableZone.left + i, tableZone.top);
     const colName = sheetData.cells[colHeaderXc] || `col${i}`;
     const colAttributes: XMLAttributes = [
-      ["id", i + 1], // id cannot be 0
+      ["id", i + 1],
       ["name", colName],
     ];
     if (table.config.totalRow) {
-      // Note: To be 100% complete, we could also add a `totalsRowLabel` attribute for total strings, and a tag
-      // `<totalsRowFormula>` for the formula of the total. But those doesn't seem to be mandatory for Excel.
       const colTotalXc = toXC(tableZone.left + i, tableZone.bottom);
       const colTotalContent = sheetData.cells[colTotalXc];
       if (colTotalContent?.startsWith("=")) {
         colAttributes.push(["totalsRowFunction", "custom"]);
       }
     }
-    columns.push(escapeXml/*xml*/ `<tableColumn ${formatAttributes(colAttributes)}/>`);
+    columns.push(escapeXml `<tableColumn ${formatAttributes(colAttributes)}/>`);
   }
 
-  return escapeXml/*xml*/ `
+  return escapeXml `
         <tableColumns ${formatAttributes([["count", columns.length]])}>
             ${joinXmlNodes(columns)}
         </tableColumns>
@@ -103,5 +101,5 @@ function addTableStyle(table: ExcelTableData): XMLString {
     ["showRowStripes", table.config.bandedRows ? 1 : 0],
     ["showColumnStripes", table.config.bandedColumns ? 1 : 0],
   ];
-  return escapeXml/*xml*/ `<tableStyleInfo ${formatAttributes(tableStyleAttrs)}/>`;
+  return escapeXml `<tableStyleInfo ${formatAttributes(tableStyleAttrs)}/>`;
 }

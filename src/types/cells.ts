@@ -3,9 +3,6 @@ import { FunctionResultObject, Link, RangeCompiledFormula, Style, UID } from "./
 
 interface CellAttributes {
   readonly id: UID;
-  /**
-   * Raw cell content
-   */
   readonly content: string;
   readonly style?: Style;
   readonly format?: Format;
@@ -25,19 +22,13 @@ export type Cell = LiteralCell | FormulaCell;
 
 interface EvaluatedCellProperties extends FunctionResultObject {
   readonly format?: Format;
-  /**
-   * Cell value formatted based on the format
-   */
   readonly formattedValue: FormattedValue;
   readonly defaultAlign: "right" | "center" | "left";
-  /**
-   * Can the cell appear in an automatic sum zone.
-   */
   readonly isAutoSummable: boolean;
   readonly link?: Link;
 }
 
-export type CellValue = string | number | boolean | null; // We use null to represent an empty cell. This choice is preferred over using undefined because when passing values to a JavaScript function, undefined may be replaced by a default value.
+export type CellValue = string | number | boolean | null;
 
 export type EvaluatedCell = NumberCell | TextCell | BooleanCell | EmptyCell | ErrorCell;
 

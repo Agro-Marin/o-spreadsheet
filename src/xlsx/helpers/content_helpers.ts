@@ -38,14 +38,7 @@ import {
   XLSX_FORMAT_MAP,
 } from "../conversion/conversion_maps";
 
-// -------------------------------------
-//            CF HELPERS
-// -------------------------------------
 
-/**
- * Convert the conditional formatting o-spreadsheet operator to
- * the corresponding excel operator.
- * */
 export function convertOperator(operator: ConditionalFormattingOperatorValues): string {
   switch (operator) {
     case "isNotEmpty":
@@ -81,9 +74,6 @@ export function convertOperator(operator: ConditionalFormattingOperatorValues): 
   }
 }
 
-// -------------------------------------
-//        WORKSHEET HELPERS
-// -------------------------------------
 
 export function getCellType(value: number | string | boolean | null): string | undefined {
   switch (typeof value) {
@@ -141,7 +131,7 @@ export function extractStyle(
           fgColor: { rgb: style!.fillColor },
         }
       : { reservedAttribute: "none" },
-    numFmt: format ? { format: format, id: 0 /* id not used for export */ } : undefined,
+    numFmt: format ? { format: format, id: 0  } : undefined,
     border: borderId || 0,
     alignment: {
       horizontal: style.align as XLSXHorizontalAlignment,
@@ -161,7 +151,6 @@ export function extractStyle(
 }
 
 export function normalizeStyle(construct: XLSXStructure, styles: ExtractedStyle): number {
-  // Normalize this
   const numFmtId = convertFormat(styles["numFmt"], construct.numFmts);
   const style = {
     fontId: pushElement(styles.font, construct.fonts),
@@ -193,16 +182,12 @@ function convertFormat(
   return formatId;
 }
 
-/**
- * Add a relation to the given file and return its id.
- */
 export function addRelsToFile(
   relsFiles: XLSXRelFile[],
   path: string,
   rel: Omit<XLSXRel, "id">
 ): string {
   const relsFile = relsFiles.find((file) => file.path === path);
-  // the id is a one-based int casted as string
   let id: string;
   if (!relsFile) {
     id = "rId1";
@@ -241,10 +226,6 @@ export function pushElement<T>(property: T, propertyList: T[]): number {
   return maxId;
 }
 
-/**
- * Convert a chart o-spreadsheet id to a xlsx id which
- * are unsigned integers (starting from 1).
- */
 export function convertChartId(chartId: UID, construct: XLSXStructure) {
   const xlsxId = construct.chartIds.findIndex((id) => id === chartId);
   if (xlsxId === -1) {
@@ -256,10 +237,6 @@ export function convertChartId(chartId: UID, construct: XLSXStructure) {
 
 const imageIds: UID[] = [];
 
-/**
- * Convert a image o-spreadsheet id to a xlsx id which
- * are unsigned integers (starting from 1).
- */
 export function convertImageId(imageId: UID) {
   const xlsxId = imageIds.findIndex((id) => id === imageId);
   if (xlsxId === -1) {
@@ -269,14 +246,6 @@ export function convertImageId(imageId: UID) {
   return xlsxId + 1;
 }
 
-/**
- * Convert a value expressed in dot to EMU.
- * EMU = English Metrical Unit
- * There are 914400 EMU per inch.
- *
- * /!\ A value expressed in EMU cannot be fractional.
- * See https://docs.microsoft.com/en-us/windows/win32/vml/msdn-online-vml-units#other-units-of-measurement
- */
 export function convertDotValueToEMU(value: number) {
   const DPI = 96;
   return Math.round((value * 914400) / DPI);
@@ -317,9 +286,6 @@ export function convertEMUToDotValue(value: number) {
   return Math.round((value * DPI) / 914400);
 }
 
-/**
- * Get the position of the start of a column in Excel (in px).
- */
 export function getColPosition(colIndex: number, sheetData: XLSXWorksheet): number {
   let position = 0;
   for (let i = 0; i < colIndex; i++) {
@@ -335,9 +301,6 @@ export function getColPosition(colIndex: number, sheetData: XLSXWorksheet): numb
   return position / WIDTH_FACTOR;
 }
 
-/**
- * Get the position of the start of a row in Excel (in px).
- */
 export function getRowPosition(rowIndex: number, sheetData: XLSXWorksheet) {
   let position = 0;
   for (let i = 0; i < rowIndex; i++) {
@@ -353,20 +316,12 @@ export function getRowPosition(rowIndex: number, sheetData: XLSXWorksheet) {
   return position / HEIGHT_FACTOR;
 }
 
-/**
- * Convert the o-spreadsheet data validation decimal
- * criterion type to the corresponding excel operator.
- */
 export function convertDecimalCriterionTypeToExcelOperator(operator: string) {
   return Object.keys(XLSX_DV_DECIMAL_OPERATOR_MAPPING).find(
     (key) => XLSX_DV_DECIMAL_OPERATOR_MAPPING[key] === operator
   ) as XLSXDataValidationOperatorType;
 }
 
-/**
- * Convert the o-spreadsheet data validation date
- * criterion type to the corresponding excel operator.
- */
 export function convertDateCriterionTypeToExcelOperator(operator: string) {
   return Object.keys(XLSX_DV_DATE_OPERATOR_TO_DV_TYPE_MAPPING).find(
     (key) => XLSX_DV_DATE_OPERATOR_TO_DV_TYPE_MAPPING[key] === operator

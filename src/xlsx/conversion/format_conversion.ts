@@ -6,17 +6,11 @@ import { XLSX_FORMATS_CONVERSION_MAP } from "./conversion_maps";
 
 const XLSX_DATE_FORMAT_REGEX = /^(yy|yyyy|m{1,5}|d{1,4}|h{1,2}|s{1,2}|am\/pm|a\/m|\s|-|\/|\.|:)+$/i;
 
-/**
- * Convert excel format to o_spreadsheet format
- *
- * Excel format are defined in openXML §18.8.31
- */
 export function convertXlsxFormat(
   numFmtId: number,
   formats: XLSXNumFormat[],
   warningManager: XLSXImportWarningManager
 ): string | undefined {
-  // Format is either defined in the imported data, or the formatId is defined in openXML §18.8.30
   const format =
     XLSX_FORMATS_CONVERSION_MAP[numFmtId] || formats.find((f) => f.id === numFmtId)?.format;
 
@@ -25,11 +19,11 @@ export function convertXlsxFormat(
   }
   if (format) {
     try {
-      let convertedFormat = format.replace(/\[(.*)-[A-Z0-9]{3}\]/g, "[$1]"); // remove currency and locale/date system/number system info (ECMA §18.8.31)
-      convertedFormat = convertedFormat.replace(/\[\$\]/g, ""); // remove empty bocks
+      let convertedFormat = format.replace(/\[(.*)-[A-Z0-9]{3}\]/g, "[$1]");
+      convertedFormat = convertedFormat.replace(/\[\$\]/g, "");
 
-      convertedFormat = convertedFormat.replace(/_.{1}/g, ""); // _ === ignore width of next char for align purposes. Not supported ATM
-      convertedFormat = convertedFormat.replace(/\*.{1}/g, ""); // * === repeat next character enough to fill the line. Not supported ATM
+      convertedFormat = convertedFormat.replace(/_.{1}/g, "");
+      convertedFormat = convertedFormat.replace(/\*.{1}/g, "");
 
       if (isXlsxDateFormat(convertedFormat)) {
         convertedFormat = convertDateFormat(convertedFormat);
@@ -62,8 +56,6 @@ function isXlsxDateFormat(format: string): boolean {
 }
 
 function convertDateFormat(format: string): string {
-  // Some of these aren't defined neither in the OpenXML spec not the Xlsx extension of OpenXML,
-  // but can still occur and are supported by Excel/Google sheets
 
   format = format.toLowerCase();
   format = format.replace(/mmmmm/g, "mmm");

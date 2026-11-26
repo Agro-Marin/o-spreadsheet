@@ -133,14 +133,6 @@ class DOMDndHelper {
   private onCancel: () => void;
   private onDragEnd: (itemId: UID, indexAtEnd: number) => void;
 
-  /**
-   * The dead zone is an area in which the pointermove events are ignored.
-   *
-   * This is useful when swapping the dragged item with a larger item. After the swap,
-   * the mouse is still hovering on the item  we just swapped with. In this case, we don't want
-   * a mouse move to trigger another swap the other way around, so we create a dead zone. We will clear
-   * the dead zone when the mouse leaves the swapped item.
-   */
   private deadZone: { start: Pixel; end: Pixel } | undefined;
 
   constructor(args: DOMDndHelperArgs) {
@@ -281,10 +273,6 @@ class DOMDndHelper {
     this.edgeScrollIntervalId = undefined;
   }
 
-  /**
-   * Get the index of the item the given mouse position is inside.
-   * If the mouse is outside the container, return the first or last item index.
-   */
   private getHoveredItemIndex(mousePosition: Pixel, items: DragAndDropItems[]): number {
     if (mousePosition <= this.minPosition) {
       return 0;

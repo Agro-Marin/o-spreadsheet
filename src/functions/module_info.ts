@@ -13,10 +13,6 @@ import { CellErrorType, EvaluationError } from "../types/errors";
 import { arg } from "./arguments";
 import { isEvaluationError, toString } from "./helpers";
 
-// -----------------------------------------------------------------------------
-// CELL
-// -----------------------------------------------------------------------------
-// NOTE: missing from Excel: "color", "filename", "parentheses", "prefix", "protect" and "width"
 const CELL_INFO_TYPES = [
   {
     value: "address",
@@ -54,7 +50,6 @@ export const CELL = {
     const sheetId = this.__originSheetId;
     const _reference = reference[0][0].value;
     let { sheetName, xc } = splitReference(_reference);
-    // only put the sheet name if the referenced range is in another sheet than the cell the formula is on
     sheetName = sheetName === this.getters.getSheetName(sheetId) ? undefined : sheetName;
     const fixedRef = getFullReference(sheetName, setXcToFixedReferenceType(xc, "colrow"));
     const range = this.getters.getRangeFromSheetXC(sheetId, fixedRef);
@@ -78,11 +73,11 @@ export const CELL = {
         const position = { sheetId: range.sheetId, col: range.zone.left, row: range.zone.top };
         const type = this.getters.getEvaluatedCell(position).type;
         if (type === CellValueType.empty) {
-          return "b"; // blank
+          return "b";
         } else if (type === CellValueType.text) {
-          return "l"; // label
+          return "l";
         } else {
-          return "v"; // value
+          return "v";
         }
       }
     }
@@ -92,9 +87,6 @@ export const CELL = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// ISERR
-// -----------------------------------------------------------------------------
 export const ISERR = {
   description: _t("Whether a value is an error other than #N/A."),
   args: [arg("value (any)", _t("The value to be verified as an error type."))],
@@ -105,9 +97,6 @@ export const ISERR = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// ISERROR
-// -----------------------------------------------------------------------------
 export const ISERROR = {
   description: _t("Whether a value is an error."),
   args: [arg("value (any)", _t("The value to be verified as an error type."))],
@@ -118,9 +107,6 @@ export const ISERROR = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// ISLOGICAL
-// -----------------------------------------------------------------------------
 export const ISLOGICAL = {
   description: _t("Whether a value is `true` or `false`."),
   args: [arg("value (any)", _t("The value to be verified as a logical TRUE or FALSE."))],
@@ -130,9 +116,6 @@ export const ISLOGICAL = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// ISNA
-// -----------------------------------------------------------------------------
 export const ISNA = {
   description: _t("Whether a value is the error #N/A."),
   args: [arg("value (any)", _t("The value to be verified as an error type."))],
@@ -142,9 +125,6 @@ export const ISNA = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// ISNONTEXT
-// -----------------------------------------------------------------------------
 export const ISNONTEXT = {
   description: _t("Whether a value is non-textual."),
   args: [arg("value (any)", _t("The value to be checked."))],
@@ -154,9 +134,6 @@ export const ISNONTEXT = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// ISNUMBER
-// -----------------------------------------------------------------------------
 
 export const ISNUMBER = {
   description: _t("Whether a value is a number."),
@@ -167,9 +144,6 @@ export const ISNUMBER = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// ISTEXT
-// -----------------------------------------------------------------------------
 export const ISTEXT = {
   description: _t("Whether a value is text."),
   args: [arg("value (any)", _t("The value to be verified as text."))],
@@ -179,9 +153,6 @@ export const ISTEXT = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// ISBLANK
-// -----------------------------------------------------------------------------
 export const ISBLANK = {
   description: _t("Whether the referenced cell is empty"),
   args: [arg("value (any)", _t("Reference to the cell that will be checked for emptiness."))],
@@ -191,9 +162,6 @@ export const ISBLANK = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-// -----------------------------------------------------------------------------
-// NA
-// -----------------------------------------------------------------------------
 export const NA = {
   description: _t("Returns the error value #N/A."),
   args: [],
@@ -203,9 +171,6 @@ export const NA = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-//--------------------------------------------------------------------------
-// ISFORMULA
-//--------------------------------------------------------------------------
 export const ISFORMULA = {
   description: _t(
     "Checks whether there is a reference to a cell that contains a formula, and returns TRUE or FALSE."

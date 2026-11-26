@@ -102,12 +102,12 @@ describe("Table style", () => {
       hideRows(model, [0, 3]);
       hideColumns(model, ["A"]);
 
-      expect(getCellStyle("A1")).toEqual({}); // hidden
-      expect(getCellStyle("B1")).toMatchObject({}); // hidden
-      expect(getCellStyle("B2")).toMatchObject({ fillColor: headerColor, bold: true }); // Only one header row, the other is hidden
+      expect(getCellStyle("A1")).toEqual({});
+      expect(getCellStyle("B1")).toMatchObject({});
+      expect(getCellStyle("B2")).toMatchObject({ fillColor: headerColor, bold: true });
       expect(getCellStyle("B3")).toMatchObject({ fillColor: bandedRowColor });
-      expect(getCellStyle("B4")).toEqual({}); // hidden
-      expect(getCellStyle("B5")).toMatchObject({ fillColor: tableBackgroundColor }); // banded color is alternating even if a row is hidden
+      expect(getCellStyle("B4")).toEqual({});
+      expect(getCellStyle("B5")).toMatchObject({ fillColor: tableBackgroundColor });
     });
   });
 
@@ -120,7 +120,6 @@ describe("Table style", () => {
 
     test("Table borders are correct", () => {
       createTable(model, "A7:B9");
-      // Style with only outer borders
       updateTableConfig(model, "A7:B9", outerBordersTableStyle);
 
       const zone = toZone("A7:B9");

@@ -19,11 +19,6 @@ interface State {
   activeTool: Tool | undefined;
 }
 
-/**
- * List the available borders positions and the corresponding icons.
- * The structure of this array is defined to match the order/lines we want
- * to display in the topbar's border tool.
- */
 const BORDER_POSITIONS: [BorderPosition, string][][] = [
   [
     ["all", "o-spreadsheet-Icon.BORDERS"],
@@ -53,10 +48,7 @@ export interface BorderEditorProps {
   anchorRect: Rect;
 }
 
-// -----------------------------------------------------------------------------
-// Border Editor
-// -----------------------------------------------------------------------------
-css/* scss */ `
+css `
   .o-border-selector {
     padding: 4px;
     background-color: white;

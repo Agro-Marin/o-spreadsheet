@@ -30,10 +30,6 @@ export class HeaderSizeUIPlugin extends CoreViewPlugin<HeaderSizeState> implemen
 
   beforeHandle(cmd: Command) {
     switch (cmd.type) {
-      // Ensure rows are updated before "UPDATE_CELL" is dispatched from cell plugin.
-      // "UPDATE_CELL" uses the Sheet core plugin to access row data.
-      // If "ADD_COLUMNS_ROWS" has not been processed yet by header_sizes_ui,
-      // size updates may apply to incorrect (pre-insert) rows.
       case "ADD_COLUMNS_ROWS":
         if (cmd.dimension === "COL") {
           return;
@@ -92,7 +88,6 @@ export class HeaderSizeUIPlugin extends CoreViewPlugin<HeaderSizeState> implemen
               this.history.update("tallestCellInRow", sheetId, row, tallestCell);
             }
           } else {
-            // Recompute row heights on col size change, they might have changed because of wrapped text
             for (const row of range(0, this.getters.getNumberRows(sheetId))) {
               for (const col of cmd.elements) {
                 this.updateRowSizeForCellChange(sheetId, row, col);
@@ -179,10 +174,6 @@ export class HeaderSizeUIPlugin extends CoreViewPlugin<HeaderSizeState> implemen
     this.history.update("tallestCellInRow", sheetId, tallestCells);
   }
 
-  /**
-   * Return the height the cell should have in the sheet, which is either DEFAULT_CELL_HEIGHT if the cell is in a multi-row
-   * merge, or the height of the cell computed based on its style/content.
-   */
   private getCellHeight(position: CellPosition): Pixel {
     if (this.isInMultiRowMerge(position)) {
       return DEFAULT_CELL_HEIGHT;
@@ -199,9 +190,6 @@ export class HeaderSizeUIPlugin extends CoreViewPlugin<HeaderSizeState> implemen
     return !!merge && merge.bottom !== merge.top;
   }
 
-  /**
-   * Get the tallest cell of a row and its size.
-   */
   private getRowTallestCell(sheetId: UID, row: HeaderIndex): CellWithSize | undefined {
     const userRowSize = this.getters.getUserRowSize(sheetId, row);
     if (userRowSize !== undefined) {

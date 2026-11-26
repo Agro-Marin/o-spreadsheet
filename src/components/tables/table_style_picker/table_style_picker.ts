@@ -18,7 +18,7 @@ interface TableStylePickerState {
   popoverProps: PopoverProps | undefined;
 }
 
-css/* scss */ `
+css `
   .o-table-style-picker {
     border: 1px solid ${GRAY_300};
     border-radius: 3px;

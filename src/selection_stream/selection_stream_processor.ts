@@ -34,9 +34,6 @@ type StatefulStream<Event, State> = {
   getBackToDefault(): void;
 };
 
-/**
- * Allows to select cells in the grid and update the selection
- */
 interface SelectionProcessor {
   selectZone(anchor: AnchorZone, options?: SelectionEventOptions): DispatchResult;
   selectCell(col: number, row: number): DispatchResult;
@@ -54,17 +51,8 @@ interface SelectionProcessor {
 
 export type SelectionStreamProcessor = SelectionProcessor &
   StatefulStream<SelectionEvent, AnchorZone>;
-/**
- * Processes all selection updates (usually from user inputs) and emits an event
- * with the new selected anchor
- */
 export class SelectionStreamProcessorImpl implements SelectionStreamProcessor {
   private stream: EventStream<SelectionEvent>;
-  /**
-   * "Active" anchor used as a reference to compute new anchors
-   * An new initial value is given each time the stream is
-   * captured. The value is updated with each new anchor.
-   */
   private anchor: AnchorZone;
   private defaultAnchor: AnchorZone;
 
@@ -79,9 +67,6 @@ export class SelectionStreamProcessorImpl implements SelectionStreamProcessor {
     this.anchor = anchor;
   }
 
-  /**
-   * Register as default subscriber and capture the event stream.
-   */
   registerAsDefault(
     owner: unknown,
     anchor: AnchorZone,
@@ -140,9 +125,6 @@ export class SelectionStreamProcessorImpl implements SelectionStreamProcessor {
     });
   }
 
-  /**
-   * Select a new anchor
-   */
   selectZone(
     anchor: AnchorZone,
     options: SelectionEventOptions = { scrollIntoView: true }
@@ -150,17 +132,11 @@ export class SelectionStreamProcessorImpl implements SelectionStreamProcessor {
     return this.modifyAnchor(anchor, "overrideSelection", options);
   }
 
-  /**
-   * Select a single cell as the new anchor.
-   */
   selectCell(col: HeaderIndex, row: HeaderIndex): DispatchResult {
     const zone = positionToZone({ col, row });
     return this.selectZone({ zone, cell: { col, row } }, { scrollIntoView: true });
   }
 
-  /**
-   * Set the selection to one of the cells adjacent to the current anchor cell.
-   */
   moveAnchorCell(direction: Direction, step: SelectionStep = 1): DispatchResult {
     if (step !== "end" && step <= 0) {
       return new DispatchResult(CommandResult.InvalidSelectionStep);
@@ -169,10 +145,6 @@ export class SelectionStreamProcessorImpl implements SelectionStreamProcessor {
     return this.selectCell(col, row);
   }
 
-  /**
-   * Update the current anchor such that it includes the given
-   * cell position.
-   */
   setAnchorCorner(col: HeaderIndex, row: HeaderIndex): DispatchResult {
     const sheetId = this.getters.getActiveSheetId();
     const { col: anchorCol, row: anchorRow } = this.anchor.cell;
@@ -191,9 +163,6 @@ export class SelectionStreamProcessorImpl implements SelectionStreamProcessor {
     });
   }
 
-  /**
-   * Add a new cell to the current selection
-   */
   addCellToSelection(col: HeaderIndex, row: HeaderIndex): DispatchResult {
     const sheetId = this.getters.getActiveSheetId();
     ({ col, row } = this.getters.getMainCellPosition({ sheetId, col, row }));
@@ -205,11 +174,6 @@ export class SelectionStreamProcessorImpl implements SelectionStreamProcessor {
     });
   }
 
-  /**
-   * Increase or decrease the size of the current anchor zone.
-   * The anchor cell remains where it is. It's the opposite side
-   * of the anchor zone which moves.
-   */
   resizeAnchorZone(direction: Direction, step: SelectionStep = 1): DispatchResult {
     if (step !== "end" && step <= 0) {
       return new DispatchResult(CommandResult.InvalidSelectionStep);
@@ -237,7 +201,6 @@ export class SelectionStreamProcessorImpl implements SelectionStreamProcessor {
 
     const { cell: refCell, zone: refZone } = this.getReferenceAnchor();
     const { col: refCol, row: refRow } = refCell;
-    // check if we can shrink selection
     let n = 0;
     while (result !== null) {
       n++;
@@ -342,17 +305,10 @@ export class SelectionStreamProcessorImpl implements SelectionStreamProcessor {
     });
   }
 
-  /**
-   * Loop the current selection while keeping the same anchor. The selection will loop through:
-   *  1) the smallest zone that contain the anchor and that have only empty cells bordering it
-   *  2) the whole sheet
-   *  3) the anchor cell
-   */
   loopSelection(): DispatchResult {
     const sheetId = this.getters.getActiveSheetId();
     const anchor = this.anchor;
 
-    // The whole sheet is selected, select the anchor cell
     if (isEqual(this.anchor.zone, this.getters.getSheetZone(sheetId))) {
       return this.modifyAnchor({ ...anchor, zone: positionToZone(anchor.cell) }, "updateAnchor", {
         scrollIntoView: false,
@@ -368,11 +324,6 @@ export class SelectionStreamProcessorImpl implements SelectionStreamProcessor {
       : this.selectAll();
   }
 
-  /**
-   * Select a "table" around the current selection.
-   * We define a table by the smallest zone that contain the anchor and that have only empty
-   * cells bordering it
-   */
   selectTableAroundSelection(): DispatchResult {
     const sheetId = this.getters.getActiveSheetId();
     const tableZone = this.getters.getContiguousZone(sheetId, this.anchor.zone);
@@ -381,9 +332,6 @@ export class SelectionStreamProcessorImpl implements SelectionStreamProcessor {
     });
   }
 
-  /**
-   * Select the entire sheet
-   */
   selectAll(): DispatchResult {
     const sheetId = this.getters.getActiveSheetId();
     const bottom = this.getters.getNumberRows(sheetId) - 1;
@@ -402,11 +350,6 @@ export class SelectionStreamProcessorImpl implements SelectionStreamProcessor {
     return this.stream.isListening(owner);
   }
 
-  /**
-   * Process a new anchor selection event. If the new anchor is inside
-   * the sheet boundaries, the event is pushed to the event stream to
-   * be processed.
-   */
   private processEvent(newAnchorEvent: Omit<SelectionEvent, "previousAnchor">): DispatchResult {
     const event = { ...newAnchorEvent, previousAnchor: deepCopy(this.anchor) };
     const commandResult = this.checkEventAnchorZone(event);
@@ -444,14 +387,7 @@ export class SelectionStreamProcessorImpl implements SelectionStreamProcessor {
     }
   }
 
-  /**
-   *  ---- PRIVATE ----
-   */
 
-  /** Computes the next cell position in the direction of deltaX and deltaY
-   * by crossing through merges and skipping hidden cells.
-   * Note that the resulting position might be out of the sheet, it needs to be validated.
-   */
   private getNextAvailablePosition(direction: Direction, step: SelectionStep = 1): Position {
     const { col, row } = this.anchor.cell;
     const delta = this.deltaToTarget({ col, row }, direction, step);
@@ -522,11 +458,6 @@ export class SelectionStreamProcessorImpl implements SelectionStreamProcessor {
     return header;
   }
 
-  /**
-   * Finds a visible cell in the currently selected zone starting with the anchor.
-   * If the anchor is hidden, browses from left to right and top to bottom to
-   * find a visible cell.
-   */
   private getReferenceAnchor(): AnchorZone {
     const sheetId = this.getters.getActiveSheetId();
     const anchor = this.anchor;
@@ -574,7 +505,6 @@ export class SelectionStreamProcessorImpl implements SelectionStreamProcessor {
     }
   }
 
-  // TODO rename this
   private getStartingPosition(direction: Direction): Position {
     let { col, row } = this.getPosition();
     const zone = this.anchor.zone;
@@ -591,19 +521,10 @@ export class SelectionStreamProcessorImpl implements SelectionStreamProcessor {
     return { col, row };
   }
 
-  /**
-   * Given a starting position, compute the end of the cluster containing the position in the given
-   * direction or the start of the next cluster. We define cluster here as side-by-side cells that
-   * all have a content.
-   *
-   * We will return the end of the cluster if the given cell is inside a cluster, and the start of the
-   * next cluster if the given cell is outside a cluster or at the border of a cluster in the given direction.
-   */
   private getEndOfCluster(startPosition: Position, dim: "cols" | "rows", dir: -1 | 1): HeaderIndex {
     const sheetId = this.getters.getActiveSheetId();
     let currentPosition = startPosition;
 
-    // If both the current cell and the next cell are not empty, we want to go to the end of the cluster
     const nextCellPosition = this.getNextCellPosition(startPosition, dim, dir);
     const mode: "endOfCluster" | "nextCluster" =
       !this.isCellSkippableInCluster({ ...currentPosition, sheetId }) &&
@@ -613,7 +534,6 @@ export class SelectionStreamProcessorImpl implements SelectionStreamProcessor {
 
     while (true) {
       const nextCellPosition = this.getNextCellPosition(currentPosition, dim, dir);
-      // Break if nextPosition === currentPosition, which happens if there's no next valid position
       if (
         currentPosition.col === nextCellPosition.col &&
         currentPosition.row === nextCellPosition.row
@@ -624,7 +544,6 @@ export class SelectionStreamProcessorImpl implements SelectionStreamProcessor {
       if (mode === "endOfCluster" && isNextCellEmpty) {
         break;
       } else if (mode === "nextCluster" && !isNextCellEmpty) {
-        // We want to return the start of the next cluster, not the end of the empty zone
         currentPosition = nextCellPosition;
         break;
       }
@@ -633,12 +552,6 @@ export class SelectionStreamProcessorImpl implements SelectionStreamProcessor {
     return dim === "cols" ? currentPosition.col : currentPosition.row;
   }
 
-  /** Computes the next cell position in the given direction by crossing through merges and skipping hidden cells.
-   *
-   * This has the same behaviour as getNextAvailablePosition() for certain arguments, but use this method instead
-   * inside directionToDelta(), which is called in getNextAvailablePosition(), to avoid possible infinite
-   * recursion.
-   */
   private getNextCellPosition(
     currentPosition: Position,
     dimension: "cols" | "rows",

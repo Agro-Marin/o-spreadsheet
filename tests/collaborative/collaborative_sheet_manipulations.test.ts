@@ -116,7 +116,7 @@ describe("Collaborative Sheet manipulation", () => {
     createSheet(alice, { sheetId: "sheet2" });
     deleteSheet(alice, firstSheetId);
     network.concurrent(() => {
-      undo(alice); // Sheet1 is recreated
+      undo(alice);
       createSheet(charlie, { sheetId: firstSheetId, name: "from Charlie" });
     });
     redo(alice);
@@ -380,12 +380,10 @@ describe("Collaborative Sheet manipulation", () => {
     createSheet(alice, { sheetId: "42", activate: true });
     activateSheet(charlie, "42");
     selectCell(charlie, "D4");
-    /** Columns */
     addColumns(alice, "before", "A", 5);
     deleteColumns(alice, ["A"]);
     expect(bob.getters.getSelectedZone()).toEqual(toZone("D4"));
     expect(charlie.getters.getSelectedZone()).toEqual(toZone("H4"));
-    /** Rows */
     addRows(alice, "before", 0, 5);
     deleteRows(alice, [0]);
     expect(bob.getters.getSelectedZone()).toEqual(toZone("D4"));
@@ -1082,7 +1080,6 @@ describe("Collaborative Sheet manipulation", () => {
     const firstSheetId = alice.getters.getActiveSheetId();
     createSheet(bob, { sheetId: "sheet2", activate: true });
     merge(alice, "A1:A10");
-    // Bob's active sheet is sheet2, Alice's is sheet1
     freezeRows(bob, 4, "sheet2");
     expect([alice, bob, charlie]).toHaveSynchronizedValue(
       (user) => user.getters.getPaneDivisions("sheet2"),

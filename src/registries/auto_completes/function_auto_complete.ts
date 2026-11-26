@@ -39,7 +39,6 @@ autoCompleteProviders.add("functions", {
     let start = tokenAtCursor.end;
     let end = tokenAtCursor.end;
 
-    // shouldn't it be REFERENCE ?
     if (["SYMBOL", "FUNCTION"].includes(tokenAtCursor.type)) {
       start = tokenAtCursor.start;
     }

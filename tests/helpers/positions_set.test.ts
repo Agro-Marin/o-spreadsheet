@@ -107,8 +107,6 @@ describe("PositionSet", () => {
     set.add(A1);
     set.delete(A1);
     set.add(A1);
-    // this test shows an implementation limitation, that the same position
-    // may be yielded multiple times
     expect([...set]).toEqual([A1, A1]);
   });
 
@@ -119,7 +117,6 @@ describe("PositionSet", () => {
     const A2 = { sheetId: "1", row: 0, col: 1 };
     set1.add(A1);
     set1.add(A2);
-    // insert in reverse order
     set2.add(A2);
     set2.add(A1);
     expect([...set1]).toEqual([A1, A2]);

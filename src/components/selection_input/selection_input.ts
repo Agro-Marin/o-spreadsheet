@@ -8,7 +8,7 @@ import { useDragAndDropListItems } from "../helpers/drag_and_drop_dom_items_hook
 import { updateSelectionWithArrowKeys } from "../helpers/selection_helpers";
 import { RangeInputValue, SelectionInputStore } from "./selection_input_store";
 
-css/* scss */ `
+css `
   .o-selection {
     .o-selection-input {
       padding: 2px 0px;
@@ -67,14 +67,6 @@ interface SelectionRange extends Omit<RangeInputValue, "color"> {
   color?: Color;
   disabled?: boolean;
 }
-/**
- * This component can be used when the user needs to input some
- * ranges. He can either input the ranges with the regular DOM `<input/>`
- * displayed or by selecting zones on the grid.
- *
- * onSelectionChanged is called every time the input value
- * changes.
- */
 export class SelectionInput extends Component<Props, SpreadsheetChildEnv> {
   static template = "o-spreadsheet-SelectionInput";
   static props = {
@@ -130,7 +122,6 @@ export class SelectionInput extends Component<Props, SpreadsheetChildEnv> {
       () => [this.focusedInput.el]
     );
     useEffect(() => {
-      // Check the offsetParent to know if the input or an ancestor is `display: none` (eg. when changing side panel tab)
       if (
         (this.store.isResettable || this.store.hasFocus) &&
         this.selectionRef.el?.offsetParent === null

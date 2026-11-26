@@ -40,14 +40,14 @@ export class GaugeChartComponent extends Component<Props, SpreadsheetChildEnv> {
       () => {
         if (
           this.env.isDashboard() &&
-          lastRuntime === undefined && // first render
+          lastRuntime === undefined &&
           this.animationStore?.animationPlayed[this.animationChartId] !== "gauge"
         ) {
           animation = this.drawGaugeWithAnimation();
           this.animationStore?.disableAnimationForChart(this.animationChartId, "gauge");
         } else if (
           this.env.isDashboard() &&
-          lastRuntime !== undefined && // not first render
+          lastRuntime !== undefined &&
           !deepEquals(this.runtime, lastRuntime)
         ) {
           animation = this.drawGaugeWithAnimation();
@@ -93,9 +93,6 @@ export class GaugeChartComponent extends Component<Props, SpreadsheetChildEnv> {
   }
 }
 
-/**
- * Animation interpolating values using the ease-out quartic curve function (chartJS default easing)
- */
 class Animation {
   private startTime: number | undefined = undefined;
   private animationFrameId: number | null = null;

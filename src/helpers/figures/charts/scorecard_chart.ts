@@ -291,7 +291,6 @@ export class ScorecardChart extends AbstractChart {
   }
 
   getDefinitionForExcel() {
-    // This kind of graph is not exportable in Excel
     return undefined;
   }
 
@@ -347,7 +346,6 @@ export function drawScoreChart(structure: ScorecardChartConfig, canvas: HTMLCanv
     ctx.save();
     ctx.fillStyle = structure.baselineArrow.style.color;
     ctx.translate(structure.baselineArrow.position.x, structure.baselineArrow.position.y);
-    // This ratio is computed according to the original svg size and the final size we want
     const ratio = structure.baselineArrow.style.size / 10;
     ctx.scale(ratio, ratio);
     switch (structure.baselineArrow.direction) {

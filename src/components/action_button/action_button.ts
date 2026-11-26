@@ -3,7 +3,7 @@ import { ActionSpec, createAction } from "../../actions/action";
 import { SpreadsheetChildEnv } from "../../types";
 import { css, cssPropertiesToCss } from "../helpers";
 
-css/* scss */ `
+css `
   .o-menu-item-button {
     display: flex;
     justify-content: center;

@@ -207,7 +207,6 @@ export class WaterfallChart extends AbstractChart {
   }
 
   getDefinitionForExcel(): ExcelChartDefinition | undefined {
-    // TODO: implement export excel
     return undefined;
   }
 

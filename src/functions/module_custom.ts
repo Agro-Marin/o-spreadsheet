@@ -9,9 +9,6 @@ import {
 import { arg } from "./arguments";
 import { toNumber } from "./helpers";
 
-// -----------------------------------------------------------------------------
-// FORMAT.LARGE.NUMBER
-// -----------------------------------------------------------------------------
 
 export const FORMAT_LARGE_NUMBER = {
   description: _t("Apply a large number format"),

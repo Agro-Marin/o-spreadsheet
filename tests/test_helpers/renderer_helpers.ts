@@ -18,9 +18,6 @@ interface ContextObserver {
   onFunctionCall?(fn: string, args: any[], renderingContext: MockGridRenderingContext): void;
 }
 
-/**
- * A mock rendering context for testing purposes. By default it has no gridOffset to draw headers.
- */
 export class MockGridRenderingContext implements GridRenderingContext {
   _context: NodeCanvasRenderingContext2D | RenderingContext;
   ctx: CanvasRenderingContext2D;
@@ -82,10 +79,6 @@ export class MockGridRenderingContext implements GridRenderingContext {
   }
 }
 
-/**
- * Create a rendering context watching the blue dotted
- * outline around copied zones
- */
 export function watchClipboardOutline(model: Model) {
   const sheetViewSize = getDefaultSheetViewSize();
   let lineDash = false;

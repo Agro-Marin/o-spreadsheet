@@ -41,9 +41,6 @@ import {
 } from "../../types";
 import { transformRangeData, transformZone } from "./ot_helpers";
 
-/*
- * This file contains the specifics transformations
- */
 
 otRegistry.addTransformation("ADD_COLUMNS_ROWS", ["ADD_COLUMNS_ROWS"], addHeadersTransformation);
 otRegistry.addTransformation("REMOVE_COLUMNS_ROWS", ["ADD_COLUMNS_ROWS"], addHeadersTransformation);
@@ -259,9 +256,6 @@ function freezeTransformation(
   return quantity > 0 ? { ...toTransform, quantity } : undefined;
 }
 
-/**
- * Update the zones of an UPDATE_TABLE command if some headers were added/removed
- */
 function updateTableTransformation(
   toTransform: UpdateTableCommand,
   executed: AddColumnsRowsCommand | RemoveColumnsRowsCommand
@@ -292,9 +286,6 @@ function removeTableStyleTransform(
   } as UpdateTableCommand | CreateTableCommand;
 }
 
-/**
- * Transform ADD_COLUMNS_ROWS command if some headers were added/removed
- */
 function addHeadersTransformation(
   toTransform: AddColumnsRowsCommand,
   executed: AddColumnsRowsCommand | RemoveColumnsRowsCommand
@@ -324,9 +315,6 @@ type HeaderGroupCommand =
   | FoldHeaderGroupCommand
   | UnfoldHeaderGroupCommand;
 
-/**
- * Transform header group command if some headers were added/removed
- */
 function groupHeadersTransformation(
   toTransform: HeaderGroupCommand,
   executed: AddColumnsRowsCommand | RemoveColumnsRowsCommand

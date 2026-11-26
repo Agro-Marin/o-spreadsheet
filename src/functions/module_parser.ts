@@ -5,9 +5,6 @@ import { arg } from "./arguments";
 import { getTransformation, getTranslatedCategory, UNIT_OPTIONS } from "./helper_parser";
 import { toNumber, toString } from "./helpers";
 
-// -----------------------------------------------------------------------------
-// CONVERT
-// -----------------------------------------------------------------------------
 
 export const CONVERT = {
   description: _t("Converts a numeric value to a different unit of measure."),

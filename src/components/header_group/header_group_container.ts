@@ -14,7 +14,7 @@ interface Props {
   layers: HeaderGroup[][];
 }
 
-css/* scss */ `
+css `
   .o-header-group-frozen-pane-border {
     &.o-group-rows {
       margin-top: -1px;

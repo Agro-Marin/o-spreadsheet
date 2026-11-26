@@ -30,13 +30,6 @@ export function pivotTimeAdapter(granularity: Granularity): PivotTimeAdapter<Cel
  *
  */
 
-/**
- * Normalized value: "12/25/2023"
- *
- * Note: Those two format are equivalent:
- * - "MM/dd/yyyy" (luxon format)
- * - "mm/dd/yyyy" (spreadsheet format)
- **/
 const dayAdapter: PivotTimeAdapterNotNull<number> = {
   normalizeFunctionValue(value) {
     return toNumber(value, DEFAULT_LOCALE);
@@ -53,9 +46,6 @@ const dayAdapter: PivotTimeAdapterNotNull<number> = {
   },
 };
 
-/**
- * normalizes day of month number
- */
 const dayOfMonthAdapter: PivotTimeAdapterNotNull<number> = {
   normalizeFunctionValue(value) {
     const day = toNumber(value, DEFAULT_LOCALE);
@@ -77,20 +67,6 @@ const dayOfMonthAdapter: PivotTimeAdapterNotNull<number> = {
   },
 };
 
-/**
- * normalizes day of week number
- *
- * The day of week is a bit special as it depends on the locale week start day.
- * =PIVOT.VALUE(1, "xx:day_of_week", 1) will be different depending on the locale
- *  - fr_FR: 1: Monday, 7: Sunday   (weekStart = 1)
- *  - en_US: 1: Sunday, 7: Saturday (weekStart = 7)
- *
- * The function that normalizes the value coming from the function
- * (`normalizeFunctionValue`) will return the day of week (1 based index)
- * depending on the locale week start day.
- * To display the value in the pivot, we need to convert it to retrieve the
- * correct day of week name (1 should be "Monday" in fr_FR and "Sunday" in en_US).
- */
 const dayOfWeekAdapter: PivotTimeAdapterNotNull<number> = {
   normalizeFunctionValue(value) {
     const day = toNumber(value, DEFAULT_LOCALE);
@@ -102,12 +78,6 @@ const dayOfWeekAdapter: PivotTimeAdapterNotNull<number> = {
     return day;
   },
   toValueAndFormat(normalizedValue, locale) {
-    /**
-     * As explain above, normalizedValue is the day of week (1 based index)
-     * depending on the locale week start day. To retrieve the correct day name,
-     * we need to convert it to a 0 based index with 0 being Sunday. (DAYS is
-     * an object of day names with 0 being Sunday)
-     */
     const index = (normalizedValue - 1 + (locale || DEFAULT_LOCALE).weekStart) % 7;
     return {
       value: DAYS[index].toString(),
@@ -119,9 +89,6 @@ const dayOfWeekAdapter: PivotTimeAdapterNotNull<number> = {
   },
 };
 
-/**
- * normalizes iso week number
- */
 const isoWeekNumberAdapter: PivotTimeAdapterNotNull<number> = {
   normalizeFunctionValue(value) {
     const isoWeek = toNumber(value, DEFAULT_LOCALE);
@@ -143,9 +110,6 @@ const isoWeekNumberAdapter: PivotTimeAdapterNotNull<number> = {
   },
 };
 
-/**
- * normalizes month number
- */
 const monthNumberAdapter: PivotTimeAdapterNotNull<number> = {
   normalizeFunctionValue(value) {
     const month = toNumber(value, DEFAULT_LOCALE);
@@ -167,9 +131,6 @@ const monthNumberAdapter: PivotTimeAdapterNotNull<number> = {
   },
 };
 
-/**
- * normalizes month number + year
- */
 const monthAdapter: PivotTimeAdapterNotNull<string> = {
   normalizeFunctionValue(value) {
     const date = toNumber(value, DEFAULT_LOCALE);
@@ -187,9 +148,6 @@ const monthAdapter: PivotTimeAdapterNotNull<string> = {
   },
 };
 
-/**
- * normalizes quarter number
- */
 const quarterNumberAdapter: PivotTimeAdapterNotNull<number> = {
   normalizeFunctionValue(value) {
     const quarter = toNumber(value, DEFAULT_LOCALE);
@@ -215,7 +173,6 @@ const yearAdapter: PivotTimeAdapterNotNull<number> = {
   normalizeFunctionValue(value) {
     const year = toNumber(value, DEFAULT_LOCALE);
     if (year > 3000) {
-      // interpret the value as a full date
       return toJsDate(year, DEFAULT_LOCALE).getFullYear();
     }
     return year;
@@ -231,9 +188,6 @@ const yearAdapter: PivotTimeAdapterNotNull<number> = {
   },
 };
 
-/**
- * normalizes hour number
- */
 const hourNumberAdapter: PivotTimeAdapterNotNull<number> = {
   normalizeFunctionValue(value) {
     const hour = toNumber(value, DEFAULT_LOCALE);
@@ -255,9 +209,6 @@ const hourNumberAdapter: PivotTimeAdapterNotNull<number> = {
   },
 };
 
-/**
- * normalizes hour number
- */
 const minuteNumberAdapter: PivotTimeAdapterNotNull<number> = {
   normalizeFunctionValue(value) {
     const minute = toNumber(value, DEFAULT_LOCALE);
@@ -279,9 +230,6 @@ const minuteNumberAdapter: PivotTimeAdapterNotNull<number> = {
   },
 };
 
-/**
- * normalizes second number
- */
 const secondNumberAdapter: PivotTimeAdapterNotNull<number> = {
   normalizeFunctionValue(value) {
     const second = toNumber(value, DEFAULT_LOCALE);
@@ -303,10 +251,6 @@ const secondNumberAdapter: PivotTimeAdapterNotNull<number> = {
   },
 };
 
-/**
- * This function takes an adapter and wraps it with a null handler.
- * null value means that the value is not set.
- */
 function nullHandlerDecorator<T>(adapter: PivotTimeAdapterNotNull<T>): PivotTimeAdapter<T> {
   return {
     normalizeFunctionValue(value) {
@@ -317,13 +261,13 @@ function nullHandlerDecorator<T>(adapter: PivotTimeAdapterNotNull<T>): PivotTime
     },
     toValueAndFormat(normalizedValue, locale) {
       if (normalizedValue === null) {
-        return { value: _t("(Undefined)") }; //TODO Return NA ?
+        return { value: _t("(Undefined)") };
       }
       return adapter.toValueAndFormat(normalizedValue, locale);
     },
     toFunctionValue(normalizedValue) {
       if (normalizedValue === null) {
-        return "false"; //TODO Return NA ?
+        return "false";
       }
       return adapter.toFunctionValue(normalizedValue);
     },

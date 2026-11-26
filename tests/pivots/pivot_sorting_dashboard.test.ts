@@ -170,7 +170,6 @@ describe("Dashboard Pivot Sorting", () => {
       getElComputedStyle(".o-dashboard-clickable-cell .sorting-icon", "color")
     ).toBeSameColorAs(TEXT_BODY_MUTED);
 
-    // hover the row -> background should follow the overlay color
     env.getStore(HoveredTableStore).hover(toCartesian("B5"));
     await nextTick();
     expect(

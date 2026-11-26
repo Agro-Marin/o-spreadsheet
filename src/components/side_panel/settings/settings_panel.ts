@@ -12,7 +12,7 @@ interface Props {
   onCloseSidePanel: () => void;
 }
 
-css/* scss */ `
+css `
   .o-locale-preview {
     border: 1px solid ${GRAY_300};
     background-color: ${GRAY_100};
@@ -69,8 +69,6 @@ export class SettingsPanel extends Component<Props, SpreadsheetChildEnv> {
   get firstDayOfWeek() {
     const locale = this.env.model.getters.getLocale();
     const weekStart = locale.weekStart;
-    // Week start: 1 = Monday, 7 = Sunday
-    // Days: 0 = Sunday, 6 = Saturday
     return DAYS[weekStart % 7];
   }
 

@@ -31,12 +31,10 @@ export function getFunnelChartController(): ChartComponent & {
       },
     };
 
-    /** Called at each chart render to update the elements of the chart (FunnelChartElement) with the updated data */
     updateElements(rects, start, count, mode) {
       super.updateElements(rects, start, count, mode);
       for (let i = start; i < start + count; i++) {
         const rect = rects[i];
-        // Add the next element to the element's props so we can get the bottom width of the trapezoid
         this.updateElement(rect, i, { nextElement: rects[i + 1] }, mode);
       }
     }
@@ -47,14 +45,9 @@ export function getFunnelChartElement(): ChartComponent & {
   prototype: BarElement;
   new (cfg: Record<string, unknown>): BarElement;
 } {
-  /**
-   * Similar to a bar chart element, but it's a trapezoid rather than a rectangle. The top is of width
-   * `width`, and the bottom is of width `nextElementWidth`.
-   */
   return class FunnelChartElement extends window.Chart.BarElement {
     static id = "funnel";
 
-    /** Overwrite this to draw a trapezoid rather then a rectangle */
     draw(ctx: CanvasRenderingContext2D) {
       ctx.save();
 
@@ -85,7 +78,6 @@ export function getFunnelChartElement(): ChartComponent & {
       ctx.restore();
     }
 
-    /** Check if the mouse is inside the trapezoid */
     inRange(mouseX: number, mouseY: number) {
       const props = ["x", "y", "width", "height", "nextElement", "base", "options"];
       const { x, y, height, nextElement, base } = this.getProps(props) as any;
@@ -109,11 +101,6 @@ export function getFunnelChartElement(): ChartComponent & {
   };
 }
 
-/**
- * Get an element width.
- *
- * The property width is undefined during animations, we need to compute it manually.
- */
 function getElementWidth(element: BarElement) {
   const { x, base } = element.getProps(["x", "base"]) as any;
   const left = Math.min(x, base);
@@ -121,10 +108,6 @@ function getElementWidth(element: BarElement) {
   return right - left;
 }
 
-/**
- * Position the tooltip inside the trapezoid.
- * The default position for tooltips of bar elements is at the end of rectangle, which is not ideal for trapezoids.
- */
 export const funnelTooltipPositioner: TooltipPositionerFunction<"funnel"> = function (elements) {
   if (!elements.length) {
     return { x: 0, y: 0 };

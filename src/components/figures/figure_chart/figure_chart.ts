@@ -4,8 +4,6 @@ import { ChartType, CSSProperties, FigureUI, Rect, SpreadsheetChildEnv, UID } fr
 import { ChartDashboardMenu } from "../chart/chart_dashboard_menu/chart_dashboard_menu";
 
 interface Props {
-  // props figure is currently necessary scorecards, we need the chart dimension at render to avoid having to force the
-  // style by hand in the useEffect()
   figureUI: FigureUI;
   editFigureStyle?: (properties: CSSProperties) => void;
   isFullScreen?: boolean;

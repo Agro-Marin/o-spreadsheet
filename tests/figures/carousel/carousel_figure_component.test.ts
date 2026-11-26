@@ -136,7 +136,6 @@ describe("Carousel figure component", () => {
     });
     await mountSpreadsheet({ model });
 
-    // Move the chart down a bit, so it still overlaps the first carousel but is closer to the second one.
     await clickAndDrag(".o-figure[data-id=chartFigureId]", { x: 0, y: 80 }, { x: 0, y: 0 }, true);
     expect(model.getters.getCarousel("carouselId1").items).toHaveLength(0);
     expect(model.getters.getCarousel("carouselId2").items).toHaveLength(1);
@@ -169,15 +168,12 @@ describe("Carousel figure component", () => {
     createCarousel(model, { items: [], title: { text: "Title" } }, "carouselId");
     await mountSpreadsheet({ model });
 
-    // Empty carousel
     expect(".o-carousel-header").toHaveStyle({ "background-color": "#FFFFFF" });
 
-    // Carousel with data view
     updateCarousel(model, "carouselId", { items: [{ type: "carouselDataView" }] });
     await nextTick();
     expect(".o-carousel-header").toHaveStyle({ "background-color": "#FFFFFF" });
 
-    // Carousel with chart
     const chartId = addNewChartToCarousel(model, "carouselId", { background: "#123456" });
     selectCarouselItem(model, "carouselId", { type: "chart", chartId });
     await nextTick();
@@ -189,9 +185,9 @@ describe("Carousel figure component", () => {
     addNewChartToCarousel(model, "carouselId", { type: "bar" });
     model.updateMode("dashboard");
     const { fixture } = await mountSpreadsheet({ model });
-    expect(".o-chart-dashboard-item").toHaveCount(0); // nothing for the data view
+    expect(".o-chart-dashboard-item").toHaveCount(0);
     await click(fixture, ".o-carousel-tab:nth-child(2)");
-    expect(".o-chart-dashboard-item").toHaveCount(1); // ellipsis, no full screen
+    expect(".o-chart-dashboard-item").toHaveCount(1);
   });
 
   test("Chart animation is played at each carousel tab change", async () => {
@@ -265,7 +261,7 @@ describe("Carousel figure component", () => {
     await nextTick();
     expect(".o-popover .o-menu").toHaveCount(1);
 
-    await click(fixture, ".o-grid"); // close the menu
+    await click(fixture, ".o-grid");
     expect(".o-popover .o-menu").toHaveCount(0);
 
     await click(fixture, ".o-figure .o-carousel-menu-button");

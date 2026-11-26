@@ -67,7 +67,7 @@ export function makePivotDataset(rowsNumber = 10_000) {
     };
     cells[`E${rowIndex}`] = { content: `${randomIntFromInterval(0, 100000)}`, format: 2 };
     cells[`F${rowIndex}`] = { content: `${randomIntFromInterval(0, 100)}`, format: 3 };
-    cells[`G${rowIndex}`] = { content: `${randomIntFromInterval(40179, 45657)}`, format: 1 }; //random date between 1/1/2010 and 31/12/2024
+    cells[`G${rowIndex}`] = { content: `${randomIntFromInterval(40179, 45657)}`, format: 1 };
     cells[`H${rowIndex}`] = { content: sources[randomIntFromInterval(0, sources.length - 1)] };
     cells[`I${rowIndex}`] = { content: Math.random() > 0.5 ? "true" : "false" };
     rowIndex++;

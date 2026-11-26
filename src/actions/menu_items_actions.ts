@@ -26,9 +26,6 @@ import { Image } from "../types/image";
 import { Dimension, Format, SpreadsheetChildEnv, Style } from "../types/index";
 import { ActionSpec } from "./action";
 
-//------------------------------------------------------------------------------
-// Helpers
-//------------------------------------------------------------------------------
 
 export function setFormatter(env: SpreadsheetChildEnv, format: Format) {
   env.model.dispatch("SET_FORMATTING_WITH_PIVOT", {
@@ -46,9 +43,6 @@ export function setStyle(env: SpreadsheetChildEnv, style: Style) {
   });
 }
 
-//------------------------------------------------------------------------------
-// Simple actions
-//------------------------------------------------------------------------------
 
 export const PASTE_ACTION = async (env: SpreadsheetChildEnv) => paste(env);
 export const PASTE_AS_VALUE_ACTION = async (env: SpreadsheetChildEnv) => paste(env, "asValue");
@@ -91,9 +85,6 @@ async function paste(env: SpreadsheetChildEnv, pasteOption?: ClipboardPasteOptio
 
 export const PASTE_FORMAT_ACTION = (env: SpreadsheetChildEnv) => paste(env, "onlyFormat");
 
-//------------------------------------------------------------------------------
-// Grid manipulations
-//------------------------------------------------------------------------------
 
 export const DELETE_CONTENT_ROWS_NAME = (env: SpreadsheetChildEnv) => {
   if (env.model.getters.getSelectedZones().length > 1) {
@@ -390,9 +381,6 @@ export const HIDE_ROWS_NAME = (env: SpreadsheetChildEnv) => {
   }
 };
 
-//------------------------------------------------------------------------------
-// Charts
-//------------------------------------------------------------------------------
 
 export const CREATE_CHART = (env: SpreadsheetChildEnv) => {
   const getters = env.model.getters;
@@ -447,9 +435,6 @@ export const CREATE_CAROUSEL = (env: SpreadsheetChildEnv) => {
   }
 };
 
-//------------------------------------------------------------------------------
-// Pivots
-//------------------------------------------------------------------------------
 
 export const CREATE_PIVOT = (env: SpreadsheetChildEnv) => {
   const pivotId = env.model.uuidGenerator.smallUuid();
@@ -510,9 +495,6 @@ export const REINSERT_STATIC_PIVOT_CHILDREN = (env: SpreadsheetChildEnv) =>
     isVisible: (env: SpreadsheetChildEnv) => env.model.getters.getPivot(pivotId).isValid(),
   }));
 
-//------------------------------------------------------------------------------
-// Image
-//------------------------------------------------------------------------------
 async function requestImage(env: SpreadsheetChildEnv): Promise<Image | undefined> {
   try {
     return await env.imageProvider!.requestImage();
@@ -544,15 +526,9 @@ export const CREATE_IMAGE = async (env: SpreadsheetChildEnv) => {
   }
 };
 
-//------------------------------------------------------------------------------
-// Style/Format
-//------------------------------------------------------------------------------
 
 export const FORMAT_PERCENT_ACTION = (env: SpreadsheetChildEnv) => setFormatter(env, "0.00%");
 
-//------------------------------------------------------------------------------
-// Side panel
-//------------------------------------------------------------------------------
 export const OPEN_CF_SIDEPANEL_ACTION = (env: SpreadsheetChildEnv) => {
   env.openSidePanel("ConditionalFormatting", { selection: env.model.getters.getSelectedZones() });
 };
@@ -570,9 +546,6 @@ export const INSERT_LINK_NAME = (env: SpreadsheetChildEnv) => {
   return cell && cell.link ? _t("Edit link") : _t("Insert link");
 };
 
-//------------------------------------------------------------------------------
-// Filters action
-//------------------------------------------------------------------------------
 
 export const SELECTED_TABLE_HAS_FILTERS = (env: SpreadsheetChildEnv): boolean => {
   const table = env.model.getters.getFirstTableInSelection();
@@ -642,9 +615,6 @@ export const DELETE_SELECTED_TABLE = (env: SpreadsheetChildEnv) => {
   });
 };
 
-//------------------------------------------------------------------------------
-// Sorting action
-//------------------------------------------------------------------------------
 
 export const IS_ONLY_ONE_RANGE = (env: SpreadsheetChildEnv): boolean => {
   return env.model.getters.getSelectedZones().length === 1;

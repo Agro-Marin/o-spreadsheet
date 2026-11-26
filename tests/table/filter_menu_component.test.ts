@@ -102,7 +102,6 @@ describe("Filter menu component", () => {
     });
 
     test("Displayed values are sorted using natural sorting", async () => {
-      // Sort order should be 2,10,a,B and not 10,2,B,a (the default string comparison)
       setCellContent(model, "A2", "10");
       setCellContent(model, "A3", "2");
       setCellContent(model, "A4", "B");
@@ -367,7 +366,6 @@ describe("Filter menu component", () => {
     expect(getCellsObject(model, sheetId)).toMatchObject({
       A10: { content: "header" },
       A11: { content: "-1" },
-      // A12 : empty cell, we give it a value of 0
       A13: { content: "1" },
       A14: { content: "2" },
       A15: { content: "olà" },
@@ -467,7 +465,7 @@ describe("Filter menu component", () => {
     createTableWithFilter(model, "A1:A61");
     await nextTick();
     await openFilterMenu();
-    expect(fixture.querySelectorAll(".o-filter-menu-value")).toHaveLength(50); // Only 50 values are displayed
+    expect(fixture.querySelectorAll(".o-filter-menu-value")).toHaveLength(50);
 
     await simulateClick(".o-filter-menu-actions .o-button-link:nth-of-type(2)");
     expect(getFilterMenuValues().every((val) => !val.isChecked)).toBe(true);
@@ -555,7 +553,6 @@ describe("Filter menu component", () => {
     test("Only last edited filter type is kept", async () => {
       await openFilterMenu();
 
-      // Edit criterion then the list of values
       await simulateClick(".o-filter-criterion-type");
       await simulateClick(".o-menu-item[data-name='isEmpty']");
       await simulateClick(".o-filter-menu-value .o-checkbox");
@@ -566,7 +563,6 @@ describe("Filter menu component", () => {
         hiddenValues: [""],
       });
 
-      // Edit the list of values then the criterion
       await openFilterMenu();
       await simulateClick(".o-filter-menu-value .o-checkbox");
       await simulateClick(".o-filter-criterion-type");

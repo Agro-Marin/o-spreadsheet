@@ -118,9 +118,6 @@ export class CellComposerStore extends AbstractComposerStore {
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // Getters
-  // ---------------------------------------------------------------------------
 
   get placeholder(): string | undefined {
     const position = this.getters.getActivePosition();
@@ -211,8 +208,6 @@ export class CellComposerStore extends AbstractComposerStore {
     const cell = this.getters.getCell(position);
     if (cell?.isFormula) {
       const prettifiedContent = this.getPrettifiedFormula(cell);
-      // when a formula is prettified (multi lines, indented), adapt the cursor position
-      // to take into account line breaks and tabs
       function adjustCursorIndex(targetIndex: number): number {
         let adjustedIndex = 0;
         let originalIndex = 0;
@@ -253,10 +248,8 @@ export class CellComposerStore extends AbstractComposerStore {
       case CellValueType.number:
         if (format && isDateTimeFormat(format)) {
           if (parseDateTime(formattedValue, locale) !== null) {
-            // formatted string can be parsed again
             return { text: formattedValue };
           }
-          // display a simplified and parsable string otherwise
           const timeFormat = Number.isInteger(value)
             ? locale.dateFormat
             : getDateTimeFormat(locale);
@@ -272,7 +265,7 @@ export class CellComposerStore extends AbstractComposerStore {
     }
     const width =
       this.editionMode === "inactive"
-        ? Infinity // one liner
+        ? Infinity
         : 80;
     return prettify(parseTokens(cell.compiledFormula.tokens), width);
   }
@@ -284,7 +277,6 @@ export class CellComposerStore extends AbstractComposerStore {
     return numberToString(value, locale.decimalSeparator);
   }
 
-  /** Add headers at the end of the sheet so the formula in the composer has enough space to spread */
   private addHeadersForSpreadingFormula(content: string) {
     if (!isFormula(content)) {
       return;

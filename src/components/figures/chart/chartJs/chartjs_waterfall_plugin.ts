@@ -10,15 +10,12 @@ declare module "chart.js" {
   }
 }
 
-/** This is a chartJS plugin that will draw connector lines between the bars of a Waterfall chart */
 export const waterfallLinesPlugin: Plugin = {
   id: "waterfallLinesPlugin",
   beforeDraw(chart, args, options: WaterfallPluginOptions) {
     if (!options.showConnectorLines) {
       return;
     }
-    // Note: private properties are not in the typing of chartJS (and some of the existing types are missing properties)
-    // so we don't type anything in this file
     const drawData = (chart as any)._metasets?.[0]?.data;
     if (!drawData) {
       return;
@@ -56,7 +53,7 @@ export const waterfallLinesPlugin: Plugin = {
 };
 
 function getBarElementRect(bar: any) {
-  const flipped = bar.base < bar.y; // Bar are flipped for negative values in the dataset
+  const flipped = bar.base < bar.y;
   return {
     left: bar.x - bar.width / 2,
     right: bar.x + bar.width / 2,

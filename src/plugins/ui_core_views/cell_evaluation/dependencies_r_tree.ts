@@ -9,11 +9,6 @@ interface RangeSetItem {
 
 type RTreeRangeItem = RTreeItem<BoundedRange>;
 
-/**
- * R-Tree of ranges, mapping zones (r-tree bounding boxes) to ranges (data of the r-tree item).
- * Ranges associated to the exact same bounding box are grouped together
- * to reduce the number of nodes in the R-tree.
- */
 export class DependenciesRTree {
   private readonly rTree: SpreadsheetRTree<RangeSet>;
 
@@ -67,20 +62,7 @@ export class DependenciesRTree {
   }
 }
 
-/**
- * Group together all formulas pointing to the exact same dependency (bounding box).
- * The goal is to optimize the following case:
- * - if any cell in B1:B1000 changes, C1 must be recomputed
- * - if any cell in B1:B1000 changes, C2 must be recomputed
- * - if any cell in B1:B1000 changes, C3 must be recomputed
- * ...
- * - if any cell in B1:B1000 changes, C1000 must be recomputed
- *
- * Instead of having 1000 entries in the R-tree, we want to have a single entry
- * with B1:B1000 (bounding box) pointing to C1:C1000 (formulas).
- */
 function groupSameBoundingBoxes(items: RTreeRangeItem[]): RangeSetItem[] {
-  // Important: this function must be as fast as possible. It is on the evaluation hot path.
   let maxCol = 0;
   let maxRow = 0;
   for (let i = 0; i < items.length; i++) {
@@ -95,8 +77,6 @@ function groupSameBoundingBoxes(items: RTreeRangeItem[]): RangeSetItem[] {
   maxCol += 1;
   maxRow += 1;
 
-  // in most real-world cases, we can use a fast numeric key
-  // but if the zones are too far right or bottom, we fallback to a slower string key
   const maxPossibleKey = (((maxRow + 1) * maxCol + 1) * maxRow + 1) * maxCol;
   const useFastKey = maxPossibleKey <= Number.MAX_SAFE_INTEGER;
   if (!useFastKey) {

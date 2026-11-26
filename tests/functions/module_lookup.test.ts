@@ -718,25 +718,25 @@ describe("VLOOKUP formula", () => {
   // prettier-ignore
   const numSorted = {
     A1: "1", A2: "2", A3: "=A2", A4: "3", A5: "5", A6: "=A5",
-    X1: "4", X2: "6", X3: "-3", X4: "0" // other testing values
+    X1: "4", X2: "6", X3: "-3", X4: "0"
   };
 
   // prettier-ignore
   const numUnsorted = {
     A1: "1", A2: "2", A3: "5", A4: "3", A5: "=A2", A6: "=A3",
-    X1: "4", X2: "6" // other testing values
+    X1: "4", X2: "6"
   };
 
   // prettier-ignore
   const stringSorted = {
     A1: 'ab', A2: 'abc',  A3: "=A2", A4: 'abcd', A5: 'ba', A6: "=A5",
-    X1: "abcde", X2: "bac", X3: "a", X4: "aa" // other testing values
+    X1: "abcde", X2: "bac", X3: "a", X4: "aa"
   };
 
   // prettier-ignore
   const stringUnsorted = {
     A1: 'ab', A2: 'abc', A3: 'ba', A4: 'abcd', A5: '=A2', A6: '=A3',
-    X1: "abcde", X2: "bac" // other testing values
+    X1: "abcde", X2: "bac"
   };
 
   describe.each([
@@ -942,25 +942,25 @@ describe("HLOOKUP formula", () => {
   // prettier-ignore
   const numSorted = {
     A1: "1", B1: "2", C1: "=B1", D1: "3", E1: "5", F1: "=E1",
-    X1: "4", X2: "6", X3: "-3", X4: "0" // other testing values
+    X1: "4", X2: "6", X3: "-3", X4: "0"
   };
 
   // prettier-ignore
   const numUnsorted = {
     A1: "1", B1: "2", C1: "5", D1: "3", E1: "=B1", F1: "=C1",
-    X1: "4", X2: "6" // other testing values
+    X1: "4", X2: "6"
   };
 
   // prettier-ignore
   const stringSorted = {
     A1: 'ab', B1: 'abc',  C1: "=B1", D1: 'abcd', E1: 'ba', F1: "=E1",
-    X1: "abcde", X2: "bac", X3: "a", X4: "aa" // other testing values
+    X1: "abcde", X2: "bac", X3: "a", X4: "aa"
   };
 
   // prettier-ignore
   const stringUnsorted = {
     A1: 'ab', B1: 'abc', C1: 'ba', D1: 'abcd', E1: '=B1', F1: '=C1',
-    X1: "abcde", X2: "bac" // other testing values
+    X1: "abcde", X2: "bac"
   };
 
   describe.each([
@@ -1151,11 +1151,9 @@ describe("XLOOKUP formula", () => {
   });
 
   test("arguments lookup_range and return_range must have similar dimensions", () => {
-    // lookup_range single col
     expect(evaluateCell("A1", { A1: "=XLOOKUP(5, D1:D3, D1:E3, 0)" })).toBe(0);
     expect(evaluateCell("A1", { A1: "=XLOOKUP(5, D1:D3, D1:D4, 0)" })).toBe("#ERROR");
 
-    // lookup_range single row
     expect(evaluateCell("A1", { A1: "=XLOOKUP(5, D1:F1, D1:F3, 0)" })).toBe(0);
     expect(evaluateCell("A1", { A1: "=XLOOKUP(5, D1:F1, D1:E3, 0)" })).toBe("#ERROR");
   });

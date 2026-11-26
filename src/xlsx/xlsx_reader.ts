@@ -39,7 +39,6 @@ export class XlsxReader {
     this.xmls = {};
     this.images = [];
     for (const key of Object.keys(files)) {
-      // Random files can be in xlsx (like a bin file for printer settings)
       if (key.endsWith(".xml") || key.endsWith(".rels")) {
         const contentString = escapeTagNamespaces(files[key] as string);
 
@@ -58,9 +57,6 @@ export class XlsxReader {
     return this.convertImportedData(xlsxData);
   }
 
-  // ---------------------------------------------------------------------------
-  // Parsing XMLs
-  // ---------------------------------------------------------------------------
 
   private getXlsxData(): XLSXImportData {
     const xlsxFileStructure = this.buildXlsxFileStructure();
@@ -81,7 +77,6 @@ export class XlsxReader {
         ).getSharedStrings()
       : [];
 
-    // Sort sheets by file name : the sheets will always be named sheet1.xml, sheet2.xml, ... in order
     const sheets = xlsxFileStructure.sheets
       .sort((a, b) => a.file.fileName.localeCompare(b.file.fileName, undefined, { numeric: true }))
       .map((sheetFile): XLSXWorksheet => {
@@ -147,9 +142,6 @@ export class XlsxReader {
     return xlsxFileStructure;
   }
 
-  // ---------------------------------------------------------------------------
-  // Conversion
-  // ---------------------------------------------------------------------------
 
   convertImportedData(data: XLSXImportData): WorkbookData {
     const convertedData = {
@@ -163,7 +155,6 @@ export class XlsxReader {
 
     convertTables(convertedData, data);
 
-    // Remove falsy attributes in styles. Not mandatory, but make objects more readable when debugging
     Object.keys(data.styles).map((key) => {
       data.styles[key] = removeFalsyAttributes(data.styles[key]);
     });

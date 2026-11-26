@@ -18,7 +18,7 @@ import { Checkbox } from "../components/checkbox/checkbox";
 import { Section } from "../components/section/section";
 import { FindAndReplaceStore } from "./find_and_replace_store";
 
-css/* scss */ `
+css `
   .o-find-and-replace {
     outline: none;
     height: 100%;
@@ -198,10 +198,6 @@ export class FindAndReplacePanel extends Component<Props, SpreadsheetChildEnv> {
   }
 
   get selectionInputKey() {
-    // Selections input are made to work with objects linked to a sheet id. They store the active sheet id at their creation,
-    // and have specific behaviour linked to it (eg. go back to the initial sheet after confirmation).
-    // We don't want all those behaviors here, so we force the recreation of the component when the active sheet changes.
-    // The only drawback is that the input loses focus when changing sheet.
     return this.env.model.getters.getActiveSheetId();
   }
 }

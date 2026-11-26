@@ -78,7 +78,7 @@ export class EvaluationDataValidationPlugin extends CoreViewPlugin {
 
   getDataValidationCellStyle(position: CellPosition): Style | undefined {
     if (this.hasChip(position)) {
-      return undefined; // The style is not applied on the cell if it's a chip
+      return undefined;
     }
     return this.getDataValidationStyle(position);
   }
@@ -95,11 +95,6 @@ export class EvaluationDataValidationPlugin extends CoreViewPlugin {
     return validationResult.isValid ? undefined : validationResult.error;
   }
 
-  /**
-   * Check if the value is valid for the given criterion, and return an error message if not.
-   *
-   * The value must be canonicalized.
-   */
   getDataValidationInvalidCriterionValueMessage(
     criterionType: DataValidationCriterionType,
     value: string
@@ -147,7 +142,6 @@ export class EvaluationDataValidationPlugin extends CoreViewPlugin {
     return this.getValidationResultForCell(cellPosition).isValid;
   }
 
-  /** Get the validation result if the cell on the given position had the given value */
   getValidationResultForCellValue(
     cellValue: CellValue,
     cellPosition: CellPosition
@@ -260,7 +254,6 @@ export class EvaluationDataValidationPlugin extends CoreViewPlugin {
     return evaluator.getErrorString(evaluatedCriterion, this.getters, sheetId);
   }
 
-  /** Get the offset of the cell inside the ranges of the rule. Throws an error if the cell isn't inside the rule. */
   private getCellOffsetInRule(cellPosition: CellPosition, rule: DataValidationRule): Offset {
     const range = rule.ranges.find((range) =>
       isInside(cellPosition.col, cellPosition.row, range.zone)

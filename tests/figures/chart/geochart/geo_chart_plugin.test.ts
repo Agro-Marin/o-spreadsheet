@@ -7,10 +7,6 @@ import { mockChart, mockGeoJsonService, nextTick } from "../../../test_helpers/h
 mockChart();
 let model: Model;
 
-/**
- * Get the data points of the chart that have a value.
- * It's useful because the chart dataset always contains a point for ALL the features, even if they have no value
- */
 function getGeoChartNonEmptyData(runtime: GeoChartRuntime) {
   const dataPoints: { value: number; feature: any }[] = [];
   for (let i = 0; i < runtime.chartJsConfig.data.datasets[0].data.length; i++) {
@@ -25,7 +21,6 @@ function getGeoChartNonEmptyData(runtime: GeoChartRuntime) {
 describe("Geo charts plugin tests", () => {
   beforeEach(async () => {
     model = new Model({}, { external: { geoJsonService: mockGeoJsonService } });
-    // Wait for the geoJsonService to resolve the promise and cache the geoJson features
     model.getters.getGeoChartAvailableRegions();
     model.getters.getGeoJsonFeatures("world");
     for (const country of ["France", "Germany", "Spain"]) {
@@ -133,7 +128,6 @@ describe("Geo charts plugin tests", () => {
     const runtime = model.getters.getChartRuntime("chartId") as GeoChartRuntime;
     expect(runtime.chartJsConfig.options?.scales?.color?.["missing"]).toBe("#ff0000");
 
-    // The countries that have no data should still be in the runtime, otherwise the missing color won't be applied
     expect(runtime.chartJsConfig.data.datasets[0].data.length).toBe(3);
   });
 });

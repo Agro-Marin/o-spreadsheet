@@ -21,11 +21,8 @@ import { useTimeOut } from "../helpers/time_hooks";
 import { Menu, MenuProps } from "../menu/menu";
 import { Popover, PopoverProps } from "../popover/popover";
 
-//------------------------------------------------------------------------------
-// Context MenuPopover Component
-//------------------------------------------------------------------------------
 
-css/* scss */ `
+css `
   .o-menu-wrapper {
     padding: ${MENU_VERTICAL_PADDING}px 0px;
     background-color: white;
@@ -172,7 +169,6 @@ export class MenuPopover extends Component<Props, SpreadsheetChildEnv> {
   }
 
   private onExternalClick(ev: MenuMouseEvent) {
-    // Don't close a root menu when clicked to open the submenus.
     const el = this.menuRef.el;
     if (el && getOpenedMenus().some((el) => isChildEvent(el, ev))) {
       return;
@@ -208,10 +204,6 @@ export class MenuPopover extends Component<Props, SpreadsheetChildEnv> {
     this.subMenu.scrollOffset = ev.target.scrollTop;
   }
 
-  /**
-   * If the given menu is not disabled, open it's submenu at the
-   * correct position according to available surrounding space.
-   */
   private openSubMenu(menu: Action, parentMenuEl: HTMLElement) {
     if (!parentMenuEl) {
       return;

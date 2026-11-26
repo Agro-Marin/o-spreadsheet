@@ -109,7 +109,7 @@ describe("TreeMap chart side panel", () => {
 
       const chartColorGenerator = new ColorGenerator(2);
       expect(getRoundColorPickerValue("[data-id=Category1]")).toEqual("#FFFFFF");
-      chartColorGenerator.next(); // Skip the first color which would have been used for Category1
+      chartColorGenerator.next();
       expect(getRoundColorPickerValue("[data-id=Category2]")).toEqual(chartColorGenerator.next());
     });
 

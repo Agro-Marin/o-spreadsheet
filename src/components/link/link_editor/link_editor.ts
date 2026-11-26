@@ -12,7 +12,7 @@ import { MenuPopover } from "../../menu_popover/menu_popover";
 const PADDING = 12;
 const LINK_EDITOR_WIDTH = 340 + 2 * PADDING;
 
-css/* scss */ `
+css `
   .o-link-editor {
     font-size: 13px;
     background-color: white;

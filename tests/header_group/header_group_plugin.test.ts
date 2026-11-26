@@ -151,11 +151,6 @@ describe("Header grouping plugin", () => {
       });
 
       test("Simple intersections are avoided when creating groups: test 1", () => {
-        /**
-         *           0 1 2 3 4 5                      0 1 2 3 4 5
-         * Group 1:  ̅ ̅ ̅ ̅ ̅ ̅ ̅ ̅ ̅|       ==> becomes ==>  ̅ ̅ ̅ ̅ ̅ ̅ ̅ ̅ ̅ ̅ ̅|
-         * Group 2:     ̅ ̅ ̅ ̅ ̅ ̅ ̅ ̅|                        ̅ ̅ ̅ ̅ ̅ ̅ ̅|
-         */
         groupHeaders(model, dimension, 0, 4);
         groupHeaders(model, dimension, 1, 5);
         expect(getSortedGroups(model, sheetId, dimension)).toMatchObject([
@@ -165,11 +160,6 @@ describe("Header grouping plugin", () => {
       });
 
       test("Simple intersections are avoided when creating groups: test 2", () => {
-        /**
-         *             0 1 2 3 4 5                        0 1 2 3 4 5
-         * Groups   :       ̅ ̅ ̅ ̅ ̅ ̅|       ==> becomes ==>  ̅ ̅ ̅ ̅ ̅ ̅ ̅ ̅ ̅ ̅ ̅|
-         * New group:   ̅ ̅ ̅ ̅ ̅ ̅ ̅ ̅|                              ̅ ̅ ̅ ̅ ̅|
-         */
         groupHeaders(model, dimension, 2, 5);
         groupHeaders(model, dimension, 0, 4);
         expect(getSortedGroups(model, sheetId, dimension)).toMatchObject([
@@ -179,11 +169,6 @@ describe("Header grouping plugin", () => {
       });
 
       test("Intersections with multiple groups", () => {
-        /**
-         *             0 1 2 3 4 5 6 7                    0 1 2 3 4 5 6 7
-         * Groups   :  ̅ ̅ ̅ ̅ ̅|   ̅ ̅ ̅ ̅ ̅|     ==> becomes ==>  ̅ ̅ ̅ ̅ ̅ ̅ ̅ ̅ ̅ ̅ ̅ ̅ ̅|
-         * New group:    ̅ ̅ ̅ ̅ ̅ ̅ ̅ ̅ ̅|                          ̅ ̅ ̅|   ̅ ̅ ̅|
-         */
         groupHeaders(model, dimension, 0, 2);
         groupHeaders(model, dimension, 4, 6);
         groupHeaders(model, dimension, 1, 5);
@@ -242,11 +227,6 @@ describe("Header grouping plugin", () => {
         });
 
         test("Merge groups + intersections handling at the same time", () => {
-          /**
-           *             0 1 2 3 4 5 6 7                  0 1 2 3 4 5 6 7                        0 1 2 3 4 5 6 7
-           * Groups   :  ̅ ̅ ̅ ̅ ̅|   ̅ ̅ ̅ ̅ ̅|     ==> merge ==>  ̅ ̅ ̅ ̅ ̅ ̅ ̅ ̅ ̅ ̅ ̅|      ==> intersection ==>  ̅ ̅ ̅ ̅ ̅ ̅ ̅ ̅ ̅ ̅ ̅ ̅ ̅|
-           * New group:        ̅ ̅ ̅ ̅ ̅|                              ̅ ̅ ̅ ̅ ̅|                                  ̅ ̅ ̅|
-           */
           groupHeaders(model, dimension, 0, 2);
           groupHeaders(model, dimension, 4, 6);
           groupHeaders(model, dimension, 3, 5);
@@ -284,34 +264,7 @@ describe("Header grouping plugin", () => {
     });
 
     test("Group layers", () => {
-      /**
-       * The groups cannot be displayed as is in the UI because they can overlap, they need to be separated into
-       * different layers.
-       *
-       * In the ASCII art below, the numbers are the different rows (0-indexed), and the
-       * combinations of | and _ are the different groups.
-       *
-       * The layering rules are:
-       * 1) There should be no groups intersecting in a layer
-       * 2) The widest/highest groups should be on the left/top layer compared to the groups it intersects with
-       * 3) The group should be on the let/top-most layer possible, barring intersections with other groups (see rules 1 and 2)
-       *
-       * Test case 1: simple group nesting   # Test case 2: groups go to the rightmost layer
-       *                                     #
-       * 0. | | |                            # 0. | | |
-       * 1. | | |_                           # 1. | | |_
-       * 2. | |                              # 2. | |_
-       * 3. | |_                             # 3. |_
-       * 4. |                                # 4.
-       * 5. | |                              # 5. | |
-       * 6. | |                              # 6. | |_
-       * 7. | |_                             # 7. |_
-       * 8. |_                               # 8.
-       * 9.                                  # 9. |
-       * 10.                                 # 10.|_
-       */
 
-      // Test case 1: simple group nesting
       groupHeaders(model, dimension, 0, 8);
       groupHeaders(model, dimension, 0, 3);
       groupHeaders(model, dimension, 0, 2);
@@ -323,7 +276,6 @@ describe("Header grouping plugin", () => {
         [{ start: 0, end: 2 } ],
       ]);
 
-      // Test case 2: groups go to the rightmost layer
       model = new Model();
       groupHeaders(model, dimension, 0, 1);
       groupHeaders(model, dimension, 0, 2);

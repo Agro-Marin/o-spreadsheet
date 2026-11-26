@@ -7,9 +7,6 @@ import { Validator } from "../../../types/validator";
 import { AbstractChart } from "./abstract_chart";
 import { generateMasterChartConfig } from "./runtime/chart_zoom";
 
-/**
- * Create a function used to create a Chart based on the definition
- */
 export function chartFactory(getters: CoreGetters) {
   const builders = chartRegistry.getAll().sort((a, b) => a.sequence - b.sequence);
   function createChart(figureId: UID, definition: ChartDefinition, sheetId: UID): AbstractChart {
@@ -23,10 +20,6 @@ export function chartFactory(getters: CoreGetters) {
   return createChart;
 }
 
-/**
- * Create a function used to create a Chart Runtime based on the chart class
- * instance
- */
 export function chartRuntimeFactory(getters: Getters) {
   const builders = chartRegistry.getAll().sort((a, b) => a.sequence - b.sequence);
   function createRuntimeChart(chart: AbstractChart): ChartRuntime {
@@ -45,9 +38,6 @@ export function chartRuntimeFactory(getters: Getters) {
   return createRuntimeChart;
 }
 
-/**
- * Validate the chart definition given in arguments
- */
 export function validateChartDefinition(
   validator: Validator,
   definition: ChartDefinition
@@ -59,10 +49,6 @@ export function validateChartDefinition(
   return validators.validateChartDefinition(validator, definition);
 }
 
-/**
- * Get a new chart definition transformed with the executed command. This
- * functions will be called during operational transform process
- */
 export function transformDefinition(
   chartSheetId: UID,
   definition: ChartDefinition,

@@ -2,19 +2,6 @@ import { ContentEditableHelper } from "../../src/components/composer/content_edi
 import { iterateChildren } from "../../src/components/helpers/dom_helpers";
 import { makeTestFixture } from "../test_helpers/helpers";
 
-/**
- * Mock innerText as it is not implemented in jsDom
- * See https://github.com/jsdom/jsdom/issues/1245
- *
- * This mock is not reflecting a 100% the reality
- * (textContent differs from innerText [1])
- *
- * As we never input the newline character directly in the
- * ContentEditableHelper (we provide an array of paragraphs),
- * The two properties are equivalent and can be 'safely' mocked.
- *
- * [1] https://kellegous.com/j/2013/02/27/innertext-vs-textcontent/
- */
 Object.defineProperty(HTMLElement.prototype, "innerText", {
   get: function () {
     return this.textContent;
@@ -57,7 +44,6 @@ describe("ContentEditableHelper", () => {
       expect(helper.getText()).toBe("hello");
       expect(div.innerText).toBe("hello");
       const childNodesAfter = [...iterateChildren(div)];
-      // span nodes are not preserved
       expect(childNodesAfter).not.toEqual(childNodes);
       expect(childNodesAfter).not.toEqual(childNodes);
     });
@@ -82,10 +68,8 @@ describe("ContentEditableHelper", () => {
       expect(div).toMatchSnapshot();
 
       const [, paragraphNodeAfter, spanNodeAfter] = childNodesAfter;
-      // paragraph node is preserved
       expect(paragraphNodeAfter.nodeName).toBe("P");
       expect(paragraphNodeAfter).toEqual(paragraphNode);
-      // the first 'SPAN' node is preserved
       expect(spanNodeAfter.nodeName).toBe("SPAN");
       expect(spanNodeAfter).toEqual(spanNode);
     });
@@ -110,10 +94,8 @@ describe("ContentEditableHelper", () => {
       const [, paragraphNodeAfter, spanNodeAfter] = childNodesAfter;
       expect(div).toMatchSnapshot();
 
-      // paragraph node is preserved
       expect(paragraphNodeAfter.nodeName).toBe("P");
       expect(paragraphNodeAfter).toEqual(paragraphNode);
-      // the first 'SPAN' node is preserved
       expect(spanNodeAfter.nodeName).toBe("SPAN");
       expect(spanNodeAfter).toEqual(spanNode);
     });

@@ -107,7 +107,7 @@ describe("Edit criterion in side panel", () => {
       await keyDown({ key: "Enter" });
       expect(document.activeElement).toBe(inputs[1]);
 
-      await keyDown({ key: "Enter" }); // Can also use Tab (native behaviour), but Tab does not work in jsdom
+      await keyDown({ key: "Enter" });
       expect(document.activeElement).toBe(inputs[2]);
 
       await keyDown({ key: "Enter" });
@@ -173,24 +173,20 @@ describe("Edit criterion in side panel", () => {
     test("changing color on empty value should not be saved", async () => {
       await click(fixture, ".o-dv-list-add-value");
 
-      // select color for that empty input
       const colorBtns = fixture.querySelectorAll(".o-round-color-picker-button");
       await click(colorBtns[colorBtns.length - 1]);
       await click(fixture, ".o-color-picker-line-item[data-color='#CFE2F3'");
       await click(fixture, ".o-dv-save");
 
-      // no color should be stored because value is empty
       expect((getDataValidationRules(model)[0].criterion as IsValueInListCriterion).colors).toEqual(
         {}
       );
     });
 
     test("color should follow updated value", async () => {
-      // set color for "ok"
       await click(fixture.querySelectorAll(".o-round-color-picker-button")[0]);
       await click(fixture, ".o-color-picker-line-item[data-color='#CFE2F3'");
 
-      // change "ok" to "bye"
       const inputs = fixture.querySelectorAll<HTMLInputElement>(".o-dv-list-values .o-input");
       setInputValueAndTrigger(inputs[0], "bye");
 
@@ -224,9 +220,6 @@ describe("Edit criterion in side panel", () => {
       });
       ({ fixture } = await mountDataValidationPanel(model));
       await click(fixture, ".o-dv-preview");
-      // TODO: nextTick needed because the SelectionInput component is bugged without it (changing the input tries to
-      // update the range at id 0 but, the first range has id 1 in the SelectionInput plugin). Probably worth investigating
-      // in another task
       await nextTick();
     });
 
@@ -506,7 +499,7 @@ describe("Selection arrow icon in grid", () => {
     expect(icon.type).toEqual("data_validation_list_icon");
     const rect = model.getters.getCellIconRect(icon, model.getters.getRect(toZone("A1")));
     expect(rect.x).toEqual(DEFAULT_CELL_WIDTH - GRID_ICON_MARGIN - GRID_ICON_EDGE_LENGTH);
-    expect(rect.y).toEqual(1 + MIN_CELL_TEXT_MARGIN); // +1 to skip grid lines
+    expect(rect.y).toEqual(1 + MIN_CELL_TEXT_MARGIN);
   });
 
   test("Clicking on the icon opens the composer with suggestions", async () => {

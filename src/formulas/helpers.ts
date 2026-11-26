@@ -16,8 +16,6 @@ export function isExportableToExcel(tokens: Token[]): boolean {
 }
 
 export function getFunctionsFromTokens(tokens: Token[], functionNames: string[]) {
-  // Parsing is an expensive operation, so we first check if the
-  // formula contains one of the function names
   if (!tokens.some((t) => t.type === "SYMBOL" && functionNames.includes(t.value.toUpperCase()))) {
     return [];
   }

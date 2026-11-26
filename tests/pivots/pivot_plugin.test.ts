@@ -31,9 +31,9 @@ describe("Pivot plugin", () => {
     const sheetId = model.getters.getActiveSheetId();
     const isSpillPivotFormula = (xc: string) =>
       model.getters.isSpillPivotFormula(toCellPosition(sheetId, xc));
-    expect(isSpillPivotFormula("A1")).toBe(false); //Dataset
-    expect(isSpillPivotFormula("C1")).toBe(true); // PIVOT Formula
-    expect(isSpillPivotFormula("D2")).toBe(true); // Spill result
+    expect(isSpillPivotFormula("A1")).toBe(false);
+    expect(isSpillPivotFormula("C1")).toBe(true);
+    expect(isSpillPivotFormula("D2")).toBe(true);
     setCellContent(model, "G1", "=PIVOT.VALUE(1)");
     expect(isSpillPivotFormula("G1")).toBe(false);
     setCellContent(model, "G1", "=PIVOT.HEADER(1)");
@@ -283,7 +283,6 @@ describe("Pivot plugin", () => {
     });
     expect(createResult2).toBeCancelledBecause(CommandResult.InvalidDataSet);
 
-    // Out of bounds zone
     const createResult3 = addPivot(model, "", {
       dataSet: { sheetId, zone: { top: 1, left: 1, bottom: 200, right: 200 } },
     });
@@ -304,7 +303,6 @@ describe("Pivot plugin", () => {
     });
     expect(updateResult2).toBeCancelledBecause(CommandResult.InvalidDataSet);
 
-    // Out of bounds zone
     const updateResult3 = updatePivot(model, "1", {
       dataSet: { sheetId, zone: { top: 1, left: 1, bottom: 200, right: 200 } },
     });

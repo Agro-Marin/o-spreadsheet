@@ -6,9 +6,6 @@ const { globSync } = require("glob");
 const config = require("../../package.json");
 const { writeToFile } = require("../utils/files.cjs");
 
-/**
- * Returns a bundle of all the xml templates, as a parsed xml Document
- */
 function getParsedOwlTemplateBundle() {
   const xml = getOwlTemplatesBundle();
   const parser = new DOMParser();
@@ -39,7 +36,6 @@ function createOwlTemplateBundle(files, removeRootTags) {
     return xml;
   });
   let xml = xmls.join("\n");
-  // individual xml files need a root tag but we can remove them in the bundle
   if (removeRootTags) {
     xml = xml.replace(/<templates>/g, "");
     xml = xml.replace(/<\/templates>/g, "");
@@ -47,9 +43,6 @@ function createOwlTemplateBundle(files, removeRootTags) {
   return "<odoo>\n" + xml + "</odoo>";
 }
 
-/**
- * Write the xml bundle to the `dist` directory
- */
 async function writeOwlTemplateBundleToFile(dir, banner = "") {
   process.stdout.write(`Building xml template bundle in "${dir}/" ...`);
   let templateBundle = await getOwlTemplatesBundle(true);

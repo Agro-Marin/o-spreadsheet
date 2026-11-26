@@ -65,7 +65,6 @@ export function repeatCreateSheetCommand(
   newCmd.sheetId = uuidGenerator.smallUuid();
 
   const sheetName = cmd.name || getters.getSheet(getters.getActiveSheetId()).name;
-  // Extract the prefix of the sheet name (everything before the number at the end of the name)
   const namePrefix = sheetName.match(/(.+?)\d*$/)?.[1] || sheetName;
 
   newCmd.name = getters.getNextSheetName(namePrefix);
@@ -135,17 +134,6 @@ export function repeatSortCellsCommand(getters: Getters, cmd: SortCommand): Sort
 }
 
 export function repeatPasteCommand(getters: Getters, cmd: PasteCommand): RepeatPasteCommand {
-  /**
-   * Note : we have to store the state of the clipboard in the clipboard plugin, and introduce a
-   * new command REPEAT_PASTE to be able to repeat the paste command.
-   *
-   * We cannot re-dispatch a paste, because the content of the clipboard may have changed in between.
-   *
-   * And we cannot adapt the sub-commands of the paste command, because they are dependant on the state of the sheet,
-   * and may change based on the paste location. A simple example is that paste create new col/rows for the clipboard
-   * content to fit the sheet. So there will be ADD_COL_ROW_COMMANDS in the sub-commands in the history, but repeating
-   * paste might not need them. Or they could only needed for the repeated paste, not for the original.
-   */
   return {
     type: "REPEAT_PASTE",
     pasteOption: deepCopy(cmd.pasteOption),

@@ -14,7 +14,7 @@ import { ChartJsComponent } from "../chartjs";
 import { Boundaries, ZoomableChartStore } from "./zoomable_chart_store";
 import { zoomWindowPlugin } from "./zoomable_chartjs_plugins";
 
-css/* scss */ `
+css `
   .o-spreadsheet {
     .o-master-chart-container {
       height: ${MASTER_CHART_HEIGHT}px;
@@ -302,20 +302,6 @@ export class ZoomableChartJsComponent extends ChartJsComponent {
     );
   }
 
-  /**
-   * Compute min and max from the store, adjusting them if needed for non linear scales.
-   * Getting the value from the store, we have to ensure that the values are integers for
-   * non linear scales (bar and category). To select a bar in the chart, we have to include
-   * the whole bar, which means that for the i-th bar, the selected min should be <= i and
-   * the selected max should be >= i, so using the Math.floor and Math.ceil functions is
-   * the right way to do it.
-   * Sometimes, we can get a minimal value > the maximal value, which arise when the user
-   * select a very small area in the master chart, and hasn't selected the middle of a bar
-   * or a group of bars (in case of more than one data series).
-   * Assuming we have to select the middle of a bar/a groupe of bars, we will reject the
-   * coming value afterward. In this case, we do not update the chart because it would lead
-   * to an empty chart.
-   */
 
   private getStoredBoundaries(): Boundaries {
     let { min, max } = this.store.currentAxesLimits[this.chartId].x;
@@ -326,16 +312,6 @@ export class ZoomableChartJsComponent extends ChartJsComponent {
     return { min, max };
   }
 
-  /**
-   * Adjust the min and max values of an axis if needed for non linear scales.
-   * Here, after rounding (see docstring of getStoredBoundaries), we adjust the min by
-   * substracting the axis offset, and we add it to the max, because when computing from the
-   * scale, chartJs use integer values as the limits for non linear scales. If we have a min
-   * value of 1, it means we want to start displaying from 0.5, and if we have a max value of
-   * 4, it means we want to display until 4.5.
-   * Here, we don't have to check if min > max because we are computing from the scale, and
-   * chartJs ensures that this won't happen, even after our adjustments.
-   */
 
   private adjustBoundaries({ min, max }: Boundaries): Boundaries {
     if (!this.hasLinearScale) {

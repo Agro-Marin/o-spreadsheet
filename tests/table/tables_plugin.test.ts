@@ -270,14 +270,12 @@ describe("Table plugin", () => {
         hasFilters: true,
       });
 
-      // Disabling the header rows should disable the filters
       updateTableConfig(model, "A1", { numberOfHeaders: 0 });
       expect(getTable(model, "A1")!.config).toMatchObject({
         numberOfHeaders: 0,
         hasFilters: false,
       });
 
-      // Enabling the filters should enable the header row
       updateTableConfig(model, "A1", { hasFilters: true });
       expect(getTable(model, "A1")!.config).toMatchObject({
         numberOfHeaders: 1,
@@ -379,12 +377,6 @@ describe("Table plugin", () => {
     });
 
     test("Table zone is not expanded when inserting a col/row next to it", () => {
-      // Note: this is more a limitation of our current behaviour of `adaptRanges` than a feature
-      // In fact, this seems bugged when drag & drop a column of a table to the left of the table,
-      // we expect the table to include this column but it does not.
-      // But changing this behaviour would either require tables to not use `Range`, or to have a
-      // complete overhaul of the way ranges work, which will probably break some spreadsheets and
-      // does not seems worth it ATM.
       createTable(model, "B2:C3");
 
       addColumns(model, "before", "B", 1);
@@ -727,7 +719,6 @@ describe("Table plugin", () => {
 
   describe("Copy/Cut/Paste tables", () => {
     test("Can copy and paste a whole table", () => {
-      // Note: copying filter values is not possible since the introduction of dynamic tables
       createTableWithFilter(model, "A1:B4");
       updateTableConfig(model, "A1", { bandedColumns: true, styleId: "TableStyleDark2" });
 
@@ -943,7 +934,7 @@ describe("Table plugin", () => {
             styleId: "TableStyleDark2",
           },
         },
-        { range: "C5:C9" }, // default config is not exported
+        { range: "C5:C9" },
       ]);
 
       const imported = new Model(exported);

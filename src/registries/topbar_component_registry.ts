@@ -3,9 +3,6 @@ import { UID } from "../types";
 import { SpreadsheetChildEnv } from "../types/env";
 import { Registry } from "./registry";
 
-//------------------------------------------------------------------------------
-// Topbar Component Registry
-//------------------------------------------------------------------------------
 export interface TopbarComponent {
   id: UID;
   component: any;

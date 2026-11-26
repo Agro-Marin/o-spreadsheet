@@ -39,7 +39,7 @@ function openTooltip(chartConfig: ChartJSRuntime, args: TooltipArgs) {
   };
   const mockTooltipModel = {
     opacity: 1,
-    title: [args.title || ""], // We cannot use callback.title because we rely on chartJS default behavior
+    title: [args.title || ""],
     body: [
       {
         before: [tooltip.callbacks.beforeLabel(args.tooltipItem)],

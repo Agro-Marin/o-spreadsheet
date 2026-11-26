@@ -99,9 +99,6 @@ const fullData = {
   borders: { 1: { top: { style: "thin", color: "#000" } } },
 };
 
-//------------------------------------------------------------------------------
-// Clear
-//------------------------------------------------------------------------------
 
 describe("Clear columns", () => {
   test("Can clear multiple column", () => {
@@ -202,9 +199,6 @@ describe("Clear rows", () => {
   });
 });
 
-//------------------------------------------------------------------------------
-// Columns
-//------------------------------------------------------------------------------
 
 describe("Columns", () => {
   beforeAll(() => {
@@ -659,7 +653,7 @@ describe("Columns", () => {
             rowNumber: 9,
             cells: {
               A1: "=SUM(B2:E5)",
-              A2: "=SUM(F1:F2)", // single column range
+              A2: "=SUM(F1:F2)",
             },
           },
         ],
@@ -688,7 +682,7 @@ describe("Columns", () => {
     test("update cross sheet range on column deletion in inactive sheet", () => {
       model = new Model({
         sheets: [
-          { name: "Sheet0", colNumber: 1, rowNumber: 1 }, // <-- less column than Sheet1
+          { name: "Sheet0", colNumber: 1, rowNumber: 1 },
           { name: "Sheet1", id: "sheet1", colNumber: 5, rowNumber: 5 },
           {
             name: "Sheet2",
@@ -814,9 +808,6 @@ describe("Columns", () => {
   });
 });
 
-//------------------------------------------------------------------------------
-// Rows
-//------------------------------------------------------------------------------
 
 describe("Rows", () => {
   beforeAll(() => {
@@ -879,7 +870,7 @@ describe("Rows", () => {
             rowNumber: 9,
             cells: {
               A1: "=SUM(A2:A5)",
-              B1: "=SUM(B6:C6)", // single line range
+              B1: "=SUM(B6:C6)",
             },
           },
         ],
@@ -908,7 +899,7 @@ describe("Rows", () => {
     test("update cross sheet range on row deletion in inactive sheet", () => {
       model = new Model({
         sheets: [
-          { name: "Sheet0", colNumber: 1, rowNumber: 1 }, // <-- less rows than Sheet1
+          { name: "Sheet0", colNumber: 1, rowNumber: 1 },
           { name: "Sheet1", id: "sheet1", colNumber: 5, rowNumber: 5 },
           {
             name: "Sheet2",
@@ -948,8 +939,8 @@ describe("Rows", () => {
       });
       const newDimensions = model.getters.getMainViewportRect();
       expect(newDimensions).toMatchObject({
-        width: DEFAULT_CELL_WIDTH, // sum of col sizes
-        height: 96, // sum of row sizes
+        width: DEFAULT_CELL_WIDTH,
+        height: 96,
       });
     });
     test("On addition after", () => {
@@ -970,8 +961,8 @@ describe("Rows", () => {
       });
       const newDimensions = model.getters.getMainViewportRect();
       expect(newDimensions).toMatchObject({
-        width: DEFAULT_CELL_WIDTH, // sum of col sizes
-        height: 116, // sum of row sizes + 1 correction px
+        width: DEFAULT_CELL_WIDTH,
+        height: 116,
       });
       expect(model.getters.getNumberRows(sheetId)).toBe(6);
     });
@@ -990,16 +981,16 @@ describe("Rows", () => {
       });
       let dimensions = model.getters.getMainViewportRect();
       expect(dimensions).toMatchObject({
-        width: DEFAULT_CELL_WIDTH, // sum of col sizes
-        height: 96, // sum of row sizes
+        width: DEFAULT_CELL_WIDTH,
+        height: 96,
       });
       const to = model.getters.getActiveSheetId();
       createSheet(model, { activate: true, sheetId: "42" });
       activateSheet(model, to);
       dimensions = model.getters.getMainViewportRect();
       expect(dimensions).toMatchObject({
-        width: DEFAULT_CELL_WIDTH, // sum of col sizes
-        height: 96, // sum of row sizes (footer is hidden)
+        width: DEFAULT_CELL_WIDTH,
+        height: 96,
       });
     });
 
@@ -1089,12 +1080,12 @@ describe("Rows", () => {
       const s = { style: "thin", color: "#000000" };
       const style = { textColor: "#fe0000" };
       const sheetId = model.getters.getActiveSheetId();
-      expect(Object.keys(model.getters.getCells(sheetId))).toHaveLength(8); // 7 NumberCells + 1 emptyCell in merge with style
+      expect(Object.keys(model.getters.getCells(sheetId))).toHaveLength(8);
       deleteRows(model, [1]);
       expect(getCell(model, "A2")).toBeUndefined();
       expect(getCell(model, "B2")).toBeUndefined();
       expect(getCell(model, "C2")).toBeUndefined();
-      expect(Object.values(model.getters.getCells(sheetId))).toHaveLength(5); // 4 NumberCells +1 emptyCell with no merge, but with style
+      expect(Object.values(model.getters.getCells(sheetId))).toHaveLength(5);
       expect(getCell(model, "A1")).toMatchObject({ style });
       expect(getCell(model, "A3")).toMatchObject({ style });
       expect(getBorder(model, "B1")).toEqual({ top: s });
@@ -1708,7 +1699,6 @@ describe("Freeze columns", () => {
     addColumns(model, "after", "G", 5);
     expect(model.getters.getPaneDivisions(sheetId)).toEqual({ xSplit: 4, ySplit: 0 });
 
-    // A col added adjacently to a frozen pane will be injected after it
     addColumns(model, "after", "C", 2);
     expect(model.getters.getPaneDivisions(sheetId)).toEqual({ xSplit: 6, ySplit: 0 });
 
@@ -1761,7 +1751,6 @@ describe("Freeze rows", () => {
     addRows(model, "after", 6, 5);
     expect(model.getters.getPaneDivisions(sheetId)).toEqual({ xSplit: 0, ySplit: 4 });
 
-    // A row added adjacently to a frozen pane will be injected after it
     addRows(model, "after", 2, 1);
     expect(model.getters.getPaneDivisions(sheetId)).toEqual({ xSplit: 0, ySplit: 5 });
 

@@ -5,11 +5,6 @@ import { CellErrorType } from "../../types/errors";
 import { SheetData } from "../../types/workbook_data";
 import { XLSXImportData, XLSXPivotTable, XLSXTable, XLSXWorksheet } from "../../types/xlsx";
 
-/**
- * Convert the imported XLSX tables and pivots convert the table-specific formula references into standard references.
- *
- * Change the converted data in-place.
- */
 export function convertTables(convertedData: WorkbookData, xlsxData: XLSXImportData) {
   for (const xlsxSheet of xlsxData.sheets) {
     const sheet = convertedData.sheets.find((sheet) => sheet.name === xlsxSheet.sheetName);
@@ -62,9 +57,6 @@ function convertPivotTableConfig(pivotTable: XLSXPivotTable): TableConfig {
   };
 }
 
-/**
- * In all the sheets, replace the table-only references in the formula cells with standard references.
- */
 function convertTableFormulaReferences(convertedSheets: SheetData[], xlsxSheets: XLSXWorksheet[]) {
   let deconstructedSheets: DeconstructedSheets | null = null;
 
@@ -74,7 +66,6 @@ function convertTableFormulaReferences(convertedSheets: SheetData[], xlsxSheets:
       continue;
     }
 
-    // Only deconstruct sheets if we are sure there are tables to process
     if (!deconstructedSheets) {
       deconstructedSheets = deconstructSheets(convertedSheets);
     }
@@ -99,7 +90,6 @@ function convertTableFormulaReferences(convertedSheets: SheetData[], xlsxSheets:
               deconstructedSheets[sheetId][xc][i + 2];
             deconstructedSheets[sheetId][xc].splice(i, 2);
           }
-          // sheet.cells[xc] = cellContent;
         }
       }
     }
@@ -131,11 +121,6 @@ function convertTableFormulaReferences(convertedSheets: SheetData[], xlsxSheets:
 
 type DeconstructedSheets = { [sheetId: string]: { [xc: string]: string[] } };
 
-/**
- * Deconstruct the content of the cells in the sheets to extract possible table references.
- * Example from "=AVERAGE(Table1[colName1])-AVERAGE(Table2[colName2])":
- * return --> ["=AVERAGE(Table1", "colName1", ")-AVERAGE(Table2", "colName2", ")"]
- */
 function deconstructSheets(convertedSheets: SheetData[]): DeconstructedSheets {
   const deconstructedSheets: DeconstructedSheets = {};
   for (const sheet of convertedSheets) {
@@ -189,36 +174,12 @@ function deconstructSheets(convertedSheets: SheetData[]): DeconstructedSheets {
   return deconstructedSheets;
 }
 
-/**
- * Convert table-specific references in formulas into standard references. A table reference is composed of columns names,
- * and of keywords determining the rows of the table to reference.
- *
- * A reference in a table can have the form (only the part between brackets should be given to this function):
- *  - tableName[colName] : reference to the whole column "colName"
- *  - tableName[#keyword] : reference to the whatever row the keyword refers to
- *  - tableName[[#keyword], [colName]] : reference to some of the element(s) of the column colName
- *  - tableName[[#keyword], [colName]:[col2Name]] : reference to some of the element(s) of the columns colName to col2Name
- *  - tableName[[#keyword1], [#keyword2], [colName]] : reference to all the rows referenced by the keywords in the column colName
- *  - tableName[[#keyword1], [colName], [#keyword2]]: the keywords and colName can be in any order
- *
- *
- * The available keywords are :
- * - #All : all the column (including totals)
- * - #Data : only the column data (no headers/totals)
- * - #Headers : only the header of the column
- * - #Totals : only the totals of the column
- * - #This Row : only the element in the same row as the cell
- *
- * Note that the only valid combination of multiple keywords are #Data + #Totals and #Headers + #Data.
- */
 function convertTableReference(
   sheetPrefix: string,
   expr: string,
   table: XLSXTable,
   cellXc: string
 ) {
-  // TODO: Ideally we'd want to make a real tokenizer, this simple approach won't work if for example the column name
-  // contain # or , characters. But that's probably an edge case that we can ignore for now.
   const parts = expr.split(",").map((part) => part.trim());
   const tableZone = toZone(table.ref);
   const colIndexes: number[] = [];

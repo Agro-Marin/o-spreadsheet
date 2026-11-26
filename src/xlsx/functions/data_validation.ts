@@ -59,14 +59,14 @@ function addDateRule(dvRule: DataValidationRuleData): XMLString {
   const attributes = commonDataValidationAttributes(dvRule);
   attributes.push(["type", "date"], ["operator", operator]);
   if (formula2) {
-    return escapeXml/*xml*/ `
+    return escapeXml `
       <dataValidation ${formatAttributes(attributes)}>
         <formula1>${toNumber(formula1, DEFAULT_LOCALE)}</formula1>
         <formula2>${toNumber(formula2, DEFAULT_LOCALE)}</formula2>
       </dataValidation>
     `;
   }
-  return escapeXml/*xml*/ `
+  return escapeXml `
     <dataValidation ${formatAttributes(attributes)}>
       <formula1>${toNumber(formula1, DEFAULT_LOCALE)}</formula1>
     </dataValidation>
@@ -81,14 +81,14 @@ function addDecimalRule(dvRule: DataValidationRuleData): XMLString {
   const attributes = commonDataValidationAttributes(dvRule);
   attributes.push(["type", "decimal"], ["operator", operator]);
   if (formula2) {
-    return escapeXml/*xml*/ `
+    return escapeXml `
       <dataValidation ${formatAttributes(attributes)}>
         <formula1>${formula1}</formula1>
         <formula2>${formula2}</formula2>
       </dataValidation>
     `;
   }
-  return escapeXml/*xml*/ `
+  return escapeXml `
     <dataValidation ${formatAttributes(attributes)}>
       <formula1>${formula1}</formula1>
     </dataValidation>
@@ -103,7 +103,7 @@ function addListRule(dvRule: DataValidationRuleData): XMLString {
       : `"${rule.values.join(",")}"`;
   const attributes = commonDataValidationAttributes(dvRule);
   attributes.push(["type", "list"]);
-  return escapeXml/*xml*/ `
+  return escapeXml `
     <dataValidation ${formatAttributes(attributes)}>
       <formula1>${formula1}</formula1>
     </dataValidation>
@@ -115,7 +115,7 @@ function addCustomFormulaRule(dvRule: DataValidationRuleData): XMLString {
   const formula1 = adaptFormulaToExcel(rule.values[0]);
   const attributes = commonDataValidationAttributes(dvRule);
   attributes.push(["type", "custom"]);
-  return escapeXml/*xml*/ `
+  return escapeXml `
     <dataValidation ${formatAttributes(attributes)}>
       <formula1>${formula1}</formula1>
     </dataValidation>

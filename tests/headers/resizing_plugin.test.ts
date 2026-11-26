@@ -186,7 +186,6 @@ describe("Model resizer", () => {
     const { x: initialCorrectionX, y: initialCorrectionY } =
       model.getters.getMainViewportCoordinates();
 
-    // resizing before split should change offsetCorections
     resizeColumns(model, ["B"], model.getters.getColSize(sheetId, 1) + 100);
     resizeRows(model, [1], model.getters.getRowSize(sheetId, 1) + 42);
 
@@ -194,7 +193,6 @@ describe("Model resizer", () => {
     expect(newCorrectionX).toBe(initialCorrectionX + 100);
     expect(newCorrectionY).toBe(initialCorrectionY + 42);
 
-    // resizing after the pane split has no effect
     resizeColumns(model, ["G"], model.getters.getColSize(sheetId, 1) + 100);
     resizeRows(model, [7], model.getters.getRowSize(sheetId, 1) + 42);
 
@@ -549,7 +547,7 @@ describe("Model resizer", () => {
         const font36CellHeight = getDefaultCellHeight(getCell(model, "A4"));
         expect(model.getters.getRowSize(sheetId, 3)).toBe(font36CellHeight);
         expect(model.getters.getRowSize(sheetId, 11)).toBe(font36CellHeight);
-        deleteRows(model, deletedRows); // a naive sort [10, 1, 2].sort() gives [1, 10, 2] (alphabetical sort)
+        deleteRows(model, deletedRows);
         expect(model.getters.getRowSize(sheetId, 2)).toBe(font36CellHeight);
         expect(model.getters.getRowSize(sheetId, 9)).toBe(font36CellHeight);
         expect(model.getters.getRowSize(sheetId, 3)).toBe(DEFAULT_CELL_HEIGHT);

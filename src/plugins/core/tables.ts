@@ -197,29 +197,16 @@ export class TablePlugin extends CorePlugin<TableState> implements TableState {
     );
   }
 
-  /** Extend a table down one row */
   private extendTableDown(sheetId: UID, table: StaticTable) {
     const newRange = this.getters.extendRange(table.range, "ROW", 1);
     this.history.update("tables", sheetId, table.id, this.updateStaticTable(table, newRange));
   }
 
-  /** Extend a table right one col */
   private extendTableRight(sheetId: UID, table: StaticTable) {
     const newRange = this.getters.extendRange(table.range, "COL", 1);
     this.history.update("tables", sheetId, table.id, this.updateStaticTable(table, newRange));
   }
 
-  /**
-   * Check if an UpdateCell command should cause the given table to be extended by one row or col.
-   *
-   * The table should be extended if all of these conditions are true:
-   * 1) The updated cell is right below/right of the table
-   * 2) The command adds a content to the cell
-   * 3) No cell right below/right next to the table had any content before the command
-   * 4) Extending the table down/right would not overlap with another table
-   * 5) Extending the table down/right would not overlap with a merge
-   *
-   */
   private canUpdateCellCmdExtendTable(
     { content: newCellContent, sheetId, col, row }: UpdateCellCommand,
     table: Table
@@ -247,7 +234,6 @@ export class TablePlugin extends CorePlugin<TableState> implements TableState {
     for (let row = zoneToCheckIfEmpty.top; row <= zoneToCheckIfEmpty.bottom; row++) {
       for (let col = zoneToCheckIfEmpty.left; col <= zoneToCheckIfEmpty.right; col++) {
         const cellPosition = { sheetId, col, row };
-        // Since this plugin is loaded before CellPlugin, the getters still give us the old cell content
         const cellContent = this.getters.getCell(cellPosition)?.content;
 
         if (
@@ -426,12 +412,6 @@ export class TablePlugin extends CorePlugin<TableState> implements TableState {
     return { ...table, range, config };
   }
 
-  /**
-   * Update the old config of a table with the new partial config from an UpdateTable command.
-   *
-   * Make sure the new config make sense (e.g. if the table has no header, it should not have
-   * filters and number of headers should be 0)
-   */
   private updateTableConfig(
     update: Partial<TableConfig> | undefined,
     oldConfig: TableConfig
@@ -546,9 +526,6 @@ export class TablePlugin extends CorePlugin<TableState> implements TableState {
     return id;
   }
 
-  // ---------------------------------------------------------------------------
-  // Import/Export
-  // ---------------------------------------------------------------------------
 
   import(data: WorkbookData) {
     for (const sheet of data.sheets) {

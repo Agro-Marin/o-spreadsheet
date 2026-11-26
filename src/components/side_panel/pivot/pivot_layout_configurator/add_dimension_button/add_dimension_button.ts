@@ -20,7 +20,7 @@ interface Props {
   fields: PivotField[];
 }
 
-css/* scss */ `
+css `
   input.pivot-dimension-search-field:focus {
     outline: none;
   }
@@ -54,7 +54,6 @@ export class AddDimensionButton extends Component<Props, SpreadsheetChildEnv> {
   private search = useState({ input: "" });
   private autoComplete!: Store<AutoCompleteStore>;
 
-  // TODO navigation keys. (this looks a lot like auto-complete list. Could maybe be factorized)
   setup() {
     this.autoComplete = useLocalStore(AutoCompleteStore);
     this.autoComplete.useProvider(this.getProvider());

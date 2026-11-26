@@ -46,7 +46,6 @@ describe("spreadsheet pivot auto complete", () => {
       composer.insertAutoCompleteValue(composer.autoCompleteProposals[0].text);
       await nextTick();
       expect(composer.currentContent).toBe(`=${func}(1`);
-      // range selection stops
       expect(composer.isSelectingRange).toBeFalsy();
       expect(composer.isAutoCompleteDisplayed).toBe(false);
       composer.cancelEdition();
@@ -62,13 +61,11 @@ describe("spreadsheet pivot auto complete", () => {
     });
     const { store: composer } = makeStoreWithModel(model, CellComposerStore);
     for (const func of ["PIVOT", "PIVOT.HEADER", "PIVOT.VALUE"]) {
-      // id as a number
       composer.startEdition(`=${func}(1`);
       await nextTick();
       expect(composer.isAutoCompleteDisplayed).toBe(false);
       composer.cancelEdition();
 
-      // id as a string
       composer.startEdition(`=${func}("1"`);
       await nextTick();
       expect(composer.isAutoCompleteDisplayed).toBe(false);
@@ -294,7 +291,6 @@ describe("spreadsheet pivot auto complete", () => {
     composer.startEdition(
       '=PIVOT.VALUE(1,"Expected Revenue", ,"Won","Created on:month_number", 11)'
     );
-    //.......................................................^ set the cursor here
     composer.changeComposerCursorSelection(34, 34);
     await nextTick();
     expect(composer.autoCompleteProposals.map((p) => p.text)).toEqual(['"Stage"']);
@@ -874,7 +870,7 @@ describe("spreadsheet pivot auto complete", () => {
       ),
     }));
     composer.startEdition();
-    composer.setCurrentContent("="); // simulate a backspace to delete the "0"
+    composer.setCurrentContent("=");
     await nextTick();
     expect(composer.autoCompleteProposals).toEqual([
       {

@@ -110,10 +110,10 @@ autoCompleteProviders.add("pivot_group_fields", {
 
     let args = functionContext.args;
     if (functionContext?.parent.toUpperCase() === "PIVOT.VALUE") {
-      args = args.filter((ast, index) => index % 2 === 0); // keep only the field names
-      args = args.slice(1, functionContext.argPosition); // remove the first even argument (the pivot id)
+      args = args.filter((ast, index) => index % 2 === 0);
+      args = args.slice(1, functionContext.argPosition);
     } else {
-      args = args.filter((ast, index) => index % 2 === 1); // keep only the field names
+      args = args.filter((ast, index) => index % 2 === 1);
     }
     const argGroupBys = args.map((ast) => ast?.value).filter(isDefined);
     const colFields = columns.map((groupBy) => groupBy.nameWithGranularity);
@@ -163,7 +163,7 @@ autoCompleteProviders.add("pivot_group_fields", {
             description:
               _t("%s (positional)", field.string) + (field.help ? ` (${field.help})` : ""),
             htmlContent: [{ value: positionalFieldArg, color: tokenColors.STRING }],
-            fuzzySearchKey: field.string + positionalFieldArg, // search on translated name and on technical name
+            fuzzySearchKey: field.string + positionalFieldArg,
           };
         })
       )
@@ -176,8 +176,8 @@ function canAutoCompletePivotField(tokenAtCursor) {
   const functionContext = tokenAtCursor.functionContext;
   return (
     functionContext?.parent.toUpperCase() === "PIVOT.VALUE" &&
-    functionContext.argPosition >= 2 && // the first two arguments are the pivot id and the measure
-    functionContext.argPosition % 2 === 0 // only the even arguments are the group bys
+    functionContext.argPosition >= 2 &&
+    functionContext.argPosition % 2 === 0
   );
 }
 
@@ -185,8 +185,8 @@ function canAutoCompletePivotHeaderField(tokenAtCursor) {
   const functionContext = tokenAtCursor.functionContext;
   return (
     functionContext?.parent.toUpperCase() === "PIVOT.HEADER" &&
-    functionContext.argPosition >= 1 && // the first argument is the pivot id
-    functionContext.argPosition % 2 === 1 // only the odd arguments are the group bys
+    functionContext.argPosition >= 1 &&
+    functionContext.argPosition % 2 === 1
   );
 }
 
@@ -301,8 +301,8 @@ function canAutoCompletePivotGroupValue(tokenAtCursor: EnrichedToken) {
   const functionContext = tokenAtCursor.functionContext;
   return (
     functionContext?.parent.toUpperCase() === "PIVOT.VALUE" &&
-    functionContext.argPosition >= 2 && // the first two arguments are the pivot id and the measure
-    functionContext.argPosition % 2 === 1 // only the odd arguments are the group by values
+    functionContext.argPosition >= 2 &&
+    functionContext.argPosition % 2 === 1
   );
 }
 
@@ -310,7 +310,7 @@ function canAutoCompletePivotHeaderGroupValue(tokenAtCursor: EnrichedToken) {
   const functionContext = tokenAtCursor.functionContext;
   return (
     functionContext?.parent.toUpperCase() === "PIVOT.HEADER" &&
-    functionContext.argPosition >= 1 && // the first argument is the pivot id
-    functionContext.argPosition % 2 === 0 // only the even arguments are the group by values
+    functionContext.argPosition >= 1 &&
+    functionContext.argPosition % 2 === 0
   );
 }

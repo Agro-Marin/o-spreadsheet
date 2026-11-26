@@ -50,7 +50,7 @@ import { Section } from "../../components/section/section";
 import { SelectMenu } from "../../select_menu/select_menu";
 import { ConditionalFormatPreviewList } from "../cf_preview_list/cf_preview_list";
 
-css/* scss */ `
+css `
   .o-cf-ruleEditor {
     .o-cf-preview-display {
       border: 1px solid ${GRAY_300};
@@ -361,9 +361,6 @@ export class ConditionalFormattingEditor extends Component<Props, SpreadsheetChi
     this.updateConditionalFormat({ ranges: this.state.ranges });
   }
 
-  /*****************************************************************************
-   * Common
-   ****************************************************************************/
 
   toggleMenu(menu: CFMenu) {
     const isSelected: boolean = this.state.openedMenu === menu;
@@ -377,9 +374,6 @@ export class ConditionalFormattingEditor extends Component<Props, SpreadsheetChi
     this.state.openedMenu = undefined;
   }
 
-  /*****************************************************************************
-   * Cell Is Rule
-   ****************************************************************************/
 
   get isValue1Invalid(): boolean {
     return (
@@ -455,9 +449,6 @@ export class ConditionalFormattingEditor extends Component<Props, SpreadsheetChi
     this.updateConditionalFormat({ rule: { ...this.state.rules.cellIs, values: rule.values } });
   }
 
-  /*****************************************************************************
-   * Color Scale Rule
-   ****************************************************************************/
 
   isValueInvalid(threshold: "minimum" | "midpoint" | "maximum"): boolean {
     switch (threshold) {
@@ -541,9 +532,6 @@ export class ConditionalFormattingEditor extends Component<Props, SpreadsheetChi
     this.updateConditionalFormat({ rule: this.state.rules.colorScale });
   }
 
-  /*****************************************************************************
-   * Icon Set
-   ****************************************************************************/
 
   isInflectionPointInvalid(
     inflectionPoint: "lowerInflectionPoint" | "upperInflectionPoint"
@@ -653,9 +641,6 @@ export class ConditionalFormattingEditor extends Component<Props, SpreadsheetChi
     };
   }
 
-  /*****************************************************************************
-   * DataBar
-   ****************************************************************************/
 
   getRangeValues(): string[] {
     return [this.state.rules.dataBar.rangeValues || ""];

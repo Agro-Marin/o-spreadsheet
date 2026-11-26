@@ -5,10 +5,6 @@ import { TableConfig } from "../../types/table";
 import { DEFAULT_TABLE_CONFIG } from "../table_presets";
 import { getZoneArea } from "../zones";
 
-/**
- * Create a table on the selected zone, with UI warnings to the user if the creation fails.
- * If a single cell is selected, expand the selection to non-empty adjacent cells to create a table.
- */
 export function interactiveCreateTable(
   env: SpreadsheetChildEnv,
   sheetId: UID,

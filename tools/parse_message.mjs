@@ -23,8 +23,6 @@
 
 import * as core from "@actions/core";
 import * as github from "@actions/github";
-// Prettier 2.x cannot parse this expression, it requires Prettier 3.x which will probably bring other changes.
-// For now, we can ignore this file in the Prettier configuration and format it manually.
 import pack from '../package.json' with { type: 'json' };
 
 function trim(array) {
@@ -37,19 +35,15 @@ function trim(array) {
 }
 const COMMIT_REGEX = /\[[A-Z]{3}\]/;
 
-/** wrap in try catch for early exit */
 try {
   /** @type {String} */
   const commit_message = github.context.payload.head_commit.message;
   let lines = commit_message.split("\n");
-  //pop title
   const title = lines.shift();
 
-  // purge non commit lines
   const commitLines = lines.filter((line) => !!line.match(COMMIT_REGEX));
   trim(commitLines);
 
-  // find version
   const version = pack.version;
 
   core.setOutput("title", title);

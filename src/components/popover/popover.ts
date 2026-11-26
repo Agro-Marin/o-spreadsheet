@@ -11,32 +11,25 @@ type PopoverPosition = "top-left" | "top-right" | "bottom-left" | "bottom-right"
 type DisplayValue = "none" | "block";
 
 export interface PopoverProps {
-  /**
-   * Rectangle around which the popover is displayed.
-   * Coordinates are expressed as absolute DOM position.
-   */
   anchorRect: Rect;
 
-  /** The popover can be positioned below the anchor Rectangle, or to the right of the rectangle */
   positioning: PopoverPropsPosition;
 
   maxWidth?: Pixel;
   maxHeight?: Pixel;
 
-  /** Offset to apply to the vertical position of the popover.*/
   verticalOffset: number;
 
   onMouseWheel?: () => void;
   onPopoverMoved?: () => void;
   onPopoverHidden?: () => void;
 
-  /** Setting popover to allow dynamic zIndex */
   zIndex?: Number;
 
   class?: string;
 }
 
-css/* scss */ `
+css `
   .o-popover {
     position: absolute;
     z-index: ${ComponentsImportance.Popover};
@@ -91,8 +84,6 @@ export class Popover extends Component<PopoverProps, SpreadsheetChildEnv> {
       resizeObserver.disconnect();
     });
 
-    // useEffect occurs after the DOM is created and the element width/height are computed, but before
-    // the element in rendered, so we can still set its position
     useEffect(this.computePopoverPosition.bind(this));
   }
 
@@ -148,7 +139,6 @@ export class Popover extends Component<PopoverProps, SpreadsheetChildEnv> {
 
     el.style["max-height"] = popoverPositionHelper.getMaxHeight(elDims.height) + "px";
     el.style["max-width"] = popoverPositionHelper.getMaxWidth(elDims.width) + "px";
-    // Re-compute the dimensions after setting the max-width and max-height
     elDims = {
       width: el.getBoundingClientRect().width,
       height: el.getBoundingClientRect().height,
@@ -184,10 +174,6 @@ abstract class PopoverPositionContext {
   protected abstract getTopCoordinate(elementHeight: number, shouldRenderAtBottom: boolean): number;
   protected abstract getLeftCoordinate(elementWidth: number, shouldRenderAtRight: boolean): number;
 
-  /**
-   * Check if the popover should be rendered at the bottom of the anchorRect or at the top.
-   * Try to keep the same position as this.lastPosition if possible.
-   */
   private shouldRenderAtBottom(elementHeight: number): boolean {
     if (this.lastPosition === "top-left" || this.lastPosition === "top-right") {
       const shouldRenderAtTop =
@@ -201,10 +187,6 @@ abstract class PopoverPositionContext {
     return shouldRenderAtBottom;
   }
 
-  /**
-   * Check if the popover should be rendered at the right of the anchorRect or at the left.
-   * Try to keep the same position as this.lastPosition if possible.
-   */
   private shouldRenderAtRight(elementWidth: number): boolean {
     if (this.lastPosition === "bottom-left" || this.lastPosition === "top-left") {
       const shouldRenderAtLeft =

@@ -36,7 +36,7 @@ import {
 import { xmlEscape } from "../../xlsx/helpers/xml_helpers";
 import { UIPlugin, UIPluginConfig } from "../ui_plugin";
 
-export const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5 MB
+export const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
 interface InsertDeleteCellsTargets {
   cut: Zone[];
@@ -47,12 +47,6 @@ export interface SpreadsheetClipboardData extends MinimalClipboardData {
   version?: string;
   clipboardId?: string;
 }
-/**
- * Clipboard Plugin
- *
- * This clipboard manages all cut/copy/paste interactions internal to the
- * application, and with the OS clipboard as well.
- */
 export class ClipboardPlugin extends UIPlugin {
   static layers = ["Clipboard"] as const;
   static getters = [
@@ -76,9 +70,6 @@ export class ClipboardPlugin extends UIPlugin {
     this.uuidGenerator = new UuidGenerator();
   }
 
-  // ---------------------------------------------------------------------------
-  // Command Handling
-  // ---------------------------------------------------------------------------
 
   allowDispatch(cmd: LocalCommand): CommandResult {
     switch (cmd.type) {
@@ -143,13 +134,11 @@ export class ClipboardPlugin extends UIPlugin {
 
         let contentToPaste = cmd.clipboardContent;
 
-        // Only paste the spreadsheet data in the clipboard if the versions match
         if (contentToPaste.data?.version !== getCurrentVersion()) {
           contentToPaste = { ...contentToPaste };
           delete contentToPaste.data;
         }
 
-        // TODO: support multiple image import
         if (contentToPaste.imageData) {
           const sheetId = this.getters.getActiveSheetId();
           const figureId = this.uuidGenerator.uuidv4();
@@ -254,7 +243,6 @@ export class ClipboardPlugin extends UIPlugin {
       case "ADD_COLUMNS_ROWS": {
         this.status = "invisible";
 
-        // If we add a col/row inside or before the cut area, we invalidate the clipboard
         if (!this._isCutOperation || cmd.sheetId !== this.copiedData?.sheetId) {
           return;
         }
@@ -270,7 +258,6 @@ export class ClipboardPlugin extends UIPlugin {
       case "REMOVE_COLUMNS_ROWS": {
         this.status = "invisible";
 
-        // If we remove a col/row inside or before the cut area, we invalidate the clipboard
         if (!this._isCutOperation || cmd.sheetId !== this.copiedData?.sheetId) {
           return;
         }
@@ -428,10 +415,6 @@ export class ClipboardPlugin extends UIPlugin {
     selectPastedZone(this.selection, zones, selectedZones);
   }
 
-  /**
-   * Add columns and/or rows to ensure that col + width and row + height are still
-   * in the sheet
-   */
   private addMissingDimensions(
     sheetId: UID,
     width: number,
@@ -463,21 +446,7 @@ export class ClipboardPlugin extends UIPlugin {
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // Getters
-  // ---------------------------------------------------------------------------
 
-  /**
-   * Format the current clipboard to a string suitable for being pasted in other
-   * programs.
-   *
-   * - add a tab character between each consecutive cells
-   * - add a newline character between each line
-   *
-   * Note that it returns \t if the clipboard is empty. This is necessary for the
-   * clipboard copy event to add it as data, otherwise an empty string is not
-   * considered as a copy content.
-   */
   getClipboardTextContent(): string {
     return this.getPlainTextContent();
   }
@@ -614,8 +583,6 @@ export class ClipboardPlugin extends UIPlugin {
       const imageUrl = this.getters.getImage(figureId).path;
       file = await this.fileStore?.getFile(imageUrl);
 
-      // we can only write on image/png format in the clipboard
-      // So we convert the image to png if it's not already
       if (file.type !== "image/png") {
         if (file.size > MAX_FILE_SIZE) {
           this.ui.notifyUI({
@@ -642,9 +609,6 @@ export class ClipboardPlugin extends UIPlugin {
     return this._isCutOperation ?? false;
   }
 
-  // ---------------------------------------------------------------------------
-  // Private methods
-  // ---------------------------------------------------------------------------
 
   private getDeleteCellsTargets(zone: Zone, dimension: Dimension): InsertDeleteCellsTargets {
     const sheetId = this.getters.getActiveSheetId();
@@ -702,9 +666,6 @@ export class ClipboardPlugin extends UIPlugin {
     return data;
   }
 
-  // ---------------------------------------------------------------------------
-  // Grid rendering
-  // ---------------------------------------------------------------------------
 
   drawLayer(renderingContext: GridRenderingContext) {
     if (this.status !== "visible" || !this.copiedData) {

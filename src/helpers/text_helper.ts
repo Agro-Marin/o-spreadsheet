@@ -17,9 +17,6 @@ export function computeTextLinesHeight(textLineHeight: number, numberOfLines: nu
   return numberOfLines * (textLineHeight + MIN_CELL_TEXT_MARGIN) - MIN_CELL_TEXT_MARGIN;
 }
 
-/**
- * Get the default height of the cell given its style.
- */
 export function getDefaultCellHeight(
   ctx: CanvasRenderingContext2D,
   cell: Cell | undefined,
@@ -168,10 +165,6 @@ function splitWordToSpecificWidth(
   return splitWord;
 }
 
-/**
- * Return the given text, split in multiple lines if needed. The text will be split in multiple
- * line if it contains NEWLINE characters, or if it's longer than the given width.
- */
 export function splitTextToWidth(
   ctx: CanvasRenderingContext2D,
   text: string,
@@ -186,8 +179,6 @@ export function splitTextToWidth(
   }
   const brokenText: string[] = [];
 
-  // Checking if text contains NEWLINE before split makes it very slightly slower if text contains it,
-  // but 5-10x faster if it doesn't
   const lines = text.includes(NEWLINE) ? text.split(NEWLINE) : [text];
   for (const line of lines) {
     const words = line.includes(" ") ? line.split(" ") : [line];
@@ -205,11 +196,6 @@ export function splitTextToWidth(
       const lastPart = splitWord.pop()!;
       const lastPartWidth = computeTextWidth(ctx, lastPart, style);
 
-      // At this step: "splitWord" is an array composed of parts of word whose
-      // length is at most equal to "width".
-      // Last part contains the end of the word.
-      // Note that: When word length is less than width, then lastPart is equal
-      // to word and splitWord is empty
 
       if (splitWord.length) {
         if (textLine !== "") {
@@ -223,7 +209,6 @@ export function splitTextToWidth(
         textLine = lastPart;
         availableWidth = width - lastPartWidth;
       } else {
-        // here "lastPart" is equal to "word" and the "word" size is smaller than "width"
         const _word = textLine === "" ? lastPart : " " + lastPart;
         const wordWidth = computeTextWidth(ctx, _word, style);
 
@@ -265,11 +250,9 @@ export function getFontSizeMatchingWidth(
     return maxFontSize;
   }
 
-  // Dichotomic search
   let fontSize = (minFontSize + maxFontSize) / 2;
   let currentTextWidth = getTextWidth(fontSize);
 
-  // Use a maximum number of iterations to be safe, because measuring text isn't 100% precise
   let iterations = 0;
   while (Math.abs(currentTextWidth - lineWidth) > precision && iterations < 20) {
     if (currentTextWidth >= lineWidth) {
@@ -284,7 +267,6 @@ export function getFontSizeMatchingWidth(
   return fontSize;
 }
 
-/** Transform a string to lower case. If the string is undefined, return an empty string */
 export function toLowerCase(str: string | undefined): string {
   return str ? str.toLowerCase() : "";
 }
@@ -299,7 +281,6 @@ export function getContextFontSize(font: string): Pixel {
   return Number(font.match(pxRegex)?.[1]);
 }
 
-// Inspired from https://stackoverflow.com/a/10511598
 export function clipTextWithEllipsis(
   ctx: CanvasRenderingContext2D,
   text: string,
@@ -328,7 +309,7 @@ export function drawDecoratedText(
   position: PixelPosition,
   underline: boolean | undefined = false,
   strikethrough: boolean | undefined = false,
-  strokeWidth: number = getContextFontSize(context.font) / 10 //This value is defined to get a good looking stroke
+  strokeWidth: number = getContextFontSize(context.font) / 10
 ) {
   context.fillText(text, position.x, position.y);
   if (!underline && !strikethrough) {

@@ -200,8 +200,6 @@ describe("Multi users synchronisation", () => {
       clientId: "alice",
       commands: [{ ...command, content: "second command" }],
     };
-    // we simulate a message from the network which is supposed to come after
-    // the messages given as initial messages
     jest.spyOn(transport, "onNewMessage").mockImplementation((id, callback) => {
       callback(nextMessage);
     });
@@ -621,7 +619,6 @@ describe("Multi users synchronisation", () => {
       clientId: "alice",
       commands,
     };
-    // The message is received once as initial message and once from the network
     const david = new Model(data, { transportService: network }, [message]);
     network.sendMessage(message);
     expect(david.getters.getNumberCols(david.getters.getActiveSheetId())).toBe(length + 50);
@@ -685,7 +682,6 @@ describe("Multi users synchronisation", () => {
       });
       const [pivotId] = david.getters.getPivotIds();
 
-      // David can update the pivot locally
       updatePivot(david, pivotId, {
         sortedColumn: { order: "asc", measure: "__count", domain: [] },
       });
@@ -694,7 +690,6 @@ describe("Multi users synchronisation", () => {
         measure: "__count",
         domain: [],
       });
-      // but the update should not be sent to other users
       expect([alice, bob, charlie]).toHaveSynchronizedValue(
         (user) => user.getters.getPivotCoreDefinition("1").sortedColumn,
         undefined
@@ -766,12 +761,9 @@ describe("Multi users synchronisation", () => {
       createSheet(alice, { sheetId: "sheet2" });
       activateSheet(bob, "sheet2");
 
-      // the cell is evaluated once, with the pending value
       setCellContent(alice, "A1", "=GET.ASYNC.VALUE()", "sheet2");
       expect(getEvaluatedCell(bob, "A1", "sheet2").value).toBe("LOADING...");
       activateSheet(bob, firstSheetId);
-      // the value resolves while Bob is on another sheet
-      // the active sheet is re-evaluated
       value = 2;
       bob.dispatch("EVALUATE_CELLS");
 
@@ -791,12 +783,9 @@ describe("Multi users synchronisation", () => {
       setCellContent(alice, "A1", "=Sheet2!A1", firstSheetId);
       activateSheet(bob, "sheet2");
 
-      // the cell is evaluated once, with the pending value
       setCellContent(alice, "A1", "=GET.ASYNC.VALUE()", "sheet2");
 
       activateSheet(bob, firstSheetId);
-      // the value resolves while Bob is on another sheet,
-      // the active sheet is re-evaluated
       value = 2;
       bob.dispatch("EVALUATE_CELLS");
 
@@ -808,8 +797,6 @@ describe("Multi users synchronisation", () => {
       createSheet(bob, { sheetId: "sheet2" });
       network.concurrent(() => {
         hideSheet(alice, "sheet2");
-        // this command is first accepted on Charlie's side
-        // but later rejected because there's actually only one visible sheet
         deleteSheet(charlie, "Sheet1");
       });
       setCellContent(charlie, "A1", "hello", "Sheet1");
@@ -1024,8 +1011,8 @@ describe("Multi users synchronisation", () => {
 
     network.concurrent(() => {
       groupHeaders(bob, dimension, 0, 1);
-      groupHeaders(alice, dimension, 2, 4); // Should merge with first group since they are contiguous
-      groupHeaders(charlie, dimension, 3, 6); // Intersects with merged group => group starts should be swapped
+      groupHeaders(alice, dimension, 2, 4);
+      groupHeaders(charlie, dimension, 3, 6);
     });
     expect([alice, bob, charlie]).toHaveSynchronizedValue(
       (user) => user.getters.getHeaderGroups(sheetId, dimension).sort((a, b) => a.start - b.start),
@@ -1042,7 +1029,6 @@ describe("Multi users synchronisation", () => {
     groupHeaders(alice, dimension, 0, 5);
 
     network.concurrent(() => {
-      // First ungroup should remove header from group [0, 1], second ungroup from group [0, 5]
       ungroupHeaders(bob, dimension, 0, 0);
       ungroupHeaders(alice, dimension, 0, 0);
     });
@@ -1074,18 +1060,15 @@ describe("Multi users synchronisation", () => {
     const spy = jest.spyOn(network, "sendMessage");
     network.concurrent(() => {
       setCellContent(alice, "A1", "hello");
-      expect(spy).toHaveBeenCalledTimes(1); // send the first revision
+      expect(spy).toHaveBeenCalledTimes(1);
 
       setCellContent(alice, "A2", "hello");
-      expect(spy).toHaveBeenCalledTimes(1); // do not send the second revision because the first one is not acknowledged
+      expect(spy).toHaveBeenCalledTimes(1);
 
-      // we simulate the server is sending the first message
-      // back to the client, which acknowledge it.
-      // It should send the second message to the server
-      network.notifyListeners(network["pendingMessages"][0]); // acknowledge the first message
-      expect(spy).toHaveBeenCalledTimes(2); // the second message is sent
+      network.notifyListeners(network["pendingMessages"][0]);
+      expect(spy).toHaveBeenCalledTimes(2);
       setCellContent(alice, "A3", "hello");
-      expect(spy).toHaveBeenCalledTimes(2); // do not send any message because the second one is not acknowledged
+      expect(spy).toHaveBeenCalledTimes(2);
     });
     expect(spy).toHaveBeenCalledTimes(3);
   });

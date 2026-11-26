@@ -132,9 +132,6 @@ export class GridRenderer extends SpreadsheetStore {
     return ["Background", "Headers"] as const;
   }
 
-  // ---------------------------------------------------------------------------
-  // Grid rendering
-  // ---------------------------------------------------------------------------
 
   drawLayer(
     renderingContext: GridRenderingContext,
@@ -180,7 +177,6 @@ export class GridRenderer extends SpreadsheetStore {
     const { ctx } = renderingContext;
     const { width, height } = this.getters.getSheetViewDimensionWithHeaders();
 
-    // white background
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, width + CANVAS_SHIFT, height + CANVAS_SHIFT);
   }
@@ -295,18 +291,6 @@ export class GridRenderer extends SpreadsheetStore {
       }
     }
 
-    /**
-     * Following https://usefulangle.com/post/17/html5-canvas-drawing-1px-crisp-straight-lines,
-     * we need to make sure that a "single" pixel line is drawn on a "half" pixel coordinate,
-     * while a "double" pixel line is drawn on a "full" pixel coordinate. As, in the rendering
-     * process, we always had 0.5 before rendering line (to make sure it is drawn on a "half"
-     * pixel), we need to correct this behavior for the "medium" and the "dotted" styles, as
-     * they are drawing a two pixels width line.
-     * We also adapt here the coordinates of the line to make sure corner are correctly drawn,
-     * avoiding a "round corners" effect. This is done by subtracting 1 pixel to the origin of
-     * each line and adding 1 pixel to the end of each line (depending on the direction of the
-     * line).
-     */
     function drawBorder(
       { color, style, opacity }: BorderDescrWithOpacity,
       x1: Pixel,
@@ -377,7 +361,6 @@ export class GridRenderer extends SpreadsheetStore {
         const style = box.style || {};
         const align = box.content.align || "left";
 
-        // compute font and textColor
         const font = computeTextFont(style);
         if (font !== currentFont) {
           currentFont = font;
@@ -385,10 +368,8 @@ export class GridRenderer extends SpreadsheetStore {
         }
         ctx.fillStyle = style.textColor || "#000";
 
-        // horizontal align text direction
         ctx.textAlign = align;
 
-        // clip rect if needed
         if (box.clipRect) {
           ctx.save();
           ctx.beginPath();
@@ -398,8 +379,6 @@ export class GridRenderer extends SpreadsheetStore {
         }
         const x = box.content.x;
         let y = box.content.y;
-        // use the horizontal and the vertical start points to:
-        // fill text / fill strikethrough / fill underline
         for (const brokenLine of box.content.textLines) {
           drawDecoratedText(ctx, brokenLine, { x, y }, style.underline, style.strikethrough);
           y += MIN_CELL_TEXT_MARGIN + box.content.fontSizePx;
@@ -470,7 +449,6 @@ export class GridRenderer extends SpreadsheetStore {
     ctx.lineWidth = thinLineWidth;
     ctx.strokeStyle = "#333";
 
-    // Columns headers background
     for (const col of visibleCols) {
       const colZone = { left: col, right: col, top: 0, bottom: numberOfRows - 1 };
       const { x, width } = this.getters.getVisibleRect(colZone);
@@ -486,7 +464,6 @@ export class GridRenderer extends SpreadsheetStore {
       ctx.fillRect(x, 0, width, HEADER_HEIGHT);
     }
 
-    // Rows headers background
     for (const row of visibleRows) {
       const rowZone = { top: row, bottom: row, left: 0, right: numberOfCols - 1 };
       const { y, height } = this.getters.getVisibleRect(rowZone);
@@ -503,7 +480,6 @@ export class GridRenderer extends SpreadsheetStore {
       ctx.fillRect(0, y, HEADER_WIDTH, height);
     }
 
-    // 2 main lines
     ctx.beginPath();
     ctx.moveTo(HEADER_WIDTH, 0);
     ctx.lineTo(HEADER_WIDTH, height);
@@ -512,7 +488,6 @@ export class GridRenderer extends SpreadsheetStore {
     ctx.strokeStyle = HEADER_BORDER_COLOR;
     ctx.stroke();
 
-    // column text + separator
     for (const col of visibleCols) {
       const colName = numberToLetters(col);
       ctx.fillStyle = activeCols.has(col) ? "#fff" : TEXT_HEADER_COLOR;
@@ -531,7 +506,6 @@ export class GridRenderer extends SpreadsheetStore {
       ctx.stroke();
     }
 
-    // row text + separator
     for (const row of visibleRows) {
       ctx.fillStyle = activeRows.has(row) ? "#fff" : TEXT_HEADER_COLOR;
       const zone = { top: row, bottom: row, left: left, right: left };
@@ -710,7 +684,6 @@ export class GridRenderer extends SpreadsheetStore {
       return box;
     }
 
-    /** Content */
     const wrapping = style.wrapping || "overflow";
     const wrapText = wrapping === "wrap" && !showFormula;
     const maxWidth = width - 2 * MIN_CELL_TEXT_MARGIN;
@@ -731,13 +704,11 @@ export class GridRenderer extends SpreadsheetStore {
     const contentWidth = leftMargin + textWidth + rightMargin;
     const align = this.computeCellAlignment(position, contentWidth > width);
 
-    // compute vertical align start point parameter:
     const numberOfLines = multiLineText.length;
     const contentY = Math.round(
       this.getters.computeTextYCoordinate(box, fontSizePX, style.verticalAlign, numberOfLines)
     );
 
-    // compute horizontal align start point parameter
     let contentX = box.x;
     if (align === "left") {
       contentX += MIN_CELL_TEXT_MARGIN + leftMargin;
@@ -769,7 +740,6 @@ export class GridRenderer extends SpreadsheetStore {
       };
     }
 
-    /** ClipRect */
     const isOverflowing = contentWidth > width || fontSizePX > height;
     if (box.icons.left || box.icons.right || box.chip) {
       box.clipRect = {
@@ -783,7 +753,6 @@ export class GridRenderer extends SpreadsheetStore {
 
       const isCellInMerge = this.getters.isInMerge(position);
       if (isCellInMerge) {
-        // Always clip merges
         nextColIndex = this.getters.getMerge(position)!.right;
         previousColIndex = col;
       } else {

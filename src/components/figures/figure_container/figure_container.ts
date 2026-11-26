@@ -49,7 +49,7 @@ interface DndState {
   overlappingCarousel?: FigureUI;
 }
 
-css/*SCSS*/ `
+css `
   .o-figure-snap-line {
     position: relative;
     z-index: ${ComponentsImportance.FigureSnapLine};
@@ -68,66 +68,6 @@ css/*SCSS*/ `
   }
 `;
 
-/**
- * Each figure ⭐ is positioned inside a container `div` placed and sized
- * according to the split pane the figure is part of, or a separate container for the figure
- * currently drag & dropped. Any part of the figure outside of the container is hidden
- * thanks to its `overflow: hidden` property.
- *
- * Additionally, the figure is placed inside a "inverse viewport" `div` 🟥.
- * Its position represents the viewport position in the grid: its top/left
- * corner represents the top/left corner of the grid.
- *
- * It allows to position the figure inside this div regardless of the
- * (possibly freezed) viewports and the scrolling position.
- *
- * --: container limits
- * 🟥: inverse viewport
- * ⭐: figure top/left position
- *
- *                     container
- *                         ↓
- * |🟥--------------------------------------------
- * |  \                                          |
- * |   \                                         |
- * |    \                                        |
- * |     \          visible area                 |  no scroll
- * |      ⭐                                     |
- * |                                             |
- * |                                             |
- * -----------------------------------------------
- *
- * the scrolling of the pane is applied as an inverse offset
- * to the div which will in turn move the figure up and down
- * inside the container.
- * Hence, once the figure position is (resp. partly) out of
- * the container dimensions, it will be (resp. partly) hidden.
- *
- * The same reasoning applies to the horizontal axis.
- *
- *  🟥 ························
- *    \                       ↑
- *     \                      |
- *      \                     | inverse viewport = -1 * scroll of pane
- *       \                    |
- *        ⭐ <- not visible   |
- *                            ↓
- * -----------------------------------------------
- * |                                             |
- * |                                             |
- * |                                             |
- * |               visible area                  |
- * |                                             |
- * |                                             |
- * |                                             |
- * -----------------------------------------------
- *
- * In the case the d&d figure container, the container is the same as the "topLeft" container for
- * frozen pane (unaffected by scroll and always visible). The figure coordinates are transformed
- * for this container at the start of the d&d, and transformed back at the end to adapt to the scroll
- * that occurred during the drag & drop, and to position the figure on the correct pane.
- *
- */
 export class FiguresContainer extends Component<Props, SpreadsheetChildEnv> {
   static template = "o-spreadsheet-FiguresContainer";
   static props = {};
@@ -143,13 +83,6 @@ export class FiguresContainer extends Component<Props, SpreadsheetChildEnv> {
 
   setup() {
     onMounted(() => {
-      // horrible, but necessary
-      // the following line ensures that we render the figures with the correct
-      // viewport.  The reason is that whenever we initialize the grid
-      // component, we do not know yet the actual size of the viewport, so the
-      // first owl rendering is done with an empty viewport.  Only then we can
-      // compute which figures should be displayed, so we have to force a
-      // new rendering
       this.render();
     });
     onWillUpdateProps(() => {
@@ -297,7 +230,6 @@ export class FiguresContainer extends Component<Props, SpreadsheetChildEnv> {
 
   startDraggingFigure(figureUI: FigureUI, ev: MouseEvent) {
     if (ev.button > 0 || this.env.model.getters.isReadonly()) {
-      // not main button, probably a context menu and no d&d in readonly mode
       return;
     }
     const selectResult = this.env.model.dispatch("SELECT_FIGURE", { figureId: figureUI.id });
@@ -335,7 +267,7 @@ export class FiguresContainer extends Component<Props, SpreadsheetChildEnv> {
       const offsetX = Math.abs(currentMousePosition.x - initialMousePosition.x);
       const offsetY = Math.abs(currentMousePosition.y - initialMousePosition.y);
       if (!hasStartedDnd && offsetX < DRAG_THRESHOLD && offsetY < DRAG_THRESHOLD) {
-        return; // add a small threshold to avoid dnd when just clicking
+        return;
       }
       hasStartedDnd = true;
 

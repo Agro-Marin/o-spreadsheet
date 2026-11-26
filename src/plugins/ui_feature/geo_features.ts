@@ -82,7 +82,7 @@ export class GeoFeaturePlugin extends UIPlugin {
     }
 
     for (const region of uniqueRegions) {
-      this.getGeoJsonFeatures(region); // Trigger the loading of the regions
+      this.getGeoJsonFeatures(region);
     }
 
     const promises = uniqueRegions.map((region) => {
@@ -98,12 +98,10 @@ export class GeoFeaturePlugin extends UIPlugin {
     if (!json) {
       return null;
     }
-    // TopoJSON
     if (json.type === "Topology") {
       const features = window.ChartGeo.topojson.feature(json, Object.values(json.objects)[0]);
       return features.type === "FeatureCollection" ? features.features : [features];
     }
-    // GeoJSON
     else if (json.type === "FeatureCollection") {
       return json.features;
     }

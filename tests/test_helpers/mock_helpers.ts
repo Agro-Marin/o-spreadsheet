@@ -36,11 +36,6 @@ export function mockGetBoundingClientRect() {
     });
 }
 
-/**
- * Try to populate the DOMRect with all the values we can based on what's in the partial DOMRect provided.
- * For example set the rect.left if the rect.x is provided, or the rect.right if the rect.width
- * and rec.x are provided.
- */
 function populateDOMRect(partialRect: Partial<DOMRect>): Partial<DOMRect> {
   const rect = { ...partialRect };
 

@@ -5,7 +5,6 @@ import { ModelStore } from "./model_store";
 import { RendererStore } from "./renderer_store";
 
 export class SpreadsheetStore extends DisposableStore {
-  // cast the model store as Model to allow model.dispatch to return the DispatchResult
   protected model = this.get(ModelStore) as Model;
   protected getters = this.model.getters;
   protected renderer = this.get(RendererStore);

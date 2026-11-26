@@ -19,9 +19,6 @@ import {
 } from "../test_helpers/commands_helpers";
 import { getPlugin, toCellPosition } from "../test_helpers/helpers";
 
-//------------------------------------------------------------------------------
-// Hide/unhide
-//------------------------------------------------------------------------------
 
 let model: Model;
 
@@ -311,7 +308,6 @@ describe("Hide Rows", () => {
   test("Do not compute row of empty cell", () => {
     model = new Model();
     const sheetId = model.getters.getActiveSheetId();
-    // Will force an UPDATE_CELL subcommand upon addRows
     setStyle(model, "A100", { fillColor: "red" });
     addRows(model, "after", 99, 1);
     const plugin = getPlugin(model, HeaderSizePlugin);
