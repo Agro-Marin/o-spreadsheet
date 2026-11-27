@@ -2,9 +2,6 @@ import { Action, ActionBuilder, ActionSpec, createActions } from "../actions/act
 import { Registry } from "./registry";
 
 export class MenuItemRegistry extends Registry<ActionSpec> {
-  /**
-   * @override
-   */
   replace(key: string, value: ActionSpec): this {
     if (value.id === undefined) {
       value.id = key;

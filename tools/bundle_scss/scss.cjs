@@ -21,7 +21,6 @@ function createScssBundle(target) {
     scssContentFiles.push(`/* Originates from ${file} */`);
     const content = fs.readFileSync(file, "utf8");
     if (forbiddenPatterns.some((pattern) => pattern.test(content))) {
-      // We cannot use @use, @import or @forward in the bundle
       throw new Error(`File ${file} contains forbidden patterns (use/import/forward)`);
     }
     scssContentFiles.push(content);

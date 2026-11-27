@@ -13,9 +13,7 @@ function getParsedOwlTemplateBundle() {
 }
 
 /**
- * Returns a bundle of all the xml templates, as a string
- *
- * @param {boolean} removeRootTags : remove the unnecessary <templates> root tags for export to Odoo. Slightly slower.
+ * @param {boolean} removeRootTags
  */
 function getOwlTemplatesBundle(removeRootTags = false) {
   const files = getXmlTemplatesFiles();

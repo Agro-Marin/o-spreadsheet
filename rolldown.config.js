@@ -10,9 +10,8 @@ const EXTENSION = {
 };
 
 /**
- * Get the rolldown config based on the arguments
- * @param {"esm" | "cjs" | "iife"} format format of the bundle
- * @param {boolean} minified should it be minified
+ * @param {"esm" | "cjs" | "iife"} format
+ * @param {boolean} minified
  */
 function getConfigForFormat(format, minified = false) {
   const extension = EXTENSION[format];

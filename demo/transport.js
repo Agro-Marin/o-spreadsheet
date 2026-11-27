@@ -5,8 +5,6 @@ export class WebsocketTransport {
   socket = null;
 
   /**
-   * Open a connection to the collaborative server.
-   *
    * @returns {Promise<void>}
    */
   connect() {

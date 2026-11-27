@@ -420,12 +420,6 @@ export abstract class AbstractComposerStore extends SpreadsheetStore {
     this.editionMode = "selecting";
   }
 
-  /**
-   * start the edition of a cell
-   * @param str the key that is used to start the edition if it is a "content" key like a letter or number
-   * @param selection
-   * @private
-   */
   private _startEdition(str?: string, selection?: ComposerSelection) {
     const evaluatedCell = this.getters.getActiveCell();
     const locale = this.getters.getLocale();

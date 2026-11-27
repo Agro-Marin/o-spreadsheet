@@ -352,9 +352,6 @@ class Demo extends Component {
   }
 
   /**
-   * Fetch the list of revisions of the server since the
-   * start of the session.
-   *
    * @returns {Promise}
    */
   async fetchHistory() {

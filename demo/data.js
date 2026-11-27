@@ -3987,7 +3987,7 @@ function computeSplitVlookup(rows) {
  *
  * @param {*} cols
  * @param {*} rows
- * @param {*} sheetsInfo ("numbers"|"strings"|"formulas")[]>
+ * @param {*} sheetsInfo
  * @returns
  */
 export function makeLargeDataset(cols, rows, sheetsInfo = ["formulas"]) {
