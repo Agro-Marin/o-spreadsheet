@@ -29,28 +29,6 @@ import { Evaluator } from "./evaluator";
 
 //#region
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 //#endregion
 export class EvaluationPlugin extends CoreViewPlugin {
   static getters = [
@@ -80,7 +58,6 @@ export class EvaluationPlugin extends CoreViewPlugin {
     super(config);
     this.evaluator = new Evaluator(config.custom, this.getters);
   }
-
 
   beforeHandle(cmd: Command) {
     if (
@@ -126,7 +103,6 @@ export class EvaluationPlugin extends CoreViewPlugin {
     }
     this.positionsToUpdate = [];
   }
-
 
   evaluateFormula(
     sheetId: UID,
@@ -218,12 +194,6 @@ export class EvaluationPlugin extends CoreViewPlugin {
       .every((cell) => cell.type === CellValueType.empty);
   }
 
-  /**
-   * Maps the visible positions of a range  according to a provided callback
-   * @param range - the range we filter out
-   * @param evaluationCallback - the callback applied to the filtered positions
-   * @returns the values filtered (ie we keep only the not hidden values)
-   */
   private mapVisiblePositions<T>(range: Range, evaluationCallback: (p: CellPosition) => T): T[] {
     const { sheetId, zone } = range;
     const xcPositions = positions(zone);
@@ -235,7 +205,6 @@ export class EvaluationPlugin extends CoreViewPlugin {
       return acc;
     }, [] as T[]);
   }
-
 
   exportForExcel(data: ExcelWorkbookData) {
     for (const sheet of data.sheets) {
@@ -259,7 +228,6 @@ export class EvaluationPlugin extends CoreViewPlugin {
         isExported = isExportableToExcel(formulaCell.compiledFormula.tokens);
         isFormula = isExported && cell?.content === formulaCell.content;
 
-        // If the cell contains a non-exported formula and that is evaluates to
         if (!isExported && value !== "") {
           newContent = (value ?? "").toString();
           const newFormat = evaluatedCell.format;

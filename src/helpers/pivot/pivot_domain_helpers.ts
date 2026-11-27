@@ -67,14 +67,6 @@ function checkIfDomainInInTree(domain: PivotDomain, tree: DimensionTree) {
   return walkDomainTree(domain, tree) !== undefined;
 }
 
-/**
- * Given a tree of the col/rows of a pivot, and a domain related to those col/rows, return the node of the tree
- * corresponding to the domain.
- *
- * @param domain The domain to find in the tree
- * @param tree The tree to search in7
- * @param stopAtField If provided, the search will stop at the field with this name
- */
 function walkDomainTree(
   domain: PivotDomain,
   tree: DimensionTree,

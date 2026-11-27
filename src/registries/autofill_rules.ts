@@ -264,15 +264,6 @@ autofillRulesRegistry
     sequence: 40,
   });
 
-/**
- * Returns the date intervals between consecutive dates of an array
- * in the format of { years: number, months: number, days: number }
- *
- * The split is necessary to make abstraction of leap years and
- * months with different number of days.
- *
- * @param dates
- */
 function getDateIntervals(dates: DateTime[]): CalendarDateInterval[] {
   if (dates.length < 2) {
     return [{ years: 0, months: 0, days: 0 }];

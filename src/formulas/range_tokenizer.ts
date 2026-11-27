@@ -111,12 +111,6 @@ function matchReference(tokens: Token[]): Token | null {
   return null;
 }
 
-/**
- * Take the result of the tokenizer and transform it to be usable in the
- * manipulations of range
- *
- * @param formula
- */
 export function rangeTokenize(formula: string, locale = DEFAULT_LOCALE): Token[] {
   const tokens = tokenize(formula, locale);
   const result: Token[] = [];

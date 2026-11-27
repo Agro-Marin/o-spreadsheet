@@ -50,24 +50,6 @@ import { SheetViewPlugin } from "../plugins/ui_stateful/sheetview";
 
 type GetterNames<Plugin extends { getters: readonly string[] }> = Plugin["getters"][number];
 
-/**
- * Extract getter methods from a plugin, based on its `getters` static array.
- * @example
- * class MyPlugin {
- *   static getters = [
- *     "getCell",
- *     "getCellValue",
- *   ] as const;
- *   getCell() { ... }
- *   getCellValue() { ... }
- * }
- * type MyPluginGetters = PluginGetters<typeof MyPlugin>;
- * // MyPluginGetters is equivalent to:
- * // {
- * //   getCell: () => ...,
- * //   getCellValue: () => ...,
- * // }
- */
 type PluginGetters<Plugin extends { new (...args: unknown[]): any; getters: readonly string[] }> =
   Pick<InstanceType<Plugin>, GetterNames<Plugin>>;
 

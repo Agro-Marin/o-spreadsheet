@@ -49,7 +49,7 @@ interface DndState {
   overlappingCarousel?: FigureUI;
 }
 
-css `
+css`
   .o-figure-snap-line {
     position: relative;
     z-index: ${ComponentsImportance.FigureSnapLine};
@@ -328,15 +328,6 @@ export class FiguresContainer extends Component<Props, SpreadsheetChildEnv> {
     this.dnd.cancelDnd = startDnd(onMouseMove, onMouseUp);
   }
 
-  /**
-   * Initialize the resize of a figure with mouse movements
-   *
-   * @param dirX X direction of the resize. -1 : resize from the left border of the figure, 0 : no resize in X, 1 :
-   * resize from the right border of the figure
-   * @param dirY Y direction of the resize. -1 : resize from the top border of the figure, 0 : no resize in Y, 1 :
-   * resize from the bottom border of the figure
-   * @param ev Mouse Event
-   */
   startResize(figureUI: FigureUI, dirX: ResizeDirection, dirY: ResizeDirection, ev: MouseEvent) {
     ev.stopPropagation();
     const initialMousePosition = { x: ev.clientX, y: ev.clientY };

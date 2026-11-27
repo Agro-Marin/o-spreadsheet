@@ -50,7 +50,6 @@ export class AutomaticSumPlugin extends UIPlugin {
       : this.sumData(sheetId, zone);
   }
 
-
   private sumData(sheetId: UID, zone: Zone): AutomaticSum[] {
     const dimensions = this.dimensionsToSum(sheetId, zone);
     const sums = this.sumDimensions(sheetId, zone, dimensions).filter(
@@ -94,10 +93,6 @@ export class AutomaticSumPlugin extends UIPlugin {
     return undefined;
   }
 
-  /**
-   * Return the zone to sum if a valid one is found.
-   * @see getAutomaticSumZone
-   */
   private findSuitableZoneToSum(
     sheet: Sheet,
     col: HeaderIndex,
@@ -141,15 +136,6 @@ export class AutomaticSumPlugin extends UIPlugin {
     return { ...zone, left };
   }
 
-  /**
-   * Reduces a column or row zone to a valid zone for the automatic sum.
-   * @see getAutomaticSumZone
-   * @param sheet
-   * @param zone one dimensional zone (a single row or a single column). The zone is
-   *             assumed to start at the beginning of the column (top=0) or the row (left=0)
-   * @param end end index of the zone (`bottom` or `right` depending on the dimension)
-   * @returns the starting position of the valid zone or Infinity if the zone is not valid.
-   */
   private reduceZoneStart(sheet: Sheet, zone: Zone, end: HeaderIndex): number {
     const cells = this.getters.getEvaluatedCellsInZone(sheet.id, zone);
     const cellPositions = range(end, -1, -1);

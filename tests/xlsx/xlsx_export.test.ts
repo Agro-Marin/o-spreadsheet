@@ -1756,7 +1756,7 @@ describe("Test XLSX export", () => {
       const worksheet = exported.files.find((file) => file.path === "xl/worksheets/sheet0.xml");
       const sheetXML = parseXML(new XMLString((worksheet as XLSXExportXMLFile)?.content));
       const A4 = sheetXML.querySelector("worksheet row c[r='A4']");
-      expect(A4?.getAttribute("t")).toEqual("s"); // A4 was exported as a string
+      expect(A4?.getAttribute("t")).toEqual("s");
       const tableCol2 = xml.querySelector("tableColumn[id='2']");
       expect(tableCol2?.getAttribute("totalsRowFunction")).toEqual("custom");
 
@@ -1971,7 +1971,7 @@ describe("XML parser", () => {
   });
 
   test("error in the middle", () => {
-    const xmlString = escapeXml `<root>
+    const xmlString = escapeXml`<root>
         <hello>1</hello>
         <hello>2</hello>
         <hello>3</WRONG_TAG>
@@ -1990,7 +1990,7 @@ describe("XML parser", () => {
   });
 
   test("error at the end", () => {
-    const xmlString = escapeXml `<root>
+    const xmlString = escapeXml`<root>
         <hello>1</hello>
         <hello>2</hello>
         <hello>3</hello>

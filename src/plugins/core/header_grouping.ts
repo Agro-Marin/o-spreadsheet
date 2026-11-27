@@ -244,30 +244,6 @@ export class HeaderGroupingPlugin extends CorePlugin<State> {
     return `${group.start}-${group.end}}`;
   }
 
-  /**
-   * To get layers of groups, and to add/remove headers from groups, we can see each header of a group as a brick. Each
-   * brick falls down in the pile corresponding to its header, until it hits another brick, or the ground.
-   *
-   * With this abstraction, we can very simply group/ungroup headers from groups, and get the layers of groups.
-   * - grouping headers is done by adding a brick to each header pile
-   * - un-grouping headers is done by removing a brick from each header pile
-   * - getting the layers of groups is done by simply letting the brick fall and checking the result
-   *
-   * Example:
-   * We have 2 groups ([A=>E] and [C=>D]), and we want to group headers [C=>F]
-   *
-   * Headers :                 A B C D E F G          A B C D E F G            A B C D E F G
-   * Headers to group: [C=>D]:     _ _         [C=>F]:    _ _ _ _
-   *                               | |           ==>      | | | |       ==>                    ==> Result: 3 groups
-   *                               | |                    ˅ ˅ | |                  _ _                - [C=>D]
-   * Groups:                       ˅ ˅                    _ _ ˅ |                  _ _ _              - [C=>E]
-   * Groups:                   _ _ _ _ _              _ _ _ _ _ ˅              _ _ _ _ _ _            - [A=>F]
-
-   * @param groups
-   * @param start start of the range where to add/remove headers
-   * @param end end of the range where to add/remove headers
-   * @param delta -1: remove headers, 1: add headers, 0: get layers (don't add/remove anything)
-   */
   private bricksFallingAlgorithm(
     groups: HeaderGroup[],
     start: number,

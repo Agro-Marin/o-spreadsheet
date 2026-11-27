@@ -353,12 +353,6 @@ function splitNumber(
   return { integerDigits, decimalDigits: removeTrailingZeroes(decimalDigits || "") };
 }
 
-/**
- *  Return the given string minus the trailing "0" characters.
- *
- * @param numberString : a string of integers
- * @returns the numberString, minus the eventual zeroes at the end
- */
 function removeTrailingZeroes(numberString: string): string | undefined {
   let i = numberString.length - 1;
   while (i >= 0 && numberString[i] === "0") {
@@ -520,7 +514,6 @@ function formatJSDatePart(jsDate: DateTime, tokenValue: string, isMeridian: bool
 export const getDecimalNumberRegex = memoize(function getDecimalNumberRegex(locale: Locale) {
   return new RegExp(`[0-9]+${escapeRegExp(locale.decimalSeparator)}[0-9]`);
 });
-
 
 export function createDefaultFormat(value: number): Format {
   let { integerDigits, decimalDigits } = splitNumber(value);

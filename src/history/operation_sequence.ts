@@ -1,6 +1,5 @@
 import { OperationSequenceNode, UID } from "../types";
 
-
 export class OperationSequence<T> implements Iterable<OperationSequenceNode<T>> {
   constructor(private readonly operations: Iterable<OperationSequenceNode<T>>) {}
 
@@ -8,10 +7,6 @@ export class OperationSequence<T> implements Iterable<OperationSequenceNode<T>> 
     return this.operations[Symbol.iterator]();
   }
 
-  /**
-   * Stop the operation sequence at a given operation
-   * @param operationId included
-   */
   stopWith(operationId: UID): OperationSequence<T> {
     function* filter(execution: Iterable<OperationSequenceNode<T>>, operationId: UID) {
       for (const step of execution) {
@@ -25,10 +20,6 @@ export class OperationSequence<T> implements Iterable<OperationSequenceNode<T>> 
     return new OperationSequence(filter(this.operations, operationId));
   }
 
-  /**
-   * Stop the operation sequence before a given operation
-   * @param operationId excluded
-   */
   stopBefore(operationId: UID): OperationSequence<T> {
     function* filter(execution: Iterable<OperationSequenceNode<T>>, operationId: UID) {
       for (const step of execution) {
@@ -42,10 +33,6 @@ export class OperationSequence<T> implements Iterable<OperationSequenceNode<T>> 
     return new OperationSequence(filter(this.operations, operationId));
   }
 
-  /**
-   * Start the operation sequence at a given operation
-   * @param operationId excluded
-   */
   startAfter(operationId: UID): OperationSequence<T> {
     function* filter(execution: Iterable<OperationSequenceNode<T>>, operationId: UID) {
       let skip = true;

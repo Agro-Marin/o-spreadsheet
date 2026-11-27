@@ -118,18 +118,6 @@ const COUPON_FUNCTION_ARGS = [
   ),
 ];
 
-/**
- * Use the Newton–Raphson method to find a root of the given function in an iterative manner.
- *
- * @param func the function to find a root of
- * @param derivFunc the derivative of the function
- * @param startValue the initial value for the first iteration of the algorithm
- * @param maxIterations the maximum number of iterations
- * @param epsMax the epsilon for the root
- * @param nanFallback a function giving a fallback value to use if func(x) returns NaN. Useful if the
- *                       function is not defined for some range, but we know approximately where the root is when the Newton
- *                       algorithm ends up in this range.
- */
 function newtonMethod(
   func: (x: number) => number,
   derivFunc: (x: number) => number,
@@ -278,7 +266,6 @@ export const AMORLINC = {
         expectPurchaseDateBeforeFirstPeriodEnd(_purchaseDate, _firstPeriodEnd)
       );
     }
-
 
     const roundedPeriod = _period < 1 && _period > 0 ? 1 : Math.trunc(_period);
 
@@ -1047,7 +1034,6 @@ export const DURATION = {
     const timeFirstYear = years - Math.trunc(years) || 1 / _frequency;
     const nbrCoupons = Math.ceil(years * _frequency);
 
-
     const cashFlowFromCoupon = _rate / _frequency;
     const yieldPerPeriod = _yield / _frequency;
 
@@ -1279,7 +1265,6 @@ export const IRR = {
       return new EvaluationError(expectRateGuessStrictlyGreaterThanMinusOne(_rateGuess));
     }
 
-
     let positive = false;
     let negative = false;
     const amounts: number[] = [];
@@ -1303,8 +1288,6 @@ export const IRR = {
     }
 
     const firstAmount = amounts.shift();
-
-
 
     function npvNumerator(rate: number, startValue: number, values: number[]): number {
       const nbrValue = values.length;
@@ -1446,7 +1429,6 @@ export const MIRR = {
       .map((val) => toNumber(val, this.locale));
     const n = cashFlow.length;
 
-
     let fv = 0;
     let pv = 0;
     for (const i of range(0, n)) {
@@ -1532,7 +1514,6 @@ export const NPER = {
   },
   isExported: true,
 } satisfies AddFunctionDescription;
-
 
 function npvResult(r: number, startValue: number, values: Arg[], locale: Locale) {
   let i = 0;
@@ -2154,7 +2135,6 @@ export const SLN = {
     const _salvage = toNumber(salvage, this.locale);
     const _life = toNumber(life, this.locale);
 
-
     return {
       value: (_cost - _salvage) / _life,
       format: "#,##0.00",
@@ -2195,7 +2175,6 @@ export const SYD = {
       return new EvaluationError(expectPeriodSmallerOrEqualToLife(_period, _life));
     }
 
-
     const deprecFactor = (_life * (_life + 1)) / 2;
     const remainingPeriods = _life - _period + 1;
 
@@ -2206,7 +2185,6 @@ export const SYD = {
   },
   isExported: true,
 } satisfies AddFunctionDescription;
-
 
 function tBillPrice(start: number, end: number, disc: number): number {
   const yearFrac = getYearFrac(start, end, 2);
@@ -2292,7 +2270,6 @@ export const TBILLEQ = {
       return new EvaluationError(expectDiscountStrictlySmallerThanOne(disc));
     }
 
-
     const nDays = DAYS.compute.bind(this)({ value: end }, { value: start });
     if (nDays <= 182) {
       return (365 * disc) / (360 - disc * nDays);
@@ -2343,7 +2320,6 @@ export const TBILLYIELD = {
     if (p <= 0) {
       return new EvaluationError(expectPriceStrictlyPositive(p));
     }
-
 
     const yearFrac = getYearFrac(start, end, 2);
     return ((100 - p) / p) * (1 / yearFrac);
@@ -2607,7 +2583,6 @@ export const XNPV = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-
 export const YIELD = {
   description: _t("Annual yield of a security paying periodic interest."),
   args: [
@@ -2688,9 +2663,6 @@ export const YIELD = {
         subPart
       );
     }
-
-
-
 
     function priceNumerator(
       price: number,
@@ -2805,7 +2777,6 @@ export const YIELDDISC = {
   },
   isExported: true,
 } satisfies AddFunctionDescription;
-
 
 export const YIELDMAT = {
   description: _t("Annual yield of a security paying interest at maturity."),

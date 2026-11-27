@@ -86,7 +86,6 @@ export class SheetPlugin extends CorePlugin<SheetState> implements SheetState {
   readonly sheets: Record<UID, Sheet | undefined> = {};
   readonly cellPosition: Record<UID, CellPosition | undefined> = {};
 
-
   allowDispatch(cmd: CoreCommand) {
     const genericChecks = this.chainValidations(
       this.checkSheetExists,
@@ -244,7 +243,6 @@ export class SheetPlugin extends CorePlugin<SheetState> implements SheetState {
     }
   }
 
-
   import(data: WorkbookData) {
     for (const sheet of data.sheets) {
       this.sheetIdsMapName[toStandardizedSheetName(sheet.name)] = sheet.id;
@@ -310,7 +308,6 @@ export class SheetPlugin extends CorePlugin<SheetState> implements SheetState {
   exportForExcel(data: ExcelWorkbookData) {
     this.exportSheets(data);
   }
-
 
   getGridLinesVisibility(sheetId: UID): boolean {
     return this.getSheet(sheetId).areGridLinesVisible;
@@ -480,7 +477,6 @@ export class SheetPlugin extends CorePlugin<SheetState> implements SheetState {
     const indicesToCheck = range(startIndex, endIndex);
     return includesAll(elements, indicesToCheck);
   }
-
 
   getCommandZones(cmd: Command): Zone[] {
     const zones: Zone[] = [];
@@ -746,16 +742,6 @@ export class SheetPlugin extends CorePlugin<SheetState> implements SheetState {
     this.history.update("sheetIdsMapName", sheetIdsMapName);
   }
 
-  /**
-   * Delete column. This requires a lot of handling:
-   * - Update all the formulas in all sheets
-   * - Move the cells
-   * - Update the cols/rows (size, number, (cells), ...)
-   * - Reevaluate the cells
-   *
-   * @param sheet ID of the sheet on which deletion should be applied
-   * @param columns Columns to delete
-   */
   private removeColumns(sheet: Sheet, columns: HeaderIndex[]) {
     columns.sort((a, b) => b - a);
     for (const column of columns) {
@@ -769,17 +755,6 @@ export class SheetPlugin extends CorePlugin<SheetState> implements SheetState {
     }
   }
 
-  /**
-   * Delete row. This requires a lot of handling:
-   * - Update the merges
-   * - Update all the formulas in all sheets
-   * - Move the cells
-   * - Update the cols/rows (size, number, (cells), ...)
-   * - Reevaluate the cells
-   *
-   * @param sheet ID of the sheet on which deletion should be applied
-   * @param rows Rows to delete
-   */
   private removeRows(sheet: Sheet, rows: HeaderIndex[]) {
     rows.sort((a, b) => b - a);
 
@@ -932,12 +907,6 @@ export class SheetPlugin extends CorePlugin<SheetState> implements SheetState {
     this.history.update("sheets", sheet.id, "rows", rows);
   }
 
-  /**
-   * Add empty rows at the end of the rows
-   *
-   * @param sheet Sheet
-   * @param quantity Number of rows to add
-   */
   private addEmptyRows(sheet: Sheet, quantity: number) {
     const rows: Row[] = sheet.rows.slice();
     for (let i = 0; i < quantity; i++) {

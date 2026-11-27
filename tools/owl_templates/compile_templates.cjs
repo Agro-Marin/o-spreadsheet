@@ -5,7 +5,6 @@ const { getParsedOwlTemplateBundle } = require("../bundle_xml/bundle_xml_templat
 const TEMPLATE_FILE_PATH = path.join(__dirname, "./_compiled/owl_compiled_templates.cjs");
 
 function importOwl() {
-  // Owl need some web globals to work properly. Import them from JSDOM if we are in node and that JSDOM is not loaded.
   if (global.window) {
     return require("@odoo/owl");
   }

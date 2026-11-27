@@ -4,7 +4,6 @@ import { DEFAULT_LOCALE } from "../../src/types";
 const CURRENT_YEAR = DateTime.now().getFullYear();
 const locale = DEFAULT_LOCALE;
 
-
 describe("date helpers: can detect and parse various dates", () => {
   test("can properly convert various dates in a large time span", () => {
     expect(parseDateTime("1/1/1000", locale)!.value).toBe(-328716);
@@ -248,7 +247,6 @@ describe("date helpers: can detect and parse various dates", () => {
   });
 });
 
-
 describe("date helpers: can detect and parse various times", () => {
   test("can detect and parse 'hh:mm' times", () => {
     expect(parseDateTime("00:00", locale)).toEqual({
@@ -267,7 +265,6 @@ describe("date helpers: can detect and parse various times", () => {
       jsDate: new DateTime(1899, 11, 30, 12, 9, 0),
     });
     expect(parseDateTime("12:9", locale)).toEqual({
-      // @compatibility: on google sheets, return string
       value: 0.50625,
       format: "hh:mm",
       jsDate: new DateTime(1899, 11, 30, 12, 9, 0),
@@ -329,7 +326,6 @@ describe("date helpers: can detect and parse various times", () => {
       jsDate: new DateTime(1899, 11, 30, 0, 0, 0),
     });
     expect(parseDateTime("24 AM", locale)).toEqual({
-      // @compatibility: on google sheets, return string
       value: 0.5,
       format: "hh:mm a",
       jsDate: new DateTime(1899, 11, 30, 12, 0, 0),
@@ -471,9 +467,7 @@ describe("date helpers: can detect and parse various times", () => {
   });
 });
 
-
 describe("date helpers: can detect and parse various datetimes (with '/' separator)", () => {
-
   test("can detect and parse 'm/d/yyyy hh:mm' datetime", () => {
     expect(parseDateTime("4/20/2020 12:09", locale)).toEqual({
       value: 43941.50625,
@@ -511,7 +505,6 @@ describe("date helpers: can detect and parse various datetimes (with '/' separat
     });
   });
 
-
   test("can detect and parse 'yyyy/m/d hh:mm' datetime", () => {
     expect(parseDateTime("2020/4/20 12:09", locale)).toEqual({
       value: 43941.50625,
@@ -548,7 +541,6 @@ describe("date helpers: can detect and parse various datetimes (with '/' separat
       jsDate: new DateTime(2020, 3, 20, 0, 8, 6),
     });
   });
-
 
   test("can detect and parse 'mm/dd/yyyy hh:mm' datetime", () => {
     expect(parseDateTime("03/20/2010 12:09", locale)).toEqual({
@@ -588,7 +580,6 @@ describe("date helpers: can detect and parse various datetimes (with '/' separat
     });
   });
 
-
   test("can detect and parse 'yyyy/mm/dd hh:mm' datetime", () => {
     expect(parseDateTime("2010/03/20 12:09", locale)).toEqual({
       value: 40257.50625,
@@ -626,7 +617,6 @@ describe("date helpers: can detect and parse various datetimes (with '/' separat
     });
   });
 
-
   test("can detect and parse 'm/d hh:mm' datetime", () => {
     const d = parseDateTime("1/3 12:09", locale)!;
     expect(d.jsDate).toEqual(new DateTime(CURRENT_YEAR, 0, 3, 12, 9, 0));
@@ -654,7 +644,6 @@ describe("date helpers: can detect and parse various datetimes (with '/' separat
     expect(d.jsDate).toEqual(new DateTime(CURRENT_YEAR, 0, 3, 0, 8, 6));
     expect(d.format).toBe("m/d hh:mm:ss a");
   });
-
 
   test("can detect and parse 'mm/dd hh:mm' datetime", () => {
     const d = parseDateTime("1/03 12:09", locale)!;
@@ -686,7 +675,6 @@ describe("date helpers: can detect and parse various datetimes (with '/' separat
 });
 
 describe("date helpers: can detect and parse various datetime (with ' ' separator)", () => {
-
   test("can detect and parse 'm d yyyy hh:mm' datetime", () => {
     expect(parseDateTime("4 20 2020 12:09", locale)).toEqual({
       value: 43941.50625,
@@ -723,7 +711,6 @@ describe("date helpers: can detect and parse various datetime (with ' ' separato
       jsDate: new DateTime(2020, 3, 20, 0, 8, 6),
     });
   });
-
 
   test("can detect and parse 'yyyy m d hh:mm' datetime", () => {
     expect(parseDateTime("2020 4 20 12:09", locale)).toEqual({
@@ -762,7 +749,6 @@ describe("date helpers: can detect and parse various datetime (with ' ' separato
     });
   });
 
-
   test("can detect and parse 'mm dd yyyy hh:mm' datetime", () => {
     expect(parseDateTime("03 20 2010 12:09", locale)).toEqual({
       value: 40257.50625,
@@ -799,7 +785,6 @@ describe("date helpers: can detect and parse various datetime (with ' ' separato
       jsDate: new DateTime(2010, 2, 20, 0, 8, 6),
     });
   });
-
 
   test("can detect and parse 'yyyy mm dd hh:mm' datetime", () => {
     expect(parseDateTime("2010 03 20 12:09", locale)).toEqual({
@@ -838,7 +823,6 @@ describe("date helpers: can detect and parse various datetime (with ' ' separato
     });
   });
 
-
   test("can detect and parse 'm d hh:mm' datetime", () => {
     const d = parseDateTime("1 3 12:09", locale)!;
     expect(d.jsDate).toEqual(new DateTime(CURRENT_YEAR, 0, 3, 12, 9, 0));
@@ -863,7 +847,6 @@ describe("date helpers: can detect and parse various datetime (with ' ' separato
     expect(d.jsDate).toEqual(new DateTime(CURRENT_YEAR, 0, 3, 0, 8, 6));
     expect(d.format).toBe("m d hh:mm:ss a");
   });
-
 
   test("can detect and parse 'mm dd hh:mm' datetime", () => {
     const d = parseDateTime("1 03 12:09", locale)!;

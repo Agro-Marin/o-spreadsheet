@@ -555,9 +555,9 @@ describe("formatValue on date and time", () => {
       ["7    PM", "07:00 PM"],
       ["12 AM", "12:00 AM"],
       ["12 PM", "12:00 PM"],
-      ["13 AM", "01:00 AM"], // @compatibility: on google sheets, parsing impposible
-      ["13 PM", "01:00 PM"], // @compatibility: on google sheets, parsing impposible
-      ["24 AM", "12:00 PM"], // @compatibility: on google sheets, parsing impposible
+      ["13 AM", "01:00 AM"],
+      ["13 PM", "01:00 PM"],
+      ["24 AM", "12:00 PM"],
       ["0:09 AM", "12:09 AM"],
       ["12:9 AM", "12:09 AM"],
       ["00012:0009 AM", "12:09 AM"],
@@ -586,8 +586,8 @@ describe("formatValue on date and time", () => {
     test.each([
       ["30:00", "30:00:00"],
       ["24:08:06", "24:08:06"],
-      ["36:09 AM", "24:09:00"], // @compatibility: on google sheets, parsing impposible
-      ["24 PM", "24:00:00"], // @compatibility: on google sheets, parsing impposible
+      ["36:09 AM", "24:09:00"],
+      ["24 PM", "24:00:00"],
       ["11:59:546   PM", "24:08:06"],
     ])("duration 'hhhh:mm:ss'", (value, result) => {
       const parsedDateTime = parseDateTime(value, locale)!;
@@ -950,22 +950,22 @@ describe("formatValue on date and time", () => {
     });
 
     test.each([
-      [44927 , "01-23"],
-      [45292 , "01-24"],
-      [24838 , "01-68"],
-      [38718 , "01-06"],
-      [-691767 , "01-06"],
-      [-715508 , "01-59"],
-      [-737422 , "01-19"],
+      [44927, "01-23"],
+      [45292, "01-24"],
+      [24838, "01-68"],
+      [38718, "01-06"],
+      [-691767, "01-06"],
+      [-715508, "01-59"],
+      [-737422, "01-19"],
     ])("2 last digits of year (yy) %s", (value, result) => {
       expect(formatValue(value, { format: "mm-yy", locale })).toBe(result);
     });
 
     test.each([
-      [44927 , "2023"],
-      [-401765 , "0800"],
-      [-715508 , "0059"],
-      [-737422 , "0119"],
+      [44927, "2023"],
+      [-401765, "0800"],
+      [-715508, "0059"],
+      [-737422, "0119"],
     ])("All digits of the year (yyyy) %s", (value, result) => {
       expect(formatValue(value, { format: "yyyy", locale })).toBe(result);
     });

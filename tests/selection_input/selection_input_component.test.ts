@@ -57,7 +57,7 @@ interface SelectionInputTestConfig {
 }
 
 class Parent extends Component<any> {
-  static template = xml `
+  static template = xml`
     <SelectionInput
       ranges="initialRanges || []"
       hasSingleRange="hasSingleRange"
@@ -96,7 +96,7 @@ class Parent extends Component<any> {
 }
 
 class MultiParent extends Component<any> {
-  static template = xml `
+  static template = xml`
     <div>
       <div class="input-1">
         <SelectionInput ranges="[]"/>
@@ -261,7 +261,7 @@ describe("Selection Input", () => {
     selectCell(model, "B5");
     await nextTick();
     const colorGenerator = new ColorGenerator(2);
-    colorGenerator.next(); //the first generated color is skipped in favor of the props color
+    colorGenerator.next();
     const secondColor = colorGenerator.next();
     expect(fixture.querySelectorAll("input")[0].value).toBe("B4");
     expect(fixture.querySelectorAll("input")[0].getAttribute("style")).toBe("color:#FF0000; ");

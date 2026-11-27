@@ -18,17 +18,17 @@ describe("FILTER function", () => {
   });
 
   test("conditions should be single cols or rows", () => {
-    expect(evaluateCell("A1", { A1: "=FILTER(B1:C2, D1:C2)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: "=FILTER(B1:C2, D1:C2)" })).toBe("#ERROR");
   });
 
   test("conditions should have the same dimensions", () => {
-    expect(evaluateCell("A1", { A1: "=FILTER(B1:C2, D1:D2, D1:D3)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #N/A!
-    expect(evaluateCell("A1", { A1: "=FILTER(B1:C2, B1:C1, B1:C3)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #N/A!
+    expect(evaluateCell("A1", { A1: "=FILTER(B1:C2, D1:D2, D1:D3)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=FILTER(B1:C2, B1:C1, B1:C3)" })).toBe("#ERROR");
   });
 
   test("conditions should have the same dimensions as the filtered range", () => {
-    expect(evaluateCell("A1", { A1: "=FILTER(B1:C2, D1:D3)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #N/A!
-    expect(evaluateCell("A1", { A1: "=FILTER(B1:C2, B1:D1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #N/A!
+    expect(evaluateCell("A1", { A1: "=FILTER(B1:C2, D1:D3)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=FILTER(B1:C2, B1:D1)" })).toBe("#ERROR");
   });
 
   test("FILTER with single values", () => {
@@ -147,11 +147,11 @@ describe("FILTER function", () => {
 
 describe("UNIQUE function", () => {
   test("UNIQUE takes 1-3 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=UNIQUE()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=UNIQUE()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=UNIQUE(B1:C3)" })).toBe(0);
     expect(evaluateCell("A1", { A1: "=UNIQUE(B1:C3, false)" })).toBe(0);
     expect(evaluateCell("A1", { A1: "=UNIQUE(B1:C3, false, false)" })).toBe(0);
-    expect(evaluateCell("A1", { A1: "=UNIQUE(B1:C3, false, false, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=UNIQUE(B1:C3, false, false, 0)" })).toBe("#BAD_EXPR");
   });
 
   test("UNIQUE function with single value", () => {
@@ -881,7 +881,6 @@ describe("SORTN function", () => {
   });
 
   test("Accept at least two arguments", () => {
-    // @compatibility: Google Sheets requires at least one argument only.
     const grid = {
       A1: "1",
       A2: "2",

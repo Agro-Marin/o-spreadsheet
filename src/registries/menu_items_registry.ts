@@ -12,11 +12,6 @@ export class MenuItemRegistry extends Registry<ActionSpec> {
     this.content[key] = value;
     return this;
   }
-  /**
-   * Add a subitem to an existing item
-   * @param path Path of items to add this subitem
-   * @param value Subitem to add
-   */
   addChild(key: string, path: string[], value: ActionSpec | ActionBuilder): this {
     return this._replaceChild(key, path, value, { force: false });
   }

@@ -2,25 +2,6 @@ import { Alias, ExcelChartDefinition, Format, PaneDivision, UID } from ".";
 import { ExcelImage } from "../types/image";
 import { ExcelFigureSize } from "./figure";
 
-
-/**
- * This structure covers all the necessary "assets" to generate an XLSX file.
- * Those assets consist of:
- *  - a rel file including metadata specifying how the others files form the final document
- *    (this currently includes sheets, styles, shared content (string))
- *  - a sharedStrings file that regroups all static string values found in the cells
- *  - a style file including all the normalized style elements for cells,
- *    including cell-specific conditional formatting
- *
- * @param rels: a list of files and their specific type/role in the final document
- * @param sharedStrings: regroups all static string values found in the cells.
- * @param fonts: All normalized fonts
- * @param fills: " normalized fills
- * @param borders: " normalized borders
- * @param NumFmts: " normalized number formats
- * @param styles: " combinations of font-fill-border, number format found in the cells
- * @param dxf: " Conditional Formatting of type "CellIsRule"
- */
 export interface XLSXStructure {
   relsFiles: XLSXRelFile[];
   sharedStrings: string[];
@@ -57,9 +38,6 @@ type XMLAttribute = [string, XMLAttributeValue];
 export type XMLAttributes = XMLAttribute[];
 
 export class XMLString {
-  /**
-   * @param xmlString should be a well formed, properly escaped XML string
-   */
   constructor(private xmlString: string) {}
 
   toString(): string {

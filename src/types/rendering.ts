@@ -68,7 +68,6 @@ export interface Image {
   svg: ImageSVG;
 }
 
-
 export type Viewport = Zone & Alias;
 
 export interface SheetDOMScrollInfo {
@@ -99,11 +98,6 @@ export const OrderedLayers = memoize(
   () => Object.keys(LAYERS).sort((a, b) => LAYERS[a] - LAYERS[b]) as LayerName[]
 );
 
-/**
- *
- * @param layer New layer name
- * @param priority The lower priorities are rendered first
- */
 export function addRenderingLayer(layer: string, priority: number) {
   if (LAYERS[layer]) {
     throw new Error(`Layer ${layer} already exists`);

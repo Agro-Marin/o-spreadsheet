@@ -328,12 +328,6 @@ export function getElStyle(selector: string, style: string): string {
   return element.style[style];
 }
 
-/**
- * Select a column
- * @param model
- * @param letter Name of the column to click on (Starts at 'A')
- * @param extra shiftKey, ctrlKey
- */
 export async function selectColumnByClicking(model: Model, letter: string, extra: any = {}) {
   const index = lettersToNumber(letter);
   const x = model.getters.getColDimensions(model.getters.getActiveSheetId(), index)!.start + 1;
@@ -365,12 +359,6 @@ export async function scrollGrid(args: { deltaY?: number; shiftKey?: boolean }) 
   await nextTick();
 }
 
-/**
- *
- * @param scrollDistance distance of cursor from the edge
- * @param iterations number of time to trigger the "mouseMove" callback
- * @returns number
- */
 export function edgeScrollDelay(scrollDistance: Pixel, iterations: number) {
   return scrollDelay(Math.abs(Math.round(scrollDistance))) * (iterations + 1) - MIN_DELAY / 2;
 }

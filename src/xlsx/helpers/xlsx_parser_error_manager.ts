@@ -35,13 +35,6 @@ export class XLSXImportWarningManager {
     return [...this._parsingWarnings, ...this._conversionWarnings];
   }
 
-  /**
-   * Add a warning "... is not supported" to the manager.
-   *
-   * @param type the type of the warning to add
-   * @param name optional, name of the element that was not supported
-   * @param supported optional, list of the supported elements
-   */
   generateNotSupportedWarning(type: WarningTypes, name?: string, supported?: string[]) {
     let warning = `${type} ${name ? '"' + name + '" is' : "are"} not yet supported. `;
     if (supported) {

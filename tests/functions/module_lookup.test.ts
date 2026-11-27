@@ -17,12 +17,11 @@ import {
 
 describe("ADDRESS formula", () => {
   test("functional tests without argument", () => {
-    expect(evaluateCell("A1", { A1: "=ADDRESS()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=ADDRESS(,)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE
+    expect(evaluateCell("A1", { A1: "=ADDRESS()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=ADDRESS(,)" })).toBe("#ERROR");
   });
 
   test("functional test with negative arguments or zero", () => {
-    // @compatibility: on google sheets, all return #VALUE
     expect(evaluateCell("A1", { A1: "=ADDRESS(1,0)" })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: "=ADDRESS(0,1)" })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: "=ADDRESS(-1,1)" })).toBe("#ERROR");
@@ -53,9 +52,9 @@ describe("ADDRESS formula", () => {
   });
 
   test("functional tests on invalid absolute/relative modes", () => {
-    expect(evaluateCell("A1", { A1: "=ADDRESS(27,53,5)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM
-    expect(evaluateCell("A1", { A1: "=ADDRESS(27,53,0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM
-    expect(evaluateCell("A1", { A1: '=ADDRESS(27,53,"string")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE
+    expect(evaluateCell("A1", { A1: "=ADDRESS(27,53,5)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=ADDRESS(27,53,0)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: '=ADDRESS(27,53,"string")' })).toBe("#ERROR");
   });
 
   test("functional tests on using A1 notation or R1C1 notation", () => {
@@ -67,7 +66,7 @@ describe("ADDRESS formula", () => {
     expect(evaluateCell("A1", { A1: "=ADDRESS(27,53,,1)" })).toBe("$BA$27");
     expect(evaluateCell("A1", { A1: "=ADDRESS(27,53,,0)" })).toBe("R27C53");
     expect(evaluateCell("A1", { A1: '=ADDRESS(27,53,,"")' })).toBe("R27C53");
-    expect(evaluateCell("A1", { A1: '=ADDRESS(27,53,," ")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE
+    expect(evaluateCell("A1", { A1: '=ADDRESS(27,53,," ")' })).toBe("#ERROR");
   });
 
   test("functional tests on using R1C1 notation and different absolute/relative modes", () => {
@@ -88,24 +87,24 @@ describe("COLUMN formula", () => {
   test("functional tests without argument", () => {
     expect(evaluateCell("A1", { A1: "=COLUMN()" })).toBe(1);
     expect(evaluateCell("X20", { X20: "=COLUMN()" })).toBe(24);
-    expect(evaluateCell("A1", { A1: "=COLUMN(,)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=COLUMN(,)" })).toBe("#BAD_EXPR");
   });
 
   test("functional test without grid context", () => {
     const model = new Model();
     const sheetId = model.getters.getActiveSheetId();
     setCellContent(model, "A1", "kikoulol");
-    expect(model.getters.evaluateFormula(sheetId, "=COLUMN()")).toBe("#ERROR"); // @compatibility: on google sheets, return #N/A
+    expect(model.getters.evaluateFormula(sheetId, "=COLUMN()")).toBe("#ERROR");
     expect(model.getters.evaluateFormula(sheetId, "=COLUMN(A1)")).toBe(1);
   });
 
   test("functional tests on cell arguments", () => {
     expect(evaluateCell("A1", { A1: "=COLUMN(G2)" })).toBe(7);
-    expect(evaluateCell("A1", { A1: "=COLUMN(ABC2)" })).toBe("#ERROR"); // @compatibility: on google sheets, return 731
+    expect(evaluateCell("A1", { A1: "=COLUMN(ABC2)" })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: "=COLUMN($G$2)" })).toBe(7);
-    expect(evaluateCell("A1", { A1: "=COLUMN($ABC$2)" })).toBe("#ERROR"); // @compatibility: on google sheets, return 731
+    expect(evaluateCell("A1", { A1: "=COLUMN($ABC$2)" })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: "=COLUMN(Sheet1!$G$2)" })).toBe(7);
-    expect(evaluateCell("A1", { A1: "=COLUMN(Sheet1!$ABC$2)" })).toBe("#ERROR"); // @compatibility: on google sheets, return 731
+    expect(evaluateCell("A1", { A1: "=COLUMN(Sheet1!$ABC$2)" })).toBe("#ERROR");
   });
 
   test.each([
@@ -134,17 +133,17 @@ describe("COLUMN formula", () => {
 
 describe("COLUMNS formula", () => {
   test("functional tests without arguments", () => {
-    expect(evaluateCell("A1", { A1: "=COLUMNS()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=COLUMNS(,)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=COLUMNS()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=COLUMNS(,)" })).toBe("#BAD_EXPR");
   });
 
   test("functional tests on cell arguments", () => {
     expect(evaluateCell("A1", { A1: "=COLUMNS(H2)" })).toBe(1);
     expect(evaluateCell("A1", { A1: "=COLUMNS($H$2)" })).toBe(1);
     expect(evaluateCell("A1", { A1: "=COLUMNS(Sheet1!$H$2)" })).toBe(1);
-    expect(evaluateCell("A1", { A1: "=COLUMNS(ABC2)" })).toBe("#ERROR"); // @compatibility: on google sheets, return 1
-    expect(evaluateCell("A1", { A1: "=COLUMNS($ABC$2)" })).toBe("#ERROR"); // @compatibility: on google sheets, return 1
-    expect(evaluateCell("A1", { A1: "=COLUMNS(Sheet1!$ABC$2)" })).toBe("#ERROR"); // @compatibility: on google sheets, return 1
+    expect(evaluateCell("A1", { A1: "=COLUMNS(ABC2)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=COLUMNS($ABC$2)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=COLUMNS(Sheet1!$ABC$2)" })).toBe("#ERROR");
   });
 
   test("functional tests on range arguments", () => {
@@ -197,14 +196,14 @@ describe("LOOKUP formula", () => {
     expect(evaluatedGrid.A9).toBe(9);
 
     expect(evaluatedGrid.A10).toBe("res 36");
-    expect(evaluatedGrid.B10).toBe("#ERROR"); // @compatibility: on googlesheets, return #N/A
+    expect(evaluatedGrid.B10).toBe("#ERROR");
     expect(evaluatedGrid.A11).toBe("res 09");
     expect(evaluatedGrid.B11).toBe("res 06");
     expect(evaluatedGrid.A12).toBe("res 01");
     expect(evaluatedGrid.B12).toBe("res 11");
 
-    expect(evaluatedGrid.A13).toBe("#ERROR"); // @compatibility: on googlesheets, return #NUM!
-    expect(evaluatedGrid.A14).toBe("#ERROR"); // @compatibility: on googlesheets, return #NUM!
+    expect(evaluatedGrid.A13).toBe("#ERROR");
+    expect(evaluatedGrid.A14).toBe("#ERROR");
 
     expect(evaluatedGrid.A15).toBe("#N/A");
     expect(evaluatedGrid.A16).toBe("res 09");
@@ -354,10 +353,10 @@ describe("MATCH formula", () => {
     const ascendingAsDescending = { ...rangeAscending, ...evAsDescending };
     const aAsD = evaluateGrid(ascendingAsDescending);
 
-    expect(aAsD.D1).toBe(4); // @compatibility: on googlesheets, return 6
-    expect(aAsD.D2).toBe(4); // @compatibility: on googlesheets, return 6
-    expect(aAsD.D3).toBe(4); // @compatibility: on googlesheets, return 6
-    expect(aAsD.D4).toBe(4); // @compatibility: on googlesheets, return 6
+    expect(aAsD.D1).toBe(4);
+    expect(aAsD.D2).toBe(4);
+    expect(aAsD.D3).toBe(4);
+    expect(aAsD.D4).toBe(4);
     expect(aAsD.D5).toBe("#N/A");
     expect(aAsD.D6).toBe("#N/A");
     expect(aAsD.D7).toBe("#N/A");
@@ -371,10 +370,10 @@ describe("MATCH formula", () => {
     expect(uAsA.B1).toBe("#N/A");
     expect(uAsA.B2).toBe(1);
     expect(uAsA.B3).toBe(1);
-    expect(uAsA.B4).toBe(3); // @compatibility: on googlesheets, return 5
-    expect(uAsA.B5).toBe(3); // @compatibility: on googlesheets, return 5
-    expect(uAsA.B6).toBe(3); // @compatibility: on googlesheets, return 5
-    expect(uAsA.B7).toBe(3); // @compatibility: on googlesheets, return 5
+    expect(uAsA.B4).toBe(3);
+    expect(uAsA.B5).toBe(3);
+    expect(uAsA.B6).toBe(3);
+    expect(uAsA.B7).toBe(3);
     expect(uAsA.B8).toBe(6);
 
     const unsortedAsUnsorted = { ...rangeUnsorted, ...evAsUnsorted };
@@ -392,9 +391,9 @@ describe("MATCH formula", () => {
     const unsortedAsDescending = { ...rangeUnsorted, ...evAsDescending };
     const uAsD = evaluateGrid(unsortedAsDescending);
 
-    expect(uAsD.D1).toBe(4); // @compatibility: on googlesheets, return 6
-    expect(uAsD.D2).toBe(4); // @compatibility: on googlesheets, return 6
-    expect(uAsD.D3).toBe(4); // @compatibility: on googlesheets, return 6
+    expect(uAsD.D1).toBe(4);
+    expect(uAsD.D2).toBe(4);
+    expect(uAsD.D3).toBe(4);
     expect(uAsD.D4).toBe(3);
     expect(uAsD.D5).toBe(2);
     expect(uAsD.D6).toBe(2);
@@ -408,12 +407,12 @@ describe("MATCH formula", () => {
 
     expect(dAsA.B1).toBe("#N/A");
     expect(dAsA.B2).toBe("#N/A");
-    expect(dAsA.B3).toBe("#N/A"); // @compatibility: on googlesheets, return 6
-    expect(dAsA.B4).toBe(3); // @compatibility: on googlesheets, return 6
-    expect(dAsA.B5).toBe(3); // @compatibility: on googlesheets, return 6
-    expect(dAsA.B6).toBe(3); // @compatibility: on googlesheets, return 6
-    expect(dAsA.B7).toBe(3); // @compatibility: on googlesheets, return 6
-    expect(dAsA.B8).toBe(3); // @compatibility: on googlesheets, return 6
+    expect(dAsA.B3).toBe("#N/A");
+    expect(dAsA.B4).toBe(3);
+    expect(dAsA.B5).toBe(3);
+    expect(dAsA.B6).toBe(3);
+    expect(dAsA.B7).toBe(3);
+    expect(dAsA.B8).toBe(3);
 
     const descendingAsUnsorted = { ...rangeDescending, ...evAsUnsorted };
     const dAsU = evaluateGrid(descendingAsUnsorted);
@@ -532,24 +531,24 @@ describe("ROW formula", () => {
   test("functional tests on simple arguments", () => {
     expect(evaluateCell("A1", { A1: "=ROW()" })).toBe(1);
     expect(evaluateCell("X20", { X20: "=ROW()" })).toBe(20);
-    expect(evaluateCell("A1", { A1: "=ROW(,)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=ROW(,)" })).toBe("#BAD_EXPR");
   });
 
   test("functional test without grid context", () => {
     const model = new Model();
     const sheetId = model.getters.getActiveSheetId();
     setCellContent(model, "A1", "kikoulol");
-    expect(model.getters.evaluateFormula(sheetId, "=ROW()")).toBe("#ERROR"); // @compatibility: on google sheets, return #N/A
+    expect(model.getters.evaluateFormula(sheetId, "=ROW()")).toBe("#ERROR");
     expect(model.getters.evaluateFormula(sheetId, "=ROW(A1)")).toBe(1);
   });
 
   test("functional tests on cell arguments", () => {
     expect(evaluateCell("A1", { A1: "=ROW(H2)" })).toBe(2);
-    expect(evaluateCell("A1", { A1: "=ROW(A234)" })).toBe("#ERROR"); // @compatibility: on google sheets, return 234
+    expect(evaluateCell("A1", { A1: "=ROW(A234)" })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: "=ROW($H$2)" })).toBe(2);
-    expect(evaluateCell("A1", { A1: "=ROW($A$234)" })).toBe("#ERROR"); // @compatibility: on google sheets, return 234
+    expect(evaluateCell("A1", { A1: "=ROW($A$234)" })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: "=ROW(Sheet1!$H$2)" })).toBe(2);
-    expect(evaluateCell("A1", { A1: "=ROW(Sheet1!$A$234)" })).toBe("#ERROR"); // @compatibility: on google sheets, return 234
+    expect(evaluateCell("A1", { A1: "=ROW(Sheet1!$A$234)" })).toBe("#ERROR");
   });
 
   test.each([
@@ -578,17 +577,17 @@ describe("ROW formula", () => {
 
 describe("ROWS formula", () => {
   test("functional tests without arguments", () => {
-    expect(evaluateCell("A1", { A1: "=ROWS()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=ROWS(,)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=ROWS()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=ROWS(,)" })).toBe("#BAD_EXPR");
   });
 
   test("functional tests on cell arguments", () => {
     expect(evaluateCell("A1", { A1: "=ROWS(H2)" })).toBe(1);
     expect(evaluateCell("A1", { A1: "=ROWS($H$2)" })).toBe(1);
     expect(evaluateCell("A1", { A1: "=ROWS(Sheet1!$H$2)" })).toBe(1);
-    expect(evaluateCell("A1", { A1: "=ROWS(ABC2)" })).toBe("#ERROR"); // @compatibility: on google sheets, return 1
-    expect(evaluateCell("A1", { A1: "=ROWS($ABC$2)" })).toBe("#ERROR"); // @compatibility: on google sheets, return 1
-    expect(evaluateCell("A1", { A1: "=ROWS(Sheet1!$ABC$2)" })).toBe("#ERROR"); // @compatibility: on google sheets, return 1
+    expect(evaluateCell("A1", { A1: "=ROWS(ABC2)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=ROWS($ABC$2)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=ROWS(Sheet1!$ABC$2)" })).toBe("#ERROR");
   });
 
   test("functional tests on range arguments", () => {
@@ -701,8 +700,8 @@ describe("VLOOKUP formula", () => {
       Z1: '=VLOOKUP( "B4", B1:E5, 0)',
       Z2: '=VLOOKUP( "B4", B1:E5, 5)',
     });
-    expect(grid.Z1).toBe("#ERROR"); // @compatibility: on googlesheets, return #VALUE!
-    expect(grid.Z2).toBe("#ERROR"); // @compatibility: on googlesheets, return #VALUE!
+    expect(grid.Z1).toBe("#ERROR");
+    expect(grid.Z2).toBe("#ERROR");
   });
 
   test("if float index --> index rounded down", () => {
@@ -925,8 +924,8 @@ describe("HLOOKUP formula", () => {
       Z1: '=HLOOKUP( "B2", A2:F5, 0)',
       Z2: '=HLOOKUP( "B2", A2:F5, 5)',
     });
-    expect(grid.Z1).toBe("#ERROR"); // @compatibility: on googlesheets, return #VALUE!
-    expect(grid.Z2).toBe("#ERROR"); // @compatibility: on googlesheets, return #VALUE!
+    expect(grid.Z1).toBe("#ERROR");
+    expect(grid.Z2).toBe("#ERROR");
   });
 
   test("if float index --> index rounded down", () => {
@@ -1618,7 +1617,7 @@ describe("INDIRECT formula", () => {
     const model = new Model();
     const sheetId = model.getters.getActiveSheetId();
     setCellContent(model, "A1", "kikoulol");
-    expect(model.getters.evaluateFormula(sheetId, "=INDIRECT()")).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(model.getters.evaluateFormula(sheetId, "=INDIRECT()")).toBe("#BAD_EXPR");
     expect(model.getters.evaluateFormula(sheetId, '=INDIRECT("A1")')).toBe("kikoulol");
   });
 

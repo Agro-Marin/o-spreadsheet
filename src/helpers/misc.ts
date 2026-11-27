@@ -19,10 +19,6 @@ function isCloneable<T extends Object>(obj: T | Cloneable<T>): obj is Cloneable<
   return "clone" in obj && obj.clone instanceof Function;
 }
 
-/**
- * Escapes a string to use as a literal string in a RegExp.
- * @url https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions#Escaping
- */
 export function escapeRegExp(str: string): string {
   return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
@@ -70,10 +66,6 @@ function isPlainObject(obj: unknown): boolean {
   );
 }
 
-/**
- * Sanitize the name of a sheet, by eventually removing quotes
- * @param sheetName name of the sheet, potentially quoted with single quotes
- */
 export function getUnquotedSheetName(sheetName: string): string {
   return unquote(sheetName, "'");
 }
@@ -88,11 +80,6 @@ export function unquote(string: string, quoteChar: "'" | '"' = '"'): string {
   return string;
 }
 
-/**
- * Add quotes around the sheet name or any symbol name if it contains at least one non alphanumeric character
- * '\w' captures [0-9][a-z][A-Z] and _.
- * @param symbolName Name of the sheet or symbol
- */
 export function getCanonicalSymbolName(symbolName: string): string {
   if (symbolName.match(/\w/g)?.length !== symbolName.length) {
     symbolName = `'${symbolName}'`;
@@ -123,11 +110,6 @@ export function range(start: number, end: number, step = 1) {
   return array;
 }
 
-/**
- * Groups consecutive numbers.
- * The input array is assumed to be sorted
- * @param numbers
- */
 export function groupConsecutive(numbers: number[]): ConsecutiveIndexes[] {
   return numbers.reduce((groups, currentRow, index, rows) => {
     if (Math.abs(currentRow - rows[index - 1]) === 1) {
@@ -140,17 +122,6 @@ export function groupConsecutive(numbers: number[]): ConsecutiveIndexes[] {
   }, [] as ConsecutiveIndexes[]);
 }
 
-/**
- * Create one generator from two generators by linking
- * each item of the first generator to the next item of
- * the second generator.
- *
- * Let's say generator G1 yields A, B, C and generator G2 yields X, Y, Z.
- * The resulting generator of `linkNext(G1, G2)` will yield A', B', C'
- * where `A' = A & {next: Y}`, `B' = B & {next: Z}` and `C' = C & {next: undefined}`
- * @param generator
- * @param nextGenerator
- */
 export function* linkNext<T>(
   generator: Generator<T>,
   nextGenerator: Generator<T>
@@ -262,15 +233,6 @@ export function debounce<T extends (...args: any) => void>(
   return debounced as DebouncedFunction<T>;
 }
 
-/**
- * Creates a batched version of a callback so that all calls to it in the same
- * microtick will only call the original callback once.
- *
- * @param callback the callback to batch
- * @returns a batched version of the original callback
- *
- * Copied from odoo/owl repo.
- */
 export function batched(callback: () => void): () => void {
   let scheduled = false;
   return async (...args) => {
@@ -319,7 +281,6 @@ export function findNextDefinedValue(arr: string[], index: number): string {
 export function getAddHeaderStartIndex(position: "before" | "after", base: number): number {
   return position === "after" ? base + 1 : base;
 }
-
 
 export function deepEquals(...o: any[]): boolean {
   if (o.length <= 1) {
@@ -567,12 +528,6 @@ export class TokenizingChars {
   }
 }
 
-/**
- * Remove duplicates from an array.
- *
- * @param array The array to remove duplicates from.
- * @param cb A callback to get an element value.
- */
 export function removeDuplicates<T>(array: T[], cb: (a: T) => any = (a) => a): T[] {
   const set = new Set();
   return array.filter((item) => {

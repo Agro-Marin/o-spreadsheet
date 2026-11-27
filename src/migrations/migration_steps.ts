@@ -159,7 +159,6 @@ migrationStepRegistry
     },
   })
   .add("0.9", {
-    // de-normalize formula to reduce exported json size (~30%)
     migrate(data: any): any {
       for (const sheet of data.sheets || []) {
         for (const xc in sheet.cells || []) {

@@ -692,13 +692,6 @@ export default function (PivotClass: PivotUIConstructor) {
       );
     }
 
-    /**
-     * With the given measure, fetch the value of the cell in the pivot that has the given domain with
-     * the value of the field `fieldNameWithGranularity` replaced by `valueToCompare`.
-     *
-     * @param valueToCompare either a value to replace the field value with, or "(previous)" or "(next)"
-     * @returns the value of the cell in the pivot with the new domain, or "sameValue" if the domain is the same
-     */
     private getComparisonValue(
       measure: PivotMeasure,
       domain: PivotDomain,

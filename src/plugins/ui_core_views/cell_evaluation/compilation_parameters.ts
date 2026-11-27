@@ -55,14 +55,6 @@ class CompilationParametersBuilder {
     };
   }
 
-  /**
-   * Returns the value of the cell(s) used in reference
-   *
-   * @param range the references used
-   * @param isMeta if a reference is supposed to be used in a `meta` parameter as described in the
-   *        function for which this parameter is used, we just return the string of the parameter.
-   *        The `compute` of the formula's function must process it completely
-   */
   private refFn(range: Range, isMeta: boolean): FunctionResultObject {
     const rangeError = this.getRangeError(range);
     if (rangeError) {

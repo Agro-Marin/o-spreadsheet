@@ -234,10 +234,6 @@ export class PivotSidePanelStore extends SpreadsheetStore {
     }
   }
 
-  /**
-   * @returns true if the updated pivot is visible in the viewport only as a
-   * static pivot and not as a dynamic pivot
-   */
   private isUpdatedPivotVisibleInViewportOnlyAsStaticPivot() {
     let staticPivotCount = 0;
     const updatedPivotFormulaId = this.getters.getPivotFormulaId(this.pivotId);

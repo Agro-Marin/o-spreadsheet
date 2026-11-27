@@ -9,7 +9,6 @@ import {
   evaluateGridText,
 } from "../test_helpers/helpers";
 
-
 describe("DATE formula", () => {
   test("functional tests on cell arguments", () => {
     // prettier-ignore
@@ -101,7 +100,6 @@ describe("DATE formula", () => {
 
 describe("DATEDIF formula", () => {
   test("takes 3 arguments", () => {
-    // @compatibility: on google sheets, all return #N/A
     expect(evaluateCell("A1", { A1: "=DATEDIF()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: '=DATEDIF("2001/01/01")' })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: '=DATEDIF("2001/01/01","2001/01/02")' })).toBe("#BAD_EXPR");
@@ -131,16 +129,16 @@ describe("DATEDIF formula", () => {
   });
 
   test("invalid first two arguments", () => {
-    expect(evaluateCell("A1", { A1: '=DATEDIF("ABC","CDE","D")' })).toBe("#ERROR"); // @compatibility: on google sheets, all return #VALUE
+    expect(evaluateCell("A1", { A1: '=DATEDIF("ABC","CDE","D")' })).toBe("#ERROR");
   });
 
   test("start_date has to be on or before end_date", () => {
-    expect(evaluateCell("A1", { A1: '=DATEDIF("2001/01/01","2000/12/31","D")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM
+    expect(evaluateCell("A1", { A1: '=DATEDIF("2001/01/01","2000/12/31","D")' })).toBe("#ERROR");
   });
 
   test("unit has to be one of the pre-defined units", () => {
-    expect(evaluateCell("A1", { A1: '=DATEDIF("2001/01/01","2001/01/02",123)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM
-    expect(evaluateCell("A1", { A1: '=DATEDIF("2001/01/01","2001/01/02","ABC")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM
+    expect(evaluateCell("A1", { A1: '=DATEDIF("2001/01/01","2001/01/02",123)' })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: '=DATEDIF("2001/01/01","2001/01/02","ABC")' })).toBe("#ERROR");
   });
 
   test("functional tests on units", () => {
@@ -155,20 +153,20 @@ describe("DATEDIF formula", () => {
 
 describe("DATEVALUE formula", () => {
   test("functional tests on simple arguments", () => {
-    expect(evaluateCell("A1", { A1: "=DATEVALUE(40931)" })).toBe("#ERROR"); // @compatibility, retrun #VALUE! on Google Sheet
-    expect(evaluateCell("A1", { A1: "=DATEVALUE(1/23/2012)" })).toBe("#ERROR"); // @compatibility, retrun #VALUE! on Google Sheet
+    expect(evaluateCell("A1", { A1: "=DATEVALUE(40931)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=DATEVALUE(1/23/2012)" })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: '=DATEVALUE("1/23/2012")' })).toBe(40931);
     expect(evaluateCell("A1", { A1: '=DATEVALUE("1/23/2012 8:10:30")' })).toBe(40931);
     expect(evaluateCell("A1", { A1: '=DATEVALUE("2012/1/23")' })).toBe(40931);
     expect(evaluateCell("A1", { A1: '=DATEVALUE("2012-1-23")' })).toBe(40931);
     expect(evaluateCell("A1", { A1: '=DATEVALUE("1/23/2012")' })).toBe(40931);
-    expect(evaluateCell("A1", { A1: '=DATEVALUE("13/8/1999")' })).toBe("#ERROR"); // @compatibility, retrun #VALUE! on Google Sheet
+    expect(evaluateCell("A1", { A1: '=DATEVALUE("13/8/1999")' })).toBe("#ERROR");
   });
 
   test("functional tests on cell arguments", () => {
-    expect(evaluateCell("A1", { A1: "=DATEVALUE(A2)", A2: "36380" })).toBe("#ERROR"); // @compatibility, retrun #VALUE! on Google Sheet
-    expect(evaluateCell("A1", { A1: "=DATEVALUE(A2)", A2: "8/8/1999" })).toBe("#ERROR"); // @compatibility, retrun 8/8/1999 on Google Sheet
-    expect(evaluateCell("A1", { A1: "=DATEVALUE(A2)", A2: "13/8/1999" })).toBe("#ERROR"); // @compatibility, retrun #VALUE! on Google Sheet
+    expect(evaluateCell("A1", { A1: "=DATEVALUE(A2)", A2: "36380" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=DATEVALUE(A2)", A2: "8/8/1999" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=DATEVALUE(A2)", A2: "13/8/1999" })).toBe("#ERROR");
   });
 });
 
@@ -210,11 +208,11 @@ describe("DAYS formula", () => {
 
 describe("DAYS360 function", () => {
   test("DAYS360 takes 2-3 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=DAYS360()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=DAYS360(0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=DAYS360()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=DAYS360(0)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=DAYS360(0, 0)" })).toBe(0);
     expect(evaluateCell("A1", { A1: "=DAYS360(0, 0, 0)" })).toBe(0);
-    expect(evaluateCell("A1", { A1: "=DAYS360(0, 0, 0, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=DAYS360(0, 0, 0, 0)" })).toBe("#BAD_EXPR");
   });
 
   test.each([
@@ -423,8 +421,8 @@ describe("NETWORKDAYS formula", () => {
     expect(gridResult.C18).toBe(-24);
     expect(gridResult.C19).toBe(2);
     expect(gridResult.C20).toBe(23);
-    expect(gridResult.C21).toBe("#BAD_EXPR"); // @compatibility on Google Sheets, return  #N/A
-    expect(gridResult.C22).toBe("#ERROR"); // @compatibility on Google Sheets, return  #VALUE!
+    expect(gridResult.C21).toBe("#BAD_EXPR");
+    expect(gridResult.C22).toBe("#ERROR");
     expect(gridResult.C23).toBe(24);
     expect(gridResult.C24).toBe(24);
   });
@@ -461,16 +459,16 @@ describe("NETWORKDAYS.INTL formula", () => {
     };
     const gridResult = evaluateGrid(grid);
     expect(gridResult.D2).toBe(10);
-    expect(gridResult.D3).toBe("#ERROR"); // @compatibility on Google Sheets, return  #NUM!
-    expect(gridResult.D4).toBe("#ERROR"); // @compatibility on Google Sheets, return  #NUM!
-    expect(gridResult.D5).toBe("#ERROR"); // @compatibility on Google Sheets, return  #NUM!
+    expect(gridResult.D3).toBe("#ERROR");
+    expect(gridResult.D4).toBe("#ERROR");
+    expect(gridResult.D5).toBe("#ERROR");
     expect(gridResult.D6).toBe(14);
     expect(gridResult.D7).toBe(10);
     expect(gridResult.D8).toBe(8);
     expect(gridResult.D9).toBe(6);
     expect(gridResult.D10).toBe(2);
-    expect(gridResult.D11).toBe(0); // @compatibility on Google Sheets, return  #NUM!
-    expect(gridResult.D12).toBe("#ERROR"); // @compatibility on Google Sheets, return  #NUM!
+    expect(gridResult.D11).toBe(0);
+    expect(gridResult.D12).toBe("#ERROR");
 
     expect(gridResult.D75).toBe(14);
     expect(gridResult.D76).toBe(5);
@@ -521,7 +519,7 @@ describe("NETWORKDAYS.INTL formula", () => {
       B54: "5/16/2020", C54: "5/16/2020", D54: '=NETWORKDAYS.INTL(B54, C54, 18)',
     };
     const gridResult = evaluateGrid(grid);
-    expect(gridResult.D18).toBe("#ERROR"); // @compatibility on Google Sheets, return  #NUM!
+    expect(gridResult.D18).toBe("#ERROR");
     expect(gridResult.D19).toBe(0);
     expect(gridResult.D20).toBe(1);
     expect(gridResult.D21).toBe(0);
@@ -536,9 +534,9 @@ describe("NETWORKDAYS.INTL formula", () => {
     expect(gridResult.D30).toBe(1);
     expect(gridResult.D31).toBe(0);
     expect(gridResult.D32).toBe(1);
-    expect(gridResult.D33).toBe("#ERROR"); // @compatibility on Google Sheets, return  #NUM!
+    expect(gridResult.D33).toBe("#ERROR");
 
-    expect(gridResult.D39).toBe("#ERROR"); // @compatibility on Google Sheets, return  #NUM!
+    expect(gridResult.D39).toBe("#ERROR");
     expect(gridResult.D40).toBe(1);
     expect(gridResult.D41).toBe(0);
     expect(gridResult.D42).toBe(1);
@@ -553,7 +551,7 @@ describe("NETWORKDAYS.INTL formula", () => {
     expect(gridResult.D51).toBe(0);
     expect(gridResult.D52).toBe(1);
     expect(gridResult.D53).toBe(0);
-    expect(gridResult.D54).toBe("#ERROR"); // @compatibility on Google Sheets, return  #NUM!
+    expect(gridResult.D54).toBe("#ERROR");
   });
 
   test("casting tests on cell arguments", () => {
@@ -566,10 +564,10 @@ describe("NETWORKDAYS.INTL formula", () => {
       B72: "5/11/2020", C72: "5/17/2020", D72: '=NETWORKDAYS.INTL(B72, C72)',
     };
     const gridResult = evaluateGrid(grid);
-    expect(gridResult.D68).toBe("#ERROR"); // @compatibility on Google Sheets, return  #NUM!
-    expect(gridResult.D69).toBe("#ERROR"); // @compatibility on Google Sheets, return  #NUM!
-    expect(gridResult.D70).toBe("#ERROR"); // @compatibility on Google Sheets, return  #NUM!
-    expect(gridResult.D71).toBe("#ERROR"); // @compatibility on Google Sheets, return  #VALUE!
+    expect(gridResult.D68).toBe("#ERROR");
+    expect(gridResult.D69).toBe("#ERROR");
+    expect(gridResult.D70).toBe("#ERROR");
+    expect(gridResult.D71).toBe("#ERROR");
     expect(gridResult.D72).toBe(5);
   });
 });
@@ -633,17 +631,17 @@ describe("TIME formula", () => {
     };
 
     const gridResult = evaluateGridText(grid);
-    expect(gridResult.A1).toBe("09:11:31 AM"); // @compatibility on Google Sheet return 9:11:31 AM
-    expect(gridResult.A2).toBe("02:59:59 PM"); // @compatibility on Google Sheet return 2:59:59 PM
-    expect(gridResult.A3).toBe("02:00:00 AM"); // @compatibility on Google Sheet return 2:00:00 AM
-    expect(gridResult.A4).toBe("03:01:00 AM"); // @compatibility on Google Sheet return 3:01:00 AM
-    expect(gridResult.A5).toBe("02:01:20 PM"); // @compatibility on Google Sheet return 2:01:20 PM
-    expect(gridResult.A6).toBe("04:50:02 PM"); // @compatibility on Google Sheet return 4:50:02 PM
-    expect(gridResult.A7).toBe("03:02:02 AM"); // @compatibility on Google Sheet return 3:02:02 AM
-    expect(gridResult.A8).toBe("03:02:02 AM"); // @compatibility on Google Sheet return 3:02:02 AM
-    expect(gridResult.A9).toBe("02:58:01 PM"); // @compatibility on Google Sheet return 2:58:01 PM
-    expect(gridResult.A10).toBe("01:54:01 PM"); // @compatibility on Google Sheet return 1:54:01 PM
-    expect(gridResult.A11).toBe("#ERROR"); // @compatibility on Google Sheets, return  #NUM!
+    expect(gridResult.A1).toBe("09:11:31 AM");
+    expect(gridResult.A2).toBe("02:59:59 PM");
+    expect(gridResult.A3).toBe("02:00:00 AM");
+    expect(gridResult.A4).toBe("03:01:00 AM");
+    expect(gridResult.A5).toBe("02:01:20 PM");
+    expect(gridResult.A6).toBe("04:50:02 PM");
+    expect(gridResult.A7).toBe("03:02:02 AM");
+    expect(gridResult.A8).toBe("03:02:02 AM");
+    expect(gridResult.A9).toBe("02:58:01 PM");
+    expect(gridResult.A10).toBe("01:54:01 PM");
+    expect(gridResult.A11).toBe("#ERROR");
   });
 
   test("return value with formatting", async () => {
@@ -660,16 +658,16 @@ describe("TIME formula", () => {
 
 describe("TIMEVALUE formula", () => {
   test("functional tests on simple arguments", () => {
-    expect(evaluateCell("A1", { A1: "=TIMEVALUE(40931.5678)" })).toBe("#ERROR"); // @compatibility, retrun #VALUE! on Google Sheet
-    expect(evaluateCell("A1", { A1: "=TIMEVALUE(1/23/2012)" })).toBe("#ERROR"); // @compatibility, retrun #VALUE! on Google Sheet
+    expect(evaluateCell("A1", { A1: "=TIMEVALUE(40931.5678)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=TIMEVALUE(1/23/2012)" })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: '=TIMEVALUE("1/23/2012")' })).toBe(0);
     expect(evaluateCell("A1", { A1: '=TIMEVALUE("1/23/2012 12:09:00")' })).toBeCloseTo(0.50625, 5);
     expect(evaluateCell("A1", { A1: '=TIMEVALUE("1899 10 08 18:00")' })).toBe(0.75);
   });
 
   test("functional tests on cell arguments", () => {
-    expect(evaluateCell("A1", { A1: "=TIMEVALUE(A2)", A2: "36380.5678" })).toBe("#ERROR"); // @compatibility, retrun #VALUE! on Google Sheet
-    expect(evaluateCell("A1", { A1: "=TIMEVALUE(A2)", A2: "8/8/1999 12:09:00" })).toBe("#ERROR"); // @compatibility, retrun 8/8/1999 on Google Sheet
+    expect(evaluateCell("A1", { A1: "=TIMEVALUE(A2)", A2: "36380.5678" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=TIMEVALUE(A2)", A2: "8/8/1999 12:09:00" })).toBe("#ERROR");
   });
 });
 
@@ -887,9 +885,9 @@ describe("WEEKNUM formula", () => {
     expect(gridResult.C49).toBe(1);
     expect(gridResult.C50).toBe(1);
     expect(gridResult.C51).toBe(2);
-    expect(gridResult.C52).toBe("#ERROR"); // @compatibility on Google Sheets, return  #NUM!
-    expect(gridResult.C53).toBe("#ERROR"); // @compatibility on Google Sheets, return  #NUM!
-    expect(gridResult.C54).toBe("#ERROR"); // @compatibility on Google Sheets, return  #NUM!
+    expect(gridResult.C52).toBe("#ERROR");
+    expect(gridResult.C53).toBe("#ERROR");
+    expect(gridResult.C54).toBe("#ERROR");
   });
 });
 
@@ -967,17 +965,17 @@ describe("WORKDAY.INTL formula", () => {
     };
 
     const gridResult = evaluateGridText(grid);
-    expect(gridResult.D2).toBe("5/8/2020"); // @compatibility on Google Sheets, return  #VALUE!
-    expect(gridResult.D3).toBe("#ERROR"); // @compatibility on Google Sheets, return  #NUM!
-    expect(gridResult.D4).toBe("#ERROR"); // @compatibility on Google Sheets, return  #NUM!
-    expect(gridResult.D5).toBe("#ERROR"); // @compatibility on Google Sheets, return  #NUM!
+    expect(gridResult.D2).toBe("5/8/2020");
+    expect(gridResult.D3).toBe("#ERROR");
+    expect(gridResult.D4).toBe("#ERROR");
+    expect(gridResult.D5).toBe("#ERROR");
     expect(gridResult.D6).toBe("5/8/2020");
     expect(gridResult.D7).toBe("5/8/2020");
     expect(gridResult.D8).toBe("5/11/2020");
     expect(gridResult.D9).toBe("5/12/2020");
     expect(gridResult.D10).toBe("5/28/2020");
-    expect(gridResult.D11).toBe("#ERROR"); // @compatibility on Google Sheets, return  #NUM!
-    expect(gridResult.D12).toBe("#ERROR"); // @compatibility on Google Sheets, return  #NUM!
+    expect(gridResult.D11).toBe("#ERROR");
+    expect(gridResult.D12).toBe("#ERROR");
     expect(gridResult.D13).toBe("1/3/1900");
     expect(gridResult.D14).toBe("5/4/2020");
 
@@ -1030,7 +1028,7 @@ describe("WORKDAY.INTL formula", () => {
       B54: "5/16/2020", C54: "1", D54: '=WORKDAY.INTL(B54, C54, 18)',
     };
     const gridResult = evaluateGridText(grid);
-    expect(gridResult.D18).toBe("#ERROR"); // @compatibility on Google Sheets, return  #NUM!
+    expect(gridResult.D18).toBe("#ERROR");
     expect(gridResult.D19).toBe("5/11/2020");
     expect(gridResult.D20).toBe("5/11/2020");
     expect(gridResult.D21).toBe("5/12/2020");
@@ -1045,9 +1043,9 @@ describe("WORKDAY.INTL formula", () => {
     expect(gridResult.D30).toBe("5/16/2020");
     expect(gridResult.D31).toBe("5/17/2020");
     expect(gridResult.D32).toBe("5/17/2020");
-    expect(gridResult.D33).toBe("#ERROR"); // @compatibility on Google Sheets, return  #NUM!
+    expect(gridResult.D33).toBe("#ERROR");
 
-    expect(gridResult.D39).toBe("#ERROR"); // @compatibility on Google Sheets, return  #NUM!
+    expect(gridResult.D39).toBe("#ERROR");
     expect(gridResult.D40).toBe("5/11/2020");
     expect(gridResult.D41).toBe("5/11/2020");
     expect(gridResult.D42).toBe("5/12/2020");
@@ -1062,7 +1060,7 @@ describe("WORKDAY.INTL formula", () => {
     expect(gridResult.D51).toBe("5/16/2020");
     expect(gridResult.D52).toBe("5/17/2020");
     expect(gridResult.D53).toBe("5/17/2020");
-    expect(gridResult.D54).toBe("#ERROR"); // @compatibility on Google Sheets, return  #NUM!
+    expect(gridResult.D54).toBe("#ERROR");
   });
 
   test("casting tests on cell arguments", () => {
@@ -1075,10 +1073,10 @@ describe("WORKDAY.INTL formula", () => {
       B72: "5/11/2020", C72: "1", D72: '=WORKDAY.INTL(B72, C72)',
     };
     const gridResult = evaluateGridText(grid);
-    expect(gridResult.D68).toBe("#ERROR"); // @compatibility on Google Sheets, return  #NUM!
-    expect(gridResult.D69).toBe("#ERROR"); // @compatibility on Google Sheets, return  #NUM!
-    expect(gridResult.D70).toBe("#ERROR"); // @compatibility on Google Sheets, return  #NUM!
-    expect(gridResult.D71).toBe("#ERROR"); // @compatibility on Google Sheets, return  #VALUE!
+    expect(gridResult.D68).toBe("#ERROR");
+    expect(gridResult.D69).toBe("#ERROR");
+    expect(gridResult.D70).toBe("#ERROR");
+    expect(gridResult.D71).toBe("#ERROR");
     expect(gridResult.D72).toBe("5/12/2020");
   });
 
@@ -1111,10 +1109,10 @@ describe("YEAR formula", () => {
 
 describe("YEARFRAC formula", () => {
   test("take at 2 or 3 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=YEARFRAC(1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=YEARFRAC(1)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=YEARFRAC(1, 365)" })).toBeCloseTo(1, 6);
     expect(evaluateCell("A1", { A1: "=YEARFRAC(1, 365, 0)" })).toBeCloseTo(1, 6);
-    expect(evaluateCell("A1", { A1: "=YEARFRAC(1, 365, 0, 42)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=YEARFRAC(1, 365, 0, 42)" })).toBe("#BAD_EXPR");
   });
 
   describe("business logic", () => {
@@ -1218,7 +1216,6 @@ describe("YEARFRAC formula", () => {
 
     describe("return the YEARFRAC with convention 1", () => {
       const conv = "1";
-
 
       test.each([
         ["3/9/2005", "2/9/2006", 0.92329],
@@ -1336,13 +1333,13 @@ describe("YEARFRAC formula", () => {
 
     test("parameter 1 must be greater than or equal to 0", () => {
       expect(evaluateCell("A1", { A1: "=YEARFRAC(0, 365)" })).toBeCloseTo(1, 5);
-      expect(evaluateCell("A1", { A1: "=YEARFRAC(-1, 365)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+      expect(evaluateCell("A1", { A1: "=YEARFRAC(-1, 365)" })).toBe("#ERROR");
       expect(
         evaluateCell("A1", { A1: "=YEARFRAC(A2, A3)", A2: "12/30/1899", A3: "12/30/1900" })
       ).toBeCloseTo(1, 5);
       expect(
         evaluateCell("A1", { A1: "=YEARFRAC(A2, A3)", A2: "12/29/1899", A3: "12/29/1900" })
-      ).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+      ).toBe("#ERROR");
     });
 
     test("parameter 1 is truncated", () => {
@@ -1356,7 +1353,7 @@ describe("YEARFRAC formula", () => {
 
     test("parameter 2 must be greater than or equal to 0", () => {
       expect(evaluateCell("A1", { A1: "=YEARFRAC(365, 0)" })).toBeCloseTo(1, 5);
-      expect(evaluateCell("A1", { A1: "=YEARFRAC(364, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+      expect(evaluateCell("A1", { A1: "=YEARFRAC(364, -1)" })).toBe("#ERROR");
     });
 
     test("parameter 2 is truncated", () => {
@@ -1380,7 +1377,7 @@ describe("YEARFRAC formula", () => {
     test("parameter 3 must be between 0 and 4 inclusive", () => {
       expect(
         evaluateCell("A1", { A1: "=YEARFRAC(A2, A3, -1)", A2: "6/6/2006", A3: "6/6/2007" })
-      ).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+      ).toBe("#ERROR");
       expect(
         evaluateCell("A1", { A1: "=YEARFRAC(A2, A3, 0)", A2: "6/6/2006", A3: "6/6/2007" })
       ).toBeCloseTo(1, 5);
@@ -1389,7 +1386,7 @@ describe("YEARFRAC formula", () => {
       ).toBeCloseTo(1, 5);
       expect(
         evaluateCell("A1", { A1: "=YEARFRAC(A2, A3, 5)", A2: "6/6/2006", A3: "6/6/2007" })
-      ).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+      ).toBe("#ERROR");
     });
 
     test("parameter 3 is truncated", () => {
@@ -1422,9 +1419,9 @@ describe("YEARFRAC formula", () => {
         expect(evaluateCell("A1", { A1: "=YEARFRAC(A2, 365)", A2: '="0"' })).toBeCloseTo(1, 5);
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=YEARFRAC(" ", 365)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=YEARFRAC("kikou", 365)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: "=YEARFRAC(A2, 365)", A2: "coucou" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=YEARFRAC(" ", 365)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=YEARFRAC("kikou", 365)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=YEARFRAC(A2, 365)", A2: "coucou" })).toBe("#ERROR");
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=YEARFRAC(TRUE, 365)" })).toBeCloseTo(1, 5);
@@ -1442,9 +1439,9 @@ describe("YEARFRAC formula", () => {
         expect(evaluateCell("A1", { A1: "=YEARFRAC(365, A2)", A2: '="0"' })).toBeCloseTo(1, 5);
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=YEARFRAC(365, " ")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=YEARFRAC(365, "kikou")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: "=YEARFRAC(365, A2)", A2: "coucou" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=YEARFRAC(365, " ")' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=YEARFRAC(365, "kikou")' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=YEARFRAC(365, A2)", A2: "coucou" })).toBe("#ERROR");
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=YEARFRAC(365, TRUE)" })).toBeCloseTo(1, 6);
@@ -1462,9 +1459,9 @@ describe("YEARFRAC formula", () => {
         expect(evaluateCell("A1", { A1: "=YEARFRAC(0, 365, A2)", A2: '="0"' })).toBeCloseTo(1, 5);
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=YEARFRAC(0, 365, " ")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=YEARFRAC(0, 365, "kikou")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: "=YEARFRAC(0, 365, A2)", A2: "coucou" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=YEARFRAC(0, 365, " ")' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=YEARFRAC(0, 365, "kikou")' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=YEARFRAC(0, 365, A2)", A2: "coucou" })).toBe("#ERROR");
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=YEARFRAC(0, 365, TRUE)" })).toBeCloseTo(1, 5);

@@ -105,11 +105,6 @@ export class HeaderSizePlugin extends CorePlugin<HeaderSizeState> implements Hea
     this.exportData(data);
   }
 
-  /**
-   * Export the header sizes
-   *
-   * @param exportDefaults : if true, export column/row sizes even if they have the default size
-   */
   exportData(data: WorkbookData, exportDefaults = false) {
     for (const sheet of data.sheets) {
       if (sheet.rows === undefined) {

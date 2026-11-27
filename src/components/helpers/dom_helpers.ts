@@ -161,20 +161,10 @@ export function isMacOS(): boolean {
   return Boolean(macRegex.test(navigator.userAgent));
 }
 
-/**
- * @param {KeyboardEvent | MouseEvent} ev
- * @returns Returns true if the event was triggered with the "ctrl" modifier pressed.
- * On Mac, this is the "meta" or "command" key.
- */
 export function isCtrlKey(ev: KeyboardEvent | MouseEvent): boolean {
   return isMacOS() || isIOS() ? ev.metaKey : ev.ctrlKey;
 }
 
-/**
- * @param {MouseEvent} ev - The mouse event.
- * @returns {boolean} Returns true if the event was triggered by a middle-click
- * or a Ctrl + Click (Cmd + Click on Mac).
- */
 export function isMiddleClickOrCtrlClick(ev: MouseEvent): boolean {
   return ev.button === 1 || (isCtrlKey(ev) && ev.button === 0);
 }

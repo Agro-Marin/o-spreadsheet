@@ -14,11 +14,6 @@ import {
 import { XlsxReader } from "../xlsx/xlsx_reader";
 import { migrationStepRegistry } from "./migration_steps";
 
-/**
- * Represents the current version of the exported JSON data.
- * A new version must be created whenever a breaking change is introduced in the export format.
- * To define a new version, add an upgrade function to `migrationStepRegistry`.
- */
 export function getCurrentVersion() {
   return getSortedVersions().at(-1)!;
 }
@@ -94,7 +89,6 @@ const LEGACY_VERSION_MAPPING = {
 function isLegacyVersioning(data: { version: number | string }): boolean {
   return typeof data.version === "number";
 }
-
 
 function compareVersions(v1: string, v2: string): number {
   const version1 = v1.split(".").map(Number);
@@ -201,17 +195,10 @@ export function repairInitialMessages(
   return initialMessages;
 }
 
-/**
- * When the workbook data is originally empty, a new one is generated on-the-fly.
- * A bug caused the sheet id to be non-deterministic. The sheet id was propagated in
- * commands.
- * This function repairs initial commands with a wrong sheetId.
- */
 function fixTranslatedSheetIds(
   data: Partial<WorkbookData>,
   initialMessages: StateUpdateMessage[]
 ): StateUpdateMessage[] {
-  // the fix is only needed when the workbook is generated on-the-fly
   if (Object.keys(data).length !== 0) {
     return initialMessages;
   }
@@ -262,7 +249,6 @@ function fixChartDefinitions(data: Partial<WorkbookData>, initialMessages: State
   for (const sheet of data.sheets || []) {
     sheet.figures?.forEach((figure) => {
       if (figure.tag === "chart") {
-
         map[figure.id] = figure.data;
       }
     });

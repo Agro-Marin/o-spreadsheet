@@ -9,10 +9,7 @@ const PIVOT_FUNCTIONS = ["PIVOT.VALUE", "PIVOT.HEADER", "PIVOT"];
 export function makeFieldProposal(field: PivotField, granularity?: Granularity) {
   const groupBy = granularity ? `${field.name}:${granularity}` : field.name;
   const quotedGroupBy = `"${groupBy}"`;
-  const fuzzySearchKey =
-    field.string !== field.name
-      ? field.string + quotedGroupBy
-      : quotedGroupBy;
+  const fuzzySearchKey = field.string !== field.name ? field.string + quotedGroupBy : quotedGroupBy;
   return {
     text: quotedGroupBy,
     description: field.string + (field.help ? ` (${field.help})` : ""),
@@ -46,13 +43,6 @@ export function insertTokenAfterArgSeparator(
   this.composer.replaceComposerCursorSelection(value);
 }
 
-/**
- * Perform the autocomplete of the composer by inserting the value
- * at the cursor position, replacing the current token if necessary.
- * Must be bound to the autocomplete provider.
- * @param {EnrichedToken} tokenAtCursor
- * @param {string} value
- */
 export function insertTokenAfterLeftParenthesis(
   this: { composer: CellComposerStore },
   tokenAtCursor: EnrichedToken,

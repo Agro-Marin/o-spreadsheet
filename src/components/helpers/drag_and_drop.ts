@@ -1,10 +1,5 @@
 type EventFn = (ev: PointerEvent) => void;
 
-/**
- * Start listening to pointer events and apply the given callbacks.
- *
- * @returns A function to remove the listeners.
- */
 export function startDnd(onPointerMove: EventFn, onPointerUp: EventFn) {
   const removeListeners = () => {
     window.removeEventListener("pointerup", _onPointerUp, { capture: true });

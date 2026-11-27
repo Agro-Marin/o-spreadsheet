@@ -322,19 +322,6 @@ export function parseTokens(tokens: Token[]): AST {
   return result;
 }
 
-/**
- * Allows to visit all nodes of an AST and apply a mapping function
- * to nodes of a specific type.
- * Useful if you want to convert some part of a formula.
- *
- * @example
- * convertAstNodes(ast, "FUNCALL", convertFormulaToExcel)
- *
- * function convertFormulaToExcel(ast: ASTFuncall) {
- *   // ...
- *   return modifiedAst
- * }
- */
 export function convertAstNodes<T extends AST["type"]>(
   ast: AST,
   type: T,

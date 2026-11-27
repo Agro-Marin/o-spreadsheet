@@ -5,10 +5,10 @@ import { createModelFromGrid, evaluateCell, evaluateGrid, setGrid } from "../tes
 
 describe("CELL formula", () => {
   test("CELL takes 2 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=CELL()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: '=CELL("address")' })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=CELL()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: '=CELL("address")' })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: '=CELL("address", B1)' })).toBe("$B$1");
-    expect(evaluateCell("A1", { A1: '=CELL("address", B1, 0)' })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: '=CELL("address", B1, 0)' })).toBe("#BAD_EXPR");
   });
 
   test("CELL results with address parameter", () => {
@@ -200,7 +200,7 @@ describe("ISERROR formula", () => {
 
 describe("ISLOGICAL formula", () => {
   test("functional tests on simple arguments", () => {
-    expect(evaluateCell("A1", { A1: "=ISLOGICAL()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=ISLOGICAL()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: '=ISLOGICAL("")' })).toBe(false);
     expect(evaluateCell("A1", { A1: '=ISLOGICAL("test")' })).toBe(false);
     expect(evaluateCell("A1", { A1: '=ISLOGICAL("TRUE")' })).toBe(false);
@@ -297,7 +297,7 @@ describe("ISBLANK formula", () => {
 
 describe("ISNONTEXT formula", () => {
   test("functional tests on simple arguments", () => {
-    expect(evaluateCell("A1", { A1: "=ISNONTEXT()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=ISNONTEXT()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: '=ISNONTEXT("")' })).toBe(false);
     expect(evaluateCell("A1", { A1: '=ISNONTEXT("test")' })).toBe(false);
     expect(evaluateCell("A1", { A1: '=ISNONTEXT("TRUE")' })).toBe(false);
@@ -328,7 +328,7 @@ describe("ISNONTEXT formula", () => {
 
 describe("ISNUMBER formula", () => {
   test("functional tests on simple arguments", () => {
-    expect(evaluateCell("A1", { A1: "=ISNUMBER()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=ISNUMBER()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: '=ISNUMBER("")' })).toBe(false);
     expect(evaluateCell("A1", { A1: '=ISNUMBER("test")' })).toBe(false);
     expect(evaluateCell("A1", { A1: '=ISNUMBER("TRUE")' })).toBe(false);
@@ -360,7 +360,7 @@ describe("ISNUMBER formula", () => {
 
 describe("ISTEXT formula", () => {
   test("functional tests on simple arguments", () => {
-    expect(evaluateCell("A1", { A1: "=ISTEXT()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=ISTEXT()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: '=ISTEXT("")' })).toBe(true);
     expect(evaluateCell("A1", { A1: '=ISTEXT("test")' })).toBe(true);
     expect(evaluateCell("A1", { A1: '=ISTEXT("TRUE")' })).toBe(true);
@@ -391,7 +391,7 @@ describe("ISTEXT formula", () => {
 
 describe("NA formula", () => {
   test("functional tests on simple arguments", () => {
-    expect(evaluateCell("A1", { A1: "=NA(0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=NA(0)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=NA()" })).toBe("#N/A");
   });
 });
@@ -417,7 +417,7 @@ describe("ISFORMULA formula", () => {
     expect(gridResult.B4).toBe(false);
     expect(gridResult.B5).toBe(true);
     expect(gridResult.B6).toBe(true);
-    expect(gridResult.B7).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(gridResult.B8).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(gridResult.B7).toBe("#BAD_EXPR");
+    expect(gridResult.B8).toBe("#BAD_EXPR");
   });
 });

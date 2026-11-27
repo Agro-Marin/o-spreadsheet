@@ -234,7 +234,6 @@ export function getGeoChartScales(
   const format = axisFormats?.y || axisFormats?.y1;
   return {
     projection: {
-      // projection: region?.defaultProjection,
       projection: getGeoChartProjection(region?.defaultProjection || "mercator"),
       axis: "x" as const,
     },

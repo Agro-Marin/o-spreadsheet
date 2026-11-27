@@ -46,7 +46,6 @@ export function valueNotAvailable(searchKey: Maybe<FunctionResultObject>): Funct
   };
 }
 
-
 const expectNumberValueError = (value: string) =>
   _t(
     "The function [[FUNCTION_NAME]] expects a number value, but '%s' is a string, and cannot be coerced to a number.",
@@ -315,7 +314,6 @@ export function visitNumbers(
   );
 }
 
-
 function reduceArgs<T, M>(
   args: (T | Matrix<T>)[],
   cellCb: (acc: M, a: T) => M,
@@ -412,7 +410,6 @@ export function reduceNumbersTextAs0(
   );
 }
 
-
 export function generateMatrix<T>(
   nColumns: number,
   nRows: number,
@@ -454,42 +451,6 @@ export function transposeMatrix<T>(matrix: Matrix<T>): Matrix<T> {
 
 type VectorArgType = "horizontal" | "vertical" | "matrix";
 
-/**
- * Enables a formula function to accept matrix or vector inputs instead of simple value, computing results across multiple dimensions.
- *
- * ```
- *                    /         |‾                 ‾| \        |‾                                                    ‾|
- *                   |          | [A]               |  |       | compute(A, D, E), compute(A, D, F), compute(A, D, G) |
- * applyVectorization| compute, | [B], D, [E, F, G] |  |  <=>  | compute(B, D, E), compute(B, D, F), compute(B, D, G) |
- *                   |          | [C]               |  |       | compute(C, D, E), compute(C, D, F), compute(C, D, G) |
- *                    \         |_                 _| /        |_                                                    _|
- * ```
- *
- * By default, all arguments are vectorized. To control which arguments are vectorized,
- * pass an `acceptToVectorize` boolean array of the same length as `args`:
- * - `true`  enables vectorization for that argument
- * - `false` disables vectorization for that argument
- *
- * For example, with `[true, true, false]` on previous example you get:
- *
- * ```
- * |‾                        ‾|
- * | compute(A, D, [E, F, G]) |
- * | compute(B, D, [E, F, G]) |
- * | compute(C, D, [E, F, G]) |
- * |_                        _|
- * ```
- *
- * @remarks
- * This helper is automatically applied (by default) to **all** `compute` functions
- * across the various spreadsheet formula modules:
- * - If an argument is declared **scalar** (not `"range"`), it is vectorized.
- * - If **all** arguments are declared **ranges**, no vectorization occurs.
- *   - e.g. `SUM(A1:B2)` returns a 1×1 sum over the range.
- *   - e.g. `COS(A1:B2)` over `A1:B2` returns a 2×2 element-wise result.
- * - For special behaviors (e.g. the `IF` function), you may declare all arguments
- *   as ranges and invoke this helper directly within your `compute` implementation.
- */
 export function applyVectorization(
   formula: (...args: Arg[]) => Matrix<FunctionResultObject> | FunctionResultObject,
   args: Arg[],
@@ -652,7 +613,6 @@ export function conditionalVisitBoolean(args: Arg[], cb: (a: boolean) => boolean
     }
   );
 }
-
 
 type Operator = ">" | ">=" | "<" | "<=" | "<>" | "=";
 interface Predicate {
@@ -817,22 +777,6 @@ export function visitMatchingRanges(
   }
 }
 
-
-/**
- * Perform a dichotomic search on an array and return the index of the nearest match.
- *
- * The array should be sorted, if not an incorrect value might be returned. In the case where multiple
- * element of the array match the target, the method will return the first match if the array is sorted
- * in descending order, and the last match if the array is in ascending order.
- *
- *
- * @param data the array in which to search.
- * @param target the value to search.
- * @param mode "nextGreater/nextSmaller" : return next greater/smaller value if no exact match is found.
- * @param sortOrder whether the array is sorted in ascending or descending order.
- * @param rangeLength the number of elements to consider in the search array.
- * @param getValueInData function returning the element at index i in the search array.
- */
 export function dichotomicSearch<T>(
   data: T,
   target: Maybe<FunctionResultObject>,
@@ -922,25 +866,6 @@ export function dichotomicSearch<T>(
 
 export type LinearSearchMode = "nextSmaller" | "nextGreater" | "strict" | "wildcard";
 
-/**
- * Perform a linear search and return the index of the match.
- * -1 is returned if no value is found.
- *
- * Example:
- * - [3, 6, 10], 3 => 0
- * - [3, 6, 10], 6 => 1
- * - [3, 6, 10], 9 => -1
- * - [3, 6, 10], 2 => -1
- *
- * @param data the array to search in.
- * @param target the value to search in the array.
- * @param mode if "strict" return exact match index. "nextGreater" returns the next greater
- * element from the target and "nextSmaller" the next smaller
- * @param numberOfValues the number of elements to consider in the search array.
- * @param getValueInData function returning the element at index i in the search array.
- * @param reverseSearch if true, search in the array starting from the end.
-
- */
 export function linearSearch<T>(
   data: T,
   target: Maybe<FunctionResultObject> | undefined,
@@ -961,7 +886,6 @@ export function linearSearch<T>(
   const getValue = reverseSearch
     ? (data: T, i: number) => normalizeValue(getValueInData(data, numberOfValues - i - 1))
     : (data: T, i: number) => normalizeValue(getValueInData(data, i));
-
 
   const isNotWildcardTarget =
     mode !== "wildcard" ||
@@ -991,7 +915,6 @@ export function linearSearch<T>(
       return -1;
     }
   }
-
 
   const resultIndex = _linearSearch(data, _target, mode, numberOfValues, getValue);
   return reverseSearch && resultIndex !== -1 ? numberOfValues - resultIndex - 1 : resultIndex;

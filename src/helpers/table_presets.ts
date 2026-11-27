@@ -115,7 +115,7 @@ const lightWithHeader: TableStyleTemplate = (colorSet) => ({
     style: { fillColor: colorSet.highlight, textColor: "#FFFFFF" },
     border: { bottom: { color: colorSet.highlight, style: "thin" } },
   },
-  totalRow: { border: { top: { color: colorSet.highlight, style: "medium" } } }, // @compatibility: should be double line
+  totalRow: { border: { top: { color: colorSet.highlight, style: "medium" } } },
   firstRowStripe: { border: { bottom: { color: colorSet.highlight, style: "thin" } } },
   secondRowStripe: { border: { bottom: { color: colorSet.highlight, style: "thin" } } },
 });
@@ -135,7 +135,7 @@ const lightAllBorders: TableStyleTemplate = (colorSet) => ({
     },
   },
   headerRow: { border: { bottom: { color: colorSet.highlight, style: "medium" } } },
-  totalRow: { border: { top: { color: colorSet.highlight, style: "medium" } } }, // @compatibility: should be double line
+  totalRow: { border: { top: { color: colorSet.highlight, style: "medium" } } },
   firstRowStripe: { style: { fillColor: colorSet.light } },
   firstColumnStripe: { style: { fillColor: colorSet.light } },
 });
@@ -156,7 +156,7 @@ const mediumBandedBorders: TableStyleTemplate = (colorSet) => ({
   headerRow: {
     style: { fillColor: colorSet.highlight, textColor: "#FFFFFF" },
   },
-  totalRow: { border: { top: { color: colorSet.highlight, style: "medium" } } }, // @compatibility: should be double line
+  totalRow: { border: { top: { color: colorSet.highlight, style: "medium" } } },
   firstRowStripe: { style: { fillColor: colorSet.light } },
   firstColumnStripe: { style: { fillColor: colorSet.light } },
 });
@@ -196,7 +196,7 @@ const mediumMinimalBorders: TableStyleTemplate = (colorSet) => ({
       bottom: { color: "#000000", style: "medium" },
     },
   },
-  totalRow: { border: { top: { color: "#000000", style: "medium" } } }, // @compatibility: should be double line
+  totalRow: { border: { top: { color: "#000000", style: "medium" } } },
   headerRow: {
     style: { fillColor: colorSet.highlight, textColor: "#FFFFFF" },
     border: { bottom: { color: "#000000", style: "medium" } },
@@ -222,7 +222,7 @@ const mediumAllBorders: TableStyleTemplate = (colorSet) => ({
     },
     style: { fillColor: colorSet.light },
   },
-  totalRow: { border: { top: { color: colorSet.highlight, style: "medium" } } }, // @compatibility: should be double line
+  totalRow: { border: { top: { color: colorSet.highlight, style: "medium" } } },
   firstRowStripe: { style: { fillColor: colorSet.medium } },
   firstColumnStripe: { style: { fillColor: colorSet.medium } },
 });
@@ -257,7 +257,7 @@ const darkNoBorders: TableStyleTemplate = (colorSet) => ({
   templateName: "darkNoBorders",
   primaryColor: colorSet.highlight,
   wholeTable: { style: { fillColor: colorSet.light } },
-  totalRow: { border: { top: { color: "#000000", style: "medium" } } }, // @compatibility: should be double line
+  totalRow: { border: { top: { color: "#000000", style: "medium" } } },
   headerRow: { style: { fillColor: colorSet.highlight, textColor: "#FFFFFF" } },
   firstRowStripe: { style: { fillColor: colorSet.medium } },
   firstColumnStripe: { style: { fillColor: colorSet.medium } },

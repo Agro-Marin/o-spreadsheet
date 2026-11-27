@@ -124,12 +124,6 @@ export function snapForResize(
   return { snappedFigure: figureToSnap, verticalSnapLine, horizontalSnapLine };
 }
 
-/**
- * Get the position of snap axes for the given figure
- *
- * @param figure the figure
- * @param axesTypes the list of axis types to return the positions of
- */
 function getVisibleAxes<T extends HFigureAxisType | VFigureAxisType>(
   getters: Getters,
   figure: FigureUI,
@@ -170,15 +164,6 @@ function isAxisVisible<T extends HFigureAxisType | VFigureAxisType>(
 
   return axisStartEndPositions.some(getters.isPixelPositionVisible);
 }
-
-/**
- * Get a snap line for the given figure, if the figure can snap to any other figure
- *
- * @param figureToSnap figure to get the snap line for
- * @param figAxesTypes figure axes of the given figure to be considered to find a snap line
- * @param otherFigures figures to match against the snapped figure to find a snap line
- * @param otherAxesTypes figure axes of the other figures to be considered to find a snap line
- */
 
 function getSnapLine<T extends HFigureAxisType[] | VFigureAxisType[]>(
   getters: Getters,

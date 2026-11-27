@@ -12,7 +12,6 @@ debug.log
 .git.cache
 **/.DS_Store
 tests/__xlsx__/xlsx_demo_data/*
-# Excel temp file
 tests/__xlsx__/~$xlsx_demo_data.xlsx
 tests/**/__diff_output__
 

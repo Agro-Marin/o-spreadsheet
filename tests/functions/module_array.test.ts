@@ -12,11 +12,11 @@ import {
 
 describe("ARRAY.CONSTRAIN function", () => {
   test("ARRAY.CONSTRAIN takes 3 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=ARRAY.CONSTRAIN()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=ARRAY.CONSTRAIN(D1:F2)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=ARRAY.CONSTRAIN(D1:F2, 2)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=ARRAY.CONSTRAIN()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=ARRAY.CONSTRAIN(D1:F2)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=ARRAY.CONSTRAIN(D1:F2, 2)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=ARRAY.CONSTRAIN(D1:F2, 2, 2)" })).toBe(0);
-    expect(evaluateCell("A1", { A1: "=ARRAY.CONSTRAIN(D1:F2, 2, 2, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=ARRAY.CONSTRAIN(D1:F2, 2, 2, 0)" })).toBe("#BAD_EXPR");
   });
 
   test("rows and columns arguments must be positive numbers", () => {
@@ -123,21 +123,21 @@ describe("ARRAY.CONSTRAIN function", () => {
 
 describe("CHOOSECOLS function", () => {
   test("CHOOSECOLS takes at least 2 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=CHOOSECOLS()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=CHOOSECOLS(B1:B5)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=CHOOSECOLS()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=CHOOSECOLS(B1:B5)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=CHOOSECOLS(B1:B5, 1)" })).toBe(0);
     expect(evaluateCell("A1", { A1: "=CHOOSECOLS(B1:B5, 1, 1)" })).toBe(0);
   });
 
   test("Column argument bust be greater than 0 and smaller than the number of cols in the range", () => {
-    expect(evaluateCell("A1", { A1: "=CHOOSECOLS(B1:B5, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: "=CHOOSECOLS(B1:B5, 0)" })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: "=CHOOSECOLS(B1:B5, 1)" })).toBe(0);
-    expect(evaluateCell("A1", { A1: "=CHOOSECOLS(B1:B5, 2)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: "=CHOOSECOLS(B1:B5, 2)" })).toBe("#ERROR");
   });
 
   test("Column arguments should be numbers, or convertible to number", () => {
-    expect(evaluateCell("A1", { A1: '=CHOOSECOLS(B1:B5, "kamoulox")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-    expect(evaluateCell("A1", { A1: "=CHOOSECOLS(B1:B5, TRUE)" })).toBe(0); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: '=CHOOSECOLS(B1:B5, "kamoulox")' })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=CHOOSECOLS(B1:B5, TRUE)" })).toBe(0);
     expect(evaluateCell("A1", { A1: "=CHOOSECOLS(B1:B5, 1)" })).toBe(0);
   });
 
@@ -246,21 +246,21 @@ describe("CHOOSECOLS function", () => {
 
 describe("CHOOSEROWS function", () => {
   test("CHOOSEROWS takes at least 2 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=CHOOSEROWS()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=CHOOSEROWS(B1:E1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=CHOOSEROWS()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=CHOOSEROWS(B1:E1)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=CHOOSEROWS(B1:E1, 1)" })).toBe(0);
     expect(evaluateCell("A1", { A1: "=CHOOSEROWS(B1:E1, 1, 1)" })).toBe(0);
   });
 
   test("Column argument bust be greater than 0 and smaller than the number of rows in the range", () => {
-    expect(evaluateCell("A1", { A1: "=CHOOSEROWS(B1:E1, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: "=CHOOSEROWS(B1:E1, 0)" })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: "=CHOOSEROWS(B1:E1, 1)" })).toBe(0);
-    expect(evaluateCell("A1", { A1: "=CHOOSEROWS(B1:E1, 5)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: "=CHOOSEROWS(B1:E1, 5)" })).toBe("#ERROR");
   });
 
   test("Column arguments should be numbers, or convertible to number", () => {
-    expect(evaluateCell("A1", { A1: '=CHOOSEROWS(B1:E1, "kamoulox")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-    expect(evaluateCell("A1", { A1: "=CHOOSEROWS(B1:E1, TRUE)" })).toBe(0); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: '=CHOOSEROWS(B1:E1, "kamoulox")' })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=CHOOSEROWS(B1:E1, TRUE)" })).toBe(0);
     expect(evaluateCell("A1", { A1: "=CHOOSEROWS(B1:E1, 1)" })).toBe(0);
   });
 
@@ -370,12 +370,12 @@ describe("CHOOSEROWS function", () => {
 
 describe("EXPAND function", () => {
   test("EXPAND takes 2-4 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=EXPAND()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=EXPAND(B1:C2)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=EXPAND()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=EXPAND(B1:C2)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=EXPAND(B1:C2, 2)" })).toBe(0);
     expect(evaluateCell("A1", { A1: "=EXPAND(B1:C2, 2, 2)" })).toBe(0);
     expect(evaluateCell("A1", { A1: "=EXPAND(B1:C2, 2, 2, 0)" })).toBe(0);
-    expect(evaluateCell("A1", { A1: "=EXPAND(B1:C2, 2, 2, 0, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=EXPAND(B1:C2, 2, 2, 0, 0)" })).toBe("#BAD_EXPR");
   });
 
   test("rows argument must be greater or equal to the number of rows in the range", () => {
@@ -494,7 +494,7 @@ describe("EXPAND function", () => {
 
 describe("FLATTEN function", () => {
   test("FLATTEN takes 1 at least arguments", () => {
-    expect(evaluateCell("A1", { A1: "=FLATTEN()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=FLATTEN()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=FLATTEN(B1:C2)" })).toBe(0);
     expect(evaluateCell("A1", { A1: "=FLATTEN(B1:C2, B1:C2)" })).toBe(0);
   });
@@ -579,27 +579,21 @@ describe("FLATTEN function", () => {
 
 describe("FREQUENCY function", () => {
   test("FREQUENCY takes 2 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=FREQUENCY()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=FREQUENCY(B1:B5)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=FREQUENCY()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=FREQUENCY(B1:B5)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=FREQUENCY(B1:B5, C1:C3)" })).toBe(0);
-    expect(evaluateCell("A1", { A1: "=FREQUENCY(B1:B5, C1:C3, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=FREQUENCY(B1:B5, C1:C3, 0)" })).toBe("#BAD_EXPR");
   });
 
   test("Frequency with single class test", () => {
     const grid = { A1: "1", A2: "2", A3: "3" };
     const model = createModelFromGrid(grid);
     setCellContent(model, "D1", "=FREQUENCY(A1:A3, A1)");
-    expect(getRangeValuesAsMatrix(model, "D1:D2")).toEqual([
-      [1],
-      [2],
-    ]);
+    expect(getRangeValuesAsMatrix(model, "D1:D2")).toEqual([[1], [2]]);
     expect(checkFunctionDoesntSpreadBeyondRange(model, "D1:D2")).toBeTruthy();
 
     setCellContent(model, "D1", "=FREQUENCY(A1:A3, 1)");
-    expect(getRangeValuesAsMatrix(model, "D1:D2")).toEqual([
-      [1],
-      [2],
-    ]);
+    expect(getRangeValuesAsMatrix(model, "D1:D2")).toEqual([[1], [2]]);
     expect(checkFunctionDoesntSpreadBeyondRange(model, "D1:D2")).toBeTruthy();
   });
 
@@ -614,12 +608,7 @@ describe("FREQUENCY function", () => {
      };
     const model = createModelFromGrid(grid);
     setCellContent(model, "D1", "=FREQUENCY(A1:A6, C1:C3)");
-    expect(getRangeValuesAsMatrix(model, "D1:D4")).toEqual([
-      [1],
-      [2],
-      [2],
-      [0],
-    ]);
+    expect(getRangeValuesAsMatrix(model, "D1:D4")).toEqual([[1], [2], [2], [0]]);
     expect(checkFunctionDoesntSpreadBeyondRange(model, "D1:D4")).toBeTruthy();
   });
 
@@ -689,10 +678,7 @@ describe("FREQUENCY function", () => {
     const grid = { A1: '="1"', A2: "2", A3: '=CONCAT(3, "")', A4: undefined };
     const model = createModelFromGrid(grid);
     setCellContent(model, "D1", "=FREQUENCY(A1:A4, 1)");
-    expect(getRangeValues(model, "D1:D2")).toEqual([
-      0,
-      1,
-    ]);
+    expect(getRangeValues(model, "D1:D2")).toEqual([0, 1]);
     expect(checkFunctionDoesntSpreadBeyondRange(model, "D1:D2")).toBeTruthy();
   });
 
@@ -705,7 +691,7 @@ describe("FREQUENCY function", () => {
 
 describe("HSTACK function", () => {
   test("HSTACK takes at least 1 argument", () => {
-    expect(evaluateCell("A1", { A1: "=HSTACK()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=HSTACK()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=HSTACK(5)" })).toBe(5);
     expect(evaluateCell("A1", { A1: "=HSTACK(5, 0)" })).toBe(5);
   });
@@ -782,21 +768,21 @@ describe("HSTACK function", () => {
 
 describe("MDETERM function", () => {
   test("MDETERM takes 1 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=MDETERM()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=MDETERM()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=MDETERM(1)" })).toBe(1);
-    expect(evaluateCell("A1", { A1: "=MDETERM(1, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=MDETERM(1, 0)" })).toBe("#BAD_EXPR");
   });
 
   test("Argument must be a square matrix", () => {
     const grid = { A1: "1", B1: "0", A2: "0", B2: "1" };
-    expect(evaluateCell("D1", { D1: "=MDETERM(A1:B1)", ...grid })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-    expect(evaluateCell("D1", { D1: "=MDETERM(A1:A2)", ...grid })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("D1", { D1: "=MDETERM(A1:B1)", ...grid })).toBe("#ERROR");
+    expect(evaluateCell("D1", { D1: "=MDETERM(A1:A2)", ...grid })).toBe("#ERROR");
   });
 
   test("Argument must only contain numbers", () => {
-    expect(evaluateCell("D1", { D1: "=MDETERM(D2)", D2: "hello" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("D1", { D1: "=MINVERSE(D2)", D2: undefined })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("D1", { D1: "=MINVERSE(D2)", D2: '="5"' })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("D1", { D1: "=MDETERM(D2)", D2: "hello" })).toBe("#ERROR");
+    expect(evaluateCell("D1", { D1: "=MINVERSE(D2)", D2: undefined })).toBe("#ERROR");
+    expect(evaluateCell("D1", { D1: "=MINVERSE(D2)", D2: '="5"' })).toBe("#ERROR");
   });
 
   test("Determinant of 1x1 matrix", () => {
@@ -844,27 +830,27 @@ describe("MDETERM function", () => {
 
 describe("MINVERSE function", () => {
   test("MINVERSE takes 1 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=MINVERSE()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=MINVERSE()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=MINVERSE(1)" })).toBe(1);
-    expect(evaluateCell("A1", { A1: "=MINVERSE(1, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=MINVERSE(1, 0)" })).toBe("#BAD_EXPR");
   });
 
   test("Argument must be a square matrix", () => {
     const grid = { A1: "1", B1: "0", A2: "0", B2: "1" };
-    expect(evaluateCell("D1", { D1: "=MINVERSE(A1:B1)", ...grid })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-    expect(evaluateCell("D1", { D1: "=MINVERSE(A1:A2)", ...grid })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("D1", { D1: "=MINVERSE(A1:B1)", ...grid })).toBe("#ERROR");
+    expect(evaluateCell("D1", { D1: "=MINVERSE(A1:A2)", ...grid })).toBe("#ERROR");
   });
 
   test("Argument must be an invertible matrix", () => {
     const grid = { A1: "1", B1: "1", A2: "1", B2: "1" };
-    expect(evaluateCell("D1", { D1: "=MINVERSE(0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("D1", { D1: "=MINVERSE(A1:B2)", ...grid })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("D1", { D1: "=MINVERSE(0)" })).toBe("#ERROR");
+    expect(evaluateCell("D1", { D1: "=MINVERSE(A1:B2)", ...grid })).toBe("#ERROR");
   });
 
   test("Argument must only contain numbers", () => {
-    expect(evaluateCell("D1", { D1: "=MINVERSE(D2)", D2: "hello" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("D1", { D1: "=MINVERSE(D2)", D2: undefined })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("D1", { D1: "=MINVERSE(D2)", D2: '="5"' })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("D1", { D1: "=MINVERSE(D2)", D2: "hello" })).toBe("#ERROR");
+    expect(evaluateCell("D1", { D1: "=MINVERSE(D2)", D2: undefined })).toBe("#ERROR");
+    expect(evaluateCell("D1", { D1: "=MINVERSE(D2)", D2: '="5"' })).toBe("#ERROR");
   });
 
   test("Invert 1x1 matrix", () => {
@@ -918,20 +904,20 @@ describe("MINVERSE function", () => {
 
 describe("MMULT function", () => {
   test("MMULT takes 2 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=MMULT()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=MMULT(1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=MMULT()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=MMULT(1)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=MMULT(1, 1)" })).toBe(1);
-    expect(evaluateCell("A1", { A1: "=MMULT(1, 1, 1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=MMULT(1, 1, 1)" })).toBe("#BAD_EXPR");
   });
 
   test("Sizes of the matrices should allow for matrix multiplication", () => {
-    expect(evaluateCell("D1", { D1: "=MMULT(A1:A2, A1:A2)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("D1", { D1: "=MMULT(A1:B1, A1:B1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("D1", { D1: "=MMULT(A1:A2, A1:B2)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("D1", { D1: "=MMULT(A1:A2, A1:A2)" })).toBe("#ERROR");
+    expect(evaluateCell("D1", { D1: "=MMULT(A1:B1, A1:B1)" })).toBe("#ERROR");
+    expect(evaluateCell("D1", { D1: "=MMULT(A1:A2, A1:B2)" })).toBe("#ERROR");
   });
 
   test("Argument must only contain number, or values convertible to number", () => {
-    expect(evaluateCell("D1", { D1: "=MMULT(D2, D2)", D2: "hello" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("D1", { D1: "=MMULT(D2, D2)", D2: "hello" })).toBe("#ERROR");
   });
 
   test("Multiply 1x1 matrices", () => {
@@ -985,15 +971,15 @@ describe("MMULT function", () => {
 
 describe("SUMPRODUCT function", () => {
   test("SUMPRODUCT takes at least 1 argument", () => {
-    expect(evaluateCell("A1", { A1: "=SUMPRODUCT()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=SUMPRODUCT()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=SUMPRODUCT(5)" })).toBe(5);
     expect(evaluateCell("A1", { A1: "=SUMPRODUCT(5, 5)" })).toBe(25);
   });
 
   test("Range values must have the same dimensions", () => {
-    expect(evaluateCell("D1", { D1: "=SUMPRODUCT(A1:A2, A1:B1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-    expect(evaluateCell("D1", { D1: "=SUMPRODUCT(A1:A2, A1:A3)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-    expect(evaluateCell("D1", { D1: "=SUMPRODUCT(A1:A2, 5)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("D1", { D1: "=SUMPRODUCT(A1:A2, A1:B1)" })).toBe("#ERROR");
+    expect(evaluateCell("D1", { D1: "=SUMPRODUCT(A1:A2, A1:A3)" })).toBe("#ERROR");
+    expect(evaluateCell("D1", { D1: "=SUMPRODUCT(A1:A2, 5)" })).toBe("#ERROR");
   });
 
   test("SUMPRODUCT with numbers arguments", () => {
@@ -1030,7 +1016,6 @@ describe("SUMPRODUCT function", () => {
   });
 
   test("SUMPRODUCT accepts errors in arguments", () => {
-    // @compatibility: on google sheets and Excel errors are not accepted
     const grid = { A1: "=KABOUM", A2: "42", B1: "1", B2: "2" };
     expect(evaluateCell("C1", { C1: "=SUMPRODUCT(A1:A2, B1:B2)", ...grid })).toBe(84);
   });
@@ -1038,15 +1023,15 @@ describe("SUMPRODUCT function", () => {
 
 describe("SUMX2MY2 function", () => {
   test("SUMX2MY2 takes 2 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=SUMX2MY2()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=SUMX2MY2(5)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=SUMX2MY2()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=SUMX2MY2(5)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=SUMX2MY2(5, 5)" })).toBe(0);
-    expect(evaluateCell("A1", { A1: "=SUMX2MY2(5, 5, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=SUMX2MY2(5, 5, 0)" })).toBe("#BAD_EXPR");
   });
 
   test("2 arguments must have the same dimensions", () => {
-    expect(evaluateCell("A1", { A1: "=SUMX2MY2(B1, B1:D3)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=SUMX2MY2(B1:B2, B1:C1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=SUMX2MY2(B1, B1:D3)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=SUMX2MY2(B1:B2, B1:C1)" })).toBe("#ERROR");
   });
 
   test("On single cell", () => {
@@ -1077,7 +1062,6 @@ describe("SUMX2MY2 function", () => {
   });
 
   test("SUMX2MY2 accepts errors in arguments", () => {
-    // @compatibility: on google sheets and Excel errors are not accepted
     const grid = { A1: "=KABOUM", A2: "42", B1: "1", B2: "2" };
     expect(evaluateCell("C1", { C1: "=SUMX2MY2(A1:A2, B1:B2)", ...grid })).toBe(1760);
   });
@@ -1085,15 +1069,15 @@ describe("SUMX2MY2 function", () => {
 
 describe("SUMX2PY2 function", () => {
   test("SUMX2PY2 takes 2 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=SUMX2PY2()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=SUMX2PY2(5)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=SUMX2PY2()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=SUMX2PY2(5)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=SUMX2PY2(5, 5)" })).toBe(50);
-    expect(evaluateCell("A1", { A1: "=SUMX2PY2(5, 5, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=SUMX2PY2(5, 5, 0)" })).toBe("#BAD_EXPR");
   });
 
   test("2 arguments must have the same dimensions", () => {
-    expect(evaluateCell("A1", { A1: "=SUMX2PY2(B1, B1:D3)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=SUMX2PY2(B1:B2, B1:C1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=SUMX2PY2(B1, B1:D3)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=SUMX2PY2(B1:B2, B1:C1)" })).toBe("#ERROR");
   });
 
   test("On single cell", () => {
@@ -1124,7 +1108,6 @@ describe("SUMX2PY2 function", () => {
   });
 
   test("SUMX2PY2 accepts errors in arguments", () => {
-    // @compatibility: on google sheets and Excel errors are not accepted
     const grid = { A1: "=KABOUM", A2: "42", B1: "1", B2: "2" };
     expect(evaluateCell("C1", { C1: "=SUMX2PY2(A1:A2, B1:B2)", ...grid })).toBe(1768);
   });
@@ -1132,15 +1115,15 @@ describe("SUMX2PY2 function", () => {
 
 describe("SUMXMY2 function", () => {
   test("SUMXMY2 takes 2 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=SUMXMY2()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=SUMXMY2(5)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=SUMXMY2()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=SUMXMY2(5)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=SUMXMY2(5, 5)" })).toBe(0);
-    expect(evaluateCell("A1", { A1: "=SUMXMY2(5, 5, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=SUMXMY2(5, 5, 0)" })).toBe("#BAD_EXPR");
   });
 
   test("2 arguments must have the same dimensions", () => {
-    expect(evaluateCell("A1", { A1: "=SUMXMY2(B1, B1:D3)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=SUMXMY2(B1:B2, B1:C1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=SUMXMY2(B1, B1:D3)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=SUMXMY2(B1:B2, B1:C1)" })).toBe("#ERROR");
   });
 
   test("On single cell", () => {
@@ -1170,7 +1153,6 @@ describe("SUMXMY2 function", () => {
   });
 
   test("SUMX2PY2 accepts errors in arguments", () => {
-    // @compatibility: on google sheets and Excel errors are not accepted
     const grid = { A1: "=KABOUM", A2: "42", B1: "1", B2: "2" };
     expect(evaluateCell("C1", { C1: "=SUMXMY2(A1:A2, B1:B2)", ...grid })).toBe(1600);
   });
@@ -1178,20 +1160,20 @@ describe("SUMXMY2 function", () => {
 
 describe("TOCOL function", () => {
   test("TOCOL takes 1-3 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=TOCOL()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=TOCOL()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=TOCOL(B1:B5)" })).toBe(0);
     expect(evaluateCell("A1", { A1: "=TOCOL(B1:B5, 0)" })).toBe(0);
     expect(evaluateCell("A1", { A1: "=TOCOL(B1:B5, 0, 0)" })).toBe(0);
-    expect(evaluateCell("A1", { A1: "=TOCOL(B1:B5, 0, 0, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=TOCOL(B1:B5, 0, 0, 0)" })).toBe("#BAD_EXPR");
   });
 
   test("Argument ignore must be between 0 and 3", () => {
-    expect(evaluateCell("A1", { A1: "=TOCOL(B1:B5, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: "=TOCOL(B1:B5, -1)" })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: "=TOCOL(B1:B5, 0)" })).toBe(0);
     expect(evaluateCell("A1", { A1: "=TOCOL(B1:B5, 1)" })).toBe("#N/A");
     expect(evaluateCell("A1", { A1: "=TOCOL(B1:B5, 2)" })).toBe(0);
     expect(evaluateCell("A1", { A1: "=TOCOL(B1:B5, 3)" })).toBe("#N/A");
-    expect(evaluateCell("A1", { A1: "=TOCOL(B1:B5, 4)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: "=TOCOL(B1:B5, 4)" })).toBe("#ERROR");
   });
 
   test("Simple TOCOL call", () => {
@@ -1261,7 +1243,7 @@ describe("TOCOL function", () => {
     const model = createModelFromGrid(grid);
 
     setCellContent(model, "D1", "=TOCOL(A1:A2, 1)");
-    expect(getCellContent(model, "D1")).toEqual("#N/A"); // @compatibility: on google sheets, return #REF!
+    expect(getCellContent(model, "D1")).toEqual("#N/A");
   });
 
   test("Argument scan_by_column", () => {
@@ -1282,20 +1264,20 @@ describe("TOCOL function", () => {
 
 describe("TOROW function", () => {
   test("TOROW takes 1-3 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=TOROW()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=TOROW()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=TOROW(B1:B5)" })).toBe(0);
     expect(evaluateCell("A1", { A1: "=TOROW(B1:B5, 0)" })).toBe(0);
     expect(evaluateCell("A1", { A1: "=TOROW(B1:B5, 0, 0)" })).toBe(0);
-    expect(evaluateCell("A1", { A1: "=TOROW(B1:B5, 0, 0, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=TOROW(B1:B5, 0, 0, 0)" })).toBe("#BAD_EXPR");
   });
 
   test("Argument ignore must be between 0 and 3", () => {
-    expect(evaluateCell("A1", { A1: "=TOROW(B1:B5, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: "=TOROW(B1:B5, -1)" })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: "=TOROW(B1:B5, 0)" })).toBe(0);
     expect(evaluateCell("A1", { A1: "=TOROW(B1:B5, 1)" })).toBe("#N/A");
     expect(evaluateCell("A1", { A1: "=TOROW(B1:B5, 2)" })).toBe(0);
     expect(evaluateCell("A1", { A1: "=TOROW(B1:B5, 3)" })).toBe("#N/A");
-    expect(evaluateCell("A1", { A1: "=TOROW(B1:B5, 4)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: "=TOROW(B1:B5, 4)" })).toBe("#ERROR");
   });
 
   test("Simple TOROW call", () => {
@@ -1353,7 +1335,7 @@ describe("TOROW function", () => {
     const model = createModelFromGrid(grid);
 
     setCellContent(model, "D1", "=TOROW(A1:A2, 1)");
-    expect(getCellContent(model, "D1")).toEqual("#N/A"); // @compatibility: on google sheets, return #REF!
+    expect(getCellContent(model, "D1")).toEqual("#N/A");
   });
 
   test("Argument scan_by_column", () => {
@@ -1431,7 +1413,7 @@ describe("TRANSPOSE function", () => {
 
 describe("VSTACK function", () => {
   test("VSTACK takes at least 1 argument", () => {
-    expect(evaluateCell("A1", { A1: "=VSTACK()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=VSTACK()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=VSTACK(5)" })).toBe(5);
     expect(evaluateCell("A1", { A1: "=VSTACK(5, 0)" })).toBe(5);
   });
@@ -1510,16 +1492,16 @@ describe("VSTACK function", () => {
 
 describe("WRAPCOLS function", () => {
   test("WRAPCOLS takes 2-3 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=WRAPCOLS()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=WRAPCOLS(B1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=WRAPCOLS()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=WRAPCOLS(B1)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=WRAPCOLS(B1, 8)" })).toBe(0);
     expect(evaluateCell("A1", { A1: '=WRAPCOLS(B1, 8, "pad")' })).toBe(0);
-    expect(evaluateCell("A1", { A1: '=WRAPCOLS(B1, 8, "pad", 0)' })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: '=WRAPCOLS(B1, 8, "pad", 0)' })).toBe("#BAD_EXPR");
   });
 
   test("range argument must be a singe col or single row", () => {
-    expect(evaluateCell("A1", { A1: '=WRAPCOLS(B1:C2, 8, "pad")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-    expect(evaluateCell("A1", { A1: '=WRAPCOLS(B3:D9, 8, "pad")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: '=WRAPCOLS(B1:C2, 8, "pad")' })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: '=WRAPCOLS(B3:D9, 8, "pad")' })).toBe("#ERROR");
   });
 
   test("with single cells", () => {
@@ -1610,16 +1592,16 @@ describe("WRAPCOLS function", () => {
 
 describe("WRAPROWS function", () => {
   test("WRAPROWS takes 2-3 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=WRAPROWS()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=WRAPROWS(B1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=WRAPROWS()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=WRAPROWS(B1)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=WRAPROWS(B1, 8)" })).toBe(0);
     expect(evaluateCell("A1", { A1: '=WRAPROWS(B1, 8, "pad")' })).toBe(0);
-    expect(evaluateCell("A1", { A1: '=WRAPROWS(B1, 8, "pad", 0)' })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: '=WRAPROWS(B1, 8, "pad", 0)' })).toBe("#BAD_EXPR");
   });
 
   test("range argument must be a singe col or single row", () => {
-    expect(evaluateCell("A1", { A1: '=WRAPROWS(B1:C2, 8, "pad")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-    expect(evaluateCell("A1", { A1: '=WRAPROWS(B3:D9, 8, "pad")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: '=WRAPROWS(B1:C2, 8, "pad")' })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: '=WRAPROWS(B3:D9, 8, "pad")' })).toBe("#ERROR");
   });
 
   test("with single cells", () => {

@@ -59,7 +59,6 @@ export class InternalViewport {
     this.adjustViewportOffsetY();
   }
 
-
   getMaxSize(): DOMDimension {
     const lastCol = this.getters.findLastVisibleColRowIndex(this.sheetId, "COL", {
       first: this.boundaries.left,
@@ -200,11 +199,6 @@ export class InternalViewport {
     return undefined;
   }
 
-  /**
-   *
-   * @returns Computes the absolute coordinates & dimensions of a given zone inside the viewport
-   *
-   */
   getFullRect(zone: Zone): Rect | undefined {
     const targetZone = intersection(zone, this.boundaries);
     const scrollDeltaX = this.snapCorrection.x;

@@ -15,19 +15,6 @@ import { MockTransportService } from "../__mocks__/transport_service";
 import { TEST_COMMANDS } from "../test_helpers/constants";
 import { setupCollaborativeEnv } from "./collaborative_helpers";
 
-/**
- * The monkey party test simulates random user actions in a collaborative environment
- * to ensure all users remain synchronized.
- *
- * If a randomly generated test fails, it minimizes the failing commands and
- * generates a minimal test case that you can copy-paste from the console.
- *
- * By default, this test runs once with a deterministic seed to prevent
- * non-deterministic behavior in the CI pipeline.
- *
- * It is intended to be run locally from time to time by increasing `PARTY_COUNT`.
- */
-
 const PARTY_COUNT = parseInt(process.env.SPREADSHEET_MONKEY_COUNT || "1");
 if (isNaN(PARTY_COUNT)) {
   throw new Error(

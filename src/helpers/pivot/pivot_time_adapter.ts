@@ -12,24 +12,6 @@ export function pivotTimeAdapter(granularity: Granularity): PivotTimeAdapter<Cel
   return pivotTimeAdapterRegistry.get(granularity);
 }
 
-/**
- * The Time Adapter: Managing Time Periods for Pivot Functions
- *
- * Overview:
- * A time adapter is responsible for managing time periods associated with pivot functions.
- * Each type of period (day, week, month, quarter, etc.) has its own dedicated adapter.
- * The adapter's primary role is to normalize period values between spreadsheet functions,
- * and the pivot.
- * By normalizing the period value, it can be stored consistently in the pivot.
- *
- * Normalization Process:
- * When working with functions in the spreadsheet, the time adapter normalizes
- * the provided period to facilitate accurate lookup of values in the pivot.
- * For instance, if the spreadsheet function represents a day period as a number generated
- * by the DATE function (DATE(2023, 12, 25)), the time adapter will normalize it accordingly.
- *
- */
-
 const dayAdapter: PivotTimeAdapterNotNull<number> = {
   normalizeFunctionValue(value) {
     return toNumber(value, DEFAULT_LOCALE);

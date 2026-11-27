@@ -143,7 +143,7 @@ export const EXPAND = {
       "columns (number, optional)",
       _t("The number of columns in the expanded array. If missing, columns will not be expanded.")
     ),
-    arg("pad_with (any, default=0)", _t("The value with which to pad.")), // @compatibility: on Excel, pad with #N/A
+    arg("pad_with (any, default=0)", _t("The value with which to pad.")),
   ],
   compute: function (
     arg: Arg,
@@ -209,23 +209,6 @@ export const FREQUENCY = {
     const _classes = flattenRowFirst([classes], (data) => data.value).filter(
       (val): val is number => typeof val === "number"
     );
-
-    /**
-     * Returns the frequency distribution of the data in the classes, ie. the number of elements in the range
-     * between each classes.
-     *
-     * For example:
-     * - data = [1, 3, 2, 5, 4]
-     * - classes = [3, 5, 1]
-     *
-     * The result will be:
-     * - 2 ==> number of elements 1 > el >= 3
-     * - 2 ==> number of elements 3 > el >= 5
-     * - 1 ==> number of elements <= 1
-     * - 0 ==> number of elements > 5
-     *
-     * @compatibility: GSheet sort the input classes. We do the implemntation of Excel, where we kee the classes unsorted.
-     */
 
     const sortedClasses = _classes
       .map((value, index) => ({ initialIndex: index, value, count: 0 }))
@@ -402,7 +385,6 @@ export const SUMPRODUCT = {
   },
   isExported: true,
 } satisfies AddFunctionDescription;
-
 
 function getSumXAndY(arrayX: Arg, arrayY: Arg, cb: (x: number, y: number) => number) {
   if (!areSameDimensions(arrayX, arrayY)) {

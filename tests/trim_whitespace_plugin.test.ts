@@ -46,7 +46,6 @@ describe("trim whitespace", () => {
   });
 
   test("keep lines break", () => {
-    // @compatibility: the TRIM Excel function does not keep line breaks
     const model = new Model();
     setCellContent(model, "A2", "  Alo        salut   \n   sunt  eu  \n  un haiduc  ");
     selectCell(model, "A2");
@@ -55,7 +54,6 @@ describe("trim whitespace", () => {
   });
 
   test("keep empty lines break", () => {
-    // @compatibility: the TRIM Google Sheets feature does not keep empty line breaks bue the formula does
     const model = new Model();
     setCellContent(model, "A2", "  Alo        salut   \n\n   sunt  eu  \n     \n  un haiduc  ");
     selectCell(model, "A2");

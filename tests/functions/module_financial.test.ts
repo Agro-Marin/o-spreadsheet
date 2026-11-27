@@ -8,37 +8,37 @@ import { evaluateCell, evaluateCellFormat, evaluateGrid } from "../test_helpers/
 
 describe("ACCRINTM formula", () => {
   test("ACCRINTM takes 4-5 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=ACCRINTM()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=ACCRINTM(0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=ACCRINTM(0, 1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=ACCRINTM(0, 1, 1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=ACCRINTM()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=ACCRINTM(0)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=ACCRINTM(0, 1)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=ACCRINTM(0, 1, 1)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=ACCRINTM(0, 1, 1, 1)" })).toBe(0);
     expect(evaluateCell("A1", { A1: "=ACCRINTM(0, 1, 1, 1, 0)" })).toBe(0);
-    expect(evaluateCell("A1", { A1: "=ACCRINTM(0, 1, 1, 1, 0, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=ACCRINTM(0, 1, 1, 1, 0, 0)" })).toBe("#BAD_EXPR");
   });
 
   test("settlement > issue", () => {
-    expect(evaluateCell("A1", { A1: "=ACCRINTM(1, 1, 1, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=ACCRINTM(2, 1, 1, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=ACCRINTM(1, 1, 1, 1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=ACCRINTM(2, 1, 1, 1)" })).toBe("#ERROR");
   });
 
   test("issue >=0", () => {
-    expect(evaluateCell("A1", { A1: "=ACCRINTM(-1, 0, 1, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=ACCRINTM(-1, 0, 1, 1)" })).toBe("#ERROR");
   });
 
   test("rate > 0", () => {
-    expect(evaluateCell("A1", { A1: "=ACCRINTM(0, 1, -1, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=ACCRINTM(0, 1, 0, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=ACCRINTM(0, 1, -1, 1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=ACCRINTM(0, 1, 0, 1)" })).toBe("#ERROR");
   });
 
   test("redemption > 0", () => {
-    expect(evaluateCell("A1", { A1: "=ACCRINTM(0, 1, 1, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=ACCRINTM(0, 1, 1, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=ACCRINTM(0, 1, 1, 0)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=ACCRINTM(0, 1, 1, -1)" })).toBe("#ERROR");
   });
 
   test("dayCountConvention is between 0 and 4 > 0", () => {
-    expect(evaluateCell("A1", { A1: "=ACCRINTM(0, 1, 1, 1, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=ACCRINTM(0, 1, 1, 1, 5)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=ACCRINTM(0, 1, 1, 1, -1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=ACCRINTM(0, 1, 1, 1, 5)" })).toBe("#ERROR");
   });
 
   test.each([
@@ -89,35 +89,35 @@ describe("ACCRINTM formula", () => {
 
 describe("AMORLINC formula", () => {
   test("AMORLINC takes 6-7 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=AMORLINC()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=AMORLINC(1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=AMORLINC(1, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=AMORLINC(1, 0, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=AMORLINC(1, 0, 0, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=AMORLINC(1, 0, 0, 0, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=AMORLINC()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=AMORLINC(1)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=AMORLINC(1, 0)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=AMORLINC(1, 0, 0)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=AMORLINC(1, 0, 0, 0)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=AMORLINC(1, 0, 0, 0, 0)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=AMORLINC(1, 0, 0, 0, 0, 0.1)" })).toBe(0.1);
     expect(evaluateCell("A1", { A1: "=AMORLINC(1, 0, 0, 0, 0, 0.1, 0)" })).toBe(0.1);
-    expect(evaluateCell("A1", { A1: "=AMORLINC(1, 0, 0, 0, 0, 0.1, 0, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=AMORLINC(1, 0, 0, 0, 0, 0.1, 0, 0)" })).toBe("#BAD_EXPR");
   });
 
   test("cost > 0", () => {
-    expect(evaluateCell("A1", { A1: "=AMORLINC(-1, 0, 0, 0, 0, 0.1, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=AMORLINC(0, 0, 0, 0, 0, 0.1, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=AMORLINC(-1, 0, 0, 0, 0, 0.1, 0)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=AMORLINC(0, 0, 0, 0, 0, 0.1, 0)" })).toBe("#ERROR");
   });
 
   test("purchase date <= first period date", () => {
-    expect(evaluateCell("A1", { A1: "=AMORLINC(1, 2, 1, 0, 0, 0.1, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=AMORLINC(1, 2, 1, 0, 0, 0.1, 0)" })).toBe("#ERROR");
   });
 
   test("purchaseDate >= 0 ", () => {
-    expect(evaluateCell("A1", { A1: "=AMORLINC(1, -1, 0, 0, 0, 0.1, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=AMORLINC(1, -1, 0, 0, 0, 0.1, 0)" })).toBe("#ERROR");
   });
   test("salvage >= 0", () => {
-    expect(evaluateCell("A1", { A1: "=AMORLINC(1, 0, 0, -1, 0, 0.1, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=AMORLINC(1, 0, 0, -1, 0, 0.1, 0)" })).toBe("#ERROR");
   });
 
   test("period >= 0", () => {
-    expect(evaluateCell("A1", { A1: "=AMORLINC(1, 0, 0, 0, -1, 0.1, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=AMORLINC(1, 0, 0, 0, -1, 0.1, 0)" })).toBe("#ERROR");
   });
 
   test("period are truncated if > 1, and rounded to 1 if < 1", () => {
@@ -132,21 +132,16 @@ describe("AMORLINC formula", () => {
   });
 
   test("rate > 0", () => {
-    expect(evaluateCell("A1", { A1: "=AMORLINC(1, 0, 0, 0, 0, -0.1, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=AMORLINC(1, 0, 0, 0, 0, 0, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=AMORLINC(1, 0, 0, 0, 0, -0.1, 0)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=AMORLINC(1, 0, 0, 0, 0, 0, 0)" })).toBe("#ERROR");
   });
 
   test("dayCountConvention is between 0 and 4", () => {
-    expect(evaluateCell("A1", { A1: "=AMORLINC(1, 0, 0, 0, 0, 0.1, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=AMORLINC(1, 0, 0, 0, 0, 0.1, 5)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=AMORLINC(1, 0, 0, 0, 0, 0.1, -1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=AMORLINC(1, 0, 0, 0, 0, 0.1, 5)" })).toBe("#ERROR");
   });
 
   test.each([
-    /* @compatibility
-     * Two compatibilities issues here :
-     *  1) as explained in the comments of AMORLINC implementation, the first period is handled differently if purchaseDate === firstPeriodEnd
-     *  2) for whatever reason, dayCountConvention = 2 isn't implemented for this function in Excel.
-     * */
     [1000, "1/1/2020", "2/1/2020", 100, 0, 0.2, 0, 16.66666667],
     [1000, "1/1/2020", "2/1/2020", 100, 1, 0.2, 0, 200],
     [1000, "1/1/2020", "2/1/2020", 100, 2, 0.2, 0, 200],
@@ -156,27 +151,27 @@ describe("AMORLINC formula", () => {
     [1000, "1/1/2020", "2/1/2020", 100, 6, 0.2, 0, 0],
     [1000, "2/2/2020", "5/4/2020", 0, 0, 1.5, 0, 383.3333333],
     [1000, "2/2/2020", "5/4/2020", 0, 1, 1.5, 0, 616.6666667],
-    [200, "5/31/2020", "5/31/2020", 20, 0, 0.5, 0, 100], // @compatibility: on google sheets, return 0
-    [200, "5/31/2020", "5/31/2020", 20, 1, 0.5, 0, 80], // @compatibility: on google sheets, return 100
-    [550, "2/29/2020", "2/29/2020", 0, 0, 0.2, 0, 110], // @compatibility: on google sheets, return 110
+    [200, "5/31/2020", "5/31/2020", 20, 0, 0.5, 0, 100],
+    [200, "5/31/2020", "5/31/2020", 20, 1, 0.5, 0, 80],
+    [550, "2/29/2020", "2/29/2020", 0, 0, 0.2, 0, 110],
     [550, "2/29/2020", "2/29/2020", 0, 1, 0.2, 0, 110],
-    [200, "2/29/2020", "2/29/2020", 150, 0, 0.5, 0, 50], // @compatibility: on google sheets, return 0
-    [200, "2/29/2020", "2/29/2020", 150, 1, 0.5, 0, 0], // @compatibility: on google sheets, return 50
+    [200, "2/29/2020", "2/29/2020", 150, 0, 0.5, 0, 50],
+    [200, "2/29/2020", "2/29/2020", 150, 1, 0.5, 0, 0],
     [250, "12/30/2020", "3/3/2021", 0, 0, 0.01, 0, 0.4375],
     [250, "12/30/2020", "3/3/2021", 0, 1, 0.01, 0, 2.5],
     [1500, "1/31/2020", "2/29/2020", 12, 0, 0.1, 0, 12.08333333],
     [1500, "1/31/2020", "2/29/2020", 12, 0, 0.1, 1, 11.8852459],
-    [1500, "1/31/2020", "2/29/2020", 12, 0, 0.1, 2, 12.08333333], // @compatibility: throw error in Excel
+    [1500, "1/31/2020", "2/29/2020", 12, 0, 0.1, 2, 12.08333333],
     [1500, "1/31/2020", "2/29/2020", 12, 0, 0.1, 3, 11.91780822],
     [1500, "1/31/2020", "2/29/2020", 12, 0, 0.1, 4, 12.08333333],
     [800, "2/28/2019", "6/30/2019", 0, 0, 0.1, 0, 26.66666667],
     [800, "2/28/2019", "4364600.00%", 0, 0, 0.1, 1, 26.73972603],
-    [800, "2/28/2019", "6/30/2019", 0, 0, 0.1, 2, 27.11111111], // @compatibility: throw error in Excel
+    [800, "2/28/2019", "6/30/2019", 0, 0, 0.1, 2, 27.11111111],
     [800, "2/28/2019", "6/30/2019", 0, 0, 0.1, 3, 26.73972603],
     [800, "2/28/2019", "6/30/2019", 0, 0, 0.1, 4, 27.11111111],
     [500, "1/28/2020", "2/28/2020", 0, 0, 0.1, 0, 4.166666667],
     [500, "1/28/2020", "2/28/2020", 0, 0, 0.1, 1, 4.234972678],
-    [500, "1/28/2020", "2/28/2020", 0, 0, 0.1, 2, 4.305555556], // @compatibility: throw error in Excel
+    [500, "1/28/2020", "2/28/2020", 0, 0, 0.1, 2, 4.305555556],
     [500, "1/28/2020", "2/28/2020", 0, 0, 0.1, 3, 4.246575342],
     [500, "1/28/2020", "2/28/2020", 0, 0, 0.1, 4, 4.166666667],
   ])(
@@ -201,34 +196,34 @@ describe("AMORLINC formula", () => {
 
 describe("Coupons formulas", () => {
   function testCouponArgNumber(fnName: string) {
-    expect(evaluateCell("A1", { A1: `=${fnName}(0, 100)` })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: `=${fnName}(0, 100)` })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: `=${fnName}(0, 100, 1)` })).not.toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: `=${fnName}(0, 100, 1 ,0)` })).not.toBe("#BAD_EXPR");
-    expect(evaluateCell("A1", { A1: `=${fnName}(0, 100, 1, 0, 0)` })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: `=${fnName}(0, 100, 1, 0, 0)` })).toBe("#BAD_EXPR");
   }
 
   function testMaturityGreaterThanSettlement(fnName: string) {
     expect(evaluateCell("A1", { A1: `=${fnName}(0, 100, 1)` })).not.toBe("#ERROR");
-    expect(evaluateCell("A1", { A1: `=${fnName}(100, 0, 1)` })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: `=${fnName}(100, 0, 1)` })).toBe("#ERROR");
   }
 
   function testFrequencyValue(fnName: string) {
-    expect(evaluateCell("A1", { A1: `=${fnName}(0, 100, 0)` })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: `=${fnName}(0, 100, 0)` })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: `=${fnName}(0, 100, 1)` })).not.toBe("#ERROR");
     expect(evaluateCell("A1", { A1: `=${fnName}(0, 100, 2)` })).not.toBe("#ERROR");
-    expect(evaluateCell("A1", { A1: `=${fnName}(0, 100, 3)` })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: `=${fnName}(0, 100, 3)` })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: `=${fnName}(0, 100, 4)` })).not.toBe("#ERROR");
-    expect(evaluateCell("A1", { A1: `=${fnName}(0, 100, 5)` })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: `=${fnName}(0, 100, 5)` })).toBe("#ERROR");
   }
 
   function testDayCountConventionValue(fnName: string) {
-    expect(evaluateCell("A1", { A1: `=${fnName}(0, 100, 1, -1)` })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: `=${fnName}(0, 100, 1, -1)` })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: `=${fnName}(0, 100, 1, 0)` })).not.toBe("#ERROR");
     expect(evaluateCell("A1", { A1: `=${fnName}(0, 100, 1, 1)` })).not.toBe("#ERROR");
     expect(evaluateCell("A1", { A1: `=${fnName}(0, 100, 1, 2)` })).not.toBe("#ERROR");
     expect(evaluateCell("A1", { A1: `=${fnName}(0, 100, 1, 3)` })).not.toBe("#ERROR");
     expect(evaluateCell("A1", { A1: `=${fnName}(0, 100, 1, 4)` })).not.toBe("#ERROR");
-    expect(evaluateCell("A1", { A1: `=${fnName}(0, 100, 1, 5)` })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: `=${fnName}(0, 100, 1, 5)` })).toBe("#ERROR");
   }
 
   describe("COUPDAYS formula", () => {
@@ -713,41 +708,41 @@ describe("Coupons formulas", () => {
 
 describe("CUMIPMT formula", () => {
   test("CUMIPMT takes 5-6 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=CUMIPMT()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=CUMIPMT(1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=CUMIPMT(1, 1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=CUMIPMT(1, 1, 1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=CUMIPMT(1, 1, 1, 1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=CUMIPMT()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=CUMIPMT(1)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=CUMIPMT(1, 1)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=CUMIPMT(1, 1, 1)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=CUMIPMT(1, 1, 1, 1)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=CUMIPMT(1, 1, 1, 1, 1)" })).toBe(-1);
     expect(evaluateCell("A1", { A1: "=CUMIPMT(1, 1, 1, 1, 1, 0)" })).toBe(-1);
-    expect(evaluateCell("A1", { A1: "=CUMIPMT(1, 1, 1, 1, 1, 0, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=CUMIPMT(1, 1, 1, 1, 1, 0, 0)" })).toBe("#BAD_EXPR");
   });
 
   test("rate > 0 ", () => {
-    expect(evaluateCell("A1", { A1: "=CUMIPMT(-1, 1, 1, 1, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=CUMIPMT(0, 1, 1, 1, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=CUMIPMT(-1, 1, 1, 1, 1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=CUMIPMT(0, 1, 1, 1, 1)" })).toBe("#ERROR");
   });
 
   test("number of periods > 0", () => {
-    expect(evaluateCell("A1", { A1: "=CUMIPMT(1, -1, 1, 1, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=CUMIPMT(1, 0, 1, 1, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=CUMIPMT(1, -1, 1, 1, 1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=CUMIPMT(1, 0, 1, 1, 1)" })).toBe("#ERROR");
   });
 
   test("present value > 0", () => {
-    expect(evaluateCell("A1", { A1: "=CUMIPMT(1, 1, -1, 1, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=CUMIPMT(1, 1, 0, 1, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=CUMIPMT(1, 1, -1, 1, 1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=CUMIPMT(1, 1, 0, 1, 1)" })).toBe("#ERROR");
   });
 
   test("first period > 0 and first period <= last period ", () => {
-    expect(evaluateCell("A1", { A1: "=CUMIPMT(1, 1, 1, -1, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=CUMIPMT(1, 1, 1, 0, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=CUMIPMT(1, 1, 1, 2, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=CUMIPMT(1, 1, 1, -1, 1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=CUMIPMT(1, 1, 1, 0, 1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=CUMIPMT(1, 1, 1, 2, 1)" })).toBe("#ERROR");
   });
 
   test("last period > 0 and last period <= number of periods", () => {
-    expect(evaluateCell("A1", { A1: "=CUMIPMT(1, 1, 1, 1, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=CUMIPMT(1, 1, 1, 1, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=CUMIPMT(1, 1, 1, 1, 2)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=CUMIPMT(1, 1, 1, 1, -1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=CUMIPMT(1, 1, 1, 1, 0)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=CUMIPMT(1, 1, 1, 1, 2)" })).toBe("#ERROR");
   });
 
   test.each([
@@ -788,41 +783,41 @@ describe("CUMIPMT formula", () => {
 
 describe("CUMPRINC formula", () => {
   test("CUMPRINC takes 5-6 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=CUMPRINC()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=CUMPRINC(1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=CUMPRINC(1, 1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=CUMPRINC(1, 1, 1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=CUMPRINC(1, 1, 1, 1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=CUMPRINC()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=CUMPRINC(1)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=CUMPRINC(1, 1)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=CUMPRINC(1, 1, 1)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=CUMPRINC(1, 1, 1, 1)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=CUMPRINC(1, 1, 1, 1, 1)" })).toBe(-1);
     expect(evaluateCell("A1", { A1: "=CUMPRINC(1, 1, 1, 1, 1, 0)" })).toBe(-1);
-    expect(evaluateCell("A1", { A1: "=CUMPRINC(1, 1, 1, 1, 1, 0, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=CUMPRINC(1, 1, 1, 1, 1, 0, 0)" })).toBe("#BAD_EXPR");
   });
 
   test("rate > 0 ", () => {
-    expect(evaluateCell("A1", { A1: "=CUMPRINC(-1, 1, 1, 1, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=CUMPRINC(0, 1, 1, 1, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=CUMPRINC(-1, 1, 1, 1, 1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=CUMPRINC(0, 1, 1, 1, 1)" })).toBe("#ERROR");
   });
 
   test("number of periods > 0", () => {
-    expect(evaluateCell("A1", { A1: "=CUMPRINC(1, -1, 1, 1, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=CUMPRINC(1, 0, 1, 1, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=CUMPRINC(1, -1, 1, 1, 1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=CUMPRINC(1, 0, 1, 1, 1)" })).toBe("#ERROR");
   });
 
   test("present value > 0", () => {
-    expect(evaluateCell("A1", { A1: "=CUMPRINC(1, 1, -1, 1, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=CUMPRINC(1, 1, 0, 1, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=CUMPRINC(1, 1, -1, 1, 1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=CUMPRINC(1, 1, 0, 1, 1)" })).toBe("#ERROR");
   });
 
   test("first period > 0 and first period <= last period ", () => {
-    expect(evaluateCell("A1", { A1: "=CUMPRINC(1, 1, 1, -1, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=CUMPRINC(1, 1, 1, 0, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=CUMPRINC(1, 1, 1, 2, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=CUMPRINC(1, 1, 1, -1, 1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=CUMPRINC(1, 1, 1, 0, 1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=CUMPRINC(1, 1, 1, 2, 1)" })).toBe("#ERROR");
   });
 
   test("last period > 0 and last period <= number of periods", () => {
-    expect(evaluateCell("A1", { A1: "=CUMPRINC(1, 1, 1, 1, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=CUMPRINC(1, 1, 1, 1, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=CUMPRINC(1, 1, 1, 1, 2)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=CUMPRINC(1, 1, 1, 1, -1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=CUMPRINC(1, 1, 1, 1, 0)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=CUMPRINC(1, 1, 1, 1, 2)" })).toBe("#ERROR");
   });
 
   test.each([
@@ -863,10 +858,10 @@ describe("CUMPRINC formula", () => {
 
 describe("DB formula", () => {
   test("take at 4 or 5 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=DB(100, 10, 5)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=DB(100, 10, 5)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=DB(100, 10, 5, 1)" })).toBeCloseTo(36.9, 5);
     expect(evaluateCell("A1", { A1: "=DB(100, 10, 5, 1, 6)" })).toBeCloseTo(18.45, 5);
-    expect(evaluateCell("A1", { A1: "=DB(100, 10, 5, 1, 6, 7)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=DB(100, 10, 5, 1, 6, 7)" })).toBe("#BAD_EXPR");
   });
 
   describe("business logic", () => {
@@ -885,26 +880,26 @@ describe("DB formula", () => {
 
     test("parameter 1 must be greater than 0", () => {
       expect(evaluateCell("A1", { A1: "=DB(1, 0, 10, 2)" })).toBeCloseTo(0, 5);
-      expect(evaluateCell("A1", { A1: "=DB(0, 10, 10, 2)" })).toBeCloseTo(0, 5); // @compatibility: on google sheets, return #NUM!
-      expect(evaluateCell("A1", { A1: "=DB(-10, 100, 6, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+      expect(evaluateCell("A1", { A1: "=DB(0, 10, 10, 2)" })).toBeCloseTo(0, 5);
+      expect(evaluateCell("A1", { A1: "=DB(-10, 100, 6, 1)" })).toBe("#ERROR");
     });
 
     test("parameter 2 must be greater than or equal to 0", () => {
       expect(evaluateCell("A1", { A1: "=DB(100, 0, 10, 2)" })).toBeCloseTo(0, 5);
-      expect(evaluateCell("A1", { A1: "=DB(100, -10, 10, 2)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-      expect(evaluateCell("A1", { A1: "=DB(500, -1, 6, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+      expect(evaluateCell("A1", { A1: "=DB(100, -10, 10, 2)" })).toBe("#ERROR");
+      expect(evaluateCell("A1", { A1: "=DB(500, -1, 6, 1)" })).toBe("#ERROR");
     });
 
     test("parameter 3 must be greater than 0", () => {
       expect(evaluateCell("A1", { A1: "=DB(100, 10, 1, 1)" })).toBeCloseTo(90, 5);
-      expect(evaluateCell("A1", { A1: "=DB(100, 10, 0, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-      expect(evaluateCell("A1", { A1: "=DB(500, 100, -10, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+      expect(evaluateCell("A1", { A1: "=DB(100, 10, 0, 1)" })).toBe("#ERROR");
+      expect(evaluateCell("A1", { A1: "=DB(500, 100, -10, 1)" })).toBe("#ERROR");
     });
 
     test("parameter 4 must be greater than 0", () => {
       expect(evaluateCell("A1", { A1: "=DB(100, 10, 10, 1)" })).toBeCloseTo(20.6, 5);
-      expect(evaluateCell("A1", { A1: "=DB(100, 10, 10, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-      expect(evaluateCell("A1", { A1: "=DB(500, 100, 6, -10)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+      expect(evaluateCell("A1", { A1: "=DB(100, 10, 10, 0)" })).toBe("#ERROR");
+      expect(evaluateCell("A1", { A1: "=DB(500, 100, 6, -10)" })).toBe("#ERROR");
     });
 
     test("parameter 4 is truncated", () => {
@@ -913,10 +908,10 @@ describe("DB formula", () => {
     });
 
     test("parameter 5 must be between 1 and 12 inclusive", () => {
-      expect(evaluateCell("A1", { A1: "=DB(1200, 100, 6, 1, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+      expect(evaluateCell("A1", { A1: "=DB(1200, 100, 6, 1, 0)" })).toBe("#ERROR");
       expect(evaluateCell("A1", { A1: "=DB(1200, 100, 6, 1, 1)" })).toBeCloseTo(33.9, 6);
       expect(evaluateCell("A1", { A1: "=DB(1200, 100, 6, 1, 12)" })).toBeCloseTo(406.8, 6);
-      expect(evaluateCell("A1", { A1: "=DB(1200, 100, 6, 1, 13)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+      expect(evaluateCell("A1", { A1: "=DB(1200, 100, 6, 1, 13)" })).toBe("#ERROR");
     });
 
     test("parameter 5 is truncated", () => {
@@ -927,17 +922,17 @@ describe("DB formula", () => {
     describe("parameter 4 must be smaller than or equal to:", () => {
       test("parameter 3 if parameter 5 is empty or equal to 12", () => {
         expect(evaluateCell("A1", { A1: "=DB(1000, 10, 2, 2)" })).toBeCloseTo(90, 5);
-        expect(evaluateCell("A1", { A1: "=DB(1000, 10, 2, 3)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+        expect(evaluateCell("A1", { A1: "=DB(1000, 10, 2, 3)" })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: "=DB(500, 5, 1, 1, 12)" })).toBeCloseTo(495, 5);
-        expect(evaluateCell("A1", { A1: "=DB(500, 5, 1, 2, 12)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+        expect(evaluateCell("A1", { A1: "=DB(500, 5, 1, 2, 12)" })).toBe("#ERROR");
       });
       test("parameter 3 + 1 if parameter 5 is between 1 and 11 inclusive", () => {
-        expect(evaluateCell("A1", { A1: "=DB(1000, 10, 2, 3, 6)" })).toBeCloseTo(24.75, 5); // @compatibility: on google sheets, return #NUM!
-        expect(evaluateCell("A1", { A1: "=DB(1000, 10, 2, 4, 6)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-        expect(evaluateCell("A1", { A1: "=DB(1200, 12, 1, 2, 1)" })).toBeCloseTo(999.1575, 5); // @compatibility: on google sheets, return #NUM!
-        expect(evaluateCell("A1", { A1: "=DB(1200, 12, 1, 3, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-        expect(evaluateCell("A1", { A1: "=DB(1200, 12, 1, 2, 11)" })).toBeCloseTo(9.1575, 5); // @compatibility: on google sheets, return #NUM!
-        expect(evaluateCell("A1", { A1: "=DB(1200, 12, 1, 3, 11)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+        expect(evaluateCell("A1", { A1: "=DB(1000, 10, 2, 3, 6)" })).toBeCloseTo(24.75, 5);
+        expect(evaluateCell("A1", { A1: "=DB(1000, 10, 2, 4, 6)" })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=DB(1200, 12, 1, 2, 1)" })).toBeCloseTo(999.1575, 5);
+        expect(evaluateCell("A1", { A1: "=DB(1200, 12, 1, 3, 1)" })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=DB(1200, 12, 1, 2, 11)" })).toBeCloseTo(9.1575, 5);
+        expect(evaluateCell("A1", { A1: "=DB(1200, 12, 1, 3, 11)" })).toBe("#ERROR");
       });
     });
   });
@@ -945,8 +940,8 @@ describe("DB formula", () => {
   describe("casting", () => {
     describe("on 1st argument", () => {
       test("empty argument/cell are considered as 0", () => {
-        expect(evaluateCell("A1", { A1: "=DB( , 10, 10, 2)" })).toBe(0); // @compatibility: on google sheets, return #NUM!
-        expect(evaluateCell("A1", { A1: "=DB(A2, 10, 10, 2)" })).toBe(0); // @compatibility: on google sheets, return #NUM!
+        expect(evaluateCell("A1", { A1: "=DB( , 10, 10, 2)" })).toBe(0);
+        expect(evaluateCell("A1", { A1: "=DB(A2, 10, 10, 2)" })).toBe(0);
       });
       test("string/string in cell which can be cast in number are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: '=DB("100", 10, 10, 2)' })).toBeCloseTo(16.3564, 5);
@@ -956,13 +951,13 @@ describe("DB formula", () => {
         );
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=DB(" ", 10, 10, 2)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=DB("kikou", 10, 10, 2)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: "=DB(A2, 10, 10, 2)", A2: "coucou" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=DB(" ", 10, 10, 2)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=DB("kikou", 10, 10, 2)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=DB(A2, 10, 10, 2)", A2: "coucou" })).toBe("#ERROR");
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=DB(TRUE, 2, 2, 1)" })).toBeCloseTo(-0.414, 5);
-        expect(evaluateCell("A1", { A1: "=DB(FALSE, 2, 2, 1)" })).toBe(0); // @compatibility: on google sheets, return #NUM!
+        expect(evaluateCell("A1", { A1: "=DB(FALSE, 2, 2, 1)" })).toBe(0);
         expect(evaluateCell("A1", { A1: "=DB(A2, 2, 2, 1)", A2: "TRUE" })).toBeCloseTo(-0.414, 5);
       });
     });
@@ -979,9 +974,9 @@ describe("DB formula", () => {
         );
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=DB(100, " ", 10, 2)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=DB(100, "kikou", 10, 2)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: "=DB(100, A2, 10, 2)", A2: "coucou" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=DB(100, " ", 10, 2)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=DB(100, "kikou", 10, 2)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=DB(100, A2, 10, 2)", A2: "coucou" })).toBe("#ERROR");
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=DB(100, TRUE, 10, 1)" })).toBeCloseTo(36.9, 5);
@@ -991,8 +986,8 @@ describe("DB formula", () => {
     });
     describe("on 3th argument", () => {
       test("empty argument/cell are considered as 0", () => {
-        expect(evaluateCell("A1", { A1: "=DB(100, 10,  , 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-        expect(evaluateCell("A1", { A1: "=DB(100, 10, A2, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+        expect(evaluateCell("A1", { A1: "=DB(100, 10,  , 1)" })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=DB(100, 10, A2, 1)" })).toBe("#ERROR");
       });
       test("string/string in cell which can be cast in number are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: '=DB(100, 10, "10", 2)' })).toBeCloseTo(16.3564, 5);
@@ -1002,20 +997,20 @@ describe("DB formula", () => {
         );
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=DB(100, 10, " ", 2)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=DB(100, 10, "kikou", 2)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: "=DB(100, 10, A2, 2)", A2: "coucou" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=DB(100, 10, " ", 2)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=DB(100, 10, "kikou", 2)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=DB(100, 10, A2, 2)", A2: "coucou" })).toBe("#ERROR");
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=DB(100, 10, TRUE, 1)" })).toBeCloseTo(90, 5);
-        expect(evaluateCell("A1", { A1: "=DB(100, 10, FALSE, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+        expect(evaluateCell("A1", { A1: "=DB(100, 10, FALSE, 1)" })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: "=DB(100, 10, A2, 1)", A2: "TRUE" })).toBeCloseTo(90, 5);
       });
     });
     describe("on 4th argument", () => {
       test("empty argument/cell are considered as 0", () => {
-        expect(evaluateCell("A1", { A1: "=DB(100, 10, 10,  )" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-        expect(evaluateCell("A1", { A1: "=DB(100, 10, 10, A2)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+        expect(evaluateCell("A1", { A1: "=DB(100, 10, 10,  )" })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=DB(100, 10, 10, A2)" })).toBe("#ERROR");
       });
       test("string/string in cell which can be cast in number are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: '=DB(100, 10, 10, "2")' })).toBeCloseTo(16.3564, 5);
@@ -1025,20 +1020,20 @@ describe("DB formula", () => {
         );
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=DB(100, 10, 10, " ")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=DB(100, 10, 10, "kikou")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: "=DB(100, 10, 10, A2)", A2: "coucou" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=DB(100, 10, 10, " ")' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=DB(100, 10, 10, "kikou")' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=DB(100, 10, 10, A2)", A2: "coucou" })).toBe("#ERROR");
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=DB(100, 10, 10, TRUE)" })).toBeCloseTo(20.6, 5);
-        expect(evaluateCell("A1", { A1: "=DB(100, 10, 10, FALSE)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+        expect(evaluateCell("A1", { A1: "=DB(100, 10, 10, FALSE)" })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: "=DB(100, 10, 10, A2)", A2: "TRUE" })).toBeCloseTo(20.6, 5);
       });
     });
     describe("on 5th argument", () => {
       test("empty argument/cell are considered as 0", () => {
-        expect(evaluateCell("A1", { A1: "=DB(120, 10, 10, 1,  )" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-        expect(evaluateCell("A1", { A1: "=DB(120, 10, 10, 1, A2)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+        expect(evaluateCell("A1", { A1: "=DB(120, 10, 10, 1,  )" })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=DB(120, 10, 10, 1, A2)" })).toBe("#ERROR");
       });
       test("string/string in cell which can be cast in number are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: '=DB(120, 10, 10, 1, "1")' })).toBeCloseTo(2.2, 5);
@@ -1048,13 +1043,13 @@ describe("DB formula", () => {
         );
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=DB(120, 10, 10, 1, " ")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=DB(120, 10, 10, 1, "kikou")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: "=DB(120, 10, 10, 1, A2)", A2: "coucou" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=DB(120, 10, 10, 1, " ")' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=DB(120, 10, 10, 1, "kikou")' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=DB(120, 10, 10, 1, A2)", A2: "coucou" })).toBe("#ERROR");
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=DB(120, 10, 10, 1, TRUE)" })).toBeCloseTo(2.2, 5);
-        expect(evaluateCell("A1", { A1: "=DB(120, 10, 10, 1, FALSE)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+        expect(evaluateCell("A1", { A1: "=DB(120, 10, 10, 1, FALSE)" })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: "=DB(120, 10, 10, 1, A2)", A2: "TRUE" })).toBeCloseTo(
           2.2,
           5
@@ -1070,39 +1065,39 @@ describe("DB formula", () => {
 
 describe("DDB formula", () => {
   test("DDB takes 4-5 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=DDB()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=DDB(0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=DDB(0, 1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=DDB(0, 1, 1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=DDB()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=DDB(0)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=DDB(0, 1)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=DDB(0, 1, 1)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=DDB(0, 1, 1, 1)" })).toBe(0);
     expect(evaluateCell("A1", { A1: "=DDB(0, 1, 1, 1, 2)" })).toBe(0);
-    expect(evaluateCell("A1", { A1: "=DDB(0, 1, 1, 1, 2, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=DDB(0, 1, 1, 1, 2, 0)" })).toBe("#BAD_EXPR");
   });
 
   test("cost is >= 0", () => {
-    expect(evaluateCell("A1", { A1: "=DDB(-1, 1, 1, 1, 2)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=DDB(0, 1, 1, 1, 2)" })).toBe(0); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=DDB(-1, 1, 1, 1, 2)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=DDB(0, 1, 1, 1, 2)" })).toBe(0);
   });
 
   test("salvage is >= 0", () => {
-    expect(evaluateCell("A1", { A1: "=DDB(0, -1, 1, 1, 2)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=DDB(0, -1, 1, 1, 2)" })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: "=DDB(0, 0, 1, 1, 2)" })).toBe(0);
   });
 
   test("life is > 0", () => {
-    expect(evaluateCell("A1", { A1: "=DDB(0, 1, -1, 1, 2)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=DDB(0, 1, 0, 1, 2)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=DDB(0, 1, -1, 1, 2)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=DDB(0, 1, 0, 1, 2)" })).toBe("#ERROR");
   });
 
   test("period is > 0 and < life", () => {
-    expect(evaluateCell("A1", { A1: "=DDB(0, 1, 1, -1, 2)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=DDB(0, 1, 1, 0, 2)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=DDB(0, 1, 1, 2, 2)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=DDB(0, 1, 1, -1, 2)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=DDB(0, 1, 1, 0, 2)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=DDB(0, 1, 1, 2, 2)" })).toBe("#ERROR");
   });
 
   test("factor is > 0", () => {
-    expect(evaluateCell("A1", { A1: "=DDB(0, 1, 1, 1, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=DDB(0, 1, 1, 1, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=DDB(0, 1, 1, 1, 0)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=DDB(0, 1, 1, 1, -1)" })).toBe("#ERROR");
   });
 
   test.each([
@@ -1170,7 +1165,6 @@ describe("DDB formula", () => {
       factor: number,
       expectedResult: number
     ) => {
-      // @compatibility : decimals periods are truncated in google sheet, except in the first and last deprecation. They
       const cellValue = evaluateCell("A1", {
         A1: `=DDB(${cost}, ${salvage}, ${life}, ${period}, ${factor})`,
       });
@@ -1185,33 +1179,33 @@ describe("DDB formula", () => {
 
 describe("DISC formula", () => {
   test("DISC takes 4-5 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=DISC()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=DISC(0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=DISC(0, 1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=DISC(0, 1, 1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=DISC()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=DISC(0)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=DISC(0, 1)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=DISC(0, 1, 1)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=DISC(0, 1, 1, 1)" })).toBe(0);
     expect(evaluateCell("A1", { A1: "=DISC(0, 1, 1, 1, 0)" })).toBe(0);
-    expect(evaluateCell("A1", { A1: "=DISC(0, 1, 1, 1, 0, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=DISC(0, 1, 1, 1, 0, 0)" })).toBe("#BAD_EXPR");
   });
 
   test("maturity date > settlement date", () => {
-    expect(evaluateCell("A1", { A1: "=DISC(1, 1, 1, 1, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=DISC(2, 1, 1, 1, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=DISC(1, 1, 1, 1, 0)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=DISC(2, 1, 1, 1, 0)" })).toBe("#ERROR");
   });
 
   test("price is > 0", () => {
-    expect(evaluateCell("A1", { A1: "=DISC(0, 1, -1, 1, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=DISC(0, 1, 0, 1, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=DISC(0, 1, -1, 1, 0)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=DISC(0, 1, 0, 1, 0)" })).toBe("#ERROR");
   });
 
   test("redemption is > 0", () => {
-    expect(evaluateCell("A1", { A1: "=DISC(0, 1, 1, -1, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=DISC(0, 1, 1, 0, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=DISC(0, 1, 1, -1, 0)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=DISC(0, 1, 1, 0, 0)" })).toBe("#ERROR");
   });
 
   test("dayCountConvention is between 0 and 4", () => {
-    expect(evaluateCell("A1", { A1: "=DISC(0, 1, 1, 1, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=DISC(0, 1, 1, 1, 5)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=DISC(0, 1, 1, 1, -1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=DISC(0, 1, 1, 1, 5)" })).toBe("#ERROR");
   });
 
   test.each([
@@ -1260,15 +1254,15 @@ describe("DISC formula", () => {
 
 describe("DOLLARFR formula", () => {
   test("DOLLARFR takes 2 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=DOLLARFR()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=DOLLARFR(1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=DOLLARFR()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=DOLLARFR(1)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=DOLLARFR(1, 1)" })).toBe(1);
-    expect(evaluateCell("A1", { A1: "=DOLLARFR(1, 1, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=DOLLARFR(1, 1, 0)" })).toBe("#BAD_EXPR");
   });
 
   test("unit must be strictly positive", () => {
-    expect(evaluateCell("A1", { A1: "=DOLLARFR(1, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=DOLLARFR(1, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=DOLLARFR(1, -1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=DOLLARFR(1, 0)" })).toBe("#ERROR");
   });
 
   test.each([
@@ -1293,10 +1287,10 @@ describe("DOLLARFR formula", () => {
 
 describe("DURATION formula", () => {
   test("take at 4 or 5 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=DURATION(0, 365, 0.05, 0.1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=DURATION(0, 365, 0.05, 0.1)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=DURATION(0, 365, 0.05, 0.1, 1)" })).toBeCloseTo(1, 5);
     expect(evaluateCell("A1", { A1: "=DURATION(0, 365, 0.05, 0.1, 1, 0)" })).toBeCloseTo(1, 5);
-    expect(evaluateCell("A1", { A1: "=DURATION(0, 365, 0.05, 0.1, 1, 0, 42)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=DURATION(0, 365, 0.05, 0.1, 1, 0, 42)" })).toBe("#BAD_EXPR");
   });
 
   describe("business logic", () => {
@@ -1353,7 +1347,6 @@ describe("DURATION formula", () => {
           evaluateCell("A1", { A1: '=DURATION("1/1/2000", "1/1/2040", 0.05, 0.1, A2, 0)', A2: arg })
         ).toBeCloseTo(result, 5);
       });
-
     });
 
     test.each([
@@ -1370,7 +1363,7 @@ describe("DURATION formula", () => {
       (arg) => {
         expect(
           evaluateCell("A1", { A1: '=DURATION("12/12/12", A2, 0.05, 0.1, 1, 0)', A2: arg })
-        ).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+        ).toBe("#ERROR");
       }
     );
 
@@ -1386,7 +1379,7 @@ describe("DURATION formula", () => {
     test("parameter 3 must be greater than or equal 0", () => {
       expect(evaluateCell("A1", { A1: '=DURATION("12/12/12", "12/12/21", -0.1, 0.1, 1, 0)' })).toBe(
         "#ERROR"
-      ); // @compatibility: on google sheets, return #NUM!
+      );
       expect(
         evaluateCell("A1", { A1: '=DURATION("12/12/12", "12/12/21", 0, 0.1, 1, 0)' })
       ).toBeCloseTo(9, 5);
@@ -1395,19 +1388,19 @@ describe("DURATION formula", () => {
     test("parameter 4 must be greater than or equal 0", () => {
       expect(
         evaluateCell("A1", { A1: '=DURATION("12/12/12", "12/12/21", 0.05, -0.1, 1, 0)' })
-      ).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+      ).toBe("#ERROR");
       expect(
         evaluateCell("A1", { A1: '=DURATION("12/12/12", "12/12/21", 0.05, 0, 1, 0)' })
       ).toBeCloseTo(7.75862, 5);
     });
 
     test.each([
-      ["0", "#ERROR"], // @compatibility: on google sheets, return #NUM!
+      ["0", "#ERROR"],
       ["1", 7.12859],
       ["2", 6.97745],
-      ["3", "#ERROR"], // @compatibility: on google sheets, return #NUM!
+      ["3", "#ERROR"],
       ["4", 6.89971],
-      ["5", "#ERROR"], // @compatibility: on google sheets, return #NUM!
+      ["5", "#ERROR"],
     ])("parameter 5 must be one of '1' '2' '4'", (arg, result) => {
       const expectedValue = expect(
         evaluateCell("A1", { A1: '=DURATION("12/12/12", "12/12/21", 0.05, 0.1, A2, 0)', A2: arg })
@@ -1429,10 +1422,10 @@ describe("DURATION formula", () => {
     });
 
     test.each([
-      ["-1", "#ERROR"], // @compatibility: on google sheets, return #NUM!
+      ["-1", "#ERROR"],
       ["0", 7.12859],
       ["4", 7.12859],
-      ["5", "#ERROR"], // @compatibility: on google sheets, return #NUM!
+      ["5", "#ERROR"],
     ])("parameter 6 must be between 0 and 4", (arg, result) => {
       const expectedValue = expect(
         evaluateCell("A1", { A1: '=DURATION("12/12/12", "12/12/21", 0.05, 0.1, 1, A2)', A2: arg })
@@ -1467,11 +1460,11 @@ describe("DURATION formula", () => {
         ).toBeCloseTo(1.88, 5);
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=DURATION(" ", 730, 0.1, 0.5, 1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=DURATION("kikou", 730, 0.1, 0.5, 1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=DURATION(" ", 730, 0.1, 0.5, 1)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=DURATION("kikou", 730, 0.1, 0.5, 1)' })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: "=DURATION(A2, 730, 0.1, 0.5, 1)", A2: "coucou" })).toBe(
           "#ERROR"
-        ); // @compatibility: on google sheets, return #VALUE!
+        );
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=DURATION(TRUE, 730, 0.1, 0.5, 1)" })).toBeCloseTo(
@@ -1489,8 +1482,8 @@ describe("DURATION formula", () => {
     });
     describe("on 2nd argument", () => {
       test("empty argument/cell are considered as 0", () => {
-        expect(evaluateCell("A1", { A1: "=DURATION(0,  , 0.1, 0.5, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-        expect(evaluateCell("A1", { A1: "=DURATION(0, A2, 0.1, 0.5, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+        expect(evaluateCell("A1", { A1: "=DURATION(0,  , 0.1, 0.5, 1)" })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=DURATION(0, A2, 0.1, 0.5, 1)" })).toBe("#ERROR");
       });
       test("string/string in cell which can be cast in number are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: '=DURATION(0, "730", 0.1, 0.5, 1)' })).toBeCloseTo(1.88, 5);
@@ -1499,15 +1492,15 @@ describe("DURATION formula", () => {
         ).toBeCloseTo(1.88, 5);
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=DURATION(0, " ", 0.1, 0.5, 1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=DURATION(0, "kikou", 0.1, 0.5, 1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=DURATION(0, " ", 0.1, 0.5, 1)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=DURATION(0, "kikou", 0.1, 0.5, 1)' })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: "=DURATION(0, A2, 0.1, 0.5, 1)", A2: "coucou" })).toBe(
           "#ERROR"
-        ); // @compatibility: on google sheets, return #VALUE!
+        );
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=DURATION(0, TRUE, 0.1, 0.5, 1)" })).toBeCloseTo(0, 5);
-        expect(evaluateCell("A1", { A1: "=DURATION(0, FALSE, 0.1, 0.5, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!;
+        expect(evaluateCell("A1", { A1: "=DURATION(0, FALSE, 0.1, 0.5, 1)" })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: "=DURATION(0, A2, 0.1, 0.5, 1)", A2: "TRUE" })).toBeCloseTo(
           0,
           5
@@ -1526,11 +1519,11 @@ describe("DURATION formula", () => {
         ).toBeCloseTo(1.88, 5);
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=DURATION(0, 730, " ", 0.5, 1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=DURATION(0, 730, "kikou", 0.5, 1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=DURATION(0, 730, " ", 0.5, 1)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=DURATION(0, 730, "kikou", 0.5, 1)' })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: "=DURATION(0, 730, A2, 0.5, 1)", A2: "coucou" })).toBe(
           "#ERROR"
-        ); // @compatibility: on google sheets, return #VALUE!
+        );
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=DURATION(0, 730, TRUE, 0.5, 1)" })).toBeCloseTo(
@@ -1556,11 +1549,11 @@ describe("DURATION formula", () => {
         ).toBeCloseTo(1.88, 5);
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=DURATION(0, 730, 0.1, " ", 1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=DURATION(0, 730, 0.1, "kikou", 1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=DURATION(0, 730, 0.1, " ", 1)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=DURATION(0, 730, 0.1, "kikou", 1)' })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: "=DURATION(0, 730, 0.1, A2, 1)", A2: "coucou" })).toBe(
           "#ERROR"
-        ); // @compatibility: on google sheets, return #VALUE!
+        );
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=DURATION(0, 730, 0.1, TRUE, 1)" })).toBeCloseTo(
@@ -1579,8 +1572,8 @@ describe("DURATION formula", () => {
     });
     describe("on 5th argument", () => {
       test("empty argument/cell are considered as 0", () => {
-        expect(evaluateCell("A1", { A1: "=DURATION(0, 730, 0.1, 0.5,  )" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-        expect(evaluateCell("A1", { A1: "=DURATION(0, 730, 0.1, 0.5, A2)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+        expect(evaluateCell("A1", { A1: "=DURATION(0, 730, 0.1, 0.5,  )" })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=DURATION(0, 730, 0.1, 0.5, A2)" })).toBe("#ERROR");
       });
       test("string/string in cell which can be cast in number are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: '=DURATION(0, 730, 0.1, 0.5, "1")' })).toBeCloseTo(1.88, 5);
@@ -1589,18 +1582,18 @@ describe("DURATION formula", () => {
         ).toBeCloseTo(1.88, 5);
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=DURATION(0, 730, 0.1, 0.5, " ")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=DURATION(0, 730, 0.1, 0.5, "kikou")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=DURATION(0, 730, 0.1, 0.5, " ")' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=DURATION(0, 730, 0.1, 0.5, "kikou")' })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: "=DURATION(0, 730, 0.1, 0.5, A2)", A2: "coucou" })).toBe(
           "#ERROR"
-        ); // @compatibility: on google sheets, return #VALUE!
+        );
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=DURATION(0, 730, 0.1, 0.5, TRUE)" })).toBeCloseTo(
           1.88,
           5
         );
-        expect(evaluateCell("A1", { A1: "=DURATION(0, 730, 0.1, 0.5, FALSE)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+        expect(evaluateCell("A1", { A1: "=DURATION(0, 730, 0.1, 0.5, FALSE)" })).toBe("#ERROR");
         expect(
           evaluateCell("A1", { A1: "=DURATION(0, 730, 0.1, 0.5, A2)", A2: "TRUE" })
         ).toBeCloseTo(1.88, 5);
@@ -1627,13 +1620,13 @@ describe("DURATION formula", () => {
         ).toBeCloseTo(1.88, 5);
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=DURATION(0, 730, 0.1, 0.5, 1, " ")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=DURATION(0, 730, 0.1, 0.5, 1, " ")' })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: '=DURATION(0, 730, 0.1, 0.5, 1, "kikou")' })).toBe(
           "#ERROR"
-        ); // @compatibility: on google sheets, return #VALUE!
+        );
         expect(evaluateCell("A1", { A1: "=DURATION(0, 730, 0.1, 0.5, 1, A2)", A2: "coucou" })).toBe(
           "#ERROR"
-        ); // @compatibility: on google sheets, return #VALUE!
+        );
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=DURATION(0, 730, 0.1, 0.5, 1, TRUE)" })).toBeCloseTo(
@@ -1654,15 +1647,15 @@ describe("DURATION formula", () => {
 
 describe("DOLLARDE formula", () => {
   test("DOLLARDE takes 2 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=DOLLARDE()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=DOLLARDE(1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=DOLLARDE()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=DOLLARDE(1)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=DOLLARDE(1, 1)" })).toBe(1);
-    expect(evaluateCell("A1", { A1: "=DOLLARDE(1, 1, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=DOLLARDE(1, 1, 0)" })).toBe("#BAD_EXPR");
   });
 
   test("unit must be strictly positive", () => {
-    expect(evaluateCell("A1", { A1: "=DOLLARDE(1, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=DOLLARDE(1, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=DOLLARDE(1, -1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=DOLLARDE(1, 0)" })).toBe("#ERROR");
   });
 
   test.each([
@@ -1686,22 +1679,22 @@ describe("DOLLARDE formula", () => {
 
 describe("EFFECT formula", () => {
   test("take 2 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=EFFECT()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=EFFECT(1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=EFFECT()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=EFFECT(1)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=EFFECT(1, 1)" })).toBe(1);
-    expect(evaluateCell("A1", { A1: "=EFFECT(1, 1, 1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=EFFECT(1, 1, 1)" })).toBe("#BAD_EXPR");
   });
 
   test("Nominal rate is > 0", () => {
-    expect(evaluateCell("A1", { A1: "=EFFECT(-1, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=EFFECT(0, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=EFFECT(-1, 1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=EFFECT(0, 1)" })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: "=EFFECT(1, 1)" })).toBe(1);
     expect(evaluateCell("A1", { A1: "=EFFECT(0.5, 1)" })).toBe(0.5);
   });
 
   test("Number of periods is > 0 and is truncated", () => {
-    expect(evaluateCell("A1", { A1: "=EFFECT(1, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=EFFECT(1, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=EFFECT(1, -1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=EFFECT(1, 0)" })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: "=EFFECT(1, 1)" })).toBe(1);
     expect(evaluateCell("A1", { A1: "=EFFECT(1, 1.5)" })).toBe(1);
   });
@@ -1728,11 +1721,11 @@ describe("EFFECT formula", () => {
 
 describe("FV formula", () => {
   test("take at 4 or 5 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=FV(1, 2)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=FV(1, 2)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=FV(1, 2, 3)" })).toBeCloseTo(-9, 5);
     expect(evaluateCell("A1", { A1: "=FV(1, 2, 3, 4)" })).toBeCloseTo(-25, 5);
     expect(evaluateCell("A1", { A1: "=FV(1, 2, 3, 4, 5)" })).toBeCloseTo(-34, 5);
-    expect(evaluateCell("A1", { A1: "=FV(1, 2, 3, 4, 5, 6)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=FV(1, 2, 3, 4, 5, 6)" })).toBe("#BAD_EXPR");
   });
 
   describe("business logic", () => {
@@ -1808,9 +1801,9 @@ describe("FV formula", () => {
         );
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=FV(" ", 10, 3, 70, 0)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=FV("kikou", 10, 3, 70, 0)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: "=FV(A2, 10, 3, 70, 0)", A2: "coucou" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=FV(" ", 10, 3, 70, 0)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=FV("kikou", 10, 3, 70, 0)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=FV(A2, 10, 3, 70, 0)", A2: "coucou" })).toBe("#ERROR");
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=FV(TRUE, 10, 3, 70, 0)" })).toBeCloseTo(-74749, 5);
@@ -1834,9 +1827,9 @@ describe("FV formula", () => {
         );
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=FV(0.05, " ", 3, 70, 0)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=FV(0.05, "kikou", 3, 70, 0)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: "=FV(0.05, A2, 3, 70, 0)", A2: "coucou" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=FV(0.05, " ", 3, 70, 0)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=FV(0.05, "kikou", 3, 70, 0)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=FV(0.05, A2, 3, 70, 0)", A2: "coucou" })).toBe("#ERROR");
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=FV(0.05, TRUE, 3, 70, 0)" })).toBeCloseTo(-76.5, 5);
@@ -1860,9 +1853,9 @@ describe("FV formula", () => {
         );
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=FV(0.05, 10, " ", 70, 0)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=FV(0.05, 10, "kikou", 70, 0)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: "=FV(0.05, 10, A2, 70, 0)", A2: "coucou" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=FV(0.05, 10, " ", 70, 0)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=FV(0.05, 10, "kikou", 70, 0)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=FV(0.05, 10, A2, 70, 0)", A2: "coucou" })).toBe("#ERROR");
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=FV(0.05, 10, TRUE, 70, 0)" })).toBeCloseTo(-126.60052, 5);
@@ -1889,9 +1882,9 @@ describe("FV formula", () => {
         );
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=FV(0.05, 10, 3, " ", 0)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=FV(0.05, 10, 3, "kikou", 0)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: "=FV(0.05, 10, 3, A2, 0)", A2: "coucou" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=FV(0.05, 10, 3, " ", 0)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=FV(0.05, 10, 3, "kikou", 0)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=FV(0.05, 10, 3, A2, 0)", A2: "coucou" })).toBe("#ERROR");
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=FV(0.05, 10, 3, TRUE, 0)" })).toBeCloseTo(-39.36257, 5);
@@ -1918,9 +1911,9 @@ describe("FV formula", () => {
         );
       });
       test("string/string in cell which cannot be cast in boolean return an error", () => {
-        expect(evaluateCell("A1", { A1: '=FV(0.05, 10, 3, 70, "1")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=FV(0.05, 10, 3, 70, "TEST")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: "=FV(0.05, 10, 3, 70, A2)", A2: "coucou" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=FV(0.05, 10, 3, 70, "1")' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=FV(0.05, 10, 3, 70, "TEST")' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=FV(0.05, 10, 3, 70, A2)", A2: "coucou" })).toBe("#ERROR");
       });
       test("number/number in cell are interpreted as boolean", () => {
         expect(evaluateCell("A1", { A1: "=FV(0.05, 10, 3, 70, 0)" })).toBeCloseTo(-151.7563, 5);
@@ -1940,10 +1933,10 @@ describe("FV formula", () => {
 
 describe("FVSCHEDULE formula", () => {
   test("FVSCHEDULE takes 2 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=FVSCHEDULE()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=FVSCHEDULE(1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=FVSCHEDULE()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=FVSCHEDULE(1)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=FVSCHEDULE(1, 0)" })).toBe(1);
-    expect(evaluateCell("A1", { A1: "=FVSCHEDULE(1, 0, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=FVSCHEDULE(1, 0, 0)" })).toBe("#BAD_EXPR");
   });
 
   test.each([
@@ -2028,27 +2021,27 @@ describe("FVSCHEDULE formula", () => {
 
 describe("IPMT formula", () => {
   test("IPMT takes 4-6 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=IPMT()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=IPMT(0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=IPMT(0, 1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=IPMT(0, 1, 1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=IPMT()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=IPMT(0)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=IPMT(0, 1)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=IPMT(0, 1, 1)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=IPMT(0, 1, 1, -1)" })).toBe(0);
     expect(evaluateCell("A1", { A1: "=IPMT(0, 1, 1, -1, 0)" })).toBe(0);
     expect(evaluateCell("A1", { A1: "=IPMT(0, 1, 1, -1, 0, 0)" })).toBe(0);
-    expect(evaluateCell("A1", { A1: "=IPMT(0, 1, 1, -1, 0, 0, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=IPMT(0, 1, 1, -1, 0, 0, 0)" })).toBe("#BAD_EXPR");
   });
 
   test("number_of_periods is > 0", () => {
-    expect(evaluateCell("A1", { A1: "=IPMT(0, 1, -1, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #!NUM
-    expect(evaluateCell("A1", { A1: "=IPMT(0, 1, 0, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #!NUM
+    expect(evaluateCell("A1", { A1: "=IPMT(0, 1, -1, -1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=IPMT(0, 1, 0, -1)" })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: "=IPMT(0, 1, 1, -1)" })).toBe(0);
   });
 
   test("period is > 0 and < number_of_periods", () => {
-    expect(evaluateCell("A1", { A1: "=IPMT(0, -1, 1, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #!NUM
-    expect(evaluateCell("A1", { A1: "=IPMT(0, 0, 1, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #!NUM
+    expect(evaluateCell("A1", { A1: "=IPMT(0, -1, 1, -1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=IPMT(0, 0, 1, -1)" })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: "=IPMT(0, 1, 1, -1)" })).toBe(0);
-    expect(evaluateCell("A1", { A1: "=IPMT(0, 2, 1, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #!NUM
+    expect(evaluateCell("A1", { A1: "=IPMT(0, 2, 1, -1)" })).toBe("#ERROR");
   });
 
   test.each([
@@ -2095,33 +2088,33 @@ describe("IPMT formula", () => {
 
 describe("INTRATE formula", () => {
   test("INTRATE takes 4-5 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=INTRATE()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=INTRATE(0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=INTRATE(0, 1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=INTRATE(0, 1, 1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=INTRATE()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=INTRATE(0)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=INTRATE(0, 1)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=INTRATE(0, 1, 1)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=INTRATE(0, 1, 1, 1)" })).toBe(0);
     expect(evaluateCell("A1", { A1: "=INTRATE(0, 1, 1, 1, 0)" })).toBe(0);
-    expect(evaluateCell("A1", { A1: "=INTRATE(0, 1, 1, 1, 0, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=INTRATE(0, 1, 1, 1, 0, 0)" })).toBe("#BAD_EXPR");
   });
 
   test("settlement should be < than maturity", () => {
-    expect(evaluateCell("A1", { A1: "=INTRATE(1, 1, 1, 1, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=INTRATE(2, 1, 1, 1, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=INTRATE(1, 1, 1, 1, 0)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=INTRATE(2, 1, 1, 1, 0)" })).toBe("#ERROR");
   });
 
   test("investment should be > 0", () => {
-    expect(evaluateCell("A1", { A1: "=INTRATE(0, 1, -1, 1, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=INTRATE(0, 1, 0, 1, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=INTRATE(0, 1, -1, 1, 0)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=INTRATE(0, 1, 0, 1, 0)" })).toBe("#ERROR");
   });
 
   test("redemption should be > 0", () => {
-    expect(evaluateCell("A1", { A1: "=INTRATE(0, 1, 1, -1, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=INTRATE(0, 1, 1, 0, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=INTRATE(0, 1, 1, -1, 0)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=INTRATE(0, 1, 1, 0, 0)" })).toBe("#ERROR");
   });
 
   test("dayCountConvention should be between 0 and 4", () => {
-    expect(evaluateCell("A1", { A1: "=INTRATE(0, 1, 1, 1, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=INTRATE(0, 1, 1, 1, 5)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=INTRATE(0, 1, 1, 1, -1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=INTRATE(0, 1, 1, 1, 5)" })).toBe("#ERROR");
   });
 
   test.each([
@@ -2167,10 +2160,10 @@ describe("INTRATE formula", () => {
 
 describe("IRR formula", () => {
   test("ttake 2 arg minimum", () => {
-    expect(evaluateCell("A1", { A1: "=IRR()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=IRR()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=IRR(A2:A3)", A2: "-10", A3: "2" })).toBeCloseTo(-0.8, 5);
     expect(evaluateCell("A1", { A1: "=IRR(A2:A3, 2)", A2: "-10", A3: "2" })).toBeCloseTo(-0.8, 5);
-    expect(evaluateCell("A1", { A1: "=IRR(A2:A3, 2, 3)", A2: "-10", A3: "2" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=IRR(A2:A3, 2, 3)", A2: "-10", A3: "2" })).toBe("#BAD_EXPR");
   });
 
   describe("business logic", () => {
@@ -2219,11 +2212,11 @@ describe("IRR formula", () => {
       [{ A2: "200", A3: "120", A4: "140", A5: "100" }],
       [{ A2: "-100", A3: "-120", A4: "-140", A5: "-200" }],
     ])("1st argument should include negative and positive values", (grid) => {
-      expect(evaluateCell("A1", { A1: "=IRR(A2:A5)", ...grid })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+      expect(evaluateCell("A1", { A1: "=IRR(A2:A5)", ...grid })).toBe("#ERROR");
     });
 
     test.each([["-1"], ["-42"]])("2nd argument must be greater than -1", (arg) => {
-      expect(evaluateCell("A1", { A1: "=IRR(A2:A5," + arg + ")", ...grid })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+      expect(evaluateCell("A1", { A1: "=IRR(A2:A5," + arg + ")", ...grid })).toBe("#ERROR");
     });
   });
 
@@ -2232,7 +2225,7 @@ describe("IRR formula", () => {
 
     describe("on 1st argument", () => {
       test("empty arguments are considered as 0", () => {
-        expect(evaluateCell("A1", { A1: "=IRR( ,0.1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+        expect(evaluateCell("A1", { A1: "=IRR( ,0.1)" })).toBe("#ERROR");
       });
 
       test("empty cells are ignored", () => {
@@ -2276,9 +2269,9 @@ describe("IRR formula", () => {
       });
 
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=IRR(A2:A3, " ")', ...grid })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=IRR(A2:A3, "kikou")', ...grid })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: "=IRR(A2:A3, A4)", ...grid, A4: "coucou" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=IRR(A2:A3, " ")', ...grid })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=IRR(A2:A3, "kikou")', ...grid })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=IRR(A2:A3, A4)", ...grid, A4: "coucou" })).toBe("#ERROR");
       });
 
       test("boolean/boolean in cell are interpreted as numbers", () => {
@@ -2299,17 +2292,17 @@ describe("IRR formula", () => {
 
 describe("ISPMT formula", () => {
   test("ISPMT takes 4 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=ISPMT()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=ISPMT(0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=ISPMT(0, 1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=ISPMT(0, 1, 1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=ISPMT()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=ISPMT(0)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=ISPMT(0, 1)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=ISPMT(0, 1, 1)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=ISPMT(0, 1, 1, 1)" })).toBe(0);
-    expect(evaluateCell("A1", { A1: "=ISPMT(0, 1, 1, 1, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=ISPMT(0, 1, 1, 1, 0)" })).toBe("#BAD_EXPR");
   });
 
   test("number_of_periods is !== 0", () => {
     expect(evaluateCell("A1", { A1: "=ISPMT(0, 1, -1, -1)" })).toBe(0);
-    expect(evaluateCell("A1", { A1: "=ISPMT(0, 1, 0, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #!NUM
+    expect(evaluateCell("A1", { A1: "=ISPMT(0, 1, 0, -1)" })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: "=ISPMT(0, 1, 1, -1)" })).toBe(0);
   });
 
@@ -2349,13 +2342,13 @@ describe("ISPMT formula", () => {
 
 describe("MDURATION formula", () => {
   test("take at 4 or 5 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=MDURATION(0, 365, 0.05, 0.1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=MDURATION(0, 365, 0.05, 0.1)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=MDURATION(0, 365, 0.05, 0.1, 1)" })).toBeCloseTo(0.90909, 5);
     expect(evaluateCell("A1", { A1: "=MDURATION(0, 365, 0.05, 0.1, 1, 0)" })).toBeCloseTo(
       0.90909,
       5
     );
-    expect(evaluateCell("A1", { A1: "=MDURATION(0, 365, 0.05, 0.1, 1, 0, 42)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=MDURATION(0, 365, 0.05, 0.1, 1, 0, 42)" })).toBe("#BAD_EXPR");
   });
 
   describe("business logic", () => {
@@ -2415,7 +2408,6 @@ describe("MDURATION formula", () => {
           })
         ).toBeCloseTo(result, 5);
       });
-
     });
 
     test.each([
@@ -2432,7 +2424,7 @@ describe("MDURATION formula", () => {
       (arg) => {
         expect(
           evaluateCell("A1", { A1: '=MDURATION("12/12/12", A2, 0.05, 0.1, 1, 0)', A2: arg })
-        ).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+        ).toBe("#ERROR");
       }
     );
 
@@ -2448,7 +2440,7 @@ describe("MDURATION formula", () => {
     test("parameter 3 must be greater than or equal 0", () => {
       expect(
         evaluateCell("A1", { A1: '=MDURATION("12/12/12", "12/12/21", -0.1, 0.1, 1, 0)' })
-      ).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+      ).toBe("#ERROR");
       expect(
         evaluateCell("A1", { A1: '=MDURATION("12/12/12", "12/12/21", 0, 0.1, 1, 0)' })
       ).toBeCloseTo(8.18182, 5);
@@ -2457,19 +2449,19 @@ describe("MDURATION formula", () => {
     test("parameter 4 must be greater than or equal 0", () => {
       expect(
         evaluateCell("A1", { A1: '=MDURATION("12/12/12", "12/12/21", 0.05, -0.1, 1, 0)' })
-      ).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+      ).toBe("#ERROR");
       expect(
         evaluateCell("A1", { A1: '=MDURATION("12/12/12", "12/12/21", 0.05, 0, 1, 0)' })
       ).toBeCloseTo(7.75862, 5);
     });
 
     test.each([
-      ["0", "#ERROR"], // @compatibility: on google sheets, return #NUM!
+      ["0", "#ERROR"],
       ["1", 6.48053],
       ["2", 6.64519],
-      ["3", "#ERROR"], // @compatibility: on google sheets, return #NUM!
+      ["3", "#ERROR"],
       ["4", 6.73142],
-      ["5", "#ERROR"], // @compatibility: on google sheets, return #NUM!
+      ["5", "#ERROR"],
     ])("parameter 5 must be one of '1' '2' '4'", (arg, result) => {
       const expectedValue = expect(
         evaluateCell("A1", { A1: '=MDURATION("12/12/12", "12/12/21", 0.05, 0.1, A2, 0)', A2: arg })
@@ -2491,10 +2483,10 @@ describe("MDURATION formula", () => {
     });
 
     test.each([
-      ["-1", "#ERROR"], // @compatibility: on google sheets, return #NUM!
+      ["-1", "#ERROR"],
       ["0", 6.48053],
       ["4", 6.48053],
-      ["5", "#ERROR"], // @compatibility: on google sheets, return #NUM!
+      ["5", "#ERROR"],
     ])("parameter 6 must be between 0 and 4", (arg, result) => {
       const expectedValue = expect(
         evaluateCell("A1", { A1: '=MDURATION("12/12/12", "12/12/21", 0.05, 0.1, 1, A2)', A2: arg })
@@ -2538,11 +2530,11 @@ describe("MDURATION formula", () => {
         ).toBeCloseTo(1.25333, 5);
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=MDURATION(" ", 730, 0.1, 0.5, 1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=MDURATION("kikou", 730, 0.1, 0.5, 1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=MDURATION(" ", 730, 0.1, 0.5, 1)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=MDURATION("kikou", 730, 0.1, 0.5, 1)' })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: "=MDURATION(A2, 730, 0.1, 0.5, 1)", A2: "coucou" })).toBe(
           "#ERROR"
-        ); // @compatibility: on google sheets, return #VALUE!
+        );
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=MDURATION(TRUE, 730, 0.1, 0.5, 1)" })).toBeCloseTo(
@@ -2560,8 +2552,8 @@ describe("MDURATION formula", () => {
     });
     describe("on 2nd argument", () => {
       test("empty argument/cell are considered as 0", () => {
-        expect(evaluateCell("A1", { A1: "=MDURATION(0,  , 0.1, 0.5, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-        expect(evaluateCell("A1", { A1: "=MDURATION(0, A2, 0.1, 0.5, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+        expect(evaluateCell("A1", { A1: "=MDURATION(0,  , 0.1, 0.5, 1)" })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=MDURATION(0, A2, 0.1, 0.5, 1)" })).toBe("#ERROR");
       });
       test("string/string in cell which can be cast in number are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: '=MDURATION(0, "730", 0.1, 0.5, 1)' })).toBeCloseTo(
@@ -2573,15 +2565,15 @@ describe("MDURATION formula", () => {
         ).toBeCloseTo(1.25333, 5);
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=MDURATION(0, " ", 0.1, 0.5, 1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=MDURATION(0, "kikou", 0.1, 0.5, 1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=MDURATION(0, " ", 0.1, 0.5, 1)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=MDURATION(0, "kikou", 0.1, 0.5, 1)' })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: "=MDURATION(0, A2, 0.1, 0.5, 1)", A2: "coucou" })).toBe(
           "#ERROR"
-        ); // @compatibility: on google sheets, return #VALUE!
+        );
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=MDURATION(0, TRUE, 0.1, 0.5, 1)" })).toBeCloseTo(0, 5);
-        expect(evaluateCell("A1", { A1: "=MDURATION(0, FALSE, 0.1, 0.5, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!;
+        expect(evaluateCell("A1", { A1: "=MDURATION(0, FALSE, 0.1, 0.5, 1)" })).toBe("#ERROR");
         expect(
           evaluateCell("A1", { A1: "=MDURATION(0, A2, 0.1, 0.5, 1)", A2: "TRUE" })
         ).toBeCloseTo(0, 5);
@@ -2605,11 +2597,11 @@ describe("MDURATION formula", () => {
         ).toBeCloseTo(1.25333, 5);
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=MDURATION(0, 730, " ", 0.5, 1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=MDURATION(0, 730, "kikou", 0.5, 1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=MDURATION(0, 730, " ", 0.5, 1)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=MDURATION(0, 730, "kikou", 0.5, 1)' })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: "=MDURATION(0, 730, A2, 0.5, 1)", A2: "coucou" })).toBe(
           "#ERROR"
-        ); // @compatibility: on google sheets, return #VALUE!
+        );
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=MDURATION(0, 730, TRUE, 0.5, 1)" })).toBeCloseTo(
@@ -2643,11 +2635,11 @@ describe("MDURATION formula", () => {
         ).toBeCloseTo(1.25333, 5);
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=MDURATION(0, 730, 0.1, " ", 1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=MDURATION(0, 730, 0.1, "kikou", 1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=MDURATION(0, 730, 0.1, " ", 1)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=MDURATION(0, 730, 0.1, "kikou", 1)' })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: "=MDURATION(0, 730, 0.1, A2, 1)", A2: "coucou" })).toBe(
           "#ERROR"
-        ); // @compatibility: on google sheets, return #VALUE!
+        );
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=MDURATION(0, 730, 0.1, TRUE, 1)" })).toBeCloseTo(
@@ -2665,8 +2657,8 @@ describe("MDURATION formula", () => {
     });
     describe("on 5th argument", () => {
       test("empty argument/cell are considered as 0", () => {
-        expect(evaluateCell("A1", { A1: "=MDURATION(0, 730, 0.1, 0.5,  )" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-        expect(evaluateCell("A1", { A1: "=MDURATION(0, 730, 0.1, 0.5, A2)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+        expect(evaluateCell("A1", { A1: "=MDURATION(0, 730, 0.1, 0.5,  )" })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=MDURATION(0, 730, 0.1, 0.5, A2)" })).toBe("#ERROR");
       });
       test("string/string in cell which can be cast in number are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: '=MDURATION(0, 730, 0.1, 0.5, "1")' })).toBeCloseTo(
@@ -2678,18 +2670,18 @@ describe("MDURATION formula", () => {
         ).toBeCloseTo(1.25333, 5);
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=MDURATION(0, 730, 0.1, 0.5, " ")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=MDURATION(0, 730, 0.1, 0.5, "kikou")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=MDURATION(0, 730, 0.1, 0.5, " ")' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=MDURATION(0, 730, 0.1, 0.5, "kikou")' })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: "=MDURATION(0, 730, 0.1, 0.5, A2)", A2: "coucou" })).toBe(
           "#ERROR"
-        ); // @compatibility: on google sheets, return #VALUE!
+        );
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=MDURATION(0, 730, 0.1, 0.5, TRUE)" })).toBeCloseTo(
           1.25333,
           5
         );
-        expect(evaluateCell("A1", { A1: "=MDURATION(0, 730, 0.1, 0.5, FALSE)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+        expect(evaluateCell("A1", { A1: "=MDURATION(0, 730, 0.1, 0.5, FALSE)" })).toBe("#ERROR");
         expect(
           evaluateCell("A1", { A1: "=MDURATION(0, 730, 0.1, 0.5, A2)", A2: "TRUE" })
         ).toBeCloseTo(1.25333, 5);
@@ -2716,13 +2708,13 @@ describe("MDURATION formula", () => {
         ).toBeCloseTo(1.25333, 5);
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=MDURATION(0, 730, 0.1, 0.5, 1, " ")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=MDURATION(0, 730, 0.1, 0.5, 1, " ")' })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: '=MDURATION(0, 730, 0.1, 0.5, 1, "kikou")' })).toBe(
           "#ERROR"
-        ); // @compatibility: on google sheets, return #VALUE!
+        );
         expect(
           evaluateCell("A1", { A1: "=MDURATION(0, 730, 0.1, 0.5, 1, A2)", A2: "coucou" })
-        ).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        ).toBe("#ERROR");
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=MDURATION(0, 730, 0.1, 0.5, 1, TRUE)" })).toBeCloseTo(
@@ -2744,24 +2736,24 @@ describe("MDURATION formula", () => {
 describe("MIRR formula", () => {
   test("MIRR takes 3 arguments", () => {
     const grid = { B1: "1", B2: "-1" };
-    expect(evaluateCell("A1", { A1: "=MIRR()", ...grid })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=MIRR(B1:B2)", ...grid })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=MIRR(B1:B2, 0)", ...grid })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=MIRR()", ...grid })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=MIRR(B1:B2)", ...grid })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=MIRR(B1:B2, 0)", ...grid })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=MIRR(B1:B2, 0, 0)", ...grid })).toBe(0);
-    expect(evaluateCell("A1", { A1: "=MIRR(B1:B2, 0, 0, 0)", ...grid })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=MIRR(B1:B2, 0, 0, 0)", ...grid })).toBe("#BAD_EXPR");
   });
 
   test("cashflow_amounts must contain both positive and negative values", () => {
     let grid = { B1: "-1", B2: "-1", B3: "-1" };
-    expect(evaluateCell("A1", { A1: "=MIRR(B1:B3, 0, 0)", ...grid })).toBe("#ERROR"); // @compatibility: on google sheets, return #DIV/0!
+    expect(evaluateCell("A1", { A1: "=MIRR(B1:B3, 0, 0)", ...grid })).toBe("#ERROR");
     grid = { B1: "1", B2: "1", B3: "1" };
-    expect(evaluateCell("A1", { A1: "=MIRR(B1:B3, 0, 0)", ...grid })).toBe("#ERROR"); // @compatibility: on google sheets, return #DIV/0!
+    expect(evaluateCell("A1", { A1: "=MIRR(B1:B3, 0, 0)", ...grid })).toBe("#ERROR");
     grid = { B1: "0", B2: "0", B3: "1" };
-    expect(evaluateCell("A1", { A1: "=MIRR(B1:B3, 0, 0)", ...grid })).toBe("#ERROR"); // @compatibility: on google sheets, return #DIV/0!
+    expect(evaluateCell("A1", { A1: "=MIRR(B1:B3, 0, 0)", ...grid })).toBe("#ERROR");
     grid = { B1: "-1", B2: "-1", B3: "0" };
-    expect(evaluateCell("A1", { A1: "=MIRR(B1:B3, 0, 0)", ...grid })).toBe("#ERROR"); // @compatibility: on google sheets, return #DIV/0!
+    expect(evaluateCell("A1", { A1: "=MIRR(B1:B3, 0, 0)", ...grid })).toBe("#ERROR");
     grid = { B1: "0", B2: "0", B3: "0" };
-    expect(evaluateCell("A1", { A1: "=MIRR(B1:B3, 0, 0)", ...grid })).toBe("#ERROR"); // @compatibility: on google sheets, return #DIV/0!
+    expect(evaluateCell("A1", { A1: "=MIRR(B1:B3, 0, 0)", ...grid })).toBe("#ERROR");
   });
 
   test.each([
@@ -2842,22 +2834,22 @@ describe("MIRR formula", () => {
 
 describe("NOMINAL formula", () => {
   test("take 2 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=NOMINAL()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=NOMINAL(1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=NOMINAL()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=NOMINAL(1)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=NOMINAL(1, 1)" })).toBe(1);
-    expect(evaluateCell("A1", { A1: "=NOMINAL(1, 1, 1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=NOMINAL(1, 1, 1)" })).toBe("#BAD_EXPR");
   });
 
   test("Effective rate is > 0", () => {
-    expect(evaluateCell("A1", { A1: "=NOMINAL(-1, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=NOMINAL(0, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=NOMINAL(-1, 1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=NOMINAL(0, 1)" })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: "=NOMINAL(1, 1)" })).toBe(1);
     expect(evaluateCell("A1", { A1: "=NOMINAL(0.5, 1)" })).toBe(0.5);
   });
 
   test("Number of periods is > 0 and is truncated", () => {
-    expect(evaluateCell("A1", { A1: "=NOMINAL(1, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=NOMINAL(1, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=NOMINAL(1, -1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=NOMINAL(1, 0)" })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: "=NOMINAL(1, 1)" })).toBe(1);
     expect(evaluateCell("A1", { A1: "=NOMINAL(1, 1.5)" })).toBe(1);
   });
@@ -2883,13 +2875,13 @@ describe("NOMINAL formula", () => {
 
 describe("NPER formula", () => {
   test("NPER takes 3-5 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=NPER()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=NPER(0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=NPER(0, 1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=NPER()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=NPER(0)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=NPER(0, 1)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=NPER(0, 1, -1)" })).toBe(1);
     expect(evaluateCell("A1", { A1: "=NPER(0, 1, -1, 0)" })).toBe(1);
     expect(evaluateCell("A1", { A1: "=NPER(0, 1, -1, 0, 0)" })).toBe(1);
-    expect(evaluateCell("A1", { A1: "=NPER(0, 1, -1, 0, 0, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=NPER(0, 1, -1, 0, 0, 0)" })).toBe("#BAD_EXPR");
   });
 
   test.each([
@@ -2929,7 +2921,7 @@ describe("NPER formula", () => {
 
 describe("NPV formula", () => {
   test("ttake 2 arg minimum", () => {
-    expect(evaluateCell("A1", { A1: "=NPV(1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=NPV(1)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=NPV(1, 2)" })).toBeCloseTo(1.0);
     expect(evaluateCell("A1", { A1: "=NPV(1, 2, 3, 4, 5, 6, 7, 8)" })).toBeCloseTo(2.92188, 5);
   });
@@ -2981,7 +2973,7 @@ describe("NPV formula", () => {
     });
 
     test("1st argument must be different from -1", () => {
-      expect(evaluateCell("A1", { A1: "=NPV(-1,	10,	20)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+      expect(evaluateCell("A1", { A1: "=NPV(-1,	10,	20)" })).toBe("#ERROR");
     });
   });
 
@@ -2999,9 +2991,9 @@ describe("NPV formula", () => {
         );
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=NPV(" ", 10, 20)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=NPV("kikou", 10, 20)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: "=NPV(A2, 10, 20)", A2: "coucou" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=NPV(" ", 10, 20)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=NPV("kikou", 10, 20)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=NPV(A2, 10, 20)", A2: "coucou" })).toBe("#ERROR");
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=NPV(TRUE, 10, 20)" })).toBeCloseTo(10, 5);
@@ -3018,8 +3010,8 @@ describe("NPV formula", () => {
         expect(evaluateCell("A1", { A1: '=NPV(0.05, 10 , 0, "20")' })).toBeCloseTo(26.80056, 5);
       });
       test("strings which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=NPV(0.05, 10 , 0, "")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=NPV(0.05, 10 , 0, "kikou")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=NPV(0.05, 10 , 0, "")' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=NPV(0.05, 10 , 0, "kikou")' })).toBe("#ERROR");
       });
       test("booleans are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=NPV(0.05, 10 , TRUE, 20)" })).toBeCloseTo(27.70759, 5);
@@ -3074,9 +3066,9 @@ describe("NPV formula", () => {
 
 describe("PDURATION formula", () => {
   test("take 3 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=PDURATION(1, 2)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=PDURATION(1, 2)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=PDURATION(1, 2, 3)" })).toBeCloseTo(0.58496, 5);
-    expect(evaluateCell("A1", { A1: "=PDURATION(1, 2, 3, 4)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=PDURATION(1, 2, 3, 4)" })).toBe("#BAD_EXPR");
   });
 
   describe("business logic", () => {
@@ -3118,23 +3110,23 @@ describe("PDURATION formula", () => {
     });
 
     test.each([["0"], ["-42"]])("parameter 0 must be greater than parameter 0", (arg) => {
-      expect(evaluateCell("A1", { A1: "=PDURATION(A2, 10, 20)", A2: arg })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+      expect(evaluateCell("A1", { A1: "=PDURATION(A2, 10, 20)", A2: arg })).toBe("#ERROR");
     });
 
     test.each([["0"], ["-42"]])("parameter 0 must be greater than parameter 0", (arg) => {
-      expect(evaluateCell("A1", { A1: "=PDURATION(0.05, A2, 20)", A2: arg })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+      expect(evaluateCell("A1", { A1: "=PDURATION(0.05, A2, 20)", A2: arg })).toBe("#ERROR");
     });
 
     test.each([["0"], ["-42"]])("parameter 0 must be greater than parameter 0", (arg) => {
-      expect(evaluateCell("A1", { A1: "=PDURATION(0.05, 10, A2)", A2: arg })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+      expect(evaluateCell("A1", { A1: "=PDURATION(0.05, 10, A2)", A2: arg })).toBe("#ERROR");
     });
   });
 
   describe("casting", () => {
     describe("on 1st argument", () => {
       test("empty argument/cell are considered as 0", () => {
-        expect(evaluateCell("A1", { A1: "=PDURATION( , 10, 20)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-        expect(evaluateCell("A1", { A1: "=PDURATION(A2, 10, 20)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+        expect(evaluateCell("A1", { A1: "=PDURATION( , 10, 20)" })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=PDURATION(A2, 10, 20)" })).toBe("#ERROR");
       });
       test("string/string in cell which can be cast in number are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: '=PDURATION("0.05", 10, 20)' })).toBeCloseTo(14.2067, 5);
@@ -3144,20 +3136,20 @@ describe("PDURATION formula", () => {
         );
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=PDURATION(" ", 10, 20)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=PDURATION("kikou", 10, 20)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: "=PDURATION(A2, 10, 20)", A2: "coucou" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=PDURATION(" ", 10, 20)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=PDURATION("kikou", 10, 20)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=PDURATION(A2, 10, 20)", A2: "coucou" })).toBe("#ERROR");
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=PDURATION(TRUE, 10, 20)" })).toBeCloseTo(1, 5);
-        expect(evaluateCell("A1", { A1: "=PDURATION(FALSE, 10, 20)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+        expect(evaluateCell("A1", { A1: "=PDURATION(FALSE, 10, 20)" })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: "=PDURATION(A2, 10, 20)", A2: "TRUE" })).toBeCloseTo(1, 5);
       });
     });
     describe("on 2nd argument", () => {
       test("empty argument/cell are considered as 0", () => {
-        expect(evaluateCell("A1", { A1: "=PDURATION(0.05,  , 20)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-        expect(evaluateCell("A1", { A1: "=PDURATION(0.05, A2, 20)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+        expect(evaluateCell("A1", { A1: "=PDURATION(0.05,  , 20)" })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=PDURATION(0.05, A2, 20)" })).toBe("#ERROR");
       });
       test("string/string in cell which can be cast in number are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: '=PDURATION(0.05, "10", 20)' })).toBeCloseTo(14.2067, 5);
@@ -3167,13 +3159,13 @@ describe("PDURATION formula", () => {
         );
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=PDURATION(0.05, " ", 20)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=PDURATION(0.05, "kikou", 20)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: "=PDURATION(0.05, A2, 20)", A2: "coucou" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=PDURATION(0.05, " ", 20)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=PDURATION(0.05, "kikou", 20)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=PDURATION(0.05, A2, 20)", A2: "coucou" })).toBe("#ERROR");
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=PDURATION(0.05, TRUE, 20)" })).toBeCloseTo(61.40033, 5);
-        expect(evaluateCell("A1", { A1: "=PDURATION(0.05, FALSE, 20)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: "=PDURATION(0.05, FALSE, 20)" })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: "=PDURATION(0.05, A2, 20)", A2: "TRUE" })).toBeCloseTo(
           61.40033,
           5
@@ -3182,8 +3174,8 @@ describe("PDURATION formula", () => {
     });
     describe("on 3th argument", () => {
       test("empty argument/cell are considered as 0", () => {
-        expect(evaluateCell("A1", { A1: "=PDURATION(0.05, 10,  )" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: "=PDURATION(0.05, 10, A2)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: "=PDURATION(0.05, 10,  )" })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=PDURATION(0.05, 10, A2)" })).toBe("#ERROR");
       });
       test("string/string in cell which can be cast in number are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: '=PDURATION(0.05, 10, "20")' })).toBeCloseTo(14.2067, 5);
@@ -3193,13 +3185,13 @@ describe("PDURATION formula", () => {
         );
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=PDURATION(0.05, 10, " ")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=PDURATION(0.05, 10, "kikou")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: "=PDURATION(0.05, 10, A2)", A2: "coucou" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=PDURATION(0.05, 10, " ")' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=PDURATION(0.05, 10, "kikou")' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=PDURATION(0.05, 10, A2)", A2: "coucou" })).toBe("#ERROR");
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=PDURATION(0.05, 10, TRUE)" })).toBeCloseTo(-47.19363, 5);
-        expect(evaluateCell("A1", { A1: "=PDURATION(0.05, 10, FALSE)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: "=PDURATION(0.05, 10, FALSE)" })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: "=PDURATION(0.05, 10, A2)", A2: "TRUE" })).toBeCloseTo(
           -47.19363,
           5
@@ -3211,18 +3203,18 @@ describe("PDURATION formula", () => {
 
 describe("PMT formula", () => {
   test("take 3-5 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=PMT()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=PMT(0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=PMT(0, 1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=PMT()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=PMT(0)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=PMT(0, 1)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=PMT(0, 1, -1)" })).toBe(1);
     expect(evaluateCell("A1", { A1: "=PMT(0, 1, -1, 0)" })).toBe(1);
     expect(evaluateCell("A1", { A1: "=PMT(0, 1, -1, 0, 0)" })).toBe(1);
-    expect(evaluateCell("A1", { A1: "=PMT(0, 1, -1, 0, 0, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=PMT(0, 1, -1, 0, 0, 0)" })).toBe("#BAD_EXPR");
   });
 
   test("number_of_periods is > 0", () => {
-    expect(evaluateCell("A1", { A1: "=PMT(0, -1, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #!NUM
-    expect(evaluateCell("A1", { A1: "=PMT(0, 0, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #!NUM
+    expect(evaluateCell("A1", { A1: "=PMT(0, -1, -1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=PMT(0, 0, -1)" })).toBe("#ERROR");
   });
 
   test.each([
@@ -3264,27 +3256,27 @@ describe("PMT formula", () => {
 
 describe("PPMT formula", () => {
   test("PPMT takes 4-6 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=PPMT()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=PPMT(0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=PPMT(0, 1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=PPMT(0, 1, 1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=PPMT()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=PPMT(0)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=PPMT(0, 1)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=PPMT(0, 1, 1)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=PPMT(0, 1, 1, -1)" })).toBe(1);
     expect(evaluateCell("A1", { A1: "=PPMT(0, 1, 1, -1, 0)" })).toBe(1);
     expect(evaluateCell("A1", { A1: "=PPMT(0, 1, 1, -1, 0, 0)" })).toBe(1);
-    expect(evaluateCell("A1", { A1: "=PPMT(0, 1, 1, -1, 0, 0, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=PPMT(0, 1, 1, -1, 0, 0, 0)" })).toBe("#BAD_EXPR");
   });
 
   test("number_of_periods is > 0", () => {
-    expect(evaluateCell("A1", { A1: "=PPMT(0, 1, -1, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #!NUM
-    expect(evaluateCell("A1", { A1: "=PPMT(0, 1, 0, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #!NUM
+    expect(evaluateCell("A1", { A1: "=PPMT(0, 1, -1, -1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=PPMT(0, 1, 0, -1)" })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: "=PPMT(0, 1, 1, -1)" })).toBe(1);
   });
 
   test("period is > 0 and < number_of_periods", () => {
-    expect(evaluateCell("A1", { A1: "=PPMT(0, -1, 1, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #!NUM
-    expect(evaluateCell("A1", { A1: "=PPMT(0, 0, 1, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #!NUM
+    expect(evaluateCell("A1", { A1: "=PPMT(0, -1, 1, -1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=PPMT(0, 0, 1, -1)" })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: "=PPMT(0, 1, 1, -1)" })).toBe(1);
-    expect(evaluateCell("A1", { A1: "=PPMT(0, 2, 1, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #!NUM
+    expect(evaluateCell("A1", { A1: "=PPMT(0, 2, 1, -1)" })).toBe("#ERROR");
   });
 
   test.each([
@@ -3331,11 +3323,11 @@ describe("PPMT formula", () => {
 
 describe("PV formula", () => {
   test("take at 4 or 5 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=PV(1, 2)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=PV(1, 2)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=PV(1, 2, 3)" })).toBeCloseTo(-2.25, 5);
     expect(evaluateCell("A1", { A1: "=PV(1, 2, 3, 4)" })).toBeCloseTo(-3.25, 5);
     expect(evaluateCell("A1", { A1: "=PV(1, 2, 3, 4, 5)" })).toBeCloseTo(-5.5, 5);
-    expect(evaluateCell("A1", { A1: "=PV(1, 2, 3, 4, 5, 6)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=PV(1, 2, 3, 4, 5, 6)" })).toBe("#BAD_EXPR");
   });
 
   describe("business logic", () => {
@@ -3411,9 +3403,9 @@ describe("PV formula", () => {
         );
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=PV(" ", 10, 3, 70, 0)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=PV("kikou", 10, 3, 70, 0)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: "=PV(A2, 10, 3, 70, 0)", A2: "coucou" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=PV(" ", 10, 3, 70, 0)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=PV("kikou", 10, 3, 70, 0)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=PV(A2, 10, 3, 70, 0)", A2: "coucou" })).toBe("#ERROR");
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=PV(TRUE, 10, 3, 70, 0)" })).toBeCloseTo(-3.06543, 5);
@@ -3437,9 +3429,9 @@ describe("PV formula", () => {
         );
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=PV(0.05, " ", 3, 70, 0)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=PV(0.05, "kikou", 3, 70, 0)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: "=PV(0.05, A2, 3, 70, 0)", A2: "coucou" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=PV(0.05, " ", 3, 70, 0)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=PV(0.05, "kikou", 3, 70, 0)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=PV(0.05, A2, 3, 70, 0)", A2: "coucou" })).toBe("#ERROR");
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=PV(0.05, TRUE, 3, 70, 0)" })).toBeCloseTo(-69.52381, 5);
@@ -3463,9 +3455,9 @@ describe("PV formula", () => {
         );
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=PV(0.05, 10, " ", 70, 0)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=PV(0.05, 10, "kikou", 70, 0)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: "=PV(0.05, 10, A2, 70, 0)", A2: "coucou" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=PV(0.05, 10, " ", 70, 0)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=PV(0.05, 10, "kikou", 70, 0)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=PV(0.05, 10, A2, 70, 0)", A2: "coucou" })).toBe("#ERROR");
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=PV(0.05, 10, TRUE, 70, 0)" })).toBeCloseTo(-50.69566, 5);
@@ -3489,9 +3481,9 @@ describe("PV formula", () => {
         );
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=PV(0.05, 10, 3, " ", 0)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=PV(0.05, 10, 3, "kikou", 0)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: "=PV(0.05, 10, 3, A2, 0)", A2: "coucou" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=PV(0.05, 10, 3, " ", 0)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=PV(0.05, 10, 3, "kikou", 0)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=PV(0.05, 10, 3, A2, 0)", A2: "coucou" })).toBe("#ERROR");
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=PV(0.05, 10, 3, TRUE, 0)" })).toBeCloseTo(-23.77912, 5);
@@ -3518,9 +3510,9 @@ describe("PV formula", () => {
         );
       });
       test("string/string in cell which cannot be cast in boolean return an error", () => {
-        expect(evaluateCell("A1", { A1: '=PV(0.05, 10, 3, 70, "1")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=PV(0.05, 10, 3, 70, "TEST")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: "=PV(0.05, 10, 3, 70, A2)", A2: "coucou" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=PV(0.05, 10, 3, 70, "1")' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=PV(0.05, 10, 3, 70, "TEST")' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=PV(0.05, 10, 3, 70, A2)", A2: "coucou" })).toBe("#ERROR");
       });
       test("number/number in cell are interpreted as boolean", () => {
         expect(evaluateCell("A1", { A1: "=PV(0.05, 10, 3, 70, 0)" })).toBeCloseTo(-66.13913, 5);
@@ -3540,7 +3532,7 @@ describe("PV formula", () => {
 
 describe("PRICE formula", () => {
   test("take at 6 or 7 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=PRICE(0, 365, 0.05, 0.1, 120)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=PRICE(0, 365, 0.05, 0.1, 120)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=PRICE(0, 365, 0.05, 0.1, 120, 1)" })).toBeCloseTo(
       113.63636,
       5
@@ -3551,7 +3543,7 @@ describe("PRICE formula", () => {
     );
     expect(evaluateCell("A1", { A1: "=PRICE(0, 365, 0.05, 0.1, 120, 1, 0, 42)" })).toBe(
       "#BAD_EXPR"
-    ); // @compatibility: on google sheets, return #N/A
+    );
   });
 
   describe("business logic", () => {
@@ -3621,7 +3613,6 @@ describe("PRICE formula", () => {
           })
         ).toBeCloseTo(result, 5);
       });
-
     });
 
     test.each([
@@ -3638,7 +3629,7 @@ describe("PRICE formula", () => {
       (arg) => {
         expect(
           evaluateCell("A1", { A1: '=PRICE("12/12/12", A2, 0.05, 0.1, 120, 1, 0)', A2: arg })
-        ).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+        ).toBe("#ERROR");
       }
     );
 
@@ -3654,7 +3645,7 @@ describe("PRICE formula", () => {
     test("parameter 3 must be greater than or equal 0", () => {
       expect(
         evaluateCell("A1", { A1: '=PRICE("12/12/12", "12/12/21", -0.1, 0.1, 120, 1, 0)' })
-      ).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+      ).toBe("#ERROR");
       expect(
         evaluateCell("A1", { A1: '=PRICE("12/12/12", "12/12/21", 0, 0.1, 120, 1, 0)' })
       ).toBeCloseTo(50.89171, 5);
@@ -3663,7 +3654,7 @@ describe("PRICE formula", () => {
     test("parameter 4 must be greater than or equal 0", () => {
       expect(
         evaluateCell("A1", { A1: '=PRICE("12/12/12", "12/12/21", 0.05, -0.1, 120, 1, 0)' })
-      ).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+      ).toBe("#ERROR");
       expect(
         evaluateCell("A1", { A1: '=PRICE("12/12/12", "12/12/21", 0.05, 0, 120, 1, 0)' })
       ).toBeCloseTo(165, 5);
@@ -3672,19 +3663,19 @@ describe("PRICE formula", () => {
     test("parameter 5 must be greater than 0", () => {
       expect(evaluateCell("A1", { A1: '=PRICE("12/12/12", "12/12/21", 0.05, 0.1, 0, 1, 0)' })).toBe(
         "#ERROR"
-      ); // @compatibility: on google sheets, return #NUM!
+      );
       expect(
         evaluateCell("A1", { A1: '=PRICE("12/12/12", "12/12/21", 0.05, 0.1, 1, 1, 0)' })
       ).toBeCloseTo(29.21922, 5);
     });
 
     test.each([
-      ["0", "#ERROR"], // @compatibility: on google sheets, return #NUM!
+      ["0", "#ERROR"],
       ["1", 79.68683],
       ["2", 79.08645],
-      ["3", "#ERROR"], // @compatibility: on google sheets, return #NUM!
+      ["3", "#ERROR"],
       ["4", 78.77656],
-      ["5", "#ERROR"], // @compatibility: on google sheets, return #NUM!
+      ["5", "#ERROR"],
     ])("parameter 6 must be one of '1' '2' '4'", (arg, result) => {
       const expectedValue = expect(
         evaluateCell("A1", { A1: '=PRICE("12/12/12", "12/12/21", 0.05, 0.1, 120, A2, 0)', A2: arg })
@@ -3706,10 +3697,10 @@ describe("PRICE formula", () => {
     });
 
     test.each([
-      ["-1", "#ERROR"], // @compatibility: on google sheets, return #NUM!
+      ["-1", "#ERROR"],
       ["0", 79.68683],
       ["4", 79.68683],
-      ["5", "#ERROR"], // @compatibility: on google sheets, return #NUM!
+      ["5", "#ERROR"],
     ])("parameter 7 must be between 0 and 4", (arg, result) => {
       const expectedValue = expect(
         evaluateCell("A1", { A1: '=PRICE("12/12/12", "12/12/21", 0.05, 0.1, 120, 1, A2)', A2: arg })
@@ -3753,11 +3744,11 @@ describe("PRICE formula", () => {
         ).toBeCloseTo(64.44444, 5);
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=PRICE(" ", 730, 0.1, 0.5, 120, 1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=PRICE("kikou", 730, 0.1, 0.5, 120, 1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=PRICE(" ", 730, 0.1, 0.5, 120, 1)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=PRICE("kikou", 730, 0.1, 0.5, 120, 1)' })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: "=PRICE(A2, 730, 0.1, 0.5, 120, 1)", A2: "coucou" })).toBe(
           "#ERROR"
-        ); // @compatibility: on google sheets, return #VALUE!
+        );
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=PRICE(TRUE, 730, 0.1, 0.5, 120, 1)" })).toBeCloseTo(
@@ -3775,8 +3766,8 @@ describe("PRICE formula", () => {
     });
     describe("on 2nd argument", () => {
       test("empty argument/cell are considered as 0", () => {
-        expect(evaluateCell("A1", { A1: "=PRICE(0,  , 0.1, 0.5, 120, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-        expect(evaluateCell("A1", { A1: "=PRICE(0, A2, 0.1, 0.5, 120, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+        expect(evaluateCell("A1", { A1: "=PRICE(0,  , 0.1, 0.5, 120, 1)" })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=PRICE(0, A2, 0.1, 0.5, 120, 1)" })).toBe("#ERROR");
       });
       test("string/string in cell which can be cast in number are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: '=PRICE(0, "730", 0.1, 0.5, 120, 1)' })).toBeCloseTo(
@@ -3788,15 +3779,15 @@ describe("PRICE formula", () => {
         ).toBeCloseTo(64.44444, 5);
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=PRICE(0, " ", 0.1, 0.5, 120, 1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=PRICE(0, "kikou", 0.1, 0.5, 120, 1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=PRICE(0, " ", 0.1, 0.5, 120, 1)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=PRICE(0, "kikou", 0.1, 0.5, 120, 1)' })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: "=PRICE(0, A2, 0.1, 0.5, 120, 1)", A2: "coucou" })).toBe(
           "#ERROR"
-        ); // @compatibility: on google sheets, return #VALUE!
+        );
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=PRICE(0, TRUE, 0.1, 0.5, 120, 1)" })).toBeCloseTo(120, 5);
-        expect(evaluateCell("A1", { A1: "=PRICE(0, FALSE, 0.1, 0.5, 120, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!;
+        expect(evaluateCell("A1", { A1: "=PRICE(0, FALSE, 0.1, 0.5, 120, 1)" })).toBe("#ERROR");
         expect(
           evaluateCell("A1", { A1: "=PRICE(0, A2, 0.1, 0.5, 120, 1)", A2: "TRUE" })
         ).toBeCloseTo(120, 5);
@@ -3823,11 +3814,11 @@ describe("PRICE formula", () => {
         ).toBeCloseTo(64.44444, 5);
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=PRICE(0, 730, " ", 0.5, 120, 1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=PRICE(0, 730, "kikou", 0.5, 120, 1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=PRICE(0, 730, " ", 0.5, 120, 1)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=PRICE(0, 730, "kikou", 0.5, 120, 1)' })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: "=PRICE(0, 730, A2, 0.5, 120, 1)", A2: "coucou" })).toBe(
           "#ERROR"
-        ); // @compatibility: on google sheets, return #VALUE!
+        );
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=PRICE(0, 730, TRUE, 0.5, 120, 1)" })).toBeCloseTo(
@@ -3858,11 +3849,11 @@ describe("PRICE formula", () => {
         ).toBeCloseTo(64.44444, 5);
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=PRICE(0, 730, 0.1, " ", 120, 1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=PRICE(0, 730, 0.1, "kikou", 120, 1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=PRICE(0, 730, 0.1, " ", 120, 1)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=PRICE(0, 730, 0.1, "kikou", 120, 1)' })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: "=PRICE(0, 730, 0.1, A2, 120, 1)", A2: "coucou" })).toBe(
           "#ERROR"
-        ); // @compatibility: on google sheets, return #VALUE!
+        );
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=PRICE(0, 730, 0.1, TRUE, 120, 1)" })).toBeCloseTo(
@@ -3880,8 +3871,8 @@ describe("PRICE formula", () => {
     });
     describe("on 5th argument", () => {
       test("empty argument/cell are considered as 0", () => {
-        expect(evaluateCell("A1", { A1: "=PRICE(0, 730, 0.1, 0.5,  , 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-        expect(evaluateCell("A1", { A1: "=PRICE(0, 730, 0.1, 0.5, A2, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+        expect(evaluateCell("A1", { A1: "=PRICE(0, 730, 0.1, 0.5,  , 1)" })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=PRICE(0, 730, 0.1, 0.5, A2, 1)" })).toBe("#ERROR");
       });
       test("string/string in cell which can be cast in number are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: '=PRICE(0, 730, 0.1, 0.5, "120", 1)' })).toBeCloseTo(
@@ -3893,18 +3884,18 @@ describe("PRICE formula", () => {
         ).toBeCloseTo(64.44444, 5);
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=PRICE(0, 730, 0.1, 0.5, " ", 1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=PRICE(0, 730, 0.1, 0.5, "kikou", 1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=PRICE(0, 730, 0.1, 0.5, " ", 1)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=PRICE(0, 730, 0.1, 0.5, "kikou", 1)' })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: "=PRICE(0, 730, 0.1, 0.5, A2, 1)", A2: "coucou" })).toBe(
           "#ERROR"
-        ); // @compatibility: on google sheets, return #VALUE!
+        );
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=PRICE(0, 730, 0.1, 0.5, TRUE, 1)" })).toBeCloseTo(
           11.55556,
           5
         );
-        expect(evaluateCell("A1", { A1: "=PRICE(0, 730, 0.1, 0.5, FALSE, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+        expect(evaluateCell("A1", { A1: "=PRICE(0, 730, 0.1, 0.5, FALSE, 1)" })).toBe("#ERROR");
         expect(
           evaluateCell("A1", { A1: "=PRICE(0, 730, 0.1, 0.5, A2, 1)", A2: "TRUE" })
         ).toBeCloseTo(11.55556, 5);
@@ -3912,8 +3903,8 @@ describe("PRICE formula", () => {
     });
     describe("on 6th argument", () => {
       test("empty argument/cell are considered as 0", () => {
-        expect(evaluateCell("A1", { A1: "=PRICE(0, 730, 0.1, 0.5, 120,  )" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-        expect(evaluateCell("A1", { A1: "=PRICE(0, 730, 0.1, 0.5, 120, A2)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+        expect(evaluateCell("A1", { A1: "=PRICE(0, 730, 0.1, 0.5, 120,  )" })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=PRICE(0, 730, 0.1, 0.5, 120, A2)" })).toBe("#ERROR");
       });
       test("string/string in cell which can be cast in number are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: '=PRICE(0, 730, 0.1, 0.5, 120, "1")' })).toBeCloseTo(
@@ -3925,18 +3916,18 @@ describe("PRICE formula", () => {
         ).toBeCloseTo(64.44444, 5);
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=PRICE(0, 730, 0.1, 0.5, 120, " ")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=PRICE(0, 730, 0.1, 0.5, 120, "kikou")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=PRICE(0, 730, 0.1, 0.5, 120, " ")' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=PRICE(0, 730, 0.1, 0.5, 120, "kikou")' })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: "=PRICE(0, 730, 0.1, 0.5, 120, A2)", A2: "coucou" })).toBe(
           "#ERROR"
-        ); // @compatibility: on google sheets, return #VALUE!
+        );
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=PRICE(0, 730, 0.1, 0.5, 120, TRUE)" })).toBeCloseTo(
           64.44444,
           5
         );
-        expect(evaluateCell("A1", { A1: "=PRICE(0, 730, 0.1, 0.5, 120, FALSE)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: "=PRICE(0, 730, 0.1, 0.5, 120, FALSE)" })).toBe("#ERROR");
         expect(
           evaluateCell("A1", { A1: "=PRICE(0, 730, 0.1, 0.5, 120, A2)", A2: "TRUE" })
         ).toBeCloseTo(64.44444, 5);
@@ -3964,13 +3955,13 @@ describe("PRICE formula", () => {
         ).toBeCloseTo(64.44444, 5);
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=PRICE(0, 730, 0.1, 0.5, 120, 1, " ")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=PRICE(0, 730, 0.1, 0.5, 120, 1, " ")' })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: '=PRICE(0, 730, 0.1, 0.5, 120, 1, "kikou")' })).toBe(
           "#ERROR"
-        ); // @compatibility: on google sheets, return #VALUE!
+        );
         expect(
           evaluateCell("A1", { A1: "=PRICE(0, 730, 0.1, 0.5, 120, 1, A2)", A2: "coucou" })
-        ).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        ).toBe("#ERROR");
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=PRICE(0, 730, 0.1, 0.5, 120, 1, TRUE)" })).toBeCloseTo(
@@ -3991,28 +3982,28 @@ describe("PRICE formula", () => {
 
 describe("PRICEDISC formula", () => {
   test("PRICEDISC takes 4-5 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=PRICEDISC()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=PRICEDISC(0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=PRICEDISC(0, 365)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=PRICEDISC(0, 365, 1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=PRICEDISC()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=PRICEDISC(0)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=PRICEDISC(0, 365)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=PRICEDISC(0, 365, 1)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=PRICEDISC(0, 365, 1, 1)" })).toBe(0);
     expect(evaluateCell("A1", { A1: "=PRICEDISC(0, 365, 1, 1, 0)" })).toBe(0);
-    expect(evaluateCell("A1", { A1: "=PRICEDISC(0, 365, 1, 1, 0, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=PRICEDISC(0, 365, 1, 1, 0, 0)" })).toBe("#BAD_EXPR");
   });
 
   test("Maturity must be greater than settlement", () => {
-    expect(evaluateCell("A1", { A1: "=PRICEDISC(0, 0, 1, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=PRICEDISC(1, 0, 1, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=PRICEDISC(0, 0, 1, 1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=PRICEDISC(1, 0, 1, 1)" })).toBe("#ERROR");
   });
 
   test("Redemption should be > 0", () => {
-    expect(evaluateCell("A1", { A1: "=PRICEDISC(0, 1, 1, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=PRICEDISC(0, 1, 1, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=PRICEDISC(0, 1, 1, 0)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=PRICEDISC(0, 1, 1, -1)" })).toBe("#ERROR");
   });
 
   test("Discount should be > 0", () => {
-    expect(evaluateCell("A1", { A1: "=PRICEDISC(0, 1, 0, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=PRICEDISC(0, 1, -1, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=PRICEDISC(0, 1, 0, 1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=PRICEDISC(0, 1, -1, 1)" })).toBe("#ERROR");
   });
 
   test.each([
@@ -4066,48 +4057,42 @@ describe("PRICEDISC formula", () => {
 
 describe("PRICEMAT formula", () => {
   test("PRICEMAT takes 5-6 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=PRICEMAT()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=PRICEMAT(1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=PRICEMAT(1, 2)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=PRICEMAT(1, 2, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=PRICEMAT(1, 2, 0, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=PRICEMAT()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=PRICEMAT(1)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=PRICEMAT(1, 2)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=PRICEMAT(1, 2, 0)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=PRICEMAT(1, 2, 0, 0)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=PRICEMAT(1, 2, 0, 0, 0)" })).toBe(100);
     expect(evaluateCell("A1", { A1: "=PRICEMAT(1, 2, 0, 0, 0, 0)" })).toBe(100);
-    expect(evaluateCell("A1", { A1: "=PRICEMAT(1, 2, 0, 0, 0, 0, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=PRICEMAT(1, 2, 0, 0, 0, 0, 0)" })).toBe("#BAD_EXPR");
   });
 
   test("maturity date > settlement date", () => {
-    expect(evaluateCell("A1", { A1: "=PRICEMAT(2, 2, 0, 0, 0, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #!NUM
-    expect(evaluateCell("A1", { A1: "=PRICEMAT(3, 2, 0, 0, 0, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #!NUM
+    expect(evaluateCell("A1", { A1: "=PRICEMAT(2, 2, 0, 0, 0, 0)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=PRICEMAT(3, 2, 0, 0, 0, 0)" })).toBe("#ERROR");
   });
 
   test("settlement date > issue date", () => {
-    expect(evaluateCell("A1", { A1: "=PRICEMAT(2, 5, 3, 0, 0, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #!NUM
-    expect(evaluateCell("A1", { A1: "=PRICEMAT(2, 5, 2, 0, 0, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #!NUM
+    expect(evaluateCell("A1", { A1: "=PRICEMAT(2, 5, 3, 0, 0, 0)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=PRICEMAT(2, 5, 2, 0, 0, 0)" })).toBe("#ERROR");
   });
 
   test("yield >= 0", () => {
-    expect(evaluateCell("A1", { A1: "=PRICEMAT(1, 2, 0, 0, -1, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #!NUM
-    expect(evaluateCell("A1", { A1: "=PRICEMAT(1, 2, 0, 0, -0.5, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #!NUM
+    expect(evaluateCell("A1", { A1: "=PRICEMAT(1, 2, 0, 0, -1, 0)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=PRICEMAT(1, 2, 0, 0, -0.5, 0)" })).toBe("#ERROR");
   });
 
   test("rate >= 0", () => {
-    expect(evaluateCell("A1", { A1: "=PRICEMAT(1, 2, 0, -1, 0, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #!NUM
-    expect(evaluateCell("A1", { A1: "=PRICEMAT(1, 2, 0, -0.5, 0, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #!NUM
+    expect(evaluateCell("A1", { A1: "=PRICEMAT(1, 2, 0, -1, 0, 0)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=PRICEMAT(1, 2, 0, -0.5, 0, 0)" })).toBe("#ERROR");
   });
 
   test("dayCountConvention is between 0 and 4", () => {
-    expect(evaluateCell("A1", { A1: "=PRICEMAT(1, 2, 0, 0, 0, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #!NUM
-    expect(evaluateCell("A1", { A1: "=PRICEMAT(1, 2, 0, 0, 0, 5)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #!NUM
+    expect(evaluateCell("A1", { A1: "=PRICEMAT(1, 2, 0, 0, 0, -1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=PRICEMAT(1, 2, 0, 0, 0, 5)" })).toBe("#ERROR");
   });
 
   test.each([
-    /*
-     * @compatibility
-     * Results marked as @compatibility are from LibreOffice Calc and are different from the values in Excel.
-     * Most of the results are different from Google Sheet.
-     * See comment in PRICEMAT implementation for details.
-     */
     ["01/01/2005", "01/01/2006", "01/01/2004", "5.00%", "5.00%", 0, 99.76190476],
     ["01/02/2005", "06/06/2006", "01/01/2005", "12.00%", "5.00%", 0, 109.3262726],
     ["02/01/2007", "02/28/2012", "01/01/2004", "0.50%", "12.00%", 0, 63.14395587],
@@ -4116,29 +4101,29 @@ describe("PRICEMAT formula", () => {
     ["01/01/2005", "01/01/2006", "01/01/2004", "0.00%", "5.00%", 0, 95.23809524],
     ["01/01/2005", "01/01/2006", "01/01/2004", "5.00%", "0.00%", 0, 105],
     ["01/01/2005", "06/01/2006", "01/01/2004", "0.00%", "0.00%", 0, 100],
-    ["02/28/2005", "12/31/2005", "01/01/2005", "5.00%", "10.00%", 0, 96.106564556], // @compatibility
+    ["02/28/2005", "12/31/2005", "01/01/2005", "5.00%", "10.00%", 0, 96.106564556],
     ["02/28/2005", "12/31/2005", "01/01/2005", "5.00%", "10.00%", 1, 96.07100018],
     ["02/28/2005", "12/31/2005", "01/01/2005", "5.00%", "10.00%", 2, 96.01984127],
     ["02/28/2005", "12/31/2005", "01/01/2005", "5.00%", "10.00%", 3, 96.07100018],
     ["02/28/2005", "12/31/2005", "01/01/2005", "5.00%", "10.00%", 4, 96.06891765],
-    ["03/31/2006", "01/01/2007", "01/01/2005", "5.00%", "10.00%", 0, 96.0491475071041], // @compatibility
+    ["03/31/2006", "01/01/2007", "01/01/2005", "5.00%", "10.00%", 0, 96.0491475071041],
     ["03/31/2006", "01/01/2007", "01/01/2005", "5.00%", "10.00%", 1, 96.04776028],
     ["03/31/2006", "01/01/2007", "01/01/2005", "5.00%", "10.00%", 2, 95.99062607],
     ["03/31/2006", "01/01/2007", "01/01/2005", "5.00%", "10.00%", 3, 96.04776028],
-    ["03/31/2006", "01/01/2007", "01/01/2005", "5.00%", "10.00%", 4, 96.063036395993], // @compatibility
+    ["03/31/2006", "01/01/2007", "01/01/2005", "5.00%", "10.00%", 4, 96.063036395993],
     ["06/30/2004", "01/01/2007", "01/01/2002", "5.00%", "10.00%", 0, 87.4916716],
-    ["06/30/2004", "01/01/2007", "01/01/2002", "5.00%", "10.00%", 1, 87.4927083], // @compatibility
+    ["06/30/2004", "01/01/2007", "01/01/2002", "5.00%", "10.00%", 1, 87.4927083],
     ["06/30/2004", "01/01/2007", "01/01/2002", "5.00%", "10.00%", 2, 87.30292543],
     ["06/30/2004", "01/01/2007", "01/01/2002", "5.00%", "10.00%", 3, 87.47673634],
     ["06/30/2004", "01/01/2007", "01/01/2002", "5.00%", "10.00%", 4, 87.4916716],
-    ["10/31/2005", "10/30/2010", "02/28/2002", "5.00%", "10.00%", 0, 77.2083333333333], // @compatibility
-    ["10/31/2005", "10/30/2010", "02/28/2002", "5.00%", "10.00%", 1, 77.2195674945665], // @compatibility
+    ["10/31/2005", "10/30/2010", "02/28/2002", "5.00%", "10.00%", 0, 77.2083333333333],
+    ["10/31/2005", "10/30/2010", "02/28/2002", "5.00%", "10.00%", 1, 77.2195674945665],
     ["10/31/2005", "10/30/2010", "02/28/2002", "5.00%", "10.00%", 2, 76.9141705069124],
     ["10/31/2005", "10/30/2010", "02/28/2002", "5.00%", "10.00%", 3, 77.2100456621005],
     ["10/31/2005", "10/30/2010", "02/28/2002", "5.00%", "10.00%", 4, 77.212962962963],
     ["03/30/2008", "02/28/2011", "03/31/2002", "5.00%", "10.00%", 0, 81.9621342512909],
-    ["03/30/2008", "02/28/2011", "03/31/2002", "5.00%", "10.00%", 1, 81.9487890924023], // @compatibility
-    ["03/30/2008", "02/28/2011", "03/31/2002", "5.00%", "10.00%", 2, 81.6380403715613], // @compatibility
+    ["03/30/2008", "02/28/2011", "03/31/2002", "5.00%", "10.00%", 1, 81.9487890924023],
+    ["03/30/2008", "02/28/2011", "03/31/2002", "5.00%", "10.00%", 2, 81.6380403715613],
     ["03/30/2008", "02/28/2011", "03/31/2002", "5.00%", "10.00%", 3, 81.9269164281875],
     ["03/30/2008", "02/28/2011", "03/31/2002", "5.00%", "10.00%", 4, 81.9621342512909],
   ])(
@@ -4162,34 +4147,34 @@ describe("PRICEMAT formula", () => {
 
 describe("RATE formula", () => {
   test("take 3-6 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=RATE()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=RATE(1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=RATE(1, 1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=RATE()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=RATE(1)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=RATE(1, 1)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=RATE(1, 1, -1)" })).toBeCloseTo(0);
     expect(evaluateCell("A1", { A1: "=RATE(1, 1, -1, 0)" })).toBeCloseTo(0);
     expect(evaluateCell("A1", { A1: "=RATE(1, 1, -1, 0, 0)" })).toBeCloseTo(0);
     expect(evaluateCell("A1", { A1: "=RATE(1, 1, -1, 0, 0, 0.1)" })).toBeCloseTo(0);
-    expect(evaluateCell("A1", { A1: "=RATE(1, 1, -1, 0, 0, 0.1, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=RATE(1, 1, -1, 0, 0, 0.1, 0)" })).toBe("#BAD_EXPR");
   });
 
   test("number_of_periods is > 0", () => {
-    expect(evaluateCell("A1", { A1: "=RATE(-1, 1, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #!NUM
-    expect(evaluateCell("A1", { A1: "=RATE(0, 1, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #!NUM
+    expect(evaluateCell("A1", { A1: "=RATE(-1, 1, -1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=RATE(0, 1, -1)" })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: "=RATE(1, 1, -1)" })).toBeCloseTo(0);
   });
 
   test("There is both positive and negative values in the arguments", () => {
-    expect(evaluateCell("A1", { A1: "=RATE(1, 1, 1, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #!NUM
-    expect(evaluateCell("A1", { A1: "=RATE(1, -1, -1, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #!NUM
-    expect(evaluateCell("A1", { A1: "=RATE(1, 0, 1, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #!NUM
-    expect(evaluateCell("A1", { A1: "=RATE(1, 0, -1, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #!NUM
-    expect(evaluateCell("A1", { A1: "=RATE(1, -1, 0, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #!NUM
-    expect(evaluateCell("A1", { A1: "=RATE(1, 1, 0, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #!NUM
+    expect(evaluateCell("A1", { A1: "=RATE(1, 1, 1, 0)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=RATE(1, -1, -1, 0)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=RATE(1, 0, 1, 1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=RATE(1, 0, -1, -1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=RATE(1, -1, 0, -1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=RATE(1, 1, 0, 1)" })).toBe("#ERROR");
   });
 
   test("rate_guess is > -1", () => {
-    expect(evaluateCell("A1", { A1: "=RATE(1, 1, -1, 0, 0, -2)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #!NUM
-    expect(evaluateCell("A1", { A1: "=RATE(1, 1, -1, 0, 0, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #!NUM
+    expect(evaluateCell("A1", { A1: "=RATE(1, 1, -1, 0, 0, -2)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=RATE(1, 1, -1, 0, 0, -1)" })).toBe("#ERROR");
   });
 
   test("rate_guess is RATE_GUESS_DEFAULT and not 0 if referencing an empty cell or is set to 0", () => {
@@ -4237,33 +4222,33 @@ describe("RATE formula", () => {
 
 describe("RECEIVED formula", () => {
   test("RECEIVED takes 4-5 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=RECEIVED()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=RECEIVED(0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=RECEIVED(0, 1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=RECEIVED(0, 1, 1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=RECEIVED()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=RECEIVED(0)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=RECEIVED(0, 1)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=RECEIVED(0, 1, 1)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=RECEIVED(0, 1, 1, 1)" })).toBe(1);
     expect(evaluateCell("A1", { A1: "=RECEIVED(0, 1, 1, 1, 0)" })).toBe(1);
-    expect(evaluateCell("A1", { A1: "=RECEIVED(0, 1, 1, 1, 0, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=RECEIVED(0, 1, 1, 1, 0, 0)" })).toBe("#BAD_EXPR");
   });
 
   test("settlement < maturity", () => {
-    expect(evaluateCell("A1", { A1: "=RECEIVED(1, 1, 1, 1, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=RECEIVED(2, 1, 1, 1, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=RECEIVED(1, 1, 1, 1, 0)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=RECEIVED(2, 1, 1, 1, 0)" })).toBe("#ERROR");
   });
 
   test("investment > 0", () => {
-    expect(evaluateCell("A1", { A1: "=RECEIVED(0, 1, -1, 1, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=RECEIVED(0, 1, 0, 1, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=RECEIVED(0, 1, -1, 1, 0)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=RECEIVED(0, 1, 0, 1, 0)" })).toBe("#ERROR");
   });
 
   test("discount rate > 0", () => {
-    expect(evaluateCell("A1", { A1: "=RECEIVED(0, 1, 1,-1, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=RECEIVED(0, 1, 1, 0, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=RECEIVED(0, 1, 1,-1, 0)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=RECEIVED(0, 1, 1, 0, 0)" })).toBe("#ERROR");
   });
 
   test("dayCountConvention is between 0 and 4", () => {
-    expect(evaluateCell("A1", { A1: "=RECEIVED(0, 1, 1, 1, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=RECEIVED(0, 1, 1, 1, 5)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=RECEIVED(0, 1, 1, 1, -1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=RECEIVED(0, 1, 1, 1, 5)" })).toBe("#ERROR");
   });
 
   test.each([
@@ -4312,16 +4297,16 @@ describe("RECEIVED formula", () => {
 
 describe("RRI formula", () => {
   test("RRI takes 3 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=RRI()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=RRI(1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=RRI(1, 1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=RRI()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=RRI(1)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=RRI(1, 1)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=RRI(1, 1, 1)" })).toBe(0);
-    expect(evaluateCell("A1", { A1: "=RRI(1, 1, 1, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=RRI(1, 1, 1, 0)" })).toBe("#BAD_EXPR");
   });
 
   test("number of period should be positive", () => {
-    expect(evaluateCell("A1", { A1: "=RRI(-1, 1, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=RRI(0, 1, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=RRI(-1, 1, 1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=RRI(0, 1, 1)" })).toBe("#ERROR");
   });
 
   test.each([
@@ -4357,11 +4342,11 @@ describe("RRI formula", () => {
 
 describe("SLN formula", () => {
   test("SLN takes 3 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=SLN()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=SLN(1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=SLN(1, 1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=SLN()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=SLN(1)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=SLN(1, 1)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=SLN(1, 1, 1)" })).toBe(0);
-    expect(evaluateCell("A1", { A1: "=SLN(1, 1, 1, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=SLN(1, 1, 1, 0)" })).toBe("#BAD_EXPR");
   });
 
   test.each([
@@ -4392,23 +4377,23 @@ describe("SLN formula", () => {
 
 describe("SYD formula", () => {
   test("SYD takes 4 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=SYD()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=SYD(0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=SYD(0, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=SYD(0, 0, 1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=SYD()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=SYD(0)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=SYD(0, 0)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=SYD(0, 0, 1)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=SYD(0, 0, 1, 1)" })).toBe(0);
-    expect(evaluateCell("A1", { A1: "=SYD(0, 0, 1, 1, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=SYD(0, 0, 1, 1, 0)" })).toBe("#BAD_EXPR");
   });
 
   test("life > 0", () => {
-    expect(evaluateCell("A1", { A1: "=SYD(0, 0, -1, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=SYD(0, 0, 0, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=SYD(0, 0, -1, 1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=SYD(0, 0, 0, 1)" })).toBe("#ERROR");
   });
 
   test("period > 0 and period < life", () => {
-    expect(evaluateCell("A1", { A1: "=SYD(0, 0, 1, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=SYD(0, 0, 1, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=SYD(0, 0, 1, 2)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=SYD(0, 0, 1, 0)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=SYD(0, 0, 1, -1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=SYD(0, 0, 1, 2)" })).toBe("#ERROR");
   });
 
   test.each([
@@ -4461,27 +4446,27 @@ describe("SYD formula", () => {
 
 describe("TBILLPRICE formula", () => {
   test("TBILLPRICE takes 3 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=TBILLPRICE()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=TBILLPRICE(0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=TBILLPRICE(0, 1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=TBILLPRICE()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=TBILLPRICE(0)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=TBILLPRICE(0, 1)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=TBILLPRICE(0, 1, 0.1)" })).toBeCloseTo(99.972222, 4);
-    expect(evaluateCell("A1", { A1: "=TBILLPRICE(0, 1, 0.1, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=TBILLPRICE(0, 1, 0.1, 0)" })).toBe("#BAD_EXPR");
   });
 
   test("discount > 0 and discount < 1", () => {
-    expect(evaluateCell("A1", { A1: "=TBILLPRICE(0, 1, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=TBILLPRICE(0, 1, -0.1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=TBILLPRICE(0, 1, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=TBILLPRICE(0, 1, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=TBILLPRICE(0, 1, 2)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=TBILLPRICE(0, 1, -1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=TBILLPRICE(0, 1, -0.1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=TBILLPRICE(0, 1, 0)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=TBILLPRICE(0, 1, 1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=TBILLPRICE(0, 1, 2)" })).toBe("#ERROR");
   });
 
   test("maturity > settlement and maturity is no more than a year after settlement", () => {
-    expect(evaluateCell("A1", { A1: "=TBILLPRICE(1, 1, 0.1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=TBILLPRICE(2, 1, 0.1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=TBILLPRICE(1, 1, 0.1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=TBILLPRICE(2, 1, 0.1)" })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: '=TBILLPRICE("01/01/2012", "01/02/2013", 0.1)' })).toBe(
       "#ERROR"
-    ); // @compatibility: on google sheets, return #NUM!
+    );
   });
 
   test.each([
@@ -4508,25 +4493,25 @@ describe("TBILLPRICE formula", () => {
 
 describe("TBILLEQ formula", () => {
   test("TBILLEQ takes 3 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=TBILLEQ()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=TBILLEQ(0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=TBILLEQ(0, 1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=TBILLEQ()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=TBILLEQ(0)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=TBILLEQ(0, 1)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=TBILLEQ(0, 1, 0.1)" })).toBeCloseTo(0.1014170603, 4);
-    expect(evaluateCell("A1", { A1: "=TBILLEQ(0, 1, 0.1, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=TBILLEQ(0, 1, 0.1, 0)" })).toBe("#BAD_EXPR");
   });
 
   test("discount > 0 and discount < 1", () => {
-    expect(evaluateCell("A1", { A1: "=TBILLEQ(0, 1, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=TBILLEQ(0, 1, -0.1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=TBILLEQ(0, 1, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=TBILLEQ(0, 1, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=TBILLEQ(0, 1, 2)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=TBILLEQ(0, 1, -1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=TBILLEQ(0, 1, -0.1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=TBILLEQ(0, 1, 0)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=TBILLEQ(0, 1, 1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=TBILLEQ(0, 1, 2)" })).toBe("#ERROR");
   });
 
   test("maturity > settlement and maturity is no more than a year after settlement", () => {
-    expect(evaluateCell("A1", { A1: "=TBILLEQ(1, 1, 0.1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=TBILLEQ(2, 1, 0.1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: '=TBILLEQ("01/01/2012", "01/02/2013", 0.1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=TBILLEQ(1, 1, 0.1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=TBILLEQ(2, 1, 0.1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: '=TBILLEQ("01/01/2012", "01/02/2013", 0.1)' })).toBe("#ERROR");
   });
 
   test.each([
@@ -4558,24 +4543,24 @@ describe("TBILLEQ formula", () => {
 
 describe("TBILLYIELD formula", () => {
   test("TBILLYIELD takes 3 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=TBILLYIELD()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=TBILLYIELD(0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=TBILLYIELD(0, 1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=TBILLYIELD()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=TBILLYIELD(0)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=TBILLYIELD(0, 1)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=TBILLYIELD(0, 1, 100)" })).toBe(0);
-    expect(evaluateCell("A1", { A1: "=TBILLYIELD(0, 1, 100, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=TBILLYIELD(0, 1, 100, 0)" })).toBe("#BAD_EXPR");
   });
 
   test("price > 0", () => {
-    expect(evaluateCell("A1", { A1: "=TBILLYIELD(0, 1, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=TBILLPRICE(0, 1, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=TBILLYIELD(0, 1, -1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=TBILLPRICE(0, 1, 0)" })).toBe("#ERROR");
   });
 
   test("maturity > settlement and maturity is no more than a year after settlement", () => {
-    expect(evaluateCell("A1", { A1: "=TBILLPRICE(1, 1, 100)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=TBILLPRICE(2, 1, 100)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=TBILLPRICE(1, 1, 100)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=TBILLPRICE(2, 1, 100)" })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: '=TBILLPRICE("01/01/2012", "01/02/2013", 100)' })).toBe(
       "#ERROR"
-    ); // @compatibility: on google sheets, return #NUM!
+    );
   });
 
   test.each([
@@ -4604,40 +4589,40 @@ describe("TBILLYIELD formula", () => {
 
 describe("VDB formula", () => {
   test("VDB takes 5-7 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=VDB()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=VDB(1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=VDB(1, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=VDB(1, 0, 1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=VDB(1, 0, 1, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=VDB()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=VDB(1)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=VDB(1, 0)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=VDB(1, 0, 1)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=VDB(1, 0, 1, 0)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=VDB(1, 0, 1, 0, 1)" })).toBe(1);
     expect(evaluateCell("A1", { A1: "=VDB(1, 0, 1, 0, 1, 2)" })).toBe(1);
     expect(evaluateCell("A1", { A1: "=VDB(1, 0, 1, 0, 1, 2, TRUE)" })).toBe(1);
-    expect(evaluateCell("A1", { A1: "=VDB(1, 0, 1, 0, 1, 2, TRUE, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=VDB(1, 0, 1, 0, 1, 2, TRUE, 0)" })).toBe("#BAD_EXPR");
   });
 
   test("cost and salvage >= 0", () => {
-    expect(evaluateCell("A1", { A1: "=VDB(-1, 0, 1, 0, 1, 2, TRUE)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=VDB(1, -1, 1, 0, 1, 2, TRUE)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=VDB(-1, 0, 1, 0, 1, 2, TRUE)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=VDB(1, -1, 1, 0, 1, 2, TRUE)" })).toBe("#ERROR");
   });
 
   test("life > 0", () => {
-    expect(evaluateCell("A1", { A1: "=VDB(1, 0, -1, 0, 1, 2, TRUE)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=VDB(1, 0, 0, 0, 1, 2, TRUE)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=VDB(1, 0, -1, 0, 1, 2, TRUE)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=VDB(1, 0, 0, 0, 1, 2, TRUE)" })).toBe("#ERROR");
   });
 
   test("start period >= 0 and <= end period", () => {
-    expect(evaluateCell("A1", { A1: "=VDB(1, 0, 1, -1, 1, 2, TRUE)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=VDB(1, 0, 1, 2, 2, 2, TRUE)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=VDB(1, 0, 1, -1, 1, 2, TRUE)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=VDB(1, 0, 1, 2, 2, 2, TRUE)" })).toBe("#ERROR");
   });
 
   test("end period >= 0 and <= life", () => {
-    expect(evaluateCell("A1", { A1: "=VDB(1, 0, 1, 0, -1, 2, TRUE)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=VDB(1, 0, 1, 0, 3, 2, TRUE)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=VDB(1, 0, 1, 0, -1, 2, TRUE)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=VDB(1, 0, 1, 0, 3, 2, TRUE)" })).toBe("#ERROR");
   });
 
   test("factor > 0", () => {
-    expect(evaluateCell("A1", { A1: "=VDB(1, 0, 1, 0, 1, -1, TRUE)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=VDB(1, 0, 1, 0, 1, 0, TRUE)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=VDB(1, 0, 1, 0, 1, -1, TRUE)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=VDB(1, 0, 1, 0, 1, 0, TRUE)" })).toBe("#ERROR");
   });
 
   test.each([
@@ -4787,30 +4772,30 @@ describe("VDB formula", () => {
 describe("XIRR formula", () => {
   test("XIRR takes 2-3 arguments", () => {
     const grid = { B1: "1", B2: "-1", C1: "0", C2: "1" };
-    expect(evaluateCell("A1", { A1: "=XIRR()", ...grid })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=XIRR(B1:B2)", ...grid })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=XIRR()", ...grid })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=XIRR(B1:B2)", ...grid })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=XIRR(B1:B2, C1:C2)", ...grid })).toBeCloseTo(0);
     expect(evaluateCell("A1", { A1: "=XIRR(B1:B2, C1:C2, 0.1)", ...grid })).toBeCloseTo(0);
-    expect(evaluateCell("A1", { A1: "=XIRR(B1:B2, C1:C2, 0.1, 0)", ...grid })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=XIRR(B1:B2, C1:C2, 0.1, 0)", ...grid })).toBe("#BAD_EXPR");
   });
 
   test("cash flow and date ranges have the same dimensions", () => {
     const grid = { B1: "1", B2: "-1", C1: "0", D1: "1", C2: "1" };
-    expect(evaluateCell("A1", { A1: "=XIRR(B1:B2, C1:D1)", ...grid })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=XIRR(B1:B2, C1:C3)", ...grid })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=XIRR(B1:B2, C1:D1)", ...grid })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=XIRR(B1:B2, C1:C3)", ...grid })).toBe("#ERROR");
   });
 
   test("first date should be greater than the others", () => {
     let grid = { B1: "1", B2: "-1", C1: "2", C2: "1" };
-    expect(evaluateCell("A1", { A1: "=XIRR(B1:B2, C1:C2)", ...grid })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=XIRR(B1:B2, C1:C2)", ...grid })).toBe("#ERROR");
     grid = { B1: "1", B2: "-1", C1: "3", C2: "1" };
-    expect(evaluateCell("A1", { A1: "=XIRR(B1:B2, C1:C2)", ...grid })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=XIRR(B1:B2, C1:C2)", ...grid })).toBe("#ERROR");
   });
 
   test("the rate guess should be > -1", () => {
     const grid = { B1: "1", B2: "-1", C1: "0", C2: "1" };
-    expect(evaluateCell("A1", { A1: "=XIRR(B1:B2, C1:C2, -2)", ...grid })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=XIRR(B1:B2, C1:C2, -1)", ...grid })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=XIRR(B1:B2, C1:C2, -2)", ...grid })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=XIRR(B1:B2, C1:C2, -1)", ...grid })).toBe("#ERROR");
   });
 
   test("cash flows should contain both negative and positives values", () => {
@@ -4820,7 +4805,7 @@ describe("XIRR formula", () => {
       B2: "-8000", C2: "01/01/2021",
     };
     let cellValue = evaluateCell("A1", { ...grid, A1: `=XIRR(B1:B2, C1:C2)` });
-    expect(cellValue).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(cellValue).toBe("#ERROR");
 
     // prettier-ignore
     grid = {
@@ -4828,7 +4813,7 @@ describe("XIRR formula", () => {
       B2: "8000", C2: "01/01/2021",
     };
     cellValue = evaluateCell("A1", { ...grid, A1: `=XIRR(B1:B2, C1:C2)` });
-    expect(cellValue).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(cellValue).toBe("#ERROR");
 
     // prettier-ignore
     grid = {
@@ -4836,7 +4821,7 @@ describe("XIRR formula", () => {
       B2: "0", C2: "01/01/2021",
     };
     cellValue = evaluateCell("A1", { ...grid, A1: `=XIRR(B1:B2, C1:C2)` });
-    expect(cellValue).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(cellValue).toBe("#ERROR");
   });
 
   test.each([
@@ -4862,7 +4847,7 @@ describe("XIRR formula", () => {
       [0, -1000, -2000, 20000, -6000],
       ["01/01/2018", "02/28/2018", "10/25/2019", "02/29/2020", "06/12/2020"],
       0.1,
-      2.558968357, //@compatibility result of Gsheet, on Excel returns 2.4e-9 which looks like a wrong value
+      2.558968357,
     ],
   ])(
     "function result =XIRR(%s, %s, %s)",
@@ -4964,41 +4949,41 @@ describe("XIRR formula", () => {
 describe("XNPV formula", () => {
   test("XNPV takes 3 arguments", () => {
     const grid = { B1: "1", B2: "-1", C1: "0", C2: "1" };
-    expect(evaluateCell("A1", { A1: "=XNPV()", ...grid })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=XNPV(0.1)", ...grid })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=XNPV(0.1, 1)", ...grid })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=XNPV()", ...grid })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=XNPV(0.1)", ...grid })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=XNPV(0.1, 1)", ...grid })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=XNPV(0.1, 1, 1)", ...grid })).toBeCloseTo(1);
-    expect(evaluateCell("A1", { A1: "=XNPV(0.1, 1, 1, 0)", ...grid })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=XNPV(0.1, 1, 1, 0)", ...grid })).toBe("#BAD_EXPR");
   });
 
   test("cash flow and date ranges have the same dimensions", () => {
     const grid = { B1: "1", B2: "-1", C1: "0", D1: "1", C2: "1" };
-    expect(evaluateCell("A1", { A1: "=XNPV(1, B1:B2, C1:D1)", ...grid })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=XNPV(1, B1:B2, C1:C3)", ...grid })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=XNPV(1, B1:B2, C1:D1)", ...grid })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=XNPV(1, B1:B2, C1:C3)", ...grid })).toBe("#ERROR");
   });
 
   test("first date should be greater than the others", () => {
     let grid = { B1: "1", B2: "-1", C1: "2", C2: "1" };
-    expect(evaluateCell("A1", { A1: "=XNPV(1, B1:B2, C1:C2)", ...grid })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=XNPV(1, B1:B2, C1:C2)", ...grid })).toBe("#ERROR");
     grid = { B1: "1", B2: "-1", C1: "3", C2: "1" };
-    expect(evaluateCell("A1", { A1: "=XNPV(1, B1:B2, C1:C2)", ...grid })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=XNPV(1, B1:B2, C1:C2)", ...grid })).toBe("#ERROR");
   });
 
   test("the rate should be > 0", () => {
     const grid = { B1: "1", B2: "-1", C1: "0", C2: "1" };
-    expect(evaluateCell("A1", { A1: "=XNPV(-1, B1:B2, C1:C2)", ...grid })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: "=XNPV(0, B1:B2, C1:C2)", ...grid })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=XNPV(-1, B1:B2, C1:C2)", ...grid })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=XNPV(0, B1:B2, C1:C2)", ...grid })).toBe("#ERROR");
   });
 
   test("there should be only numbers in the ranges", () => {
     let grid: Record<string, string> = { B1: "1", B2: "-1", C1: "2", C2: "abcd" };
-    expect(evaluateCell("A1", { A1: "=XNPV(1, B1:B2, C1:C2)", ...grid })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: "=XNPV(1, B1:B2, C1:C2)", ...grid })).toBe("#ERROR");
     grid = { B1: "abcd", B2: "-1", C1: "3", C2: "1" };
-    expect(evaluateCell("A1", { A1: "=XNPV(1, B1:B2, C1:C2)", ...grid })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: "=XNPV(1, B1:B2, C1:C2)", ...grid })).toBe("#ERROR");
     grid = { B1: "1", C1: "3", C2: "1" };
-    expect(evaluateCell("A1", { A1: "=XNPV(1, B1:B2, C1:C2)", ...grid })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: "=XNPV(1, B1:B2, C1:C2)", ...grid })).toBe("#ERROR");
     grid = { B1: "1", B2: "-1", C1: "3" };
-    expect(evaluateCell("A1", { A1: "=XNPV(1, B1:B2, C1:C2)", ...grid })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: "=XNPV(1, B1:B2, C1:C2)", ...grid })).toBe("#ERROR");
   });
 
   test.each([
@@ -5099,13 +5084,13 @@ describe("XNPV formula", () => {
 
 describe("YIELD formula", () => {
   test("take at 6 or 7 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=YIELD(0, 365, 0.05, 90, 120)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=YIELD(0, 365, 0.05, 90, 120)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=YIELD(0, 365, 0.05, 90, 120, 1)" })).toBeCloseTo(0.38889, 5);
     expect(evaluateCell("A1", { A1: "=YIELD(0, 365, 0.05, 90, 120, 1, 0)" })).toBeCloseTo(
       0.38889,
       5
     );
-    expect(evaluateCell("A1", { A1: "=YIELD(0, 365, 0.05, 90, 120, 1, 0, 42)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=YIELD(0, 365, 0.05, 90, 120, 1, 0, 42)" })).toBe("#BAD_EXPR");
   });
 
   describe("business logic", () => {
@@ -5175,7 +5160,6 @@ describe("YIELD formula", () => {
           })
         ).toBeCloseTo(result, 5);
       });
-
     });
 
     test.each([
@@ -5192,7 +5176,7 @@ describe("YIELD formula", () => {
       (arg) => {
         expect(
           evaluateCell("A1", { A1: '=YIELD("12/12/12", A2, 0.05, 90, 120, 1, 0)', A2: arg })
-        ).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+        ).toBe("#ERROR");
       }
     );
 
@@ -5208,7 +5192,7 @@ describe("YIELD formula", () => {
     test("parameter 3 must be greater than or equal 0", () => {
       expect(
         evaluateCell("A1", { A1: '=YIELD("12/12/12", "12/12/21", -0.1, 90, 120, 1, 0)' })
-      ).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+      ).toBe("#ERROR");
       expect(
         evaluateCell("A1", { A1: '=YIELD("12/12/12", "12/12/21", 0, 90, 120, 1, 0)' })
       ).toBeCloseTo(0.03248, 5);
@@ -5217,7 +5201,7 @@ describe("YIELD formula", () => {
     test("parameter 4 must be greater than 0", () => {
       expect(evaluateCell("A1", { A1: '=YIELD("12/12/12", "12/12/21", 0.05, 0, 120, 1, 0)' })).toBe(
         "#ERROR"
-      ); // @compatibility: on google sheets, return #NUM!
+      );
       expect(
         evaluateCell("A1", { A1: '=YIELD("12/12/12", "12/12/21", 0.05, 1, 120, 1, 0)' })
       ).toBeCloseTo(5.00006, 5);
@@ -5226,19 +5210,19 @@ describe("YIELD formula", () => {
     test("parameter 5 must be greater than 0", () => {
       expect(evaluateCell("A1", { A1: '=YIELD("12/12/12", "12/12/21", 0.05, 90, 0, 1, 0)' })).toBe(
         "#ERROR"
-      ); // @compatibility: on google sheets, return #NUM!
+      );
       expect(
         evaluateCell("A1", { A1: '=YIELD("12/12/12", "12/12/21", 0.05, 90, 1, 1, 0)' })
       ).toBeCloseTo(-0.11487, 5);
     });
 
     test.each([
-      ["0", "#ERROR"], // @compatibility: on google sheets, return #NUM!
+      ["0", "#ERROR"],
       ["1", 0.08202],
       ["2", 0.08139],
-      ["3", "#ERROR"], // @compatibility: on google sheets, return #NUM!
+      ["3", "#ERROR"],
       ["4", 0.08107],
-      ["5", "#ERROR"], // @compatibility: on google sheets, return #NUM!
+      ["5", "#ERROR"],
     ])("parameter 6 must be one of '1' '2' '4'", (arg, result) => {
       const expectedValue = expect(
         evaluateCell("A1", { A1: '=YIELD("12/12/12", "12/12/21", 0.05, 90, 120, A2, 0)', A2: arg })
@@ -5260,10 +5244,10 @@ describe("YIELD formula", () => {
     });
 
     test.each([
-      ["-1", "#ERROR"], // @compatibility: on google sheets, return #NUM!
+      ["-1", "#ERROR"],
       ["0", 0.08202],
       ["4", 0.08202],
-      ["5", "#ERROR"], // @compatibility: on google sheets, return #NUM!
+      ["5", "#ERROR"],
     ])("parameter 7 must be between 0 and 4", (arg, result) => {
       const expectedValue = expect(
         evaluateCell("A1", { A1: '=YIELD("12/12/12", "12/12/21", 0.05, 90, 120, 1, A2)', A2: arg })
@@ -5307,11 +5291,11 @@ describe("YIELD formula", () => {
         ).toBeCloseTo(0.25869, 5);
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=YIELD(" ", 730, 0.1, 90, 120, 1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=YIELD("kikou", 730, 0.1, 90, 120, 1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=YIELD(" ", 730, 0.1, 90, 120, 1)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=YIELD("kikou", 730, 0.1, 90, 120, 1)' })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: "=YIELD(A2, 730, 0.1, 90, 120, 1)", A2: "coucou" })).toBe(
           "#ERROR"
-        ); // @compatibility: on google sheets, return #VALUE!
+        );
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=YIELD(TRUE, 730, 0.1, 90, 120, 1)" })).toBeCloseTo(
@@ -5329,8 +5313,8 @@ describe("YIELD formula", () => {
     });
     describe("on 2nd argument", () => {
       test("empty argument/cell are considered as 0", () => {
-        expect(evaluateCell("A1", { A1: "=YIELD(0,  , 0.1, 90, 120, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-        expect(evaluateCell("A1", { A1: "=YIELD(0, A2, 0.1, 90, 120, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+        expect(evaluateCell("A1", { A1: "=YIELD(0,  , 0.1, 90, 120, 1)" })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=YIELD(0, A2, 0.1, 90, 120, 1)" })).toBe("#ERROR");
       });
       test("string/string in cell which can be cast in number are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: '=YIELD(0, "730", 0.1, 90, 120, 1)' })).toBeCloseTo(
@@ -5342,18 +5326,18 @@ describe("YIELD formula", () => {
         ).toBeCloseTo(0.25869, 5);
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=YIELD(0, " ", 0.1, 90, 120, 1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=YIELD(0, "kikou", 0.1, 90, 120, 1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=YIELD(0, " ", 0.1, 90, 120, 1)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=YIELD(0, "kikou", 0.1, 90, 120, 1)' })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: "=YIELD(0, A2, 0.1, 90, 120, 1)", A2: "coucou" })).toBe(
           "#ERROR"
-        ); // @compatibility: on google sheets, return #VALUE!
+        );
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
-        expect(evaluateCell("A1", { A1: "=YIELD(0, TRUE, 0.1, 90, 120, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!;
-        expect(evaluateCell("A1", { A1: "=YIELD(0, FALSE, 0.1, 90, 120, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!;
+        expect(evaluateCell("A1", { A1: "=YIELD(0, TRUE, 0.1, 90, 120, 1)" })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=YIELD(0, FALSE, 0.1, 90, 120, 1)" })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: "=YIELD(0, A2, 0.1, 90, 120, 1)", A2: "TRUE" })).toBe(
           "#ERROR"
-        ); // @compatibility: on google sheets, return #NUM!;
+        );
       });
     });
     describe("on 3th argument", () => {
@@ -5371,11 +5355,11 @@ describe("YIELD formula", () => {
         ).toBeCloseTo(0.25869, 5);
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=YIELD(0, 730, " ", 90, 120, 1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=YIELD(0, 730, "kikou", 90, 120, 1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=YIELD(0, 730, " ", 90, 120, 1)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=YIELD(0, 730, "kikou", 90, 120, 1)' })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: "=YIELD(0, 730, A2, 90, 120, 1)", A2: "coucou" })).toBe(
           "#ERROR"
-        ); // @compatibility: on google sheets, return #VALUE!
+        );
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=YIELD(0, 730, TRUE, 90, 120, 1)" })).toBeCloseTo(
@@ -5393,8 +5377,8 @@ describe("YIELD formula", () => {
     });
     describe("on 4th argument", () => {
       test("empty argument/cell are considered as 0", () => {
-        expect(evaluateCell("A1", { A1: "=YIELD(0, 730, 0.1, , 120, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-        expect(evaluateCell("A1", { A1: "=YIELD(0, 730, 0.1, A2, 120, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+        expect(evaluateCell("A1", { A1: "=YIELD(0, 730, 0.1, , 120, 1)" })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=YIELD(0, 730, 0.1, A2, 120, 1)" })).toBe("#ERROR");
       });
       test("string/string in cell which can be cast in number are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: '=YIELD(0, 730, 0.1, "90", 120, 1)' })).toBeCloseTo(
@@ -5406,27 +5390,27 @@ describe("YIELD formula", () => {
         ).toBeCloseTo(0.25869, 5);
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=YIELD(0, 730, 0.1, " ", 120, 1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=YIELD(0, 730, 0.1, "kikou", 120, 1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=YIELD(0, 730, 0.1, " ", 120, 1)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=YIELD(0, 730, 0.1, "kikou", 120, 1)' })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: "=YIELD(0, 730, 0.1, A2, 120, 1)", A2: "coucou" })).toBe(
           "#ERROR"
-        ); // @compatibility: on google sheets, return #VALUE!
+        );
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=YIELD(0, 730, 0.1, TRUE, 120, 1)" })).toBeCloseTo(
           -8.4499,
           5
-        ); // @compatibility: on google sheets return 16.4499
-        expect(evaluateCell("A1", { A1: "=YIELD(0, 730, 0.1, FALSE, 120, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+        );
+        expect(evaluateCell("A1", { A1: "=YIELD(0, 730, 0.1, FALSE, 120, 1)" })).toBe("#ERROR");
         expect(
           evaluateCell("A1", { A1: "=YIELD(0, 730, 0.1, A2, 120, 1)", A2: "TRUE" })
-        ).toBeCloseTo(-8.4499, 5); // @compatibility: on google sheets return 16.4499
+        ).toBeCloseTo(-8.4499, 5);
       });
     });
     describe("on 5th argument", () => {
       test("empty argument/cell are considered as 0", () => {
-        expect(evaluateCell("A1", { A1: "=YIELD(0, 730, 0.1, 90,  , 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-        expect(evaluateCell("A1", { A1: "=YIELD(0, 730, 0.1, 90, A2, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+        expect(evaluateCell("A1", { A1: "=YIELD(0, 730, 0.1, 90,  , 1)" })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=YIELD(0, 730, 0.1, 90, A2, 1)" })).toBe("#ERROR");
       });
       test("string/string in cell which can be cast in number are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: '=YIELD(0, 730, 0.1, 90, "120", 1)' })).toBeCloseTo(
@@ -5438,27 +5422,27 @@ describe("YIELD formula", () => {
         ).toBeCloseTo(0.25869, 5);
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=YIELD(0, 730, 0.1, 90, " ", 1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=YIELD(0, 730, 0.1, 90, "kikou", 1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=YIELD(0, 730, 0.1, 90, " ", 1)' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=YIELD(0, 730, 0.1, 90, "kikou", 1)' })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: "=YIELD(0, 730, 0.1, 90, A2, 1)", A2: "coucou" })).toBe(
           "#ERROR"
-        ); // @compatibility: on google sheets, return #VALUE!
+        );
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=YIELD(0, 730, 0.1, 90, TRUE, 1)" })).toBeCloseTo(
           -0.59045,
           5
-        ); // @compatibility: on google sheets return -1.29843
-        expect(evaluateCell("A1", { A1: "=YIELD(0, 730, 0.1, 90, FALSE, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+        );
+        expect(evaluateCell("A1", { A1: "=YIELD(0, 730, 0.1, 90, FALSE, 1)" })).toBe("#ERROR");
         expect(
           evaluateCell("A1", { A1: "=YIELD(0, 730, 0.1, 90, A2, 1)", A2: "TRUE" })
-        ).toBeCloseTo(-0.59045, 5); // @compatibility: on google sheets return -1.29843
+        ).toBeCloseTo(-0.59045, 5);
       });
     });
     describe("on 6th argument", () => {
       test("empty argument/cell are considered as 0", () => {
-        expect(evaluateCell("A1", { A1: "=YIELD(0, 730, 0.1, 90, 120,  )" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-        expect(evaluateCell("A1", { A1: "=YIELD(0, 730, 0.1, 90, 120, A2)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+        expect(evaluateCell("A1", { A1: "=YIELD(0, 730, 0.1, 90, 120,  )" })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=YIELD(0, 730, 0.1, 90, 120, A2)" })).toBe("#ERROR");
       });
       test("string/string in cell which can be cast in number are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: '=YIELD(0, 730, 0.1, 90, 120, "1")' })).toBeCloseTo(
@@ -5470,18 +5454,18 @@ describe("YIELD formula", () => {
         ).toBeCloseTo(0.25869, 5);
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=YIELD(0, 730, 0.1, 90, 120, " ")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-        expect(evaluateCell("A1", { A1: '=YIELD(0, 730, 0.1, 90, 120, "kikou")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=YIELD(0, 730, 0.1, 90, 120, " ")' })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: '=YIELD(0, 730, 0.1, 90, 120, "kikou")' })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: "=YIELD(0, 730, 0.1, 90, 120, A2)", A2: "coucou" })).toBe(
           "#ERROR"
-        ); // @compatibility: on google sheets, return #VALUE!
+        );
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=YIELD(0, 730, 0.1, 90, 120, TRUE)" })).toBeCloseTo(
           0.25869,
           5
         );
-        expect(evaluateCell("A1", { A1: "=YIELD(0, 730, 0.1, 90, 120, FALSE)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: "=YIELD(0, 730, 0.1, 90, 120, FALSE)" })).toBe("#ERROR");
         expect(
           evaluateCell("A1", { A1: "=YIELD(0, 730, 0.1, 90, 120, A2)", A2: "TRUE" })
         ).toBeCloseTo(0.25869, 5);
@@ -5509,13 +5493,13 @@ describe("YIELD formula", () => {
         ).toBeCloseTo(0.25869, 5);
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=YIELD(0, 730, 0.1, 90, 120, 1, " ")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=YIELD(0, 730, 0.1, 90, 120, 1, " ")' })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: '=YIELD(0, 730, 0.1, 90, 120, 1, "kikou")' })).toBe(
           "#ERROR"
-        ); // @compatibility: on google sheets, return #VALUE!
+        );
         expect(
           evaluateCell("A1", { A1: "=YIELD(0, 730, 0.1, 90, 120, 1, A2)", A2: "coucou" })
-        ).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        ).toBe("#ERROR");
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=YIELD(0, 730, 0.1, 90, 120, 1, TRUE)" })).toBeCloseTo(
@@ -5536,30 +5520,30 @@ describe("YIELD formula", () => {
 
 describe("YIELDDISC formula", () => {
   test("take 4-5 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=YIELDDISC()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=YIELDDISC(1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=YIELDDISC(1, 2)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=YIELDDISC(1, 2, 1)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=YIELDDISC()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=YIELDDISC(1)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=YIELDDISC(1, 2)" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: "=YIELDDISC(1, 2, 1)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=YIELDDISC(1, 2, 1, 1)" })).toBe(0);
     expect(evaluateCell("A1", { A1: "=YIELDDISC(1, 2, 1, 1, 0)" })).toBe(0);
-    expect(evaluateCell("A1", { A1: "=YIELDDISC(1, 2, 1, 1, 0, 0)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=YIELDDISC(1, 2, 1, 1, 0, 0)" })).toBe("#BAD_EXPR");
   });
 
   test("settlement is < maturity", () => {
-    expect(evaluateCell("A1", { A1: "=YIELDDISC(1, 1, 1, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #!NUM
-    expect(evaluateCell("A1", { A1: "=YIELDDISC(2, 1, 1, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #!NUM
+    expect(evaluateCell("A1", { A1: "=YIELDDISC(1, 1, 1, 1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=YIELDDISC(2, 1, 1, 1)" })).toBe("#ERROR");
   });
 
   test("price, redemption are > 0", () => {
-    expect(evaluateCell("A1", { A1: "=YIELDDISC(1, 2, -1, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #!NUM
-    expect(evaluateCell("A1", { A1: "=YIELDDISC(1, 2, 1, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #!NUM
-    expect(evaluateCell("A1", { A1: "=YIELDDISC(1, 2, 1, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #!NUM
-    expect(evaluateCell("A1", { A1: "=YIELDDISC(1, 2, 0, 1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #!NUM
+    expect(evaluateCell("A1", { A1: "=YIELDDISC(1, 2, -1, 1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=YIELDDISC(1, 2, 1, -1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=YIELDDISC(1, 2, 1, 0)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=YIELDDISC(1, 2, 0, 1)" })).toBe("#ERROR");
   });
 
   test("day_count_convention is between 0 and 4", () => {
-    expect(evaluateCell("A1", { A1: "=YIELDDISC(1, 2, 1, 1, -1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #!NUM
-    expect(evaluateCell("A1", { A1: "=YIELDDISC(1, 1, -1, 0, 5)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #!NUM
+    expect(evaluateCell("A1", { A1: "=YIELDDISC(1, 2, 1, 1, -1)" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=YIELDDISC(1, 1, -1, 0, 5)" })).toBe("#ERROR");
   });
 
   test.each([
@@ -5622,7 +5606,7 @@ describe("YIELDDISC formula", () => {
 
 describe("YIELDMAT formula", () => {
   test("take at 6 or 7 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=YIELDMAT(100, 465, 0, 0.05)" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=YIELDMAT(100, 465, 0, 0.05)" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=YIELDMAT(100, 465, 0, 0.05, 150)" })).toBeCloseTo(
       -0.29727,
       5
@@ -5633,7 +5617,7 @@ describe("YIELDMAT formula", () => {
     );
     expect(evaluateCell("A1", { A1: "=YIELDMAT(100, 465, 0, 0.05, 150, 0, 42)" })).toBe(
       "#BAD_EXPR"
-    ); // @compatibility: on google sheets, return #N/A
+    );
   });
 
   describe("business logic", () => {
@@ -5718,7 +5702,7 @@ describe("YIELDMAT formula", () => {
     test("parameter 1 must be greater than or equal parameter 3", () => {
       expect(
         evaluateCell("A1", { A1: '=YIELDMAT("12/31/1999", "1/1/2040", "1/1/2000", 0.05, 120, 0)' })
-      ).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+      ).toBe("#ERROR");
       expect(
         evaluateCell("A1", { A1: '=YIELDMAT("1/1/2000", "1/1/2040", "1/1/2000", 0.05, 120, 0)' })
       ).toBeCloseTo(0.0375, 5);
@@ -5735,7 +5719,7 @@ describe("YIELDMAT formula", () => {
     test("parameter 2 must be greater than parameter 1", () => {
       expect(
         evaluateCell("A1", { A1: '=YIELDMAT("1/1/2010", "1/1/2010", "1/1/2000", 0.05, 120, 0)' })
-      ).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+      ).toBe("#ERROR");
       expect(
         evaluateCell("A1", { A1: '=YIELDMAT("1/1/2010", "1/2/2010", "1/1/2000", 0.05, 120, 0)' })
       ).toBeCloseTo(-42.32353, 5);
@@ -5760,7 +5744,7 @@ describe("YIELDMAT formula", () => {
     test("parameter 4 must be greater than or equal 0", () => {
       expect(
         evaluateCell("A1", { A1: '=YIELDMAT("1/1/2010", "1/1/2040", "1/1/2000", -0.1, 120, 0)' })
-      ).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+      ).toBe("#ERROR");
       expect(
         evaluateCell("A1", { A1: '=YIELDMAT("1/1/2010", "1/1/2040", "1/1/2000", 0, 120, 0)' })
       ).toBeCloseTo(-0.00556, 5);
@@ -5769,17 +5753,17 @@ describe("YIELDMAT formula", () => {
     test("parameter 5 must be greater than 0", () => {
       expect(
         evaluateCell("A1", { A1: '=YIELDMAT("1/1/2010", "1/1/2040", "1/1/2000", 0.05, 0, 0)' })
-      ).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+      ).toBe("#ERROR");
       expect(
         evaluateCell("A1", { A1: '=YIELDMAT("1/1/2010", "1/1/2040", "1/1/2000", 0.05, 1, 0)' })
       ).toBeCloseTo(0.16275, 5);
     });
 
     test.each([
-      ["-1", "#ERROR"], // @compatibility: on google sheets, return #NUM!
+      ["-1", "#ERROR"],
       ["0", 0.02549],
       ["4", 0.02549],
-      ["5", "#ERROR"], // @compatibility: on google sheets, return #NUM!
+      ["5", "#ERROR"],
     ])("parameter 6 must be between 0 and 4", (arg, result) => {
       const expectedValue = expect(
         evaluateCell("A1", {
@@ -5817,13 +5801,13 @@ describe("YIELDMAT formula", () => {
         ).toBeCloseTo(0.03941, 5);
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=YIELDMAT(" ", 465, 0, 0.25, 120, 0)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=YIELDMAT(" ", 465, 0, 0.25, 120, 0)' })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: '=YIELDMAT("kikou", 465, 0, 0.25, 120, 0)' })).toBe(
           "#ERROR"
-        ); // @compatibility: on google sheets, return #VALUE!
+        );
         expect(
           evaluateCell("A1", { A1: "=YIELDMAT(A2, 465, 0, 0.25, 120, 0)", A2: "coucou" })
-        ).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        ).toBe("#ERROR");
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=YIELDMAT(TRUE, 465, 0, 0.25, 120, 0)" })).toBeCloseTo(
@@ -5841,8 +5825,8 @@ describe("YIELDMAT formula", () => {
     });
     describe("on 2nd argument", () => {
       test("empty argument/cell are considered as 0", () => {
-        expect(evaluateCell("A1", { A1: "=YIELDMAT(100,  , 0, 0.25, 120, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-        expect(evaluateCell("A1", { A1: "=YIELDMAT(100, A2, 0, 0.25, 120, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+        expect(evaluateCell("A1", { A1: "=YIELDMAT(100,  , 0, 0.25, 120, 0)" })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=YIELDMAT(100, A2, 0, 0.25, 120, 0)" })).toBe("#ERROR");
       });
       test("string/string in cell which can be cast in number are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: '=YIELDMAT(100, "465", 0, 0.25, 120, 0)' })).toBeCloseTo(
@@ -5854,20 +5838,20 @@ describe("YIELDMAT formula", () => {
         ).toBeCloseTo(0.03941, 5);
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=YIELDMAT(100, " ", 0, 0.25, 120, 0)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=YIELDMAT(100, " ", 0, 0.25, 120, 0)' })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: '=YIELDMAT(100, "kikou", 0, 0.25, 120, 0)' })).toBe(
           "#ERROR"
-        ); // @compatibility: on google sheets, return #VALUE!
+        );
         expect(
           evaluateCell("A1", { A1: "=YIELDMAT(100, A2, 0, 0.25, 120, 0)", A2: "coucou" })
-        ).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        ).toBe("#ERROR");
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
-        expect(evaluateCell("A1", { A1: "=YIELDMAT(100, TRUE, 0, 0.25, 120, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!;
-        expect(evaluateCell("A1", { A1: "=YIELDMAT(100, FALSE, 0, 0.25, 120, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!;
+        expect(evaluateCell("A1", { A1: "=YIELDMAT(100, TRUE, 0, 0.25, 120, 0)" })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=YIELDMAT(100, FALSE, 0, 0.25, 120, 0)" })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: "=YIELDMAT(100, A2, 0, 0.25, 120, 0)", A2: "TRUE" })).toBe(
           "#ERROR"
-        ); // @compatibility: on google sheets, return #NUM!;
+        );
       });
     });
     describe("on 3th argument", () => {
@@ -5891,13 +5875,13 @@ describe("YIELDMAT formula", () => {
         ).toBeCloseTo(0.03941, 5);
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=YIELDMAT(100, 465, " ", 0.25, 120, 0)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=YIELDMAT(100, 465, " ", 0.25, 120, 0)' })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: '=YIELDMAT(100, 465, "kikou", 0.25, 120, 0)' })).toBe(
           "#ERROR"
-        ); // @compatibility: on google sheets, return #VALUE!
+        );
         expect(
           evaluateCell("A1", { A1: "=YIELDMAT(100, 465, A2, 0.25, 120, 0)", A2: "coucou" })
-        ).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        ).toBe("#ERROR");
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=YIELDMAT(100, 465, TRUE, 0.25, 120, 0)" })).toBeCloseTo(
@@ -5934,13 +5918,13 @@ describe("YIELDMAT formula", () => {
         ).toBeCloseTo(0.03941, 5);
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=YIELDMAT(100, 465, 0, " ", 120, 0)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=YIELDMAT(100, 465, 0, " ", 120, 0)' })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: '=YIELDMAT(100, 465, 0, "kikou", 120, 0)' })).toBe(
           "#ERROR"
-        ); // @compatibility: on google sheets, return #VALUE!
+        );
         expect(evaluateCell("A1", { A1: "=YIELDMAT(100, 465, 0, A2, 120, 0)", A2: "coucou" })).toBe(
           "#ERROR"
-        ); // @compatibility: on google sheets, return #VALUE!
+        );
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=YIELDMAT(100, 465, 0, TRUE, 120, 0)" })).toBeCloseTo(
@@ -5958,8 +5942,8 @@ describe("YIELDMAT formula", () => {
     });
     describe("on 5th argument", () => {
       test("empty argument/cell are considered as 0", () => {
-        expect(evaluateCell("A1", { A1: "=YIELDMAT(100, 465, 0, 0.25,  , 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-        expect(evaluateCell("A1", { A1: "=YIELDMAT(100, 465, 0, 0.25, A2, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+        expect(evaluateCell("A1", { A1: "=YIELDMAT(100, 465, 0, 0.25,  , 0)" })).toBe("#ERROR");
+        expect(evaluateCell("A1", { A1: "=YIELDMAT(100, 465, 0, 0.25, A2, 0)" })).toBe("#ERROR");
       });
       test("string/string in cell which can be cast in number are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: '=YIELDMAT(100, 465, 0, 0.25, "120", 0)' })).toBeCloseTo(
@@ -5971,20 +5955,20 @@ describe("YIELDMAT formula", () => {
         ).toBeCloseTo(0.03941, 5);
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=YIELDMAT(100, 465, 0, 0.25, " ", 0)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=YIELDMAT(100, 465, 0, 0.25, " ", 0)' })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: '=YIELDMAT(100, 465, 0, 0.25, "kikou", 0)' })).toBe(
           "#ERROR"
-        ); // @compatibility: on google sheets, return #VALUE!
+        );
         expect(
           evaluateCell("A1", { A1: "=YIELDMAT(100, 465, 0, 0.25, A2, 0)", A2: "coucou" })
-        ).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        ).toBe("#ERROR");
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=YIELDMAT(100, 465, 0, 0.25, TRUE, 0)" })).toBeCloseTo(
           15.74603,
           5
-        ); // @compatibility: on google sheets return -1.29843
-        expect(evaluateCell("A1", { A1: "=YIELDMAT(100, 465, 0, 0.25, FALSE, 0)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+        );
+        expect(evaluateCell("A1", { A1: "=YIELDMAT(100, 465, 0, 0.25, FALSE, 0)" })).toBe("#ERROR");
         expect(
           evaluateCell("A1", { A1: "=YIELDMAT(100, 465, 0, 0.25, A2, 0)", A2: "TRUE" })
         ).toBeCloseTo(15.74603, 5);
@@ -6011,13 +5995,13 @@ describe("YIELDMAT formula", () => {
         ).toBeCloseTo(0.03941, 5);
       });
       test("string/string in cell which cannot be cast in number return an error", () => {
-        expect(evaluateCell("A1", { A1: '=YIELDMAT(100, 465, 0, 0.25, 120, " ")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        expect(evaluateCell("A1", { A1: '=YIELDMAT(100, 465, 0, 0.25, 120, " ")' })).toBe("#ERROR");
         expect(evaluateCell("A1", { A1: '=YIELDMAT(100, 465, 0, 0.25, 120, "kikou")' })).toBe(
           "#ERROR"
-        ); // @compatibility: on google sheets, return #VALUE!
+        );
         expect(
           evaluateCell("A1", { A1: "=YIELDMAT(100, 465, 0, 0.25, 120, A2)", A2: "coucou" })
-        ).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+        ).toBe("#ERROR");
       });
       test("boolean/boolean in cell are interpreted as numbers", () => {
         expect(evaluateCell("A1", { A1: "=YIELDMAT(100, 465, 0, 0.25, 120, TRUE)" })).toBeCloseTo(

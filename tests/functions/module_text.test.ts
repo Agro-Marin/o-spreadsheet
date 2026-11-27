@@ -13,11 +13,11 @@ import {
 
 describe("CHAR formula", () => {
   test("functional tests on simple arguments", () => {
-    expect(evaluateCell("A1", { A1: "=CHAR()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=CHAR()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=CHAR(65)" })).toBe("A");
     expect(evaluateCell("A1", { A1: "=CHAR(122)" })).toBe("z");
     expect(evaluateCell("A1", { A1: "=CHAR(57)" })).toBe("9");
-    expect(evaluateCell("A1", { A1: "=CHAR(-1)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=CHAR(-1)" })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: "=CHAR(65.9)" })).toBe("A");
   });
 
@@ -26,23 +26,23 @@ describe("CHAR formula", () => {
   });
 
   test("functional tests on cell arguments", () => {
-    expect(evaluateCell("A1", { A1: "=CHAR(A2)" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=CHAR(A2)" })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: "=CHAR(A2)", A2: "66" })).toBe("B");
     expect(evaluateCell("A1", { A1: "=CHAR(A2)", A2: "121" })).toBe("y");
     expect(evaluateCell("A1", { A1: "=CHAR(A2)", A2: "56" })).toBe("8");
-    expect(evaluateCell("A1", { A1: "=CHAR(A2)", A2: "-1" })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=CHAR(A2)", A2: "-1" })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: "=CHAR(A2)", A2: "66.9" })).toBe("B");
   });
 
   test("casting tests on cell arguments", () => {
-    expect(evaluateCell("A1", { A1: "=CHAR(A2)", A2: '"68"' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: "=CHAR(A2)", A2: '"68"' })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: "=CHAR(A2)", A2: '="68"' })).toBe("D");
   });
 });
 
 describe("CLEAN formula", () => {
   test("functional tests on simple arguments", () => {
-    expect(evaluateCell("A1", { A1: "=CLEAN()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=CLEAN()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=CLEAN(65)" })).toBe("65");
     expect(evaluateCell("A1", { A1: '=CLEAN("hey")' })).toBe("hey");
     expect(evaluateCell("A1", { A1: "=CLEAN(CHAR(50))" })).toBe("2");
@@ -72,7 +72,7 @@ describe("CLEAN formula", () => {
 
 describe("CONCATENATE formula", () => {
   test("functional tests on simple arguments", () => {
-    expect(evaluateCell("A1", { A1: "=CONCATENATE()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=CONCATENATE()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=CONCATENATE( ,  )" })).toBe("");
     expect(evaluateCell("A1", { A1: "=CONCATENATE( , 1)" })).toBe("1");
     expect(evaluateCell("A1", { A1: "=CONCATENATE(42)" })).toBe("42");
@@ -188,16 +188,16 @@ describe("EXACT formula", () => {
 
 describe("FIND formula", () => {
   test("functional tests on simple arguments", () => {
-    expect(evaluateCell("A1", { A1: "=FIND( ,  )" })).toBe("#ERROR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: '=FIND("", "")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=FIND( ,  ,  )" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-    expect(evaluateCell("A1", { A1: '=FIND( , "",  )' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: "=FIND( ,  )" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: '=FIND("", "")' })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=FIND( ,  ,  )" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: '=FIND( , "",  )' })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: '=FIND("C", "ABCD")' })).toBe(3);
-    expect(evaluateCell("A1", { A1: '=FIND("C", "ABCD", 0)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: '=FIND("C", "ABCD", 0)' })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: '=FIND("C", "ABCD", 1)' })).toBe(3);
     expect(evaluateCell("A1", { A1: '=FIND("C", "ABCD", 2)' })).toBe(3);
     expect(evaluateCell("A1", { A1: '=FIND("C", "ABCD", 3)' })).toBe(3);
-    expect(evaluateCell("A1", { A1: '=FIND("C", "ABCD", 4)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: '=FIND("C", "ABCD", 4)' })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: '=FIND("C", "ABCDC", 4)' })).toBe(5);
   });
 
@@ -219,23 +219,23 @@ describe("FIND formula", () => {
     ).toBe(2);
     expect(
       evaluateCell("A1", { A1: "=FIND(A2, A3, A4)", A2: "do", A3: "Odoo Docs", A4: "4" })
-    ).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    ).toBe("#ERROR");
     expect(
       evaluateCell("A1", { A1: "=FIND(A2, A3, A4)", A2: "S", A3: "Spreadsheet", A4: "1" })
     ).toBe(1);
     expect(
       evaluateCell("A1", { A1: "=FIND(A2, A3, A4)", A2: "S", A3: "Spreadsheet", A4: "6" })
-    ).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    ).toBe("#ERROR");
     expect(
       evaluateCell("A1", { A1: "=FIND(A2, A3, A4)", A2: "S", A3: "Spreadsheet", A4: "8" })
-    ).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    ).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: "=FIND(A2, A3)", A2: "7", A3: "No.7 Doc" })).toBe(4);
   });
 
   test("casting tests on cell arguments", () => {
     expect(
       evaluateCell("A1", { A1: "=FIND(A2, A3, A4)", A2: "S", A3: "Spreadsheet", A4: '="6"' })
-    ).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    ).toBe("#ERROR");
     expect(
       evaluateCell("A1", { A1: "=FIND(A2, A3, A4)", A2: "S", A3: "Spreadsheet", A4: "TRUE" })
     ).toBe(1);
@@ -248,7 +248,7 @@ describe("FIND formula", () => {
 
 describe("JOIN formula", () => {
   test("functional tests on simple arguments", () => {
-    expect(evaluateCell("A1", { A1: "=JOIN()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=JOIN()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=JOIN( ,  )" })).toBe("");
     expect(evaluateCell("A1", { A1: "=JOIN( , 1)" })).toBe("1");
     expect(evaluateCell("A1", { A1: '=JOIN("-", 1)' })).toBe("1");
@@ -323,14 +323,14 @@ describe("JOIN formula", () => {
 
 describe("LEFT formula", () => {
   test("functional tests on simple arguments", () => {
-    expect(evaluateCell("A1", { A1: "=LEFT()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=LEFT()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: '=LEFT("kikou")' })).toBe("k");
     expect(evaluateCell("A1", { A1: '=LEFT("123")' })).toBe("1");
     expect(evaluateCell("A1", { A1: "=LEFT(123)" })).toBe("1");
     expect(evaluateCell("A1", { A1: "=LEFT(TRUE)" })).toBe("T");
     expect(evaluateCell("A1", { A1: "=LEFT( ,  )" })).toBe("");
     expect(evaluateCell("A1", { A1: '=LEFT("kikou", )' })).toBe("");
-    expect(evaluateCell("A1", { A1: '=LEFT("kikou", -1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: '=LEFT("kikou", -1)' })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: '=LEFT("kikou", 0)' })).toBe("");
     expect(evaluateCell("A1", { A1: '=LEFT("kikou", 1)' })).toBe("k");
     expect(evaluateCell("A1", { A1: '=LEFT("kikou", 2)' })).toBe("ki");
@@ -358,7 +358,7 @@ describe("LEFT formula", () => {
     expect(evaluateCell("A1", { A1: "=LEFT(A2)", A2: "TRUE" })).toBe("T");
     expect(evaluateCell("A1", { A1: "=LEFT(A2, A3)" })).toBe("");
     expect(evaluateCell("A1", { A1: "=LEFT(A2, A3)", A2: "kikou" })).toBe("");
-    expect(evaluateCell("A1", { A1: "=LEFT(A2, A3)", A2: "kikou", A3: "-1" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: "=LEFT(A2, A3)", A2: "kikou", A3: "-1" })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: "=LEFT(A2, A3)", A2: "kikou", A3: "0" })).toBe("");
     expect(evaluateCell("A1", { A1: "=LEFT(A2, A3)", A2: "kikou", A3: "1" })).toBe("k");
     expect(evaluateCell("A1", { A1: "=LEFT(A2, A3)", A2: "kikou", A3: "2" })).toBe("ki");
@@ -370,7 +370,7 @@ describe("LEFT formula", () => {
 
 describe("LEN formula", () => {
   test("functional tests on simple arguments", () => {
-    expect(evaluateCell("A1", { A1: "=LEN()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=LEN()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=LEN(0)" })).toBe(1);
     expect(evaluateCell("A1", { A1: "=LEN(42)" })).toBe(2);
     expect(evaluateCell("A1", { A1: "=LEN(-4.42)" })).toBe(5);
@@ -401,7 +401,7 @@ describe("LEN formula", () => {
 
 describe("LOWER formula", () => {
   test("functional tests on simple arguments", () => {
-    expect(evaluateCell("A1", { A1: "=LOWER()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=LOWER()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=LOWER(0)" })).toBe("0");
     expect(evaluateCell("A1", { A1: "=LOWER(42)" })).toBe("42");
     expect(evaluateCell("A1", { A1: "=LOWER(TRUE)" })).toBe("true");
@@ -442,11 +442,11 @@ describe("LOWER formula", () => {
 
 describe("MID formula", () => {
   test("functional tests on simple arguments", () => {
-    expect(evaluateCell("A1", { A1: "=MID()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: '=MID("amen")' })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: '=MID("amen", 2)' })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: '=MID("amen", 0, 1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
-    expect(evaluateCell("A1", { A1: '=MID("amen", 0, -1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #NUM!
+    expect(evaluateCell("A1", { A1: "=MID()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: '=MID("amen")' })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: '=MID("amen", 2)' })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: '=MID("amen", 0, 1)' })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: '=MID("amen", 0, -1)' })).toBe("#ERROR");
 
     expect(evaluateCell("A1", { A1: '=MID("amen", 2, 1)' })).toBe("m");
     expect(evaluateCell("A1", { A1: "=MID(6558, 2, 2)" })).toBe("55");
@@ -474,7 +474,7 @@ describe("MID formula", () => {
 
 describe("PROPER formula", () => {
   test("functional tests on simple arguments", () => {
-    expect(evaluateCell("A1", { A1: "=PROPER()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=PROPER()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=PROPER(65)" })).toBe("65");
     expect(evaluateCell("A1", { A1: '=PROPER("hey")' })).toBe("Hey");
     expect(evaluateCell("A1", { A1: '=PROPER("75google@rdm.com")' })).toBe("75Google@Rdm.Com");
@@ -599,11 +599,11 @@ describe("REPLACE formula", () => {
     expect(evaluateCell("A1", { A1: '=REPLACE("ABZ", 5, 2, " Y")' })).toBe("ABZ Y");
     expect(evaluateCell("A1", { A1: '=REPLACE("ABZ", 2, 2, "Y")' })).toBe("AY");
     expect(evaluateCell("A1", { A1: '=REPLACE("ABZ", 1, 2, "Y")' })).toBe("YZ");
-    expect(evaluateCell("A1", { A1: '=REPLACE("ABZ", 0, 2, "Y")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: '=REPLACE("ABZ", 0, 2, "Y")' })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: '=REPLACE("ABZ", 1, 1, "Y")' })).toBe("YBZ");
     expect(evaluateCell("A1", { A1: '=REPLACE("ABZ", 1, 0, "Y")' })).toBe("YABZ");
     expect(evaluateCell("A1", { A1: '=REPLACE("ABZ", 2, 0, "Y")' })).toBe("AYBZ");
-    expect(evaluateCell("A1", { A1: '=REPLACE("ABZ", -1, 0, "Y")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: '=REPLACE("ABZ", -1, 0, "Y")' })).toBe("#ERROR");
   });
 
   test("casting tests on simple arguments", () => {
@@ -626,14 +626,14 @@ describe("REPLACE formula", () => {
 
 describe("RIGHT formula", () => {
   test("functional tests on simple arguments", () => {
-    expect(evaluateCell("A1", { A1: "=RIGHT()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=RIGHT()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: '=RIGHT("kikou")' })).toBe("u");
     expect(evaluateCell("A1", { A1: '=RIGHT("123")' })).toBe("3");
     expect(evaluateCell("A1", { A1: "=RIGHT(123)" })).toBe("3");
     expect(evaluateCell("A1", { A1: "=RIGHT(TRUE)" })).toBe("E");
     expect(evaluateCell("A1", { A1: "=RIGHT( ,  )" })).toBe("");
     expect(evaluateCell("A1", { A1: '=RIGHT("kikou", )' })).toBe("");
-    expect(evaluateCell("A1", { A1: '=RIGHT("kikou", -1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: '=RIGHT("kikou", -1)' })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: '=RIGHT("kikou", 0)' })).toBe("");
     expect(evaluateCell("A1", { A1: '=RIGHT("kikou", 1)' })).toBe("u");
     expect(evaluateCell("A1", { A1: '=RIGHT("kikou", 2)' })).toBe("ou");
@@ -661,7 +661,7 @@ describe("RIGHT formula", () => {
     expect(evaluateCell("A1", { A1: "=RIGHT(A2)", A2: "TRUE" })).toBe("E");
     expect(evaluateCell("A1", { A1: "=RIGHT(A2, A3)" })).toBe("");
     expect(evaluateCell("A1", { A1: "=RIGHT(A2, A3)", A2: "kikou" })).toBe("");
-    expect(evaluateCell("A1", { A1: "=RIGHT(A2, A3)", A2: "kikou", A3: "-1" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: "=RIGHT(A2, A3)", A2: "kikou", A3: "-1" })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: "=RIGHT(A2, A3)", A2: "kikou", A3: "0" })).toBe("");
     expect(evaluateCell("A1", { A1: "=RIGHT(A2, A3)", A2: "kikou", A3: "1" })).toBe("u");
     expect(evaluateCell("A1", { A1: "=RIGHT(A2, A3)", A2: "kikou", A3: "2" })).toBe("ou");
@@ -673,14 +673,14 @@ describe("RIGHT formula", () => {
 
 describe("SEARCH formula", () => {
   test("functional tests on simple arguments", () => {
-    expect(evaluateCell("A1", { A1: "=SEARCH( ,  )" })).toBe("#ERROR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: "=SEARCH( ,  ,  )" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: "=SEARCH( ,  )" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=SEARCH( ,  ,  )" })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: '=SEARCH("C", "ABCD")' })).toBe(3);
-    expect(evaluateCell("A1", { A1: '=SEARCH("C", "ABCD", 0)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: '=SEARCH("C", "ABCD", 0)' })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: '=SEARCH("C", "ABCD", 1)' })).toBe(3);
     expect(evaluateCell("A1", { A1: '=SEARCH("C", "ABCD", 2)' })).toBe(3);
     expect(evaluateCell("A1", { A1: '=SEARCH("C", "ABCD", 3)' })).toBe(3);
-    expect(evaluateCell("A1", { A1: '=SEARCH("C", "ABCD", 4)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: '=SEARCH("C", "ABCD", 4)' })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: '=SEARCH("C", "ABCDC", 4)' })).toBe(5);
   });
 
@@ -711,7 +711,7 @@ describe("SEARCH formula", () => {
     ).toBe(7);
     expect(
       evaluateCell("A1", { A1: "=SEARCH(A2, A3, A4)", A2: "S", A3: "Spreadsheet", A4: "8" })
-    ).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    ).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: "=SEARCH(A2, A3)", A2: "7", A3: "No.7 Doc" })).toBe(4);
   });
 
@@ -731,17 +731,17 @@ describe("SEARCH formula", () => {
 
 describe("SPLIT function", () => {
   test("SPLIT takes 2-4 arguments", () => {
-    expect(evaluateCell("A1", { A1: "=SPLIT()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
-    expect(evaluateCell("A1", { A1: '=SPLIT("Hello")' })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=SPLIT()" })).toBe("#BAD_EXPR");
+    expect(evaluateCell("A1", { A1: '=SPLIT("Hello")' })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: '=SPLIT("Hello", " ")' })).toBe("Hello");
     expect(evaluateCell("A1", { A1: '=SPLIT("Hello", " ", 1)' })).toBe("Hello");
     expect(evaluateCell("A1", { A1: '=SPLIT("Hello", " ", 1, 1)' })).toBe("Hello");
-    expect(evaluateCell("A1", { A1: '=SPLIT("Hello", " ", 1, 1, 0)' })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: '=SPLIT("Hello", " ", 1, 1, 0)' })).toBe("#BAD_EXPR");
   });
 
   test("delimiter argument should not be empty", () => {
-    expect(evaluateCell("A1", { A1: '=SPLIT("Hello", "", 1, 1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-    expect(evaluateCell("A1", { A1: '=SPLIT("Hello", B1, 1, 1)', B1: '=""' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: '=SPLIT("Hello", "", 1, 1)' })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: '=SPLIT("Hello", B1, 1, 1)', B1: '=""' })).toBe("#ERROR");
   });
 
   test("when using SPLIT with number cells, decimal separator follows the locale but number's format is ignored", () => {
@@ -1272,7 +1272,7 @@ describe("SUBSTITUTE formula", () => {
         A4: "E",
         A5: "-1",
       })
-    ).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    ).toBe("#ERROR");
   });
 
   test("casting tests on cell arguments", () => {
@@ -1366,7 +1366,7 @@ describe("TEXTJOIN formula", () => {
 
 describe("TRIM formula", () => {
   test("functional tests on simple arguments", () => {
-    expect(evaluateCell("A1", { A1: "=TRIM()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=TRIM()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: '=TRIM("")' })).toBe("");
     expect(evaluateCell("A1", { A1: '=TRIM(" ")' })).toBe("");
     expect(evaluateCell("A1", { A1: '=TRIM(" Jean Ticonstitutionnalise ")' })).toBe(
@@ -1375,7 +1375,7 @@ describe("TRIM formula", () => {
     expect(evaluateCell("A1", { A1: '=TRIM(" A ")' })).toBe("A");
     expect(evaluateCell("A1", { A1: '=TRIM("  A     ")' })).toBe("A");
     expect(evaluateCell("A1", { A1: '=TRIM("  A    B  ")' })).toBe("A B");
-    expect(evaluateCell("A1", { A1: '=TRIM("  A   \n B   \n  \n C  ")' })).toBe("A\nB\n\nC"); // @compatibility: the TRIM Excel function does not keep line breaks
+    expect(evaluateCell("A1", { A1: '=TRIM("  A   \n B   \n  \n C  ")' })).toBe("A\nB\n\nC");
     expect(evaluateCell("A1", { A1: '=TRIM(" \t  A   \t B\tC  \t")' })).toBe("A B C");
   });
 
@@ -1405,7 +1405,7 @@ describe("TRIM formula", () => {
 
 describe("UPPER formula", () => {
   test("functional tests on simple arguments", () => {
-    expect(evaluateCell("A1", { A1: "=UPPER()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=UPPER()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=UPPER(0)" })).toBe("0");
     expect(evaluateCell("A1", { A1: "=UPPER(42)" })).toBe("42");
     expect(evaluateCell("A1", { A1: '=UPPER("grrrr !")' })).toBe("GRRRR !");

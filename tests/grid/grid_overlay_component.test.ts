@@ -53,11 +53,6 @@ async function selectColumn(letter: string, extra: any = {}) {
   await selectColumnByClicking(model, letter, extra);
 }
 
-/**
- * Resize a column
- * @param letter Name of the column to resize (Starts at 'A')
- * @param delta Size to add (or remove if delta < 0)
- */
 async function resizeColumn(letter: string, delta: number) {
   const index = lettersToNumber(letter);
   const x = model.getters.getColDimensions(model.getters.getActiveSheetId(), index)!.start + 1;
@@ -68,11 +63,6 @@ async function resizeColumn(letter: string, delta: number) {
   triggerMouseEvent(window, "pointerup", x + delta, 10);
   await nextTick();
 }
-/**
- * Drag a column until another
- * @param startLetter Name of the column to move (Starts at 'A')
- * @param endLetter Name of the column where the movement will end
- */
 async function dragColumn(startLetter: string, endLetter: string) {
   let index = lettersToNumber(startLetter);
   let x = model.getters.getColDimensions(model.getters.getActiveSheetId(), index)!.start + 1;
@@ -83,10 +73,6 @@ async function dragColumn(startLetter: string, endLetter: string) {
   await nextTick();
   triggerMouseEvent(window, "pointerup", x, 10);
 }
-/**
- * Trigger a double click on a column
- * @param letter Name of the column to double click on (Starts at 'A')
- */
 async function dblClickColumn(letter: string) {
   const index = lettersToNumber(letter);
   const x = model.getters.getColDimensions(model.getters.getActiveSheetId(), index)!.end;
@@ -94,11 +80,6 @@ async function dblClickColumn(letter: string) {
   await nextTick();
   triggerMouseEvent(".o-overlay .o-col-resizer .o-handle", "dblclick", x, 10);
 }
-/**
- * Select a row
- * @param index Number of the row to click on (Starts at 0)
- * @param extra shiftKey, ctrlKey
- */
 async function selectRow(index: number, extra: any = {}) {
   const y = model.getters.getRowDimensions(model.getters.getActiveSheetId(), index)!.start + 1;
   triggerMouseEvent(".o-overlay .o-row-resizer", "pointermove", 10, y);
@@ -106,11 +87,6 @@ async function selectRow(index: number, extra: any = {}) {
   triggerMouseEvent(".o-overlay .o-row-resizer", "pointerdown", 10, y, extra);
   triggerMouseEvent(window, "pointerup", 10, y);
 }
-/**
- * Resize a row
- * @param index Number of the row to resize (Starts at 0)
- * @param delta Size to add (or remove if delta < 0)
- */
 async function resizeRow(index: number, delta: number) {
   const y = model.getters.getRowDimensions(model.getters.getActiveSheetId(), index)!.start + 1;
   triggerMouseEvent(".o-overlay .o-row-resizer", "pointermove", 10, y);
@@ -120,11 +96,6 @@ async function resizeRow(index: number, delta: number) {
   triggerMouseEvent(window, "pointerup", 10, y + delta);
   await nextTick();
 }
-/**
- * Drag a row until another
- * @param startIndex Name of the column to move (Starts at '0')
- * @param endIndex Name of the column where the movement will end
- */
 async function dragRow(startIndex: number, endIndex: number) {
   let y = model.getters.getRowDimensions(model.getters.getActiveSheetId(), startIndex)!.start + 1;
   triggerMouseEvent(".o-overlay .o-row-resizer", "pointerdown", 10, y);
@@ -133,10 +104,6 @@ async function dragRow(startIndex: number, endIndex: number) {
   await nextTick();
   triggerMouseEvent(window, "pointerup", 10, y);
 }
-/**
- * Trigger a double click on a row
- * @param letter Number of the row to double click on (Starts at 0)
- */
 async function dblClickRow(index: number) {
   const y = model.getters.getRowDimensions(model.getters.getActiveSheetId(), index)!.end;
   triggerMouseEvent(".o-overlay .o-row-resizer", "pointermove", 10, y);

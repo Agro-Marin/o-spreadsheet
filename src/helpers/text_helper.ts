@@ -196,7 +196,6 @@ export function splitTextToWidth(
       const lastPart = splitWord.pop()!;
       const lastPartWidth = computeTextWidth(ctx, lastPart, style);
 
-
       if (splitWord.length) {
         if (textLine !== "") {
           brokenText.push(textLine);
@@ -230,12 +229,6 @@ export function splitTextToWidth(
   return brokenText;
 }
 
-/**
- * Return the font size that makes the width of a text match the given line width.
- * Minimum font size is 1.
- *
- * @param getTextWidth function that takes a fontSize as argument, and return the width of the text with this font size.
- */
 export function getFontSizeMatchingWidth(
   lineWidth: number,
   maxFontSize: number,
@@ -271,11 +264,6 @@ export function toLowerCase(str: string | undefined): string {
   return str ? str.toLowerCase() : "";
 }
 
-/**
- * Extract the fontSize from a context font string
- * @param font The (context) font string to parse
- * @returns The fontSize in pixels
- */
 const pxRegex = /([0-9\.]*)px/;
 export function getContextFontSize(font: string): Pixel {
   return Number(font.match(pxRegex)?.[1]);

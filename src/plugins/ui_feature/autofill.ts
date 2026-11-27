@@ -34,7 +34,6 @@ import { UIPlugin } from "../ui_plugin";
 
 type AutofillCellData = Omit<AutoFillCellCommand, "type">;
 
-
 class AutofillGenerator {
   private readonly cells: GeneratorCell[];
   private readonly getters: Getters;
@@ -74,7 +73,6 @@ export class AutofillPlugin extends UIPlugin {
   private direction: DIRECTION | undefined;
   private tooltip: Tooltip | undefined;
 
-
   allowDispatch(cmd: LocalCommand): CommandResult {
     switch (cmd.type) {
       case "AUTOFILL_SELECT":
@@ -109,17 +107,10 @@ export class AutofillPlugin extends UIPlugin {
     }
   }
 
-
   getAutofillTooltip(): Tooltip | undefined {
     return this.tooltip;
   }
 
-
-  /**
-   * Autofill the autofillZone from the current selection
-   * @param apply Flag set to true to apply the autofill in the model. It's
-   *              useful to set it to false when we need to fill the tooltip
-   */
   private autofill(apply: boolean) {
     if (!this.autofillZone || !this.steps || this.direction === undefined) {
       this.tooltip = undefined;
@@ -494,7 +485,6 @@ export class AutofillPlugin extends UIPlugin {
       });
     }
   }
-
 
   drawLayer(renderingContext: GridRenderingContext) {
     if (!this.autofillZone) {

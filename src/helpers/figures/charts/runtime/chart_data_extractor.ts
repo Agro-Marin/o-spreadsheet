@@ -900,19 +900,6 @@ function getChartDatasetValues(getters: Getters, dataSets: DataSet[]): DatasetVa
   return datasetValues;
 }
 
-/**
- * Get the values for a hierarchical dataset. The values can be defined in a tree-like structure
- * in the sheet, and this function will fill up the blanks.
- *
- * @example the following dataset:
- *
- * 2024    Q1    W1    100
- *               W2    200
- *
- * will have the same value as the dataset:
- * 2024    Q1    W1    100
- * 2024    Q1    W2    200
- */
 function getHierarchicalDatasetValues(getters: Getters, dataSets: DataSet[]): DatasetValues[] {
   dataSets = dataSets.filter(
     (ds) => !getters.isColHidden(ds.dataRange.sheetId, ds.dataRange.zone.left)

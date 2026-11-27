@@ -1,14 +1,6 @@
 import { Transformation, TransformationFactory, UID } from "../types";
 import { Operation } from "./operation";
 
-/**
- * A branch holds a sequence of operations.
- * It can be represented as "A - B - C - D" if A, B, C and D are executed one
- * after the other.
- *
- * @param buildTransformation Factory to build transformations
- * @param operations initial operations
- */
 export class Branch<T> {
   constructor(
     private readonly buildTransformation: TransformationFactory<T>,

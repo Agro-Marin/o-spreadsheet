@@ -37,7 +37,6 @@ export class BordersPlugin extends CorePlugin<BordersPluginState> implements Bor
 
   public readonly borders: BordersPluginState["borders"] = {};
 
-
   allowDispatch(cmd: CoreCommand) {
     switch (cmd.type) {
       case "SET_BORDER":
@@ -153,7 +152,6 @@ export class BordersPlugin extends CorePlugin<BordersPluginState> implements Bor
     this.ensureRowBorderContinuity(cmd.sheetId, rowAboveInsertion, rowBelowInsertion);
   }
 
-
   getCellBorder({ sheetId, col, row }: CellPosition): Border | null {
     const border = this.borders[sheetId]?.[col]?.[row];
     return border?.top || border?.bottom || border?.left || border?.right ? deepCopy(border) : null;
@@ -178,7 +176,6 @@ export class BordersPlugin extends CorePlugin<BordersPluginState> implements Bor
     }
     return colors;
   }
-
 
   private ensureColumnBorderContinuity(
     sheetId: UID,
@@ -252,12 +249,6 @@ export class BordersPlugin extends CorePlugin<BordersPluginState> implements Bor
     return range(0, this.getters.getNumberRows(sheetId) + 1);
   }
 
-  /**
-   * Move borders of a sheet horizontally.
-   * @param sheetId
-   * @param start starting column (included)
-   * @param delta how much borders will be moved (negative if moved to the left)
-   */
   private shiftBordersHorizontally(sheetId: UID, start: HeaderIndex, delta: number) {
     const borders = this.borders[sheetId];
     if (!borders) {
@@ -271,12 +262,6 @@ export class BordersPlugin extends CorePlugin<BordersPluginState> implements Bor
       });
   }
 
-  /**
-   * Move borders of a sheet vertically.
-   * @param sheetId
-   * @param start starting row (included)
-   * @param delta how much borders will be moved (negative if moved to the above)
-   */
   private shiftBordersVertically(sheetId: UID, start: HeaderIndex, delta: number) {
     const borders = this.borders[sheetId];
     if (!borders) {
@@ -542,7 +527,6 @@ export class BordersPlugin extends CorePlugin<BordersPluginState> implements Bor
     }
     return CommandResult.Success;
   }
-
 
   import(data: WorkbookData) {
     if (Object.keys(data.borders || {}).length) {

@@ -74,7 +74,6 @@ describe("Highlight store", () => {
 
     expect(ctxInstructions).toContain(`context.strokeStyle="${HIGHLIGHT_COLOR}";`);
     expect(ctxInstructions).toContain("context.lineWidth=2;");
-    // 0.5 offset for sharp lines (compensate 0.5 global offset of drawGridHook )
     expect(ctxInstructions).toContain(
       `context.strokeRect(0.5, 0.5, ${DEFAULT_CELL_WIDTH}, ${DEFAULT_CELL_HEIGHT})`
     );

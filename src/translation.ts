@@ -18,12 +18,6 @@ function sprintf(s: string, ...values: SprintfValues): string {
   return s;
 }
 
-/***
- * Allow to inject a translation function from outside o-spreadsheet. This should be called before instantiating
- * a model.
- * @param tfn the function that will do the translation
- * @param loaded a function that returns true when the translation is loaded
- */
 export function setTranslationMethod(tfn: TranslationFunction, loaded: () => boolean = () => true) {
   _translate = tfn;
   _loaded = loaded;

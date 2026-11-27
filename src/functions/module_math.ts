@@ -92,8 +92,6 @@ export const ACOT = {
   compute: function (value: Maybe<FunctionResultObject>): number {
     const _value = toNumber(value, this.locale);
     const sign = Math.sign(_value) || 1;
-    // @compatibility Excel: return Math.PI / 2 - Math.atan(toNumber(_value, this.locale));
-    // @compatibility Google: return sign * Math.PI / 2 - Math.atan(toNumber(_value, this.locale));
     return (sign * Math.PI) / 2 - Math.atan(_value);
   },
   isExported: true,
@@ -441,7 +439,6 @@ export const COUNTIFS = {
   isExported: true,
 } satisfies AddFunctionDescription;
 
-
 export const COUNTUNIQUE = {
   description: _t("Counts number of unique values in a range."),
   args: [
@@ -455,7 +452,6 @@ export const COUNTUNIQUE = {
     return countUnique(args);
   },
 } satisfies AddFunctionDescription;
-
 
 export const COUNTUNIQUEIFS = {
   description: _t("Counts number of unique values in a range, filtered by a set of criteria."),
@@ -544,11 +540,6 @@ export const DECIMAL = {
       return 0;
     }
 
-    /**
-     * @compatibility: on Google sheets, expects the parameter 'value' to be positive.
-     * Return error if 'value' is positive.
-     * Remove '-?' in the next regex to catch this error.
-     */
     if (!DECIMAL_REPRESENTATION.test(_value)) {
       return new EvaluationError(
         _t("The value (%s) must be a valid base %s representation.", _value, _base)
@@ -611,7 +602,6 @@ export const FLOOR = {
   },
   isExported: true,
 } satisfies AddFunctionDescription;
-
 
 function floorMath(number: number, significance: number, mode: number = 0): number {
   if (significance === 0) {
@@ -1201,7 +1191,6 @@ export const SQRT = {
   },
   isExported: true,
 } satisfies AddFunctionDescription;
-
 
 const subtotalFunctionAggregateByCode = {
   1: "AVERAGE",

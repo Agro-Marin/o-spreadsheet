@@ -135,7 +135,7 @@ describe("Geo charts plugin tests", () => {
 test("loadUsedGeoJsonFeatures loads all the used geo json", async () => {
   const spy = jest.spyOn(mockGeoJsonService, "getTopoJson");
   const model = new Model({}, { external: { geoJsonService: mockGeoJsonService } });
-  createGeoChart(model, { region: undefined }, "chart1"); // Defaults to world (first available region)
+  createGeoChart(model, { region: undefined }, "chart1");
   createGeoChart(model, { region: "usa" }, "chart2");
 
   await model.getters.loadUsedGeoJsonFeatures();

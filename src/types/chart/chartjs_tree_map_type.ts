@@ -79,7 +79,7 @@ export interface TreemapControllerDatasetOptions<DType> {
   labels?: TreemapControllerDatasetLabelsOptions;
   label?: string;
 
-  data: TreemapDataPoint[]; // This will be auto-generated from `tree`
+  data: TreemapDataPoint[];
   groups?: Array<keyof DType>;
   sumKeys?: Array<keyof DType>;
   tree: number[] | DType[] | AnyObject;
@@ -106,7 +106,6 @@ export interface TreemapDataPoint {
   isLeaf?: boolean;
 }
 
-
 declare module "chart.js" {
   export interface ChartTypeRegistry {
     treemap: {
@@ -118,7 +117,6 @@ declare module "chart.js" {
       scales: never;
     };
   }
-
 }
 
 export interface TreemapOptions {

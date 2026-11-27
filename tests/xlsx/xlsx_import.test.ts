@@ -329,15 +329,14 @@ describe("Import xlsx data", () => {
     expect((cf.rule as CellIsRule).values).toEqual(["=$B$23", "=2+2"]);
   });
 
-  test.each([
-    ["A2"],
-    ["F2"],
-    ["G2"],
-  ])("Cannot import unsupported data validation rule types %s", (cellXc) => {
-    const testSheet = getWorkbookSheet("jestDataValidations", convertedData)!;
-    const dvRule = getDataValidationBeginningAt(cellXc, testSheet);
-    expect(dvRule).toBeUndefined();
-  });
+  test.each([["A2"], ["F2"], ["G2"]])(
+    "Cannot import unsupported data validation rule types %s",
+    (cellXc) => {
+      const testSheet = getWorkbookSheet("jestDataValidations", convertedData)!;
+      const dvRule = getDataValidationBeginningAt(cellXc, testSheet);
+      expect(dvRule).toBeUndefined();
+    }
+  );
 
   test("Can import decimal data validation rule %s", () => {
     const testSheet = getWorkbookSheet("jestDataValidations", convertedData)!;
@@ -676,7 +675,6 @@ describe("Import xlsx data", () => {
   test("Can convert table formula inside a table", () => {
     const testSheet = getWorkbookSheet("jestTable", convertedData)!;
 
-    // Formula =[@Rank]+[@Age] => transformed to Col E + Col D
     expect(testSheet.cells["F4"]).toEqual("=E4+D4");
     expect(testSheet.cells["F5"]).toEqual("=E5+D5");
 

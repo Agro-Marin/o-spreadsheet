@@ -4,7 +4,7 @@ import { createModelFromGrid, evaluateCell, evaluateCellFormat } from "../test_h
 
 describe("ADD formula", () => {
   test("functional tests on simple arguments", () => {
-    expect(evaluateCell("A1", { A1: "=ADD()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=ADD()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=ADD( ,  )" })).toBe(0);
     expect(evaluateCell("A1", { A1: "=ADD( , 1)" })).toBe(1);
     expect(evaluateCell("A1", { A1: "=ADD(42, 24)" })).toBe(66);
@@ -15,7 +15,7 @@ describe("ADD formula", () => {
 
   test("casting tests on simple arguments", () => {
     expect(evaluateCell("A1", { A1: '=ADD(1, "")' })).toBe(1);
-    expect(evaluateCell("A1", { A1: '=ADD(1, " ")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: '=ADD(1, " ")' })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: '=ADD(1, "3")' })).toBe(4);
     expect(evaluateCell("A1", { A1: '=ADD(1, "-3")' })).toBe(-2);
     expect(evaluateCell("A1", { A1: "=ADD(1, TRUE)" })).toBe(2);
@@ -31,13 +31,13 @@ describe("ADD formula", () => {
   });
 
   test("casting tests on cell arguments", () => {
-    expect(evaluateCell("A1", { A1: "=ADD(A2, A3)", A2: "42", A3: '""' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-    expect(evaluateCell("A1", { A1: "=ADD(A2, A3)", A2: "42", A3: '" "' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-    expect(evaluateCell("A1", { A1: "=ADD(A2, A3)", A2: "42", A3: '"3"' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: "=ADD(A2, A3)", A2: "42", A3: '""' })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=ADD(A2, A3)", A2: "42", A3: '" "' })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=ADD(A2, A3)", A2: "42", A3: '"3"' })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: "=ADD(A2, A3)", A2: "42", A3: "TRUE" })).toBe(43);
     expect(evaluateCell("A1", { A1: "=ADD(A2, A3)", A2: "42", A3: "FALSE" })).toBe(42);
     expect(evaluateCell("A1", { A1: "=ADD(A2, A3)", A2: "42", A3: '=""' })).toBe(42);
-    expect(evaluateCell("A1", { A1: "=ADD(A2, A3)", A2: "42", A3: '=" "' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: "=ADD(A2, A3)", A2: "42", A3: '=" "' })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: "=ADD(A2, A3)", A2: "42", A3: '="42"' })).toBe(84);
   });
 
@@ -50,7 +50,7 @@ describe("ADD formula", () => {
 
 describe("CONCAT formula", () => {
   test("functional tests on simple arguments", () => {
-    expect(evaluateCell("A1", { A1: "=CONCAT()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=CONCAT()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=CONCAT( ,  )" })).toBe("");
     expect(evaluateCell("A1", { A1: "=CONCAT( , 1)" })).toBe("1");
     expect(evaluateCell("A1", { A1: "=CONCAT(42, 24)" })).toBe("4224");
@@ -101,7 +101,7 @@ describe("CONCAT formula", () => {
 
 describe("DIVIDE formula", () => {
   test("functional tests on simple arguments", () => {
-    expect(evaluateCell("A1", { A1: "=DIVIDE()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=DIVIDE()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=DIVIDE( ,  )" })).toBe("#DIV/0!");
     expect(evaluateCell("A1", { A1: "=DIVIDE( , 1)" })).toBe(0);
     expect(evaluateCell("A1", { A1: "=DIVIDE(84, 42)" })).toBe(2);
@@ -112,7 +112,7 @@ describe("DIVIDE formula", () => {
 
   test("casting tests on simple arguments", () => {
     expect(evaluateCell("A1", { A1: '=DIVIDE("", 1)' })).toBe(0);
-    expect(evaluateCell("A1", { A1: '=DIVIDE(" ", 1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: '=DIVIDE(" ", 1)' })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: '=DIVIDE("4", 2)' })).toBe(2);
     expect(evaluateCell("A1", { A1: '=DIVIDE("-4", 2)' })).toBe(-2);
     expect(evaluateCell("A1", { A1: "=DIVIDE(TRUE, 0.5)" })).toBe(2);
@@ -128,12 +128,12 @@ describe("DIVIDE formula", () => {
   });
 
   test("casting tests on cell arguments", () => {
-    expect(evaluateCell("A1", { A1: "=DIVIDE(A2, A3)", A2: '""', A3: "42" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-    expect(evaluateCell("A1", { A1: "=DIVIDE(A2, A3)", A2: '" "', A3: "42" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-    expect(evaluateCell("A1", { A1: "=DIVIDE(A2, A3)", A2: '"3"', A3: "42" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: "=DIVIDE(A2, A3)", A2: '""', A3: "42" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=DIVIDE(A2, A3)", A2: '" "', A3: "42" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=DIVIDE(A2, A3)", A2: '"3"', A3: "42" })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: "=DIVIDE(A2, A3)", A2: "TRUE", A3: "2" })).toBe(0.5);
     expect(evaluateCell("A1", { A1: "=DIVIDE(A2, A3)", A2: '=""', A3: "42" })).toBe(0);
-    expect(evaluateCell("A1", { A1: "=DIVIDE(A2, A3)", A2: '=" "', A3: "42" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: "=DIVIDE(A2, A3)", A2: '=" "', A3: "42" })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: "=DIVIDE(A2, A3)", A2: "42", A3: '="42"' })).toBe(1);
   });
 
@@ -146,7 +146,7 @@ describe("DIVIDE formula", () => {
 
 describe("EQ formula", () => {
   test("functional tests on simple arguments", () => {
-    expect(evaluateCell("A1", { A1: "=EQ()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=EQ()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=EQ( ,  )" })).toBe(true);
     expect(evaluateCell("A1", { A1: "=EQ( , 0)" })).toBe(true);
     expect(evaluateCell("A1", { A1: "=EQ(42, 42)" })).toBe(true);
@@ -195,7 +195,7 @@ describe("EQ formula", () => {
 
 describe("GT formula", () => {
   test("functional tests on simple arguments", () => {
-    expect(evaluateCell("A1", { A1: "=GT()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=GT()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=GT( ,  )" })).toBe(false);
     expect(evaluateCell("A1", { A1: "=GT( , 1)" })).toBe(false);
     expect(evaluateCell("A1", { A1: "=GT(1,  )" })).toBe(true);
@@ -286,7 +286,7 @@ describe("GT formula", () => {
 
 describe("GTE formula", () => {
   test("functional tests on simple arguments", () => {
-    expect(evaluateCell("A1", { A1: "=GTE()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=GTE()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=GTE( ,  )" })).toBe(true);
     expect(evaluateCell("A1", { A1: "=GTE( , 1)" })).toBe(false);
     expect(evaluateCell("A1", { A1: "=GTE(1,  )" })).toBe(true);
@@ -384,7 +384,7 @@ describe("GTE formula", () => {
 
 describe("LT formula", () => {
   test("functional tests on simple arguments", () => {
-    expect(evaluateCell("A1", { A1: "=LT()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=LT()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=LT( ,  )" })).toBe(false);
     expect(evaluateCell("A1", { A1: "=LT( , 1)" })).toBe(true);
     expect(evaluateCell("A1", { A1: "=LT(1,  )" })).toBe(false);
@@ -480,7 +480,7 @@ describe("LT formula", () => {
 
 describe("LTE formula", () => {
   test("functional tests on simple arguments", () => {
-    expect(evaluateCell("A1", { A1: "=LTE()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=LTE()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=LTE( ,  )" })).toBe(true);
     expect(evaluateCell("A1", { A1: "=LTE( , 1)" })).toBe(true);
     expect(evaluateCell("A1", { A1: "=LTE(1,  )" })).toBe(false);
@@ -582,7 +582,7 @@ describe("LTE formula", () => {
 
 describe("MINUS formula", () => {
   test("functional tests on simple arguments", () => {
-    expect(evaluateCell("A1", { A1: "=MINUS()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=MINUS()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=MINUS( ,  )" })).toBe(0);
     expect(evaluateCell("A1", { A1: "=MINUS( , 1)" })).toBe(-1);
     expect(evaluateCell("A1", { A1: "=MINUS(42, 24)" })).toBe(18);
@@ -593,7 +593,7 @@ describe("MINUS formula", () => {
 
   test("casting tests on simple arguments", () => {
     expect(evaluateCell("A1", { A1: '=MINUS(1, "")' })).toBe(1);
-    expect(evaluateCell("A1", { A1: '=MINUS(1, " ")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: '=MINUS(1, " ")' })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: '=MINUS(1, "3")' })).toBe(-2);
     expect(evaluateCell("A1", { A1: '=MINUS(1, "-3")' })).toBe(4);
     expect(evaluateCell("A1", { A1: "=MINUS(1, TRUE)" })).toBe(0);
@@ -610,13 +610,13 @@ describe("MINUS formula", () => {
   });
 
   test("casting tests on cell arguments", () => {
-    expect(evaluateCell("A1", { A1: "=MINUS(A2, A3)", A2: "42", A3: '""' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-    expect(evaluateCell("A1", { A1: "=MINUS(A2, A3)", A2: "42", A3: '" "' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-    expect(evaluateCell("A1", { A1: "=MINUS(A2, A3)", A2: "42", A3: '"3"' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: "=MINUS(A2, A3)", A2: "42", A3: '""' })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=MINUS(A2, A3)", A2: "42", A3: '" "' })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=MINUS(A2, A3)", A2: "42", A3: '"3"' })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: "=MINUS(A2, A3)", A2: "42", A3: "TRUE" })).toBe(41);
     expect(evaluateCell("A1", { A1: "=MINUS(A2, A3)", A2: "42", A3: "FALSE" })).toBe(42);
     expect(evaluateCell("A1", { A1: "=MINUS(A2, A3)", A2: "42", A3: '=""' })).toBe(42);
-    expect(evaluateCell("A1", { A1: "=MINUS(A2, A3)", A2: "42", A3: '=" "' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: "=MINUS(A2, A3)", A2: "42", A3: '=" "' })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: "=MINUS(A2, A3)", A2: "42", A3: '="42"' })).toBe(0);
   });
 
@@ -629,7 +629,7 @@ describe("MINUS formula", () => {
 
 describe("MULTIPLY formula", () => {
   test("functional tests on simple arguments", () => {
-    expect(evaluateCell("A1", { A1: "=MULTIPLY()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=MULTIPLY()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=MULTIPLY( ,  )" })).toBe(0);
     expect(evaluateCell("A1", { A1: "=MULTIPLY( , 2)" })).toBe(0);
     expect(evaluateCell("A1", { A1: "=MULTIPLY(2, 4)" })).toBe(8);
@@ -640,7 +640,7 @@ describe("MULTIPLY formula", () => {
 
   test("casting tests on simple arguments", () => {
     expect(evaluateCell("A1", { A1: '=MULTIPLY("", 1)' })).toBe(0);
-    expect(evaluateCell("A1", { A1: '=MULTIPLY(" ", 1)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: '=MULTIPLY(" ", 1)' })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: '=MULTIPLY("4", 2)' })).toBe(8);
     expect(evaluateCell("A1", { A1: '=MULTIPLY("-3", 2)' })).toBe(-6);
     expect(evaluateCell("A1", { A1: "=MULTIPLY(TRUE, 0.5)" })).toBe(0.5);
@@ -656,12 +656,12 @@ describe("MULTIPLY formula", () => {
   });
 
   test("casting tests on cell arguments", () => {
-    expect(evaluateCell("A1", { A1: "=MULTIPLY(A2, A3)", A2: '""', A3: "42" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-    expect(evaluateCell("A1", { A1: "=MULTIPLY(A2, A3)", A2: '" "', A3: "42" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-    expect(evaluateCell("A1", { A1: "=MULTIPLY(A2, A3)", A2: '"3"', A3: "42" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: "=MULTIPLY(A2, A3)", A2: '""', A3: "42" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=MULTIPLY(A2, A3)", A2: '" "', A3: "42" })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=MULTIPLY(A2, A3)", A2: '"3"', A3: "42" })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: "=MULTIPLY(A2, A3)", A2: "TRUE", A3: "2" })).toBe(2);
     expect(evaluateCell("A1", { A1: "=MULTIPLY(A2, A3)", A2: '=""', A3: "42" })).toBe(0);
-    expect(evaluateCell("A1", { A1: "=MULTIPLY(A2, A3)", A2: '=" "', A3: "42" })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: "=MULTIPLY(A2, A3)", A2: '=" "', A3: "42" })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: "=MULTIPLY(A2, A3)", A2: "42", A3: '="42"' })).toBe(1764);
   });
 
@@ -674,7 +674,7 @@ describe("MULTIPLY formula", () => {
 
 describe("NE formula", () => {
   test("functional tests on simple arguments", () => {
-    expect(evaluateCell("A1", { A1: "=NE()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=NE()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=NE( ,  )" })).toBe(false);
     expect(evaluateCell("A1", { A1: "=NE( , 0)" })).toBe(false);
     expect(evaluateCell("A1", { A1: "=NE(42, 42)" })).toBe(false);
@@ -743,11 +743,11 @@ describe("POW formula", () => {
     ["-4", "1.5"],
     ["-4", "0.2"],
   ])("take 2 parameters, return an error on parameter 2", (a, b) => {
-    expect(evaluateCell("A1", { A1: "=POW(A2, A3)", A2: a, A3: b })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: "=POW(A2, A3)", A2: a, A3: b })).toBe("#ERROR");
   });
 
   test("special value testing", () => {
-    expect(evaluateCell("A1", { A1: "=POW()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=POW()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=POW( , )" })).toBe(1);
     expect(evaluateCell("A1", { A1: "=POW(42, 2)" })).toBe(1764);
     expect(evaluateCell("A1", { A1: "=POW( , 12)" })).toBe(0);
@@ -759,7 +759,7 @@ describe("POW formula", () => {
 
     expect(evaluateCell("A1", { A1: '=POW("" , "")' })).toBe(1);
     expect(evaluateCell("A1", { A1: '=POW("" , 12)' })).toBe(0);
-    expect(evaluateCell("A1", { A1: '=POW(" " , 12)' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: '=POW(" " , 12)' })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: '=POW("42", 2)' })).toBe(1764);
     expect(evaluateCell("A1", { A1: '=POW("42", "2")' })).toBe(1764);
     expect(evaluateCell("A1", { A1: '=POW("42", "")' })).toBe(1);
@@ -773,7 +773,7 @@ describe("POW formula", () => {
     expect(evaluateCell("A1", { A1: "=POW(A2, A3)", A2: "TRUE", A3: "10" })).toBe(1);
     expect(evaluateCell("A1", { A1: "=POW(A2, A3)", A2: "FALSE", A3: "10" })).toBe(0);
 
-    expect(evaluateCell("A1", { A1: "=POW(A2, A3)", A2: '"42"', A3: '"12"' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: "=POW(A2, A3)", A2: '"42"', A3: '"12"' })).toBe("#ERROR");
 
     expect(evaluateCell("A1", { A1: "=POW(A2, A3)", A2: '=""', A3: '="2"' })).toBe(0);
     expect(evaluateCell("A1", { A1: "=POW(A2, A3)", A2: '="42"', A3: '="2"' })).toBe(1764);
@@ -782,7 +782,7 @@ describe("POW formula", () => {
 
 describe("UMINUS formula", () => {
   test("functional tests on simple arguments", () => {
-    expect(evaluateCell("A1", { A1: "=UMINUS()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=UMINUS()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=UMINUS(0)" })).toBe(0);
     expect(evaluateCell("A1", { A1: "=UMINUS(2)" })).toBe(-2);
     expect(evaluateCell("A1", { A1: "=UMINUS(-3)" })).toBe(3);
@@ -790,12 +790,12 @@ describe("UMINUS formula", () => {
 
   test("casting tests on simple arguments", () => {
     expect(evaluateCell("A1", { A1: '=UMINUS("")' })).toBe(0);
-    expect(evaluateCell("A1", { A1: '=UMINUS(" ")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: '=UMINUS(" ")' })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: '=UMINUS("4")' })).toBe(-4);
     expect(evaluateCell("A1", { A1: '=UMINUS("-3")' })).toBe(3);
     expect(evaluateCell("A1", { A1: "=UMINUS(TRUE)" })).toBe(-1);
     expect(evaluateCell("A1", { A1: "=UMINUS(FALSE)" })).toBe(0);
-    expect(evaluateCell("A1", { A1: '=UMINUS("test")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: '=UMINUS("test")' })).toBe("#ERROR");
   });
 
   test("functional tests on cell arguments", () => {
@@ -808,9 +808,9 @@ describe("UMINUS formula", () => {
   test("casting tests on cell arguments", () => {
     expect(evaluateCell("A1", { A1: "=UMINUS(A2)", A2: "TRUE" })).toBe(-1);
     expect(evaluateCell("A1", { A1: "=UMINUS(A2)", A2: "FALSE" })).toBe(0);
-    expect(evaluateCell("A1", { A1: "=UMINUS(A2)", A2: '""' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-    expect(evaluateCell("A1", { A1: "=UMINUS(A2)", A2: '" "' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-    expect(evaluateCell("A1", { A1: "=UMINUS(A2)", A2: '"42"' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: "=UMINUS(A2)", A2: '""' })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=UMINUS(A2)", A2: '" "' })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=UMINUS(A2)", A2: '"42"' })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: "=UMINUS(A2)", A2: '=""' })).toBe(0);
     expect(evaluateCell("A1", { A1: "=UMINUS(A2)", A2: '="42"' })).toBe(-42);
   });
@@ -823,7 +823,7 @@ describe("UMINUS formula", () => {
 
 describe("UNARY.PERCENT formula", () => {
   test("functional tests on simple arguments", () => {
-    expect(evaluateCell("A1", { A1: "=UNARY.PERCENT()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=UNARY.PERCENT()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=UNARY.PERCENT(0)" })).toBe(0);
     expect(evaluateCell("A1", { A1: "=UNARY.PERCENT(2)" })).toBe(0.02);
     expect(evaluateCell("A1", { A1: "=UNARY.PERCENT(-3)" })).toBe(-0.03);
@@ -831,14 +831,14 @@ describe("UNARY.PERCENT formula", () => {
 
   test("casting tests on simple arguments", () => {
     expect(evaluateCell("A1", { A1: '=UNARY.PERCENT("")' })).toBe(0);
-    expect(evaluateCell("A1", { A1: '=UNARY.PERCENT(" ")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: '=UNARY.PERCENT(" ")' })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: '=UNARY.PERCENT("4")' })).toBe(0.04);
     expect(evaluateCell("A1", { A1: '=UNARY.PERCENT("-3")' })).toBe(-0.03);
     expect(evaluateCell("A1", { A1: "=UNARY.PERCENT(3%)" })).toBe(0.0003);
     expect(evaluateCell("A1", { A1: '=UNARY.PERCENT("3%")' })).toBe(0.0003);
     expect(evaluateCell("A1", { A1: "=UNARY.PERCENT(TRUE)" })).toBe(0.01);
     expect(evaluateCell("A1", { A1: "=UNARY.PERCENT(FALSE)" })).toBe(0);
-    expect(evaluateCell("A1", { A1: '=UNARY.PERCENT("test")' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: '=UNARY.PERCENT("test")' })).toBe("#ERROR");
   });
 
   test("functional tests on cell arguments", () => {
@@ -851,9 +851,9 @@ describe("UNARY.PERCENT formula", () => {
   test("casting tests on cell arguments", () => {
     expect(evaluateCell("A1", { A1: "=UNARY.PERCENT(A2)", A2: "TRUE" })).toBe(0.01);
     expect(evaluateCell("A1", { A1: "=UNARY.PERCENT(A2)", A2: "FALSE" })).toBe(0);
-    expect(evaluateCell("A1", { A1: "=UNARY.PERCENT(A2)", A2: '""' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-    expect(evaluateCell("A1", { A1: "=UNARY.PERCENT(A2)", A2: '" "' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
-    expect(evaluateCell("A1", { A1: "=UNARY.PERCENT(A2)", A2: '"42"' })).toBe("#ERROR"); // @compatibility: on google sheets, return #VALUE!
+    expect(evaluateCell("A1", { A1: "=UNARY.PERCENT(A2)", A2: '""' })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=UNARY.PERCENT(A2)", A2: '" "' })).toBe("#ERROR");
+    expect(evaluateCell("A1", { A1: "=UNARY.PERCENT(A2)", A2: '"42"' })).toBe("#ERROR");
     expect(evaluateCell("A1", { A1: "=UNARY.PERCENT(A2)", A2: '=""' })).toBe(0);
     expect(evaluateCell("A1", { A1: "=UNARY.PERCENT(A2)", A2: '="42"' })).toBe(0.42);
   });
@@ -861,7 +861,7 @@ describe("UNARY.PERCENT formula", () => {
 
 describe("UPLUS formula", () => {
   test("functional tests on simple arguments", () => {
-    expect(evaluateCell("A1", { A1: "=UPLUS()" })).toBe("#BAD_EXPR"); // @compatibility: on google sheets, return #N/A
+    expect(evaluateCell("A1", { A1: "=UPLUS()" })).toBe("#BAD_EXPR");
     expect(evaluateCell("A1", { A1: "=UPLUS(0)" })).toBe(0);
     expect(evaluateCell("A1", { A1: "=UPLUS(2)" })).toBe(2);
     expect(evaluateCell("A1", { A1: "=UPLUS(-3)" })).toBe(-3);

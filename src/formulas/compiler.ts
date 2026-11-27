@@ -42,9 +42,7 @@ type InternalCompiledFormula = CompiledFormula & {
   symbols: string[];
 };
 
-// It is only exported for testing purposes
 export const functionCache: { [key: string]: FormulaToExecute } = {};
-
 
 export function compile(formula: string): CompiledFormula {
   const tokens = rangeTokenize(formula);

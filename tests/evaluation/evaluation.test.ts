@@ -268,10 +268,7 @@ describe("evaluateCells", () => {
     expect(getCellError(model, "A1")).toBe('Unknown function: "ThisIsNotARealFunction"');
   });
 
-  test.each([
-    "=1/0",
-    "=",
-  ])("setting a format on an error cell keeps the error", (formula) => {
+  test.each(["=1/0", "="])("setting a format on an error cell keeps the error", (formula) => {
     const model = new Model();
     setCellContent(model, "A1", formula);
     const message = getCellError(model, "A1");
@@ -508,32 +505,32 @@ describe("evaluateCells", () => {
     expect(getEvaluatedCell(model, "A7").value).toBe(" 43 ,     ");
     expect(getEvaluatedCell(model, "A8").value).toBe(" 44   45  ");
 
-    expect(getEvaluatedCell(model, "B1").value).toBe("#BAD_EXPR"); // @compatibility: on google sheet, return "There was a problem"
-    expect(getEvaluatedCell(model, "B2").value).toBe("#BAD_EXPR"); // @compatibility: on google sheet, return "There was a problem"
-    expect(getEvaluatedCell(model, "B3").value).toBe("#BAD_EXPR"); // @compatibility: on google sheet, return "There was a problem"
-    expect(getEvaluatedCell(model, "B4").value).toBe("#BAD_EXPR"); // @compatibility: on google sheet, return "There was a problem"
+    expect(getEvaluatedCell(model, "B1").value).toBe("#BAD_EXPR");
+    expect(getEvaluatedCell(model, "B2").value).toBe("#BAD_EXPR");
+    expect(getEvaluatedCell(model, "B3").value).toBe("#BAD_EXPR");
+    expect(getEvaluatedCell(model, "B4").value).toBe("#BAD_EXPR");
     expect(getEvaluatedCell(model, "B5").value).toBe(42);
-    expect(getEvaluatedCell(model, "B6").value).toBe("#BAD_EXPR"); // @compatibility: on google sheet, return #ERROR!
-    expect(getEvaluatedCell(model, "B7").value).toBe("#BAD_EXPR"); // @compatibility: on google sheet, return "There was a problem"
-    expect(getEvaluatedCell(model, "B8").value).toBe("#BAD_EXPR"); // @compatibility: on google sheet, return #ERROR!
+    expect(getEvaluatedCell(model, "B6").value).toBe("#BAD_EXPR");
+    expect(getEvaluatedCell(model, "B7").value).toBe("#BAD_EXPR");
+    expect(getEvaluatedCell(model, "B8").value).toBe("#BAD_EXPR");
 
-    expect(getEvaluatedCell(model, "C1").value).toBe("#BAD_EXPR"); // @compatibility: on google sheet, return #N/A
+    expect(getEvaluatedCell(model, "C1").value).toBe("#BAD_EXPR");
     expect(getEvaluatedCell(model, "C2").value).toBe(0);
-    expect(getEvaluatedCell(model, "C3").value).toBe("#BAD_EXPR"); // @compatibility: on google sheet, return #N/A
+    expect(getEvaluatedCell(model, "C3").value).toBe("#BAD_EXPR");
     expect(getEvaluatedCell(model, "C4").value).toBe(0);
     expect(getEvaluatedCell(model, "C5").value).toBe(42);
     expect(getEvaluatedCell(model, "C6").value).toBe(66);
     expect(getEvaluatedCell(model, "C7").value).toBe(43);
-    expect(getEvaluatedCell(model, "C8").value).toBe("#BAD_EXPR"); // @compatibility: on google sheet, return #ERROR!
+    expect(getEvaluatedCell(model, "C8").value).toBe("#BAD_EXPR");
 
-    expect(getEvaluatedCell(model, "D1").value).toBe("#BAD_EXPR"); // @compatibility: on google sheet, return #N/A
+    expect(getEvaluatedCell(model, "D1").value).toBe("#BAD_EXPR");
     expect(getEvaluatedCell(model, "D2").value).toBe(2);
-    expect(getEvaluatedCell(model, "D3").value).toBe("#BAD_EXPR"); // @compatibility: on google sheet, return #N/A
+    expect(getEvaluatedCell(model, "D3").value).toBe("#BAD_EXPR");
     expect(getEvaluatedCell(model, "D4").value).toBe(2);
     expect(getEvaluatedCell(model, "D5").value).toBe(1);
     expect(getEvaluatedCell(model, "D6").value).toBe(2);
     expect(getEvaluatedCell(model, "D7").value).toBe(2);
-    expect(getEvaluatedCell(model, "D8").value).toBe("#BAD_EXPR"); // @compatibility: on google sheet, return #ERROR!
+    expect(getEvaluatedCell(model, "D8").value).toBe("#BAD_EXPR");
   });
 
   test("various string expressions with whitespace", () => {
@@ -593,14 +590,14 @@ describe("evaluateCells", () => {
     expect(getEvaluatedCell(model, "B7").value).toBe(" 43 ,     ");
     expect(getEvaluatedCell(model, "B8").value).toBe(" 44   45  ");
 
-    expect(getEvaluatedCell(model, "C1").value).toBe("#ERROR"); // @compatibility: on google sheet, return #VALUE!
-    expect(getEvaluatedCell(model, "C2").value).toBe("#ERROR"); // @compatibility: on google sheet, return #VALUE!
-    expect(getEvaluatedCell(model, "C3").value).toBe("#ERROR"); // @compatibility: on google sheet, return #VALUE!
-    expect(getEvaluatedCell(model, "C4").value).toBe("#ERROR"); // @compatibility: on google sheet, return #VALUE!
+    expect(getEvaluatedCell(model, "C1").value).toBe("#ERROR");
+    expect(getEvaluatedCell(model, "C2").value).toBe("#ERROR");
+    expect(getEvaluatedCell(model, "C3").value).toBe("#ERROR");
+    expect(getEvaluatedCell(model, "C4").value).toBe("#ERROR");
     expect(getEvaluatedCell(model, "C5").value).toBe(42);
-    expect(getEvaluatedCell(model, "C6").value).toBe("#ERROR"); // @compatibility: on google sheet, return #VALUE!
-    expect(getEvaluatedCell(model, "C7").value).toBe("#ERROR"); // @compatibility: on google sheet, return #VALUE!
-    expect(getEvaluatedCell(model, "C8").value).toBe("#ERROR"); // @compatibility: on google sheet, return #VALUE!
+    expect(getEvaluatedCell(model, "C6").value).toBe("#ERROR");
+    expect(getEvaluatedCell(model, "C7").value).toBe("#ERROR");
+    expect(getEvaluatedCell(model, "C8").value).toBe("#ERROR");
 
     expect(getEvaluatedCell(model, "D1").value).toBe(0);
     expect(getEvaluatedCell(model, "D2").value).toBe(0);
@@ -729,26 +726,26 @@ describe("evaluateCells", () => {
     expect(getEvaluatedCell(model, "A5").value).toBe(0.24);
     expect(getEvaluatedCell(model, "A6").value).toBe(". 24");
 
-    expect(getEvaluatedCell(model, "B1").value).toBe("#BAD_EXPR"); // @compatibility: on google sheet, return #ERROR!
-    expect(getEvaluatedCell(model, "B2").value).toBe("#BAD_EXPR"); // @compatibility: on google sheet, return #ERROR!
-    expect(getEvaluatedCell(model, "B3").value).toBe("#BAD_EXPR"); // @compatibility: on google sheet, return #ERROR!
+    expect(getEvaluatedCell(model, "B1").value).toBe("#BAD_EXPR");
+    expect(getEvaluatedCell(model, "B2").value).toBe("#BAD_EXPR");
+    expect(getEvaluatedCell(model, "B3").value).toBe("#BAD_EXPR");
     expect(getEvaluatedCell(model, "B4").value).toBe(42);
     expect(getEvaluatedCell(model, "B5").value).toBe(0.24);
-    expect(getEvaluatedCell(model, "B6").value).toBe("#BAD_EXPR"); // @compatibility: on google sheet, return #ERROR!
+    expect(getEvaluatedCell(model, "B6").value).toBe("#BAD_EXPR");
 
-    expect(getEvaluatedCell(model, "C1").value).toBe("#BAD_EXPR"); // @compatibility: on google sheet, return #ERROR!
-    expect(getEvaluatedCell(model, "C2").value).toBe("#BAD_EXPR"); // @compatibility: on google sheet, return #ERROR!
-    expect(getEvaluatedCell(model, "C3").value).toBe("#BAD_EXPR"); // @compatibility: on google sheet, return #ERROR!
+    expect(getEvaluatedCell(model, "C1").value).toBe("#BAD_EXPR");
+    expect(getEvaluatedCell(model, "C2").value).toBe("#BAD_EXPR");
+    expect(getEvaluatedCell(model, "C3").value).toBe("#BAD_EXPR");
     expect(getEvaluatedCell(model, "C4").value).toBe(42);
     expect(getEvaluatedCell(model, "C5").value).toBe(0.24);
-    expect(getEvaluatedCell(model, "C6").value).toBe("#BAD_EXPR"); // @compatibility: on google sheet, return #ERROR!
+    expect(getEvaluatedCell(model, "C6").value).toBe("#BAD_EXPR");
 
-    expect(getEvaluatedCell(model, "D1").value).toBe("#BAD_EXPR"); // @compatibility: on google sheet, return #ERROR!
-    expect(getEvaluatedCell(model, "D2").value).toBe("#BAD_EXPR"); // @compatibility: on google sheet, return #ERROR!
-    expect(getEvaluatedCell(model, "D3").value).toBe("#BAD_EXPR"); // @compatibility: on google sheet, return #ERROR!
+    expect(getEvaluatedCell(model, "D1").value).toBe("#BAD_EXPR");
+    expect(getEvaluatedCell(model, "D2").value).toBe("#BAD_EXPR");
+    expect(getEvaluatedCell(model, "D3").value).toBe("#BAD_EXPR");
     expect(getEvaluatedCell(model, "D4").value).toBe(1);
     expect(getEvaluatedCell(model, "D5").value).toBe(1);
-    expect(getEvaluatedCell(model, "D6").value).toBe("#BAD_EXPR"); // @compatibility: on google sheet, return #ERROR!
+    expect(getEvaluatedCell(model, "D6").value).toBe("#BAD_EXPR");
   });
 
   test("various string expressions with dot and whitespace", () => {
@@ -795,12 +792,12 @@ describe("evaluateCells", () => {
     expect(getEvaluatedCell(model, "B5").value).toBe(" .24");
     expect(getEvaluatedCell(model, "B6").value).toBe(". 24");
 
-    expect(getEvaluatedCell(model, "C1").value).toBe("#ERROR"); // @compatibility: on google sheet, return #VALUE!
-    expect(getEvaluatedCell(model, "C2").value).toBe("#ERROR"); // @compatibility: on google sheet, return #VALUE!
-    expect(getEvaluatedCell(model, "C3").value).toBe("#ERROR"); // @compatibility: on google sheet, return #VALUE!
+    expect(getEvaluatedCell(model, "C1").value).toBe("#ERROR");
+    expect(getEvaluatedCell(model, "C2").value).toBe("#ERROR");
+    expect(getEvaluatedCell(model, "C3").value).toBe("#ERROR");
     expect(getEvaluatedCell(model, "C4").value).toBe(42);
     expect(getEvaluatedCell(model, "C5").value).toBe(0.24);
-    expect(getEvaluatedCell(model, "C6").value).toBe("#ERROR"); // @compatibility: on google sheet, return #VALUE!
+    expect(getEvaluatedCell(model, "C6").value).toBe("#ERROR");
 
     expect(getEvaluatedCell(model, "D1").value).toBe(0);
     expect(getEvaluatedCell(model, "D2").value).toBe(0);
@@ -893,8 +890,8 @@ describe("evaluateCells", () => {
     expect(getEvaluatedCell(model, "A11").value).toBe(0.03);
     expect(getEvaluatedCell(model, "A12").value).toBe(0.04);
 
-    expect(getEvaluatedCell(model, "B1").value).toBe("#BAD_EXPR"); // @compatibility: on google sheet, return #ERROR!
-    expect(getEvaluatedCell(model, "B2").value).toBe("#BAD_EXPR"); // @compatibility: on google sheet, return #ERROR!
+    expect(getEvaluatedCell(model, "B1").value).toBe("#BAD_EXPR");
+    expect(getEvaluatedCell(model, "B2").value).toBe("#BAD_EXPR");
     expect(getEvaluatedCell(model, "B3").value).toBe(0.4);
     expect(getEvaluatedCell(model, "B4").value).toBe(0.41);
     expect(getEvaluatedCell(model, "B5").value).toBe(0.42);
@@ -906,8 +903,8 @@ describe("evaluateCells", () => {
     expect(getEvaluatedCell(model, "B11").value).toBe(0.03);
     expect(getEvaluatedCell(model, "B12").value).toBe(0.04);
 
-    expect(getEvaluatedCell(model, "C1").value).toBe("#BAD_EXPR"); // @compatibility: on google sheet, return #ERROR!
-    expect(getEvaluatedCell(model, "C2").value).toBe("#BAD_EXPR"); // @compatibility: on google sheet, return #ERROR!
+    expect(getEvaluatedCell(model, "C1").value).toBe("#BAD_EXPR");
+    expect(getEvaluatedCell(model, "C2").value).toBe("#BAD_EXPR");
     expect(getEvaluatedCell(model, "C3").value).toBe(0.4);
     expect(getEvaluatedCell(model, "C4").value).toBe(0.41);
     expect(getEvaluatedCell(model, "C5").value).toBe(0.42);
@@ -919,8 +916,8 @@ describe("evaluateCells", () => {
     expect(getEvaluatedCell(model, "C11").value).toBe(0.03);
     expect(getEvaluatedCell(model, "C12").value).toBe(0.04);
 
-    expect(getEvaluatedCell(model, "D1").value).toBe("#BAD_EXPR"); // @compatibility: on google sheet, return #ERROR!
-    expect(getEvaluatedCell(model, "D2").value).toBe("#BAD_EXPR"); // @compatibility: on google sheet, return #ERROR!
+    expect(getEvaluatedCell(model, "D1").value).toBe("#BAD_EXPR");
+    expect(getEvaluatedCell(model, "D2").value).toBe("#BAD_EXPR");
     expect(getEvaluatedCell(model, "D3").value).toBe(1);
     expect(getEvaluatedCell(model, "D4").value).toBe(1);
     expect(getEvaluatedCell(model, "D5").value).toBe(1);
@@ -1014,14 +1011,14 @@ describe("evaluateCells", () => {
     expect(getEvaluatedCell(model, "B11").value).toBe("3.%");
     expect(getEvaluatedCell(model, "B12").value).toBe(" 4.% ");
 
-    expect(getEvaluatedCell(model, "C1").value).toBe("#ERROR"); // @compatibility: on google sheet, return #VALUE!
-    expect(getEvaluatedCell(model, "C2").value).toBe("#ERROR"); // @compatibility: on google sheet, return #VALUE!
+    expect(getEvaluatedCell(model, "C1").value).toBe("#ERROR");
+    expect(getEvaluatedCell(model, "C2").value).toBe("#ERROR");
     expect(getEvaluatedCell(model, "C3").value).toBe(0.4);
     expect(getEvaluatedCell(model, "C4").value).toBe(0.41);
-    expect(getEvaluatedCell(model, "C5").value).toBe(0.42); // @compatibility: on google sheet, return #VALUE!
-    expect(getEvaluatedCell(model, "C6").value).toBe(0.43); // @compatibility: on google sheet, return #VALUE!
+    expect(getEvaluatedCell(model, "C5").value).toBe(0.42);
+    expect(getEvaluatedCell(model, "C6").value).toBe(0.43);
     expect(getEvaluatedCell(model, "C7").value).toBeCloseTo(0.041, 3);
-    expect(getEvaluatedCell(model, "C8").value).toBe(0.042); // @compatibility: on google sheet, return #VALUE!
+    expect(getEvaluatedCell(model, "C8").value).toBe(0.042);
     expect(getEvaluatedCell(model, "C9").value).toBe(0.001);
     expect(getEvaluatedCell(model, "C10").value).toBe(0.002);
     expect(getEvaluatedCell(model, "C11").value).toBe(0.03);
@@ -1032,8 +1029,8 @@ describe("evaluateCells", () => {
     expect(getEvaluatedCell(model, "D2").value).toBe(0);
     expect(getEvaluatedCell(model, "D3").value).toBe(1);
     expect(getEvaluatedCell(model, "D4").value).toBe(1);
-    expect(getEvaluatedCell(model, "D5").value).toBe(1); // @compatibility: google sheet returns 0 and excel 1... Excel is right
-    expect(getEvaluatedCell(model, "D6").value).toBe(1); // @compatibility: google sheet returns 0 and excel 1... Excel is right
+    expect(getEvaluatedCell(model, "D5").value).toBe(1);
+    expect(getEvaluatedCell(model, "D6").value).toBe(1);
     expect(getEvaluatedCell(model, "D7").value).toBe(1);
     expect(getEvaluatedCell(model, "D8").value).toBe(1);
     expect(getEvaluatedCell(model, "D9").value).toBe(1);

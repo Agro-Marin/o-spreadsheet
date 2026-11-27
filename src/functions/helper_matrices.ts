@@ -13,16 +13,6 @@ export function invertMatrix(M: Matrix<number>): {
   inverted?: Matrix<number>;
   determinant: number;
 } {
-  // Use Gaussian Elimination to calculate the inverse:
-  // (1) 'augment' the matrix (left) by the identity (on the right)
-  // (2) Turn the matrix on the left into the identity using elementary row operations
-  // (3) The matrix on the right becomes the inverse (was the identity matrix)
-  //
-  // There are 3 elementary row operations:
-  // (a) Swap 2 rows. This multiply the determinant by -1.
-  // (b) Multiply a row by a scalar. This multiply the determinant by that scalar.
-  // (c) Add to a row a multiple of another row. This does not change the determinant.
-
   if (M.length < 1 || M[0].length < 1) {
     throw new Error("invertMatrix: an empty matrix cannot be inverted.");
   }
@@ -66,7 +56,6 @@ export function invertMatrix(M: Matrix<number>): {
       }
 
       const e = C[pivot][row];
-
 
       for (let col = 0; col < dim; col++) {
         C[col][row] -= e * C[col][pivot];

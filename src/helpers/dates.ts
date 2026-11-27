@@ -1,4 +1,3 @@
-
 import { CellValue, Format, Locale } from "../types";
 import { isDefined, whiteSpaceCharacters } from "./misc";
 
@@ -127,7 +126,6 @@ export class DateTime {
 type ReadonlyDateTime = Readonly<
   Omit<DateTime, "setSeconds" | "setMinutes" | "setHours" | "setDate" | "setMonth" | "setFullYear">
 >;
-
 
 export const INITIAL_1900_DAY = new DateTime(1899, 11, 30);
 export const MS_PER_DAY = 24 * 60 * 60 * 1000;
@@ -419,7 +417,6 @@ function parseTime(str: string): InternalDate | null {
   return null;
 }
 
-
 export function numberToJsDate(value: number): DateTime {
   const truncValue = Math.trunc(value);
   const date = DateTime.fromTimestamp(truncValue * MS_PER_DAY - DATE_JS_1900_OFFSET);
@@ -454,15 +451,6 @@ export function isLastDayOfMonth(date: DateTime): boolean {
   return getDaysInMonth(date) === date.getDate();
 }
 
-/**
- * Add a certain number of months to a date. This will adapt the month number, and possibly adapt
- * the day of the month to keep it in the month.
- *
- * For example "31/12/2020" minus one month will be "30/11/2020", and not "31/11/2020"
- *
- * @param keepEndOfMonth if true, if the given date was the last day of a month, the returned date will
- *          also always be the last day of a month.
- */
 export function addMonthsToDate(date: DateTime, months: number, keepEndOfMonth: boolean): DateTime {
   const yStart = date.getFullYear();
   const mStart = date.getMonth();
@@ -535,13 +523,11 @@ export function getYearFrac(startDate: number, endDate: number, _dayCountConvent
       const isSameMonth = monthStart === monthEnd;
       const isDayEndBigger = dayStart < dayEnd;
 
-
       if (
         (!isSameYear && !isOneDeltaYear) ||
         (!isSameYear && isMonthEndBigger) ||
         (!isSameYear && isSameMonth && isDayEndBigger)
       ) {
-
         let countYears = 0;
         let countDaysInYears = 0;
         for (let y = yearStart; y <= yearEnd; y++) {
@@ -558,8 +544,6 @@ export function getYearFrac(startDate: number, endDate: number, _dayCountConvent
           daysInYear = 366;
         }
       } else {
-
-
         if (isLeapYear(yearStart)) {
           daysInYear = 366;
         }
@@ -594,15 +578,6 @@ export function getYearFrac(startDate: number, endDate: number, _dayCountConvent
   return yearsEnd - yearsStart;
 }
 
-/**
- * Get the number of whole months between two dates.
- * e.g.
- *  2002/01/01 -> 2002/02/01 = 1 month,
- *  2002/01/01 -> 2003/02/01 = 13 months
- * @param startDate
- * @param endDate
- * @returns
- */
 export function getTimeDifferenceInWholeMonths(startDate: DateTime, endDate: DateTime) {
   const months =
     (endDate.getFullYear() - startDate.getFullYear()) * 12 +

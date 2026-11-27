@@ -31,28 +31,6 @@ import { PivotCoreDefinition, PivotTableData } from "./pivot";
 import { RangeData } from "./range";
 import { CoreTableType, DataFilterValue, TableConfig, TableStyleTemplateName } from "./table";
 
-
-/**
- * There are two kinds of commands: CoreCommands and LocalCommands
- *
- * - CoreCommands are commands that
- *   1. manipulate the imported/exported spreadsheet state
- *   2. are shared in collaborative environment
- *
- * - LocalCommands: every other command
- *   1. manipulate the local state
- *   2. can be converted into CoreCommands
- *   3. are not shared in collaborative environment
- *
- * For example, "RESIZE_COLUMNS_ROWS" is a CoreCommand. "AUTORESIZE_COLUMNS"
- * can be (locally) converted into a "RESIZE_COLUMNS_ROWS", and therefore, is not a
- * CoreCommand.
- *
- * CoreCommands should be "device agnostic". This means that they should
- * contain all the information necessary to perform their job. Local commands
- * can use inferred information from the local internal state, such as the
- * active sheet.
- */
 export interface SheetDependentCommand {
   sheetId: UID;
 }
@@ -320,7 +298,6 @@ export interface UpdateCellPositionCommand extends PositionDependentCommand {
   cellId?: UID;
 }
 
-
 export interface AddColumnsRowsCommand extends SheetDependentCommand, SheetEditingCommand {
   type: "ADD_COLUMNS_ROWS";
   dimension: Dimension;
@@ -385,7 +362,6 @@ export interface SetGridLinesVisibilityCommand extends SheetDependentCommand {
   areGridLinesVisible: boolean;
 }
 
-
 export interface AddMergeCommand extends TargetDependentCommand {
   type: "ADD_MERGE";
   force?: boolean;
@@ -394,7 +370,6 @@ export interface AddMergeCommand extends TargetDependentCommand {
 export interface RemoveMergeCommand extends TargetDependentCommand {
   type: "REMOVE_MERGE";
 }
-
 
 export interface CreateSheetCommand extends SheetDependentCommand {
   type: "CREATE_SHEET";
@@ -438,7 +413,6 @@ export interface ShowSheetCommand extends SheetDependentCommand {
   type: "SHOW_SHEET";
 }
 
-
 export interface MoveRangeCommand
   extends PositionDependentCommand,
     TargetDependentCommand,
@@ -446,7 +420,6 @@ export interface MoveRangeCommand
   type: "MOVE_RANGES";
   targetSheetId: string;
 }
-
 
 export interface AddConditionalFormatCommand extends SheetDependentCommand, RangesDependentCommand {
   type: "ADD_CONDITIONAL_FORMAT";
@@ -463,7 +436,6 @@ export interface MoveConditionalFormatCommand extends SheetDependentCommand {
   cfId: UID;
   delta: number;
 }
-
 
 export interface CreateFigureCommand extends BaseFigureCommand {
   type: "CREATE_FIGURE";
@@ -488,7 +460,6 @@ interface BaseFigureCommand extends PositionDependentCommand {
   offset: PixelPosition;
   size: FigureSize;
 }
-
 
 export interface CreateChartCommand {
   type: "CREATE_CHART";
@@ -548,12 +519,10 @@ export interface PopOutChartFromCarouselCommand extends SheetDependentCommand {
   chartId: UID;
 }
 
-
 export interface CreateImageOverCommand extends BaseFigureCommand {
   type: "CREATE_IMAGE";
   definition: Image;
 }
-
 
 export interface CreateTableCommand extends RangesDependentCommand {
   type: "CREATE_TABLE";
@@ -683,7 +652,6 @@ export interface DuplicatePivotCommand {
   newPivotId: string;
   duplicatedPivotName?: string;
 }
-
 
 export interface RemoveDuplicatesCommand {
   type: "REMOVE_DUPLICATES";
@@ -1030,13 +998,11 @@ export interface ToggleCheckboxCommand extends TargetDependentCommand {
 }
 
 export type CoreCommand =
-
   | UpdateCellCommand
   | UpdateCellPositionCommand
   | ClearCellCommand
   | ClearCellsCommand
   | DeleteContentCommand
-
   | AddColumnsRowsCommand
   | RemoveColumnsRowsCommand
   | ResizeColumnsRowsCommand
@@ -1048,10 +1014,8 @@ export type CoreCommand =
   | UnfreezeColumnsRowsCommand
   | UnfreezeColumnsCommand
   | UnfreezeRowsCommand
-
   | AddMergeCommand
   | RemoveMergeCommand
-
   | CreateSheetCommand
   | DeleteSheetCommand
   | DuplicateSheetCommand
@@ -1060,37 +1024,29 @@ export type CoreCommand =
   | ColorSheetCommand
   | HideSheetCommand
   | ShowSheetCommand
-
   | MoveRangeCommand
-
   | AddConditionalFormatCommand
   | RemoveConditionalFormatCommand
   | MoveConditionalFormatCommand
-
   | CreateFigureCommand
   | DeleteFigureCommand
   | UpdateFigureCommand
   | CreateCarouselCommand
   | UpdateCarouselCommand
-
   | SetFormattingCommand
   | ClearFormattingCommand
   | SetZoneBordersCommand
   | SetBorderCommand
   | SetBorderTargetCommand
-
   | CreateChartCommand
   | UpdateChartCommand
   | DeleteChartCommand
-
   | CreateImageOverCommand
-
   | CreateTableCommand
   | RemoveTableCommand
   | UpdateTableCommand
   | CreateTableStyleCommand
   | RemoveTableStyleCommand
-
   | GroupHeadersCommand
   | UnGroupHeadersCommand
   | UnfoldHeaderGroupCommand
@@ -1099,12 +1055,9 @@ export type CoreCommand =
   | UnfoldAllHeaderGroupsCommand
   | UnfoldHeaderGroupsInZoneCommand
   | FoldHeaderGroupsInZoneCommand
-
   | AddDataValidationCommand
   | RemoveDataValidationCommand
-
   | UpdateLocaleCommand
-
   | AddPivotCommand
   | UpdatePivotCommand
   | InsertPivotCommand

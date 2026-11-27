@@ -403,11 +403,6 @@ function doRectanglesIntersect(rect1: UnalignedRectangle, rect2: UnalignedRectan
   return false;
 }
 
-/**
- *  Get the rectangle that is tangent to a circle at a given angle.
- *
- * @param angle angle between X axis and the point where the rectangle is tangent to the circle
- */
 function getRectangleTangentToCircle(
   angle: number,
   radius: number,

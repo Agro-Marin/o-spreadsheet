@@ -51,19 +51,6 @@ export class Session extends EventBus<CollaborativeEvent> {
 
   private uuidGenerator = new UuidGenerator();
   private lastLocalOperation: Revision | undefined;
-  /**
-   * Manages the collaboration between multiple users on the same spreadsheet.
-   * It can forward local state changes to other users to ensure they all eventually
-   * reach the same state.
-   * It also manages the positions of each clients in the spreadsheet to provide
-   * a visual indication of what other users are doing in the spreadsheet.
-   *
-   * @param revisions
-   * @param transportService communication channel used to send and receive messages
-   * between all connected clients
-   * @param client the client connected locally
-   * @param serverRevisionId
-   */
   constructor(
     private revisions: RevisionLog<Revision>,
     private transportService: TransportService<CollaborationMessage>,

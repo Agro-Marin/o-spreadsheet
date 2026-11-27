@@ -7,12 +7,6 @@ interface CellAnimationItem {
   id: string;
   easingFn: keyof typeof EASING_FN;
   hasAnimation: (oldBox?: RenderingBox, newBox?: RenderingBox) => boolean;
-  /**
-   * Updates in place the given animatedBox with the animation progress.
-   *
-   * @param progress - The progress of the animation, from 0 to 1.
-   * @returns might return new boxes to be rendered for the animation
-   */
   updateAnimation: (
     progress: number,
     animatedBox: RenderingBox,

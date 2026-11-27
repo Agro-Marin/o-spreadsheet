@@ -10,7 +10,6 @@ interface FunctionContext {
   argsTokens?: Token[][];
 }
 
-
 export interface EnrichedToken extends Token {
   start: number;
   end: number;
@@ -154,11 +153,6 @@ function addArgsAST(tokens: EnrichedToken[]): EnrichedToken[] {
   return tokens;
 }
 
-/**
- * Take the result of the tokenizer and transform it to be usable in the composer.
- *
- * @param formula
- */
 export function composerTokenize(formula: string, locale: Locale): EnrichedToken[] {
   const tokens = rangeTokenize(formula, locale);
 

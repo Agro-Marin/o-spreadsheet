@@ -106,18 +106,9 @@ export class RangeAdapterPlugin implements CommandHandler<CoreCommand> {
     this.isAdaptingRanges = false;
   }
 
-  /**
-   * Stores the functions bound to each plugin to be able to iterate over all ranges of the application,
-   * without knowing any details of the internal data structure of the plugins and without storing ranges
-   * in the range adapter.
-   *
-   * @param provider a function bound to a plugin that will loop over its internal data structure to find
-   * all ranges
-   */
   addRangeProvider(provider: RangeProvider["adaptRanges"]) {
     this.providers.push(provider);
   }
-
 
   createAdaptedRanges(ranges: Range[], offsetX: number, offsetY: number, sheetId: UID): Range[] {
     return ranges.map((range) => {
@@ -176,11 +167,6 @@ export class RangeAdapterPlugin implements CommandHandler<CoreCommand> {
     return createRange({ ...range, zone: unboundedZone }, this.getters.getSheetSize);
   }
 
-  /**
-   * Creates a range from a XC reference that can contain a sheet reference
-   * @param defaultSheetId the sheet to default to if the sheetXC parameter does not contain a sheet reference (usually the active sheet Id)
-   * @param sheetXC the string description of a range, in the form SheetName!XC:XC
-   */
   getRangeFromSheetXC(defaultSheetId: UID, sheetXC: string): Range {
     if (!rangeReference.test(sheetXC) || !this.getters.tryGetSheet(defaultSheetId)) {
       return createInvalidRange(sheetXC);
@@ -194,17 +180,6 @@ export class RangeAdapterPlugin implements CommandHandler<CoreCommand> {
     return createRangeFromXc({ xc: sheetXC, sheetId, invalidSheetName }, this.getters.getSheetSize);
   }
 
-  /**
-   * Gets the string that represents the range as it is at the moment of the call.
-   * The string will be prefixed with the sheet name if the call specified a sheet id in `forSheetId`
-   * different than the sheet on which the range has been created.
-   *
-   * @param range the range (received from getRangeFromXC or getRangeFromZone)
-   * @param forSheetId the id of the sheet where the range string is supposed to be used.
-   * @param options
-   * @param options.useBoundedReference if true, the range will be returned with bounded row and column
-   * @param options.useFixedReference if true, the range will be returned with fixed row and column
-   */
   getRangeString(
     range: Range,
     forSheetId: UID,
@@ -293,13 +268,6 @@ export class RangeAdapterPlugin implements CommandHandler<CoreCommand> {
     return this.getRangeFromZone(ranges[0].sheetId, unionOfZones);
   }
 
-  /**
-   * Copy a formula string to another sheet.
-   *
-   * @param mode
-   * `keepSameReference` will make the formula reference the exact same ranges,
-   * `moveReference` will change all the references to `sheetIdFrom` into references to `sheetIdTo`.
-   */
   copyFormulaStringForSheet(
     sheetIdFrom: UID,
     sheetIdTo: UID,

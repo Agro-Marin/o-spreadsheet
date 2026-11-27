@@ -42,7 +42,6 @@ export class HistoryPlugin extends UIPlugin {
     switch (cmd.type) {
       case "REQUEST_UNDO":
       case "REQUEST_REDO":
-        // We wait a global confirmation from the server. The goal is to avoid handling concurrent
         this.requestHistoryChange(cmd.type === "REQUEST_UNDO" ? "UNDO" : "REDO");
     }
   }

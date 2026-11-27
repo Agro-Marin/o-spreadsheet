@@ -11,22 +11,6 @@ import {
 import { TokenizingChars, range } from "./misc";
 import { recomputeZones } from "./recompute_zones";
 
-/**
- * Convert from a cartesian reference to a Zone
- * The range boundaries will be kept in the same order as the
- * ones in the text.
- * Examples:
- *    "A1" ==> Top 0, Bottom 0, Left: 0, Right: 0
- *    "B1:B3" ==> Top 0, Bottom 3, Left: 1, Right: 1
- *    "Sheet1!A1" ==> Top 0, Bottom 0, Left: 0, Right: 0
- *    "Sheet1!B1:B3" ==> Top 0, Bottom 3, Left: 1, Right: 1
- *    "C3:A1" ==> Top 2, Bottom 0, Left 2, Right 0
- *    "A:A" ==> Top 0, Bottom undefined, Left 0, Right 0
- *    "A:B3" or "B3:A" ==> Top 2, Bottom undefined, Left 0, Right 1
- *
- * @param xc the string reference to convert
- *
- */
 function toZoneWithoutBoundaryChanges(xc: string): UnboundedZone {
   const chars = new TokenizingChars(xc);
   consumeSpaces(chars);
@@ -91,20 +75,6 @@ function toZoneWithoutBoundaryChanges(xc: string): UnboundedZone {
   return zone;
 }
 
-/**
- * Convert from a cartesian reference to a (possibly unbounded) Zone
- *
- * Examples:
- *    "A1" ==> Top 0, Bottom 0, Left: 0, Right: 0
- *    "B1:B3" ==> Top 0, Bottom 3, Left: 1, Right: 1
- *    "B:B" ==> Top 0, Bottom undefined, Left: 1, Right: 1
- *    "B2:B" ==> Top 1, Bottom undefined, Left: 1, Right: 1, hasHeader: 1
- *    "Sheet1!A1" ==> Top 0, Bottom 0, Left: 0, Right: 0
- *    "Sheet1!B1:B3" ==> Top 0, Bottom 3, Left: 1, Right: 1
- *
- * @param xc the string reference to convert
- *
- */
 export function toUnboundedZone(xc: string): UnboundedZone {
   const zone = toZoneWithoutBoundaryChanges(xc);
   const orderedZone = reorderZone(zone);
@@ -121,19 +91,6 @@ export function toUnboundedZone(xc: string): UnboundedZone {
   return orderedZone;
 }
 
-/**
- * Convert from a cartesian reference to a Zone.
- * Will return throw an error if given a unbounded zone (eg : A:A).
- *
- * Examples:
- *    "A1" ==> Top 0, Bottom 0, Left: 0, Right: 0
- *    "B1:B3" ==> Top 0, Bottom 2, Left: 1, Right: 1
- *    "Sheet1!A1" ==> Top 0, Bottom 0, Left: 0, Right: 0
- *    "Sheet1!B1:B3" ==> Top 0, Bottom 2, Left: 1, Right: 1
- *
- * @param xc the string reference to convert
- *
- */
 export function toZone(xc: string): Zone {
   const zone = toUnboundedZone(xc);
   if (zone.bottom === undefined || zone.right === undefined) {
@@ -433,19 +390,6 @@ export function reorderZone<Z extends UnboundedZone | Zone>(zone: Z): Z {
   return zone;
 }
 
-/**
- * This function returns a zone with coordinates modified according to the change
- * applied to the zone. It may be possible to change the zone by resizing or moving
- * it according to different dimensions.
- *
- * @param zone the zone to modify
- * @param dimension the direction to change the zone among "columns", "rows" and
- * "both"
- * @param operation how to change the zone, modify its size "RESIZE" or modify
- * its location "MOVE"
- * @param by a number of how many units the change should be made. This parameter
- * takes the form of a two-number array when the dimension is "both"
- */
 export function createAdaptedZone<
   Dimension extends "columns" | "rows" | "both",
   Z extends UnboundedZone | Zone

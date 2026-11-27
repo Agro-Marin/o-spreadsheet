@@ -7,9 +7,6 @@ export function getXLSXFilesOfType(contentType: string, xmls: XLSXXmlDocuments):
   return getXlsxFile(paths, xmls);
 }
 
-/**
- * Return whether an exported file is an XML file or other kinds of file (e.g. image)
- */
 export function isXLSXExportXMLFile(file: XLSXExportFile): file is XLSXExportXMLFile {
   return "content" in file;
 }
